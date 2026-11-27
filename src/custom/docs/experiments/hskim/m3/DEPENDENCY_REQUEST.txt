@@ -32,3 +32,16 @@ Read-only comparison of Mission 1/2/4/6 confirms that all navigation missions co
 Localizer currently keeps quality, floor_quality, and recovery_count internally, but localizer_node publishes only geometry_msgs/PoseStamped. Navigator's ContinuousPose checks that the timestamp is newer than 1.2 seconds; it does not receive localization quality or covariance. A fresh but incorrect pose can therefore continue driving until the localizer hard-stops after repeated reanchors.
 
 Please consider exposing a bounded public localization status (validity/quality plus recovery reason) to all mission clients, and a sensor-only recovery path that never reads /odom or referee state. M3 cannot safely repair this by changing its mission route or duplicating localization logic.
+
+
+Follow-up measurements — 2026-11-27
+-----------------------------------
+Matched baseline (entrance spawn, detached e6ce01b worktree): run_20261127-134438.json, FAIL 235.75 s, no falls/respawns, final referee pelvis (12.275, 11.026, 0.205). The localizer hit its two-reanchor recovery limit.
+
+RGB-D-gated candidate at 0.75 m spacing: run_20261127-142045.json, FAIL 244.51 s, no falls/respawns, 60/77 route segments, last target (7.345, 13.4), final pelvis (8.458, 14.238, -0.61). Rejected reanchors were translation=0.876 m / turn=29.3 deg / dt=0.300 s, then translation=0.911 m / turn=44.6 deg / dt=0.200 s; the localizer stopped publishing after its two-per-30-second limit.
+
+Same far-field floor gate at 1.5 m max spacing: run_20261127-142846.json, FAIL 60.42 s, no falls/respawns, 10/46 segments. Mission 3 stopped because the far bins at 2.5–4.0 m were empty at target (9.25, 18.9), even though the public depth plane had broad floor support at 0.5–1.5 m. The localizer rejected one reanchor (translation=0.610 m / turn=29.1 deg / dt=0.300 s) but had not reached its recovery limit.
+
+The updated M3 candidate now checks near-field support before accepting a target when the far-field view is absent. It still stops if the localization estimate becomes stale, and does not retry until that shared pose/status API can indicate recovery. The near-field change has not yet had an official simulator run because another team's process held /tmp/rai-gpu-simulator.lock. No one else's process was stopped or controlled.
+
+Current request: please inspect why normal course turns/reanchors can shift estimated pose by roughly 0.6–0.9 m over 0.1–0.3 s, expose a mission-visible quality/recovery status, and advise whether bounded sensor-only reacquisition can safely resume from the public floor strip. Keep the existing stop-on-untrusted-pose behavior unless the recovery itself establishes trustworthy localization. Do not use /odom or referee state.

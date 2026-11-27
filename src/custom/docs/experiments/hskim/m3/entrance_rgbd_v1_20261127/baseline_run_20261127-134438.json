@@ -1,0 +1,83 @@
+{
+  "run": {
+    "started_at": "2026-11-27T13:44:38+09:00",
+    "package": "hskim-m3-baseline-20261127",
+    "mode": "auto",
+    "config": "/tmp/rai-m3-entry-20261127.yaml",
+    "scenario": "/home/aril/rai-worktrees/hskim-m3-baseline-20261127/src/scenarios/default.yaml",
+    "referee": {
+      "goal_radius_m": 0.5,
+      "cone_box_m": 0.5,
+      "cone_box_offset_m": 0.75,
+      "m4_room": "classroom",
+      "m1_goal": [
+        15.5,
+        18.0,
+        90.0
+      ],
+      "m2_color": "green"
+    },
+    "plans": [],
+    "ended_at": "2026-11-27T13:48:35+09:00"
+  },
+  "missions": [
+    {
+      "mission": 3,
+      "label": "Cliff crossing",
+      "verdict": "FAIL",
+      "success": false,
+      "seconds": 235.75,
+      "started_at": "2026-11-27T13:44:38+09:00",
+      "ended_at": "2026-11-27T13:48:33+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": false,
+          "summary": "did not cross the course entrance -> exit; pelvis (12.28, 11.03) outside the exit zone x 13.00..14.20, y 10.78..11.97"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 3,
+        "pelvis": [
+          12.275,
+          11.026,
+          0.205
+        ],
+        "success": false,
+        "summary": "did not cross the course entrance -> exit; pelvis (12.28, 11.03) outside the exit zone x 13.00..14.20, y 10.78..11.97",
+        "crossed": false,
+        "in_exit_zone": false,
+        "exit_zone": [
+          13.0,
+          14.2,
+          10.775,
+          11.975
+        ]
+      },
+      "data": {
+        "error": "Stale localization: bringup localizer has not published a pose",
+        "gap_falls": 0
+      }
+    }
+  ],
+  "total": {
+    "missions": 1,
+    "passed": 0,
+    "failed": 1,
+    "not_judged": 0,
+    "mission_seconds": 235.75,
+    "respawns": 0,
+    "penalty_seconds": 0.0,
+    "total_seconds": 235.75,
+    "run_seconds": 237.86,
+    "by_mission": [
+      "3 FAIL 235.8s"
+    ],
+    "complete": true,
+    "updated_at": "2026-11-27T13:48:35+09:00"
+  }
+}
