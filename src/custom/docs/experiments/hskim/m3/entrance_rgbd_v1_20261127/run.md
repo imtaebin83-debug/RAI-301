@@ -4,6 +4,8 @@
 - Base: `origin/main` at `56f307d84934d3efc0076fa58a963ad9eb2204b2`
 - Worktree: `/home/aril/rai-worktrees/hskim-m3-20261127`
 - Branch: `opt/m3-hskim-20261127`
+- Candidate implementation commit: `4f02c92` (the report-only follow-up commit records this status).
+- GitHub publication: direct `git push` was attempted and stopped with `could not read Username for 'https://github.com'`; this branch currently exists only on the GPU host/local clones.
 - Runtime file: `src/custom/mission_3/mission_3.py`
 - Matched start: public entrance spawn `(13.75, 20.125, 180°)` using both temporary simulator config and `HAIC_INITIAL_POSE`; `begin_mission(3)` does not move G1.
 - Scenario/referee: repository `scenarios/default.yaml`, official `main.py` runner; no referee ground-truth publication to mission code, `/odom`, pose reset, randomization, or forced respawn.
