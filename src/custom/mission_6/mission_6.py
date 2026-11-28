@@ -29,25 +29,46 @@ from custom.vision import RGBD, BALL_RADIUS  # noqa: E402
 # Public pitch geometry (README coordinate table).
 GOAL_CENTRE = np.array([9.25, 1.4])
 GOAL_LINE_Y = 2.13
+GOAL_GATE = 2.7            # m around the goal centre: covers the whole scoring box
 POST_X = (6.82, 11.68)
 ENTRY = (12.0, 9.1)
 ROBOT_X = (6.15, 12.35)     # pelvis >= 0.65 m from the side walls (contact tilts the head camera)
 ROBOT_Y_MAX = 9.8           # >= 0.7 m from the north wall
 ROBOT_Y_FIELD = 2.55        # pelvis stays outside the goal unless between posts
 ROBOT_Y_MOUTH = 1.75
+# --- Camera geometry (head camera pitch 15 deg in robot.yaml) -------------
 VIEW_RANGE = 2.3            # preferred stand-off: whole ball in view
 MIN_VIEW = 1.6              # nearest stand-off (near walls)
+MIN_RUNUP = 1.2             # nearest goal-ward blind kick start (ball near the north wall)
 BLIND_STANDOFF = 2.0        # closer than this the ball is below the image even while stepping
-ALIGN_TOLERANCE = .05       # lateral ball offset accepted before dribbling (m)
+FINISH_RANGE = 3.0          # ball this close to the goal line: dribble all the way
+BUDGET = 420.  # Entry, repeated contacts, and post-goal observation remain bounded.
+
+# --- GAIT-DEPENDENT: measured with the supplied walking policy -------------
+# Re-measure all of these when robot.yaml walking.policy changes (team policy).
 PUSH_THROUGH = 1.1          # walk this far past the observed ball centre
 DRIBBLE_SEGMENT = 1.2       # walk this far past the ball centre, then re-observe
 PUSH_SPEED = .5             # goal-ward kick: the ball rolls ~4 m, clear of the blind zone
 NUDGE_SPEED = .25           # off-wall push: a full kick rolled the ball into a side wall
 NUDGE_THROUGH = .6
-FINISH_RANGE = 3.0          # ball this close to the goal line: dribble all the way
-BUDGET = 420.  # Entry, repeated contacts, and post-goal observation remain bounded.
-TURN_RATE = .25            # rad/s cap for in-place turns (localizer-friendly)
-CREEP_VX = -.05            # backward creep keeps the torso leaned forward (forward creep does not)
+TURN_RATE = .25             # rad/s cap for in-place turns (faster turns caused localizer reanchors)
+TURN_MIN = .18              # rad/s: smaller in-place turn commands were ignored by the gait
+CREEP_VX = -.05             # backward creep keeps the torso leaned forward (standing tilts the camera up)
+STRAFE_MIN, STRAFE_MAX = .12, .2   # m/s: the gait barely responds to lateral commands below ~0.1
+BACKUP_VX = -.16            # m/s backward walk (also the shared Navigator limit)
+ALIGN_TOLERANCE = .08       # lateral ball offset accepted before a kick (ball radius 0.11 m)
+STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error (11/27 chain run)
+
+# --- Public respawn (README 4장) --------------------------------------------
+RESPAWN_RESTARTS = 2        # README: the whole run allows two respawns; a third ends it anyway
+RESPAWN_EXTENSION = 150.    # walk back from (16, 11) and search again
+RESPAWN_RELOCALIZE = 20.    # wait for the localizer to re-anchor on a fresh scan
+RESPAWN_POSE = (16., 11.)   # README: public respawn point, 0 deg
+
+
+class RespawnRestart(RuntimeError):
+    """A public /g1/respawned notification: G1 is back at (16, 11) and the
+    ball has been placed again, so every ball observation is invalid."""
 
 
 def in_goal(xy) -> bool:
@@ -73,7 +94,7 @@ class Mission6(Mission):
     def _check_run(self):
         if self.respawn_count != self._run_respawn_count:
             self.stop()
-            raise RuntimeError('Public respawn invalidated ball observations; restart required')
+            raise RespawnRestart('Public respawn invalidated ball observations; restart required')
         if time.monotonic() >= self.deadline:
             self.stop()
             raise TimeoutError('Soccer mission deadline reached')
@@ -123,7 +144,7 @@ class Mission6(Mission):
                 # The gait can ignore tiny in-place turns. A minimum command
                 # reaches the camera alignment gate instead of timing out
                 # with a persistent heading error before a blind contact.
-                turn = math.copysign(max(.18, min(TURN_RATE, abs(err))), err)
+                turn = math.copysign(max(TURN_MIN, min(TURN_RATE, abs(err))), err)
                 self.cmd_vel(0., 0., turn)
                 time.sleep(.05)
             return False
@@ -250,7 +271,10 @@ class Mission6(Mission):
                   3*toward_centre, -3*toward_centre, 4*toward_centre, -4*toward_centre):
             angle = base+math.radians(15*k)
             direction = np.array([math.cos(angle), math.sin(angle)])
-            for distance in (VIEW_RANGE, 2.0, 1.8, MIN_VIEW):
+            # Goal-ward kicks may start as close as MIN_RUNUP: a blind stand-off
+            # is observed from a diagonal view point anyway (_wall_kick), and
+            # rotated pushes rolled the ball ~4 m into a side wall.
+            for distance in (VIEW_RANGE, 2.0, 1.8, MIN_VIEW) + ((1.4, MIN_RUNUP) if k == 0 else ()):
                 stand = ball-direction*distance
                 if np.allclose(clamp_robot(stand), stand, atol=1e-6):
                     return direction, stand, k == 0
@@ -319,7 +343,7 @@ class Mission6(Mission):
                 x, y, yaw = self._pose()
                 if np.linalg.norm(np.array([x, y])-start) >= distance:
                     break
-                self.cmd_vel(-.16, 0., float(np.clip(1.2*wrap(heading-yaw), -.25, .25)))
+                self.cmd_vel(BACKUP_VX, 0., float(np.clip(1.2*wrap(heading-yaw), -.25, .25)))
                 time.sleep(.05)
         finally:
             self.nav.stop()
@@ -337,6 +361,16 @@ class Mission6(Mission):
             # a 3.5 m retreat exposes either case beyond the camera blind zone.
             self._face(math.atan2(direction[1], direction[0]), timeout=10.)
             self._back_up(3.5, seconds=30.)
+            # Look into the goal first. In the 11/27 chain run the ball was
+            # already scored, but the first post-goal estimate came from beside
+            # the right post and cost a whole extra cycle before the in-goal
+            # ball was confirmed.
+            here = np.array(self._pose()[:2])
+            self._face(math.atan2(*(GOAL_CENTRE-here)[::-1]), timeout=10.)
+            scored = self._observe(3., prior=GOAL_CENTRE, gate=GOAL_GATE, settle=.6)
+            if scored is not None and in_goal(scored):
+                self.stats['goal_confirmed_after_push'] += 1
+                return scored
         fresh = self._observe(3., prior=guess, gate=4.5, settle=.6)
         if fresh is None:
             # The ball can deflect sideways or behind off a leg: look around
@@ -379,9 +413,9 @@ class Mission6(Mission):
             if abs(lateral) < ALIGN_TOLERANCE:
                 return ball, ahead
             # The walking policy barely responds below ~0.1 m/s.
-            vy = math.copysign(min(.2, max(.12, abs(lateral))), lateral)
+            vy = math.copysign(min(STRAFE_MAX, max(STRAFE_MIN, abs(lateral))), lateral)
             vx = 0.
-            until = min(self.deadline, time.monotonic()+min(4., max(.5, 1.2*abs(lateral)/abs(vy))))
+            until = min(self.deadline, time.monotonic()+min(4., max(STRAFE_PULSE_MIN, 1.2*abs(lateral)/abs(vy))))
             try:
                 while time.monotonic() < until:
                     herr = wrap(heading-self._pose()[2])
@@ -474,25 +508,53 @@ class Mission6(Mission):
         return False
 
     # --------------------------------------------------------------------- run
+    def _restart_after_respawn(self, exc):
+        """Forget the ball and re-enter the pitch after a public respawn.
+
+        Returns False when no restart is left (the runner ends the whole run
+        after the third respawn anyway) or the localizer does not recover."""
+        self.stats['respawn_restarts'] += 1
+        self._run_respawn_count = self.respawn_count
+        if self.stats['respawn_restarts'] > RESPAWN_RESTARTS:
+            return False
+        self.deadline += RESPAWN_EXTENSION
+        self.log(f'[mission 6] {exc}; restart {self.stats["respawn_restarts"]}/{RESPAWN_RESTARTS} '
+                 'from the public start pose')
+        # The last pre-respawn pose can still look fresh for ~1 s. Accept only a
+        # pose re-anchored near the published respawn point (16, 11).
+        self.nav.stop()
+        until = min(self.deadline, time.monotonic()+RESPAWN_RELOCALIZE)
+        while time.monotonic() < until:
+            x, y, _ = self.nav.localizer.update()
+            if not self.nav.localizer.stale:
+                if math.hypot(x-RESPAWN_POSE[0], y-RESPAWN_POSE[1]) < 1.5:
+                    return True
+            time.sleep(.1)
+        return False
+
     def run(self) -> MissionResult:
         self._run_respawn_count = self.respawn_count
         self.deadline = time.monotonic()+BUDGET
         self.last_rel = None
         self.stats = {'observed_frames': 0, 'pushes': 0, 'blind_pushes': 0, 'reacquisitions': 0,
-                      'cycles': 0, 'localization_waits': 0, 'unseen_after_goal_push': 0}
+                      'cycles': 0, 'localization_waits': 0, 'unseen_after_goal_push': 0,
+                      'respawn_restarts': 0, 'goal_confirmed_after_push': 0}
         ball = None
+        entered = False
         try:
             self.begin_mission(6, timeout=15.)
             self._check_run()
             self.nav = Navigator(self, None)
-            if not self.nav.route_to(*ENTRY, timeout=120.):
-                return self.result(error='Could not enter soccer field', **self.stats)
             self.sensor = RGBD(self, self.nav)
             while not self._expired():
                 if ball is not None and in_goal(ball):
                     self.log(f'[mission 6] ball observed inside goal ({ball[0]:.2f},{ball[1]:.2f})')
                     return self.result(ball_xy=np.round(ball, 3).tolist(), **self.stats)
                 try:
+                    if not entered:
+                        if not self.nav.route_to(*ENTRY, timeout=120.):
+                            return self.result(error='Could not enter soccer field', **self.stats)
+                        entered = True
                     if ball is None:
                         fresh = self._acquire()
                         if fresh is None:
@@ -502,6 +564,11 @@ class Mission6(Mission):
                         continue
                     self.stats['cycles'] += 1
                     fresh = self._cycle(ball)
+                except RespawnRestart as exc:
+                    if not self._restart_after_respawn(exc):
+                        return self.result(error=str(exc), restart_required=True, **self.stats)
+                    ball, entered = None, False
+                    continue
                 except RuntimeError as exc:
                     if 'Stale localization' not in str(exc):
                         raise

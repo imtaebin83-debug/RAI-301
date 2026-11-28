@@ -69,7 +69,7 @@ def scenario_for_case(default, case):
     from copy import deepcopy
     scenario = deepcopy(default)
     old_rooms = scenario['room_order']
-    for key in ('room_order', 'cone_order', 'm2_color', 'm1_goal'):
+    for key in ('room_order', 'cone_order', 'm2_color', 'm1_goal', 'ball_xy'):
         if key in case:
             scenario[key] = deepcopy(case[key])
     if scenario.get('panda_task') and scenario['room_order'] != old_rooms:

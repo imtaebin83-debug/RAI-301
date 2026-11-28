@@ -1,0 +1,120 @@
+"""Mission 6 planning and respawn-restart logic without ROS or the simulator.
+
+These checks cover decision logic only; kicking physics and the official
+referee verdict still need simulator runs.
+"""
+import math
+import threading
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import numpy as np
+
+import custom.mission_6.mission_6 as m6
+
+# Public random ball area (main_config.yaml randomize.ball_region), sampled.
+BALL_REGION = [(x, y) for x in np.arange(7.25, 11.26, .25) for y in np.arange(5.5, 8.51, .25)]
+
+
+def bare_mission():
+    mission = m6.Mission6.__new__(m6.Mission6)
+    mission._sensor_cv = threading.Condition()
+    mission._respawn_count = 0
+    mission.stop = lambda: None
+    mission.log = lambda text: None
+    return mission
+
+
+class PlanTests(unittest.TestCase):
+    def test_every_public_ball_position_gets_a_goal_ward_plan(self):
+        mission = bare_mission()
+        for xy in BALL_REGION:
+            ball = np.array(xy)
+            direction, stand, toward_goal = mission._plan(ball)
+            self.assertTrue(toward_goal, xy)
+            np.testing.assert_allclose(direction, m6.unit(m6.GOAL_CENTRE-ball), atol=1e-9)
+            np.testing.assert_allclose(m6.clamp_robot(stand), stand, atol=1e-9)
+            distance = float(np.linalg.norm(stand-ball))
+            self.assertGreaterEqual(distance, m6.MIN_RUNUP-1e-9, xy)
+
+    def test_blind_stand_offs_have_a_diagonal_view_point(self):
+        mission = bare_mission()
+        for xy in BALL_REGION:
+            ball = np.array(xy)
+            direction, stand, _ = mission._plan(ball)
+            if np.linalg.norm(stand-ball) < m6.BLIND_STANDOFF:
+                view = mission._viewpoint(ball, direction)
+                self.assertIsNotNone(view, xy)
+                self.assertAlmostEqual(float(np.linalg.norm(view-ball)), m6.VIEW_RANGE, places=6)
+
+    def test_goal_box_check_matches_the_published_scoring_area(self):
+        self.assertTrue(m6.in_goal((9.25, 1.4)))
+        self.assertFalse(m6.in_goal((9.25, 2.2)))       # before the goal line
+        self.assertFalse(m6.in_goal((6.85, 1.4)))       # ball overlaps the left post
+        self.assertFalse(m6.in_goal((11.65, 1.4)))
+
+
+class FakeLocalizer:
+    def __init__(self, poses):
+        self.poses = list(poses)
+        self.stale = False
+
+    def update(self):
+        if len(self.poses) > 1:
+            return self.poses.pop(0)
+        return self.poses[0]
+
+
+class RespawnRestartTests(unittest.TestCase):
+    def run_mission(self, respawns_during_acquire, localizer_poses=((16., 11., 0.),)):
+        mission = bare_mission()
+        mission.begin_mission = lambda *a, **k: None
+        mission.result = lambda **data: data
+        routes = []
+        localizer = FakeLocalizer(localizer_poses)
+        nav = SimpleNamespace(route_to=lambda x, y, timeout: routes.append((x, y)) or True,
+                              stop=lambda: None, localizer=localizer)
+        calls = {'n': 0}
+
+        def acquire():
+            calls['n'] += 1
+            if calls['n'] <= respawns_during_acquire:
+                mission._respawn_count += 1      # a /g1/respawned notification
+                mission._check_run()
+            return np.array([9.25, 1.4])          # observed inside the goal
+
+        mission._acquire = acquire
+        with patch.object(m6, 'Navigator', return_value=nav), \
+                patch.object(m6, 'RGBD', return_value=SimpleNamespace()), \
+                patch.object(m6.time, 'sleep', lambda s: None):
+            result = mission.run()
+        mission.fake_localizer = localizer
+        return result, routes, mission
+
+    def test_respawn_restarts_from_the_entry_and_searches_again(self):
+        result, routes, mission = self.run_mission(1)
+        self.assertNotIn('error', result)
+        self.assertEqual(result['respawn_restarts'], 1)
+        self.assertEqual(routes, [m6.ENTRY, m6.ENTRY])
+        self.assertEqual(result['ball_xy'], [9.25, 1.4])
+
+    def test_stale_pre_respawn_pose_is_not_accepted(self):
+        # The localizer keeps reporting the old soccer-field pose for a while.
+        old = [(9.0, 8.0, 0.)]*5
+        result, routes, mission = self.run_mission(1, localizer_poses=old+[(16.02, 10.97, 0.)])
+        self.assertNotIn('error', result)
+        self.assertEqual(len(routes), 2)
+        # Every stale soccer-field pose was read and rejected before re-entry.
+        self.assertEqual(mission.fake_localizer.poses, [(16.02, 10.97, 0.)])
+
+    def test_restart_budget_follows_the_two_respawn_rule(self):
+        result, routes, _ = self.run_mission(3)
+        self.assertTrue(result.get('restart_required'))
+        self.assertIn('respawn', result['error'].lower())
+        self.assertEqual(result['respawn_restarts'], m6.RESPAWN_RESTARTS+1)
+        self.assertEqual(len(routes), m6.RESPAWN_RESTARTS+1)
+
+
+if __name__ == '__main__':
+    unittest.main()

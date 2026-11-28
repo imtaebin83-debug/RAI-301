@@ -38,11 +38,16 @@ class IntegrationTests(unittest.TestCase):
         import numpy as np
         fresh=np.array([9.2,1.4])
         node=SimpleNamespace(_face=Mock(),_back_up=Mock(),
-                             _observe=Mock(return_value=fresh),_scan=Mock())
+                             _observe=Mock(return_value=fresh),_scan=Mock(),
+                             _pose=Mock(return_value=(9.2,6.5,-1.57)),
+                             stats={'goal_confirmed_after_push':0})
         result=Mission6._after_push(node,np.array([9.2,3.]),np.array([0.,-1.]),True)
         np.testing.assert_array_equal(result,fresh)
         node._back_up.assert_called_once_with(3.5,seconds=30.)
         node._scan.assert_not_called()
+        # The first look after the retreat is goal-centred and confirms the score.
+        self.assertEqual(node.stats['goal_confirmed_after_push'],1)
+        np.testing.assert_array_equal(node._observe.call_args_list[0].kwargs['prior'],[9.25,1.4])
 
     def test_cliff_begin_error_still_stops(self):
         node=SimpleNamespace(begin_mission=Mock(side_effect=TimeoutError('no simulator')),
