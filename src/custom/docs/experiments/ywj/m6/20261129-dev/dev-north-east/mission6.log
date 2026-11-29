@@ -1,0 +1,34 @@
+[referee] results file: /home/aril/rai-worktrees/ywj-m6-20261129/src/results/run_20261129-184138.json
+[mission 6] search vantage (12.2,4.2)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] acquired ball (11.03,8.32)
+[mission 6] cycle 1: ball=(11.03,8.32) stand=(11.38,9.67) aim=-104deg goal
+[mission 6] wall case: view from (9.03,9.45)
+[mission 6] detour around ball via (12.20,8.43)
+[mission 6] observe: frames=4 detections=4 steady=4
+[nav] stalled; sensor reobservation 1/2
+[nav] timeout target=(11.339783860369067,9.652648025121604)
+[mission 6] wall kick 2.5 m, ball (11.00,8.32) 1.30 m ahead (blind)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 2: ball=(10.59,7.89) stand=(10.95,9.65) aim=-102deg goal
+[mission 6] wall case: view from (12.11,9.61)
+[mission 6] observe: frames=4 detections=4 steady=4
+[nav] stalled; sensor reobservation 1/2
+[nav] timeout target=(11.028867945892069,9.689288158916602)
+[mission 6] wall kick 3.1 m, ball (10.63,7.83) 1.88 m ahead (blind)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 3: ball=(9.73,4.53) stand=(10.08,6.80) aim=-99deg goal
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 4: ball=(8.95,3.28) stand=(8.58,5.55) aim=-81deg goal
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 0: ball 2.23 m ahead, -0.03 m left
+[mission 6] kick 14.2 m at 0.50 m/s, ball (9.02,3.29) 2.23 m ahead
+[mission 6] push stopped at pitch/goal limit (9.10,1.74)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 5: ball=(9.43,2.13) stand=(9.98,4.36) aim=-104deg goal
+[nav] timeout target=(9.979223438979059,4.360612185422232)
+[mission 6] stand-off point not reached
+[referee] ===== mission 6 Soccer goal scoring: FAIL in 420.1 s =====
+[referee]   check     ball (9.41, 2.12) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)  [FAIL]
+[referee]   reported  done: 

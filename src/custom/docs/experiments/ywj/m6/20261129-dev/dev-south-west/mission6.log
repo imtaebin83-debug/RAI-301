@@ -1,0 +1,25 @@
+[referee] results file: /home/aril/rai-worktrees/ywj-m6-20261129/src/results/run_20261129-182507.json
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] acquired ball (7.53,5.66)
+[mission 6] cycle 1: ball=(7.53,5.66) stand=(6.67,7.79) aim=-68deg goal
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 0: ball 2.15 m ahead, +0.06 m left
+[mission 6] kick 3.3 m at 0.50 m/s, ball (7.58,5.74) 2.15 m ahead
+[mission 6] observe: frames=22 detections=4 steady=4
+[mission 6] cycle 2: ball=(11.68,1.15) stand=(12.35,2.55) aim=174deg goal
+[mission 6] wall case: view from (11.92,3.44)
+[mission 6] detour around ball via (11.97,2.55)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 3: ball=(8.04,5.17) stand=(7.33,7.35) aim=-72deg goal
+[mission 6] detour around ball via (8.96,5.88)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 0: ball 2.32 m ahead, +0.13 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 1: ball 2.30 m ahead, -0.04 m left
+[mission 6] kick 14.3 m at 0.50 m/s, ball (8.01,5.10) 2.30 m ahead
+[mission 6] push stopped at pitch/goal limit (9.07,1.68)
+[mission 6] observe: frames=16 detections=4 steady=4
+[mission 6] ball observed inside goal (8.59,0.77)
+[referee] ===== mission 6 Soccer goal scoring: PASS in 227.5 s =====
+[referee]   check     ball (8.55, 0.77) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)  [PASS]
+[referee]   reported  done: 

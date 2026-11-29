@@ -1,0 +1,18 @@
+[referee] results file: /home/aril/rai-worktrees/ywj-m6-20261129/src/results/run_20261129-182904.json
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] acquired ball (11.03,5.70)
+[mission 6] cycle 1: ball=(11.03,5.70) stand=(11.91,7.82) aim=-112deg goal
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 0: ball 2.35 m ahead, +0.02 m left
+[mission 6] kick 3.5 m at 0.50 m/s, ball (11.04,5.67) 2.35 m ahead
+[mission 6] search vantage (12.2,4.2)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 2: ball=(8.62,4.54) stand=(8.17,6.80) aim=-79deg goal
+[mission 6] detour around ball via (9.62,5.15)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 0: ball 2.29 m ahead, +0.03 m left
+[mission 6] kick 14.3 m at 0.50 m/s, ball (8.65,4.54) 2.29 m ahead
+[mission 6] push stopped at pitch/goal limit (9.02,1.68)
+[referee] ===== mission 6 Soccer goal scoring: FAIL in 420.2 s =====
+[referee]   check     ball (9.32, 4.18) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)  [FAIL]
+[referee]   reported  done: 

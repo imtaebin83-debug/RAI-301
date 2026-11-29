@@ -1,0 +1,38 @@
+[referee] results file: /home/aril/rai-worktrees/ywj-m6-20261129/src/results/run_20261129-184847.json
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] acquired ball (9.23,6.85)
+[mission 6] cycle 1: ball=(9.23,6.85) stand=(9.22,9.15) aim=-90deg goal
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 0: ball 2.26 m ahead, +0.02 m left
+[mission 6] kick 3.5 m at 0.50 m/s, ball (9.26,6.81) 2.26 m ahead
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 2: ball=(9.42,6.14) stand=(9.50,8.44) aim=-92deg goal
+[mission 6] detour around ball via (8.33,6.58)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 3: ball=(9.41,6.16) stand=(9.48,8.46) aim=-92deg goal
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 0: ball 2.25 m ahead, -0.09 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 1: ball 2.21 m ahead, -0.10 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 2: ball 2.17 m ahead, -0.11 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 3: ball 2.14 m ahead, +0.17 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 4: ball 2.11 m ahead, -0.01 m left
+[mission 6] kick 3.3 m at 0.50 m/s, ball (9.45,6.16) 2.11 m ahead
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 4: ball=(8.72,2.65) stand=(7.83,4.77) aim=-67deg goal
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 0: ball 2.23 m ahead, +0.15 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 1: ball 2.19 m ahead, +0.11 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 2: ball 2.15 m ahead, -0.01 m left
+[mission 6] kick 14.1 m at 0.50 m/s, ball (8.73,2.64) 2.15 m ahead
+[mission 6] push stopped at pitch/goal limit (9.25,1.65)
+[mission 6] observe: frames=10 detections=2 steady=2
+[mission 6] ball observed inside goal (8.46,0.78)
+[referee] ===== mission 6 Soccer goal scoring: PASS in 270.8 s =====
+[referee]   check     ball (8.44, 0.77) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)  [PASS]
+[referee]   reported  done: 

@@ -30,6 +30,7 @@ from custom.vision import RGBD, BALL_RADIUS  # noqa: E402
 GOAL_CENTRE = np.array([9.25, 1.4])
 GOAL_LINE_Y = 2.13
 GOAL_GATE = 2.7            # m around the goal centre: covers the whole scoring box
+KICK_MARGIN = .5           # m inside each post for an accepted kick line
 POST_X = (6.82, 11.68)
 ENTRY = (12.0, 9.1)
 ROBOT_X = (6.15, 12.35)     # pelvis >= 0.65 m from the side walls (contact tilts the head camera)
@@ -42,7 +43,7 @@ MIN_VIEW = 1.6              # nearest stand-off (near walls)
 MIN_RUNUP = 1.2             # nearest goal-ward blind kick start (ball near the north wall)
 BLIND_STANDOFF = 2.0        # closer than this the ball is below the image even while stepping
 FINISH_RANGE = 3.0          # ball this close to the goal line: dribble all the way
-BUDGET = 420.  # Entry, repeated contacts, and post-goal observation remain bounded.
+BUDGET = 540.  # 420 s timed out three dev runs with the ball 0.0-2.0 m short of the line (11/29)
 
 # --- GAIT-DEPENDENT: measured with the supplied walking policy -------------
 # Re-measure all of these when robot.yaml walking.policy changes (team policy).
@@ -57,6 +58,7 @@ CREEP_VX = -.05             # backward creep keeps the torso leaned forward (sta
 STRAFE_MIN, STRAFE_MAX = .12, .2   # m/s: the gait barely responds to lateral commands below ~0.1
 BACKUP_VX = -.16            # m/s backward walk (also the shared Navigator limit)
 ALIGN_TOLERANCE = .08       # lateral ball offset accepted before a kick (ball radius 0.11 m)
+TURN_ALIGN_MAX = .35        # m lateral offset removed by turning toward the ball instead of strafing
 STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error (11/27 chain run)
 
 # --- Public respawn (README 4장) --------------------------------------------
@@ -74,6 +76,15 @@ class RespawnRestart(RuntimeError):
 def in_goal(xy) -> bool:
     return (POST_X[0]+BALL_RADIUS < xy[0] < POST_X[1]-BALL_RADIUS
             and .66 < xy[1] < GOAL_LINE_Y-BALL_RADIUS-.06)
+
+
+def kick_enters_goal(ball, direction, margin=KICK_MARGIN) -> bool:
+    """A kick line from the ball crosses the goal line inside the posts."""
+    if direction[1] > -.2:
+        return False
+    t = (GOAL_LINE_Y-ball[1])/direction[1]
+    x = ball[0]+t*direction[0]
+    return t >= 0 and POST_X[0]+margin < x < POST_X[1]-margin
 
 
 def unit(v):
@@ -280,7 +291,7 @@ class Mission6(Mission):
                     return direction, stand, k == 0
         return goal_dir, clamp_robot(ball-goal_dir*VIEW_RANGE), True
 
-    def _go_behind(self, ball, direction, stand):
+    def _go_behind(self, ball, direction, stand, tolerance=.10, timeout=40.):
         """Walk to the stand-off point without crossing the ball."""
         x, y, _ = self._pose()
         me = np.array([x, y])
@@ -294,7 +305,7 @@ class Mission6(Mission):
             detour = min(options, key=lambda p: np.linalg.norm(p-me))
             self.log(f'[mission 6] detour around ball via ({detour[0]:.2f},{detour[1]:.2f})')
             self._goto(*detour, tolerance=.25, timeout=30.)
-        return self._goto(*stand, tolerance=.10, timeout=40.)
+        return self._goto(*stand, tolerance=tolerance, timeout=timeout)
 
     # ----------------------------------------------------------------- control
     def _push(self, direction, length, speed=None):
@@ -396,35 +407,46 @@ class Mission6(Mission):
         return time.monotonic() > self.deadline
 
     def _align(self, ball, direction):
-        """Strafe until the ball is straight ahead in the pelvis frame.
+        """Put the ball straight ahead in the pelvis frame before a kick.
 
         Uses only the camera's ball offset relative to the body, so the
-        (sometimes 0.3 m) absolute pose error does not matter. Returns the
-        refreshed world estimate and the distance ahead, or (None, None).
+        (sometimes 0.3 m) absolute pose error does not matter. A small offset
+        is removed by turning toward the ball when that kick line still enters
+        the goal mouth: in-place turns are fine-grained, while every strafe
+        pulse moved ~0.3 m and oscillated for up to six rounds (11/29 dev runs).
+        Returns (refreshed world estimate, distance ahead, kick direction) or
+        (None, None, direction).
         """
         heading = math.atan2(direction[1], direction[0])
         for attempt in range(6):
             fresh = self._observe(3., prior=ball, gate=1.0, settle=.4)
             if fresh is None or self.last_rel is None:
-                return None, None
+                return None, None, direction
             ball = fresh
             ahead, lateral = (float(v) for v in self.last_rel)
             self.log(f'[mission 6] align {attempt}: ball {ahead:.2f} m ahead, {lateral:+.2f} m left')
             if abs(lateral) < ALIGN_TOLERANCE:
-                return ball, ahead
+                return ball, ahead, direction
+            turned = heading+wrap(self._pose()[2]-heading)+math.atan2(lateral, ahead)
+            turned_dir = np.array([math.cos(turned), math.sin(turned)])
+            if abs(lateral) <= TURN_ALIGN_MAX and kick_enters_goal(ball, turned_dir):
+                self.stats['turn_aligns'] += 1
+                heading, direction = turned, turned_dir
+                self._face(heading, timeout=6.)
+                continue
             # The walking policy barely responds below ~0.1 m/s.
             vy = math.copysign(min(STRAFE_MAX, max(STRAFE_MIN, abs(lateral))), lateral)
-            vx = 0.
             until = min(self.deadline, time.monotonic()+min(4., max(STRAFE_PULSE_MIN, 1.2*abs(lateral)/abs(vy))))
             try:
                 while time.monotonic() < until:
                     herr = wrap(heading-self._pose()[2])
-                    self.cmd_vel(vx, vy if abs(lateral) >= ALIGN_TOLERANCE else 0., float(np.clip(1.0*herr, -.2, .2)))
+                    self.cmd_vel(0., vy, float(np.clip(1.0*herr, -.2, .2)))
                     time.sleep(.05)
             finally:
                 self.nav.stop()
             self._face(heading, timeout=6.)
-        return ball, max(float(self.last_rel[0]), 0.) if self.last_rel is not None else None
+        ahead = max(float(self.last_rel[0]), 0.) if self.last_rel is not None else None
+        return ball, ahead, direction
 
     def _viewpoint(self, ball, direction):
         """A pitch point VIEW_RANGE from the ball, as close to 'behind' as walls allow."""
@@ -448,7 +470,7 @@ class Mission6(Mission):
             self.log('[mission 6] stand-off point not reached')
         here = np.array(self._pose()[:2])
         self._face(math.atan2(direction[1], direction[0]), timeout=10.)
-        fresh, ahead = self._align(ball, direction)
+        fresh, ahead, direction = self._align(ball, direction)
         if fresh is None:
             here = np.array(self._pose()[:2])
             look = math.atan2(*(ball-here)[::-1])
@@ -485,12 +507,20 @@ class Mission6(Mission):
                 return self._acquire()
             ball = fresh
             direction, stand, _ = self._plan(ball)
-        self._go_behind(ball, direction, stand)
+        # Near the north wall the shared Navigator stalled for ~40 s trying to
+        # reach the stand-off point within 0.10 m (11/29 dev runs). Arrive
+        # loosely, then aim the kick through the observed ball when that line
+        # still enters the goal mouth.
+        self._go_behind(ball, direction, stand, tolerance=.2, timeout=25.)
+        here = np.array(self._pose()[:2])
+        through = unit(ball-here)
+        if kick_enters_goal(ball, through):
+            direction = through
         self._face(math.atan2(direction[1], direction[0]), timeout=10.)
         here = np.array(self._pose()[:2])
         cross = float(np.cross(direction, here-ball))
         if abs(cross) > .06:      # put the pelvis back on the ball line
-            self._goto(*(ball-direction*float(np.dot(ball-here, direction))), tolerance=.06, timeout=10.)
+            self._goto(*(ball-direction*float(np.dot(ball-here, direction))), tolerance=.1, timeout=8.)
             self._face(math.atan2(direction[1], direction[0]), timeout=8.)
         here = np.array(self._pose()[:2])
         ahead = max(float(np.dot(ball-here, direction)), 0.)
@@ -538,7 +568,8 @@ class Mission6(Mission):
         self.last_rel = None
         self.stats = {'observed_frames': 0, 'pushes': 0, 'blind_pushes': 0, 'reacquisitions': 0,
                       'cycles': 0, 'localization_waits': 0, 'unseen_after_goal_push': 0,
-                      'respawn_restarts': 0, 'goal_confirmed_after_push': 0}
+                      'respawn_restarts': 0, 'goal_confirmed_after_push': 0,
+                      'turn_aligns': 0}
         ball = None
         entered = False
         try:

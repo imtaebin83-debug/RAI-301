@@ -48,6 +48,14 @@ class PlanTests(unittest.TestCase):
                 self.assertIsNotNone(view, xy)
                 self.assertAlmostEqual(float(np.linalg.norm(view-ball)), m6.VIEW_RANGE, places=6)
 
+    def test_kick_line_must_cross_the_goal_line_inside_the_posts(self):
+        ball = np.array([9.25, 6.8])
+        self.assertTrue(m6.kick_enters_goal(ball, np.array([0., -1.])))
+        # 2.67 m sideways at the goal line: outside the 0.5 m post margin.
+        self.assertFalse(m6.kick_enters_goal(ball, m6.unit(np.array([.5, -1.]))))
+        self.assertFalse(m6.kick_enters_goal(ball, np.array([1., 0.])))   # parallel to the line
+        self.assertFalse(m6.kick_enters_goal(np.array([7., 8.]), np.array([0., -1.])))
+
     def test_goal_box_check_matches_the_published_scoring_area(self):
         self.assertTrue(m6.in_goal((9.25, 1.4)))
         self.assertFalse(m6.in_goal((9.25, 2.2)))       # before the goal line

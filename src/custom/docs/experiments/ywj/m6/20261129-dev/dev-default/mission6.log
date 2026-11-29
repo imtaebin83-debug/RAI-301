@@ -1,0 +1,38 @@
+[referee] results file: /home/aril/rai-worktrees/ywj-m6-20261129/src/results/run_20261129-181758.json
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] acquired ball (9.25,8.14)
+[mission 6] cycle 1: ball=(9.25,8.14) stand=(9.25,9.74) aim=-90deg goal
+[mission 6] wall case: view from (7.62,9.77)
+[mission 6] observe: frames=4 detections=4 steady=4
+[nav] stalled; sensor reobservation 1/2
+[nav] timeout target=(9.229209570809891,9.668245543844426)
+[mission 6] wall kick 2.7 m, ball (9.23,8.14) 1.47 m ahead (blind)
+[mission 6] search vantage (12.2,4.2)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 2: ball=(9.26,7.38) stand=(9.26,9.68) aim=-90deg goal
+[mission 6] detour around ball via (10.36,7.78)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 0: ball 2.13 m ahead, +0.24 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 1: ball 2.07 m ahead, +0.20 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 2: ball 2.04 m ahead, -0.03 m left
+[mission 6] kick 3.2 m at 0.50 m/s, ball (9.39,7.49) 2.04 m ahead
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 3: ball=(8.27,3.24) stand=(7.19,5.27) aim=-62deg goal
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 0: ball 2.20 m ahead, -0.13 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 1: ball 2.15 m ahead, +0.19 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 2: ball 2.10 m ahead, -0.11 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 3: ball 2.05 m ahead, +0.25 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 4: ball 2.02 m ahead, -0.23 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 5: ball 2.00 m ahead, -0.01 m left
+[mission 6] kick 14.0 m at 0.50 m/s, ball (8.21,3.20) 2.00 m ahead
+[referee] ===== mission 6 Soccer goal scoring: FAIL in 420.1 s =====
+[referee]   check     ball (8.39, 2.47) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)  [FAIL]
+[referee]   reported  done: 

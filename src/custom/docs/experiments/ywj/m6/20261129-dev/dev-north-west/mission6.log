@@ -1,0 +1,36 @@
+[referee] results file: /home/aril/rai-worktrees/ywj-m6-20261129/src/results/run_20261129-183613.json
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] acquired ball (7.50,8.29)
+[mission 6] cycle 1: ball=(7.50,8.29) stand=(7.16,9.65) aim=-76deg goal
+[mission 6] wall case: view from (9.51,9.41)
+[mission 6] detour around ball via (8.47,8.95)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 2: ball=(7.52,8.24) stand=(7.13,9.79) aim=-76deg goal
+[mission 6] wall case: view from (9.53,9.36)
+[mission 6] observe: frames=4 detections=4 steady=4
+[nav] stalled; sensor reobservation 1/2
+[nav] timeout target=(7.18295879441778,9.52219174445248)
+[mission 6] wall kick 2.5 m, ball (7.50,8.27) 1.26 m ahead (blind)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 3: ball=(7.98,7.65) stand=(7.58,9.61) aim=-79deg goal
+[mission 6] detour around ball via (6.82,7.83)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 4: ball=(7.96,7.67) stand=(7.55,9.62) aim=-78deg goal
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 0: ball 1.94 m ahead, -0.12 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 1: ball 1.93 m ahead, +0.05 m left
+[mission 6] kick 3.1 m at 0.50 m/s, ball (8.03,7.68) 1.93 m ahead
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 5: ball=(9.06,4.30) stand=(8.91,6.60) aim=-86deg goal
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 6: ball=(9.06,4.19) stand=(8.91,6.48) aim=-86deg goal
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 0: ball 2.29 m ahead, -0.02 m left
+[mission 6] kick 14.3 m at 0.50 m/s, ball (9.06,4.19) 2.29 m ahead
+[mission 6] push stopped at pitch/goal limit (9.31,1.70)
+[mission 6] observe: frames=35 detections=2 steady=2
+[mission 6] ball observed inside goal (8.40,0.73)
+[referee] ===== mission 6 Soccer goal scoring: PASS in 316.8 s =====
+[referee]   check     ball (8.33, 0.78) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)  [PASS]
+[referee]   reported  done: 
