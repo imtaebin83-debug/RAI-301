@@ -58,7 +58,7 @@ CREEP_VX = -.05             # backward creep keeps the torso leaned forward (sta
 STRAFE_MIN, STRAFE_MAX = .12, .2   # m/s: the gait barely responds to lateral commands below ~0.1
 BACKUP_VX = -.16            # m/s backward walk (also the shared Navigator limit)
 ALIGN_TOLERANCE = .08       # lateral ball offset accepted before a kick (ball radius 0.11 m)
-TURN_ALIGN_MAX = .35        # m lateral offset removed by turning toward the ball instead of strafing
+TURN_ALIGN_MAX = .35        # m lateral offset absorbed by kicking along the line through the ball
 STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error (11/27 chain run)
 
 # --- Public respawn (README 4장) --------------------------------------------
@@ -396,8 +396,10 @@ class Mission6(Mission):
             fresh = self._scan([look, look-.45, look+.45, look-.9, look+.9, look-1.35, look+1.35],
                                prior=guess, gate=5.)
         if fresh is None and at_goal:
+            # A scored ball is confirmed by the goal-centred look above, so an
+            # unseen ball here has missed: in the 11/30 dev-default run it lay
+            # at (6.99, 4.12) and the mission ended with 220 s left.
             self.stats['unseen_after_goal_push'] += 1
-            return None
         if fresh is None:
             self.stats['reacquisitions'] += 1
             fresh = self._acquire()
@@ -411,9 +413,9 @@ class Mission6(Mission):
 
         Uses only the camera's ball offset relative to the body, so the
         (sometimes 0.3 m) absolute pose error does not matter. A small offset
-        is removed by turning toward the ball when that kick line still enters
-        the goal mouth: in-place turns are fine-grained, while every strafe
-        pulse moved ~0.3 m and oscillated for up to six rounds (11/29 dev runs).
+        is absorbed by kicking along the measured line through the ball when
+        that line still enters the goal mouth; only larger offsets strafe
+        (every strafe pulse moved ~0.3 m and oscillated, 11/29 dev runs).
         Returns (refreshed world estimate, distance ahead, kick direction) or
         (None, None, direction).
         """
@@ -427,13 +429,17 @@ class Mission6(Mission):
             self.log(f'[mission 6] align {attempt}: ball {ahead:.2f} m ahead, {lateral:+.2f} m left')
             if abs(lateral) < ALIGN_TOLERANCE:
                 return ball, ahead, direction
-            turned = heading+wrap(self._pose()[2]-heading)+math.atan2(lateral, ahead)
-            turned_dir = np.array([math.cos(turned), math.sin(turned)])
-            if abs(lateral) <= TURN_ALIGN_MAX and kick_enters_goal(ball, turned_dir):
+            # Kick along the camera's body-frame line through the ball centre
+            # when that line still enters the goal mouth. No in-place turn:
+            # _face stops within 0.04 rad plus gait overshoot, i.e. +-0.15 m at
+            # 2.2 m, and in the 11/30 dev-default run six turn rounds flipped
+            # the offset sign every time; the off-centre contact then sent the
+            # ball 30 deg wide. _push holds this heading while walking.
+            through = self._pose()[2]+math.atan2(lateral, ahead)
+            through_dir = np.array([math.cos(through), math.sin(through)])
+            if abs(lateral) <= TURN_ALIGN_MAX and kick_enters_goal(ball, through_dir):
                 self.stats['turn_aligns'] += 1
-                heading, direction = turned, turned_dir
-                self._face(heading, timeout=6.)
-                continue
+                return ball, math.hypot(ahead, lateral), through_dir
             # The walking policy barely responds below ~0.1 m/s.
             vy = math.copysign(min(STRAFE_MAX, max(STRAFE_MIN, abs(lateral))), lateral)
             until = min(self.deadline, time.monotonic()+min(4., max(STRAFE_PULSE_MIN, 1.2*abs(lateral)/abs(vy))))

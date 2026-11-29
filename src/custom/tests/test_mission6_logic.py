@@ -63,6 +63,43 @@ class PlanTests(unittest.TestCase):
         self.assertFalse(m6.in_goal((11.65, 1.4)))
 
 
+class AlignAndRecoveryTests(unittest.TestCase):
+    def test_small_offset_kicks_through_the_ball_without_turning(self):
+        mission = bare_mission()
+        mission.stats = {'turn_aligns': 0}
+        yaw = math.radians(-72)
+        ball = np.array([8.16, 5.04])
+        rel = (2.17, .15)                      # ball 2.17 m ahead, 0.15 m left
+
+        def observe(*a, **k):
+            mission.last_rel = np.array(rel)
+            return ball
+        mission._observe = observe
+        mission._pose = lambda: (0., 0., yaw)
+        mission._face = lambda *a, **k: self.fail('no in-place turn expected')
+        mission.cmd_vel = lambda *a, **k: self.fail('no strafe expected')
+        fresh, ahead, direction = mission._align(ball, np.array([math.cos(yaw), math.sin(yaw)]))
+        np.testing.assert_array_equal(fresh, ball)
+        self.assertAlmostEqual(ahead, math.hypot(*rel))
+        expected = yaw+math.atan2(rel[1], rel[0])
+        np.testing.assert_allclose(direction, [math.cos(expected), math.sin(expected)])
+        self.assertEqual(mission.stats['turn_aligns'], 1)
+
+    def test_missed_goal_mouth_push_searches_again_instead_of_ending(self):
+        mission = bare_mission()
+        mission.stats = {'goal_confirmed_after_push': 0, 'unseen_after_goal_push': 0, 'reacquisitions': 0}
+        found = np.array([6.99, 4.12])
+        mission._face = mission._back_up = lambda *a, **k: None
+        mission._pose = lambda: (9.2, 5.5, -1.57)
+        mission._observe = lambda *a, **k: None
+        mission._scan = lambda *a, **k: None
+        mission._acquire = lambda: found
+        result = mission._after_push(np.array([8.2, 3.]), np.array([0., -1.]), True)
+        np.testing.assert_array_equal(result, found)
+        self.assertEqual(mission.stats['unseen_after_goal_push'], 1)
+        self.assertEqual(mission.stats['reacquisitions'], 1)
+
+
 class FakeLocalizer:
     def __init__(self, poses):
         self.poses = list(poses)

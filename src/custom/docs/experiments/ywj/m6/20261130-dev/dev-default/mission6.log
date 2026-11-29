@@ -1,0 +1,36 @@
+[nav] pose=(16.00,11.00,-0.00) target=(14.00,9.10) error=2.76
+[nav] pose=(16.05,10.95,-1.92) target=(14.00,9.10) error=2.76
+[nav] pose=(14.77,9.80,-2.36) target=(14.00,9.10) error=1.04
+[nav] pose=(13.90,9.14,-2.97) target=(12.00,9.10) error=1.90
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] acquired ball (9.25,8.15)
+[mission 6] cycle 1: ball=(9.25,8.15) stand=(9.26,9.75) aim=-90deg goal
+[mission 6] wall case: view from (7.63,9.78)
+[nav] pose=(12.02,9.08,-3.03) target=(7.63,9.78) error=4.45
+[nav] pose=(10.45,9.37,3.04) target=(7.63,9.78) error=2.85
+[nav] pose=(8.47,9.67,3.03) target=(7.63,9.78) error=0.85
+[mission 6] observe: frames=4 detections=4 steady=4
+[nav] pose=(7.55,9.58,-0.76) target=(9.25,9.76) error=1.71
+[nav] pose=(8.60,9.72,0.10) target=(9.25,9.76) error=0.65
+[nav] pose=(9.44,9.71,-1.43) target=(9.29,9.72) error=0.14
+[mission 6] wall kick 2.7 m, ball (9.25,8.16) 1.52 m ahead (blind)
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] cycle 2: ball=(8.06,5.01) stand=(7.35,7.20) aim=-72deg goal
+[nav] pose=(9.40,6.42,-2.10) target=(7.35,7.20) error=2.19
+[nav] pose=(8.72,6.67,2.85) target=(7.35,7.20) error=1.48
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 0: ball 2.24 m ahead, +0.13 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 1: ball 2.21 m ahead, -0.18 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 2: ball 2.20 m ahead, +0.16 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 3: ball 2.18 m ahead, -0.29 m left
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] align 4: ball 2.17 m ahead, +0.13 m left
+[mission 6] observe: frames=5 detections=5 steady=4
+[mission 6] align 5: ball 2.17 m ahead, -0.15 m left
+[mission 6] kick 14.2 m at 0.50 m/s, ball (8.16,5.04) 2.17 m ahead
+[mission 6] push stopped at pitch/goal limit (9.56,1.67)
+[mission 6] ball not visible after a dribble into the goal mouth; ending
+[INFO] [1795978615.157713601] [mujoco_sim]: referee: mission 6 FAIL -- ball (6.99, 4.12) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)
