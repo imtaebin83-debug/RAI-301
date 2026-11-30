@@ -168,6 +168,11 @@ class Mission4(Mission):
         started = time.monotonic()
         stage = 'begin'
         self._recovery_attempts, self._pose_recoveries = 0, []
+        phases = {}
+
+        def mark(name):
+            # Diagnostics only (ys-m4-opt-20261130); no behaviour depends on it.
+            phases[name] = round(time.monotonic()-started, 3)
 
         def remaining(limit):
             self._check_respawn()
@@ -180,12 +185,15 @@ class Mission4(Mission):
             self.begin_mission(4, timeout=remaining(60))
             self._check_respawn()
             nav = Navigator(self, None)
+            mark('begin')
             images = []
             for door_y in DOOR_Y:
                 stage = f'survey door {door_y}'
                 self._travel(nav, door_y, remaining)
+                mark(f'travel_{len(images)}')
                 self._navigate(nav, lambda timeout: self._face_room(
                     nav, time.monotonic()+timeout), remaining(ROOM_HEADING_TIMEOUT))
+                mark(f'face_{len(images)}')
                 # The forward heading gives an actual sensor view, with no
                 # assumed room labels. No cached pre-turn image is accepted.
                 for yaw in (0.,):
@@ -200,6 +208,7 @@ class Mission4(Mission):
                         directory.mkdir(parents=True, exist_ok=True)
                         image.save(directory / f'view-{len(images)}.png')
                     images.append(image)
+                    mark(f'image_{len(images)-1}')
                     view_metadata.append({'door_y': door_y, 'stamp': self._last_image_stamp,
                                           'estimated_pose': list(nav.pose()),
                                           'elapsed_seconds': time.monotonic()-started})
@@ -235,12 +244,15 @@ class Mission4(Mission):
                 self._check_respawn()
                 observations = [combine_views([full, crop]) for full, crop in zip(raw, cropped)]
                 answer, assignment = assign_rooms(observations, min_margin=.25)
+            mark('vlm')
             self.log(f"[mission 4] VLM joint assignment {answer}: {assignment}")
             classroom_y = DOOR_Y[answer.index("classroom")]
             stage = 'classroom return'
             self._travel(nav, classroom_y, remaining)
+            mark('return_travel')
             self._navigate(nav, lambda timeout: self._face_room(
                 nav, time.monotonic()+timeout), remaining(ROOM_HEADING_TIMEOUT))
+            mark('return_face')
             stage = 'classroom entry'
             # Aim well inside the published room, rather than stopping only
             # 0.4m beyond a doorway using a drifting global pose estimate.
@@ -249,7 +261,9 @@ class Mission4(Mission):
             if not reached:
                 raise RuntimeError("could not enter the classroom")
             self._check_respawn()
-            return self.result(rooms=answer, vlm_observations=observations,
+            mark('entered')
+            self.log(f'[mission 4] phases {phases}')
+            return self.result(rooms=answer, vlm_observations=observations, phase_seconds=phases,
                                pose_recoveries=self._pose_recoveries,
                                vlm_retries=vlm_retries,
                                room_assignment=assignment, views=view_metadata,
@@ -261,8 +275,8 @@ class Mission4(Mission):
                 # or views from the previous room layout to the referee.
                 answer, observations, view_metadata, vlm_retries = [], [], [], []
                 assignment = None
-            self.log(f"[mission 4] incomplete: {exc}")
-            return self.result(rooms=answer, vlm_observations=observations,
+            self.log(f"[mission 4] incomplete: {exc}; phases {phases}")
+            return self.result(rooms=answer, vlm_observations=observations, phase_seconds=phases,
                                pose_recoveries=self._pose_recoveries,
                                vlm_retries=vlm_retries,
                                room_assignment=assignment, views=view_metadata,
