@@ -1,0 +1,148 @@
+{
+  "run": {
+    "started_at": "2026-11-30T19:58:08+09:00",
+    "package": "hskim-m3-20261127",
+    "mode": "auto",
+    "config": "custom/docs/experiments/hskim/m3/entrance_rgbd_v1_20261127/run_config.yaml",
+    "scenario": "/home/aril/rai-worktrees/hskim-m3-20261127/src/scenarios/default.yaml",
+    "referee": {
+      "goal_radius_m": 0.5,
+      "cone_box_m": 0.5,
+      "cone_box_offset_m": 0.75,
+      "m4_room": "classroom",
+      "m1_goal": [
+        15.5,
+        18.0,
+        90.0
+      ],
+      "m2_color": "green"
+    },
+    "plans": [],
+    "ended_at": "2026-11-30T19:58:12+09:00"
+  },
+  "missions": [
+    {
+      "mission": 3,
+      "label": "Cliff crossing",
+      "verdict": "FAIL",
+      "success": false,
+      "seconds": 2.39,
+      "started_at": "2026-11-30T19:58:08+09:00",
+      "ended_at": "2026-11-30T19:58:10+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": false,
+          "summary": "did not cross the course entrance -> exit; pelvis (13.75, 20.12) outside the exit zone x 13.00..14.20, y 10.78..11.97"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 3,
+        "pelvis": [
+          13.747,
+          20.125,
+          0.78
+        ],
+        "success": false,
+        "summary": "did not cross the course entrance -> exit; pelvis (13.75, 20.12) outside the exit zone x 13.00..14.20, y 10.78..11.97",
+        "crossed": false,
+        "in_exit_zone": false,
+        "exit_zone": [
+          13.0,
+          14.2,
+          10.775,
+          11.975
+        ]
+      },
+      "data": {
+        "controller_reached": false,
+        "route_waypoints_completed": 0,
+        "last_target": [
+          12.4,
+          20.125
+        ],
+        "failure_reason": "RGB-D could not confirm floor toward (12.4, 20.125)",
+        "floor_samples": [
+          {
+            "target": [
+              12.4,
+              20.125
+            ],
+            "segment_anchor": [
+              12.4,
+              20.125
+            ],
+            "pose": [
+              13.748,
+              20.123,
+              -3.141
+            ],
+            "available": true,
+            "floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 0,
+            "median_depth_m": null,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 273846,
+              "floor_points": 17799,
+              "height_range_m": [
+                -2.401,
+                3.087
+              ],
+              "world_z_range_of_plane_points_m": [
+                0.024,
+                1.719
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                0,
+                4357,
+                3003,
+                1620,
+                968,
+                626
+              ]
+            },
+            "floor_mode": "sensor"
+          }
+        ],
+        "gap_falls": 0
+      }
+    }
+  ],
+  "total": {
+    "missions": 1,
+    "passed": 0,
+    "failed": 1,
+    "not_judged": 0,
+    "mission_seconds": 2.39,
+    "respawns": 0,
+    "penalty_seconds": 0.0,
+    "total_seconds": 2.39,
+    "run_seconds": 4.5,
+    "by_mission": [
+      "3 FAIL 2.4s"
+    ],
+    "complete": true,
+    "updated_at": "2026-11-30T19:58:12+09:00"
+  }
+}

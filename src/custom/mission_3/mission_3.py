@@ -25,7 +25,7 @@ class Mission3(Mission):
 
     # Public course entrance and alternating floor-strip centerline.
     START = (13.75, 20.125)
-    ENTRY = (14.0, 20.125)
+    ENTRY = START
     COURSE = (
         (12.4, 20.125),
         (9.25, 20.125),
@@ -56,6 +56,7 @@ class Mission3(Mission):
     MIN_CONTIGUOUS_NEAR_FLOOR_BINS = 4
     RGBD_FRAME_WAIT_S = 2.0
     MAX_ROUTE_STEP_M = 1.5
+    FLOOR_HEADING_TOLERANCE_RAD = 0.12
 
     def __init__(self) -> None:
         super().__init__()
@@ -155,6 +156,12 @@ class Mission3(Mission):
                 ))
                 for index in range(8)
             ]
+            lateral_hist, _, _ = np.histogram2d(
+                forward[broad_floor], lateral[broad_floor],
+                bins=(np.arange(0.0, 4.01, 0.5),
+                      np.arange(-1.0, 1.01, 0.25)),
+            )
+            lateral_hist = lateral_hist.astype(int).tolist()
             heights = height[valid & np.isfinite(height)]
             diagnostic = {
                 "valid_points": int(np.count_nonzero(valid)),
@@ -168,6 +175,10 @@ class Mission3(Mission):
                     if np.any(floor) else None
                 ),
                 "broad_floor_bins_0p5m": broad_bins,
+                "broad_floor_forward_edges_m": [round(i * 0.5, 2) for i in range(9)],
+                "broad_floor_lateral_edges_m": [round(-1.0 + i * 0.25, 2) for i in range(9)],
+                "broad_floor_lateral_counts": lateral_hist,
+                "route_heading_rad": round(float(heading), 3),
             }
         return {
             "available": True,
@@ -240,17 +251,27 @@ class Mission3(Mission):
             sensor = RGBD(self, nav)
             x, y, _ = nav.pose()
 
-            # If an evaluator placed G1 at the published entrance, start there.
-            # Otherwise walk from the observed current pose to the entrance.
-            route = list(self.COURSE)
-            if math.hypot(x - self.START[0], y - self.START[1]) > 0.75:
-                route.insert(0, self.ENTRY)
-            route = self._densify_anchored(
-                route, (x, y), self.MAX_ROUTE_STEP_M
-            )
-            self.log(f"[mission3] sensor-checked route segments={len(route)}")
-
             deadline = time.monotonic() + 600
+            # An evaluator may place G1 at the published entrance. Otherwise
+            # use the shared Navigator's public-door route through the hallway;
+            # do not cut diagonally from a prior mission's end pose to the gaps.
+            if math.hypot(x - self.START[0], y - self.START[1]) > 0.75:
+                self.log(
+                    f"[mission3] use public hallway route to entrance from ({x:.2f},{y:.2f})"
+                )
+                remaining = deadline - time.monotonic()
+                if remaining <= 0 or not nav.route_to(
+                    self.ENTRY[0], self.ENTRY[1],
+                    timeout=min(180.0, remaining), speed=0.28,
+                ):
+                    raise RuntimeError("public hallway route to cliff entrance failed")
+                x, y, _ = nav.pose()
+                self.log(f"[mission3] reached entrance approach at ({x:.2f},{y:.2f})")
+
+            route = self._densify_anchored(
+                list(self.COURSE), (x, y), self.MAX_ROUTE_STEP_M
+            )
+            self.log(f"[mission3] sensor-checked course segments={len(route)}")
             trusted_anchors = set()
             blind_anchor = None
             blind_anchor_limit = 0.0
@@ -266,7 +287,7 @@ class Mission3(Mission):
                 px, py, yaw = nav.pose()
                 heading = math.atan2(last_target[1] - py, last_target[0] - px)
                 angle_error = math.atan2(math.sin(heading - yaw), math.cos(heading - yaw))
-                if abs(angle_error) > 0.45:
+                if abs(angle_error) > self.FLOOR_HEADING_TOLERANCE_RAD:
                     if not nav.face(heading, timeout=min(12.0, remaining)):
                         failure_reason = "could not align before RGB-D floor check"
                         break

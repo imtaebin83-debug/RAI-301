@@ -1,0 +1,349 @@
+{
+  "run": {
+    "started_at": "2026-11-30T20:13:56+09:00",
+    "package": "hskim-m3-20261127",
+    "mode": "auto",
+    "config": "/tmp/rai-headless.k27bAL.yaml",
+    "scenario": "/home/aril/rai-worktrees/hskim-m3-20261127/src/scenarios/default.yaml",
+    "referee": {
+      "goal_radius_m": 0.5,
+      "cone_box_m": 0.5,
+      "cone_box_offset_m": 0.75,
+      "m4_room": "classroom",
+      "m1_goal": [
+        15.5,
+        18.0,
+        90.0
+      ],
+      "m2_color": "green"
+    },
+    "plans": [],
+    "ended_at": "2026-11-30T20:15:22+09:00"
+  },
+  "missions": [
+    {
+      "mission": 1,
+      "label": "Point-goal navigation",
+      "verdict": "PASS",
+      "success": true,
+      "seconds": 24.19,
+      "started_at": "2026-11-30T20:13:56+09:00",
+      "ended_at": "2026-11-30T20:14:21+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": true,
+          "summary": "0.13 m < 0.50 m from goal world (15.50, 18.00)"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 1,
+        "pelvis": [
+          15.385,
+          18.051,
+          0.78
+        ],
+        "success": true,
+        "summary": "0.13 m < 0.50 m from goal world (15.50, 18.00)",
+        "goal": [
+          15.5,
+          18.0
+        ],
+        "goal_world": [
+          15.5,
+          18.0
+        ],
+        "distance_m": 0.125,
+        "threshold_m": 0.5
+      },
+      "data": {
+        "controller_reached": true,
+        "estimated_pose": [
+          15.538139269667598,
+          17.87227986182823,
+          1.8679962387494469
+        ]
+      }
+    },
+    {
+      "mission": 2,
+      "label": "Cone colour navigation",
+      "verdict": "PASS",
+      "success": true,
+      "seconds": 21.41,
+      "started_at": "2026-11-30T20:14:22+09:00",
+      "ended_at": "2026-11-30T20:14:43+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": true,
+          "summary": "green cone box: |dx| 0.01 < 0.25, |dy| 0.02 < 0.25 m"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 2,
+        "pelvis": [
+          15.515,
+          24.027,
+          0.78
+        ],
+        "success": true,
+        "summary": "green cone box: |dx| 0.01 < 0.25, |dy| 0.02 < 0.25 m",
+        "color": "green",
+        "box_center": [
+          15.5,
+          24.05
+        ],
+        "box_m": 0.5,
+        "dx_m": 0.015,
+        "dy_m": -0.023
+      },
+      "data": {
+        "color": "green",
+        "cone_xy": [
+          15.644985419109268,
+          24.667134079595478
+        ],
+        "reached": true
+      }
+    },
+    {
+      "mission": 3,
+      "label": "Cliff crossing",
+      "verdict": "FAIL",
+      "success": false,
+      "seconds": 34.76,
+      "started_at": "2026-11-30T20:14:45+09:00",
+      "ended_at": "2026-11-30T20:15:19+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": false,
+          "summary": "did not cross the course entrance -> exit; pelvis (14.36, 19.86) outside the exit zone x 13.00..14.20, y 10.78..11.97"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 3,
+        "pelvis": [
+          14.36,
+          19.86,
+          0.78
+        ],
+        "success": false,
+        "summary": "did not cross the course entrance -> exit; pelvis (14.36, 19.86) outside the exit zone x 13.00..14.20, y 10.78..11.97",
+        "crossed": false,
+        "in_exit_zone": false,
+        "exit_zone": [
+          13.0,
+          14.2,
+          10.775,
+          11.975
+        ]
+      },
+      "data": {
+        "controller_reached": false,
+        "route_waypoints_completed": 0,
+        "last_target": [
+          13.250006970196704,
+          20.098653567727077
+        ],
+        "failure_reason": "RGB-D could not confirm floor toward (13.250006970196704, 20.098653567727077)",
+        "floor_samples": [
+          {
+            "target": [
+              13.25,
+              20.099
+            ],
+            "segment_anchor": [
+              12.4,
+              20.125
+            ],
+            "pose": [
+              14.03,
+              20.07,
+              -3.101
+            ],
+            "available": true,
+            "floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              128,
+              23010,
+              2505
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 0,
+            "median_depth_m": null,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 304975,
+              "floor_points": 38913,
+              "height_range_m": [
+                -4.303,
+                0.16
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.1,
+                0.1
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                12694,
+                26175,
+                0,
+                0,
+                0,
+                0
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  7145,
+                  5549,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  7758,
+                  8055,
+                  5556,
+                  3612,
+                  1194
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": 3.111
+            },
+            "floor_mode": "sensor"
+          }
+        ],
+        "gap_falls": 0
+      }
+    }
+  ],
+  "total": {
+    "missions": 3,
+    "passed": 2,
+    "failed": 1,
+    "not_judged": 0,
+    "mission_seconds": 80.36,
+    "respawns": 0,
+    "penalty_seconds": 0.0,
+    "total_seconds": 80.36,
+    "run_seconds": 85.08,
+    "by_mission": [
+      "1 PASS 24.2s",
+      "2 PASS 21.4s",
+      "3 FAIL 34.8s"
+    ],
+    "complete": true,
+    "updated_at": "2026-11-30T20:15:22+09:00"
+  }
+}

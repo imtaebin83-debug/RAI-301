@@ -1,0 +1,3763 @@
+{
+  "run": {
+    "started_at": "2026-11-30T20:01:59+09:00",
+    "package": "hskim-m3-20261127",
+    "mode": "auto",
+    "config": "custom/docs/experiments/hskim/m3/entrance_rgbd_v1_20261127/run_config.yaml",
+    "scenario": "/home/aril/rai-worktrees/hskim-m3-20261127/src/scenarios/default.yaml",
+    "referee": {
+      "goal_radius_m": 0.5,
+      "cone_box_m": 0.5,
+      "cone_box_offset_m": 0.75,
+      "m4_room": "classroom",
+      "m1_goal": [
+        15.5,
+        18.0,
+        90.0
+      ],
+      "m2_color": "green"
+    },
+    "plans": [],
+    "ended_at": "2026-11-30T20:06:54+09:00"
+  },
+  "missions": [
+    {
+      "mission": 3,
+      "label": "Cliff crossing",
+      "verdict": "PASS",
+      "success": true,
+      "seconds": 293.42,
+      "started_at": "2026-11-30T20:01:59+09:00",
+      "ended_at": "2026-11-30T20:06:52+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": true,
+          "summary": "crossed entrance -> exit; pelvis (13.59, 11.34) inside the exit zone x 13.00..14.20, y 10.78..11.97"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 3,
+        "pelvis": [
+          13.588,
+          11.341,
+          0.78
+        ],
+        "success": true,
+        "summary": "crossed entrance -> exit; pelvis (13.59, 11.34) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+        "crossed": true,
+        "in_exit_zone": true,
+        "exit_zone": [
+          13.0,
+          14.2,
+          10.775,
+          11.975
+        ]
+      },
+      "data": {
+        "controller_reached": true,
+        "route_waypoints_completed": 46,
+        "last_target": [
+          13.65,
+          11.375
+        ],
+        "failure_reason": "",
+        "floor_samples": [
+          {
+            "target": [
+              12.4,
+              20.125
+            ],
+            "segment_anchor": [
+              12.4,
+              20.125
+            ],
+            "pose": [
+              13.784,
+              20.115,
+              3.141
+            ],
+            "available": true,
+            "floor_bins": [
+              838,
+              3069,
+              2304,
+              1761,
+              1412
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 9384,
+            "median_depth_m": 3.305,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              11.35,
+              20.125
+            ],
+            "segment_anchor": [
+              9.25,
+              20.125
+            ],
+            "pose": [
+              12.515,
+              20.154,
+              -3.001
+            ],
+            "available": true,
+            "floor_bins": [
+              3945,
+              2945,
+              2252,
+              1766,
+              1405
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6701
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 12313,
+            "median_depth_m": 3.159,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              10.3,
+              20.125
+            ],
+            "segment_anchor": [
+              9.25,
+              20.125
+            ],
+            "pose": [
+              11.463,
+              20.158,
+              -2.906
+            ],
+            "available": true,
+            "floor_bins": [
+              4150,
+              3094,
+              2365,
+              1849,
+              1478
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              4920
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 12936,
+            "median_depth_m": 3.108,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              9.25,
+              20.125
+            ],
+            "segment_anchor": [
+              9.25,
+              20.125
+            ],
+            "pose": [
+              10.363,
+              20.143,
+              -2.861
+            ],
+            "available": true,
+            "floor_bins": [
+              4204,
+              3141,
+              2412,
+              1890,
+              1511
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              5382
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 13158,
+            "median_depth_m": 3.095,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              8.192,
+              20.125
+            ],
+            "segment_anchor": [
+              6.075,
+              20.125
+            ],
+            "pose": [
+              9.395,
+              20.166,
+              -2.814
+            ],
+            "available": true,
+            "floor_bins": [
+              4400,
+              3288,
+              2526,
+              1981,
+              1814
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6851
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 14009,
+            "median_depth_m": 3.054,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              7.133,
+              20.125
+            ],
+            "segment_anchor": [
+              6.075,
+              20.125
+            ],
+            "pose": [
+              8.35,
+              20.148,
+              -2.798
+            ],
+            "available": true,
+            "floor_bins": [
+              7699,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              750
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 7699,
+            "median_depth_m": 2.645,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 301100,
+              "floor_points": 80231,
+              "height_range_m": [
+                -0.36,
+                1.398
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.264,
+                0.183
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                0,
+                7231,
+                23256,
+                16481,
+                0,
+                0
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  526,
+                  1470,
+                  2245,
+                  2990
+                ],
+                [
+                  0,
+                  0,
+                  2580,
+                  4629,
+                  4658,
+                  4206,
+                  3809,
+                  3374
+                ],
+                [
+                  0,
+                  0,
+                  2306,
+                  3172,
+                  3253,
+                  3174,
+                  2560,
+                  2016
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": -3.123
+            },
+            "floor_mode": "sensor-confirmed corner approach"
+          },
+          {
+            "target": [
+              6.075,
+              20.125
+            ],
+            "segment_anchor": [
+              6.075,
+              20.125
+            ],
+            "pose": [
+              7.28,
+              20.158,
+              -2.755
+            ],
+            "available": true,
+            "floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              2815,
+              0
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 0,
+            "median_depth_m": null,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 306507,
+              "floor_points": 25349,
+              "height_range_m": [
+                -0.285,
+                1.267
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.234,
+                0.114
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                0,
+                13759,
+                0,
+                0,
+                0,
+                0
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  151,
+                  2025,
+                  3798,
+                  4167,
+                  3618
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": -3.114
+            },
+            "floor_mode": "sensor-confirmed corner approach"
+          },
+          {
+            "target": [
+              6.075,
+              18.9
+            ],
+            "segment_anchor": [
+              6.075,
+              18.9
+            ],
+            "pose": [
+              6.097,
+              20.161,
+              -1.724
+            ],
+            "available": true,
+            "floor_bins": [
+              4862,
+              2865,
+              2330,
+              1788,
+              1371
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6788
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 13216,
+            "median_depth_m": 3.135,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              7.133,
+              18.9
+            ],
+            "segment_anchor": [
+              9.25,
+              18.9
+            ],
+            "pose": [
+              6.114,
+              18.873,
+              -0.106
+            ],
+            "available": true,
+            "floor_bins": [
+              3888,
+              2895,
+              2216,
+              1738,
+              1379
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              5845
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 12116,
+            "median_depth_m": 3.178,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              8.192,
+              18.9
+            ],
+            "segment_anchor": [
+              9.25,
+              18.9
+            ],
+            "pose": [
+              7.002,
+              18.871,
+              0.123
+            ],
+            "available": true,
+            "floor_bins": [
+              3987,
+              2973,
+              2272,
+              1777,
+              1419
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6404
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 12428,
+            "median_depth_m": 3.149,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              9.25,
+              18.9
+            ],
+            "segment_anchor": [
+              9.25,
+              18.9
+            ],
+            "pose": [
+              8.026,
+              18.876,
+              0.211
+            ],
+            "available": true,
+            "floor_bins": [
+              4131,
+              3077,
+              2354,
+              1843,
+              1463
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              5838
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 12868,
+            "median_depth_m": 3.113,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              10.308,
+              18.9
+            ],
+            "segment_anchor": [
+              12.425,
+              18.9
+            ],
+            "pose": [
+              9.215,
+              18.904,
+              0.238
+            ],
+            "available": true,
+            "floor_bins": [
+              3912,
+              2875,
+              2171,
+              1674,
+              1998
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              4131
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 12630,
+            "median_depth_m": 3.13,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              11.367,
+              18.9
+            ],
+            "segment_anchor": [
+              12.425,
+              18.9
+            ],
+            "pose": [
+              10.261,
+              18.895,
+              0.351
+            ],
+            "available": true,
+            "floor_bins": [
+              5066,
+              23,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6748
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 5089,
+            "median_depth_m": 2.653,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 290126,
+              "floor_points": 77642,
+              "height_range_m": [
+                -0.003,
+                2.403
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.2,
+                -0.073
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                0,
+                13708,
+                19114,
+                10621,
+                2048,
+                217
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  557,
+                  2469,
+                  3165,
+                  751,
+                  2156,
+                  4610
+                ],
+                [
+                  0,
+                  0,
+                  2478,
+                  5377,
+                  4817,
+                  732,
+                  2178,
+                  3532
+                ],
+                [
+                  0,
+                  0,
+                  1594,
+                  2290,
+                  2051,
+                  764,
+                  1756,
+                  2166
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  644,
+                  1404
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  55,
+                  162
+                ]
+              ],
+              "route_heading_rad": 0.031
+            },
+            "floor_mode": "sensor-confirmed corner approach"
+          },
+          {
+            "target": [
+              12.425,
+              18.9
+            ],
+            "segment_anchor": [
+              12.425,
+              18.9
+            ],
+            "pose": [
+              11.221,
+              18.855,
+              0.361
+            ],
+            "available": true,
+            "floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              9890
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 0,
+            "median_depth_m": null,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 306428,
+              "floor_points": 74297,
+              "height_range_m": [
+                -0.15,
+                2.299
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.173,
+                0.21
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                0,
+                22270,
+                4093,
+                1024,
+                22,
+                0
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1525,
+                  3971,
+                  4297,
+                  4250,
+                  3349,
+                  4878
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  667,
+                  3426
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1024
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  22
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": 0.037
+            },
+            "floor_mode": "sensor-confirmed corner approach"
+          },
+          {
+            "target": [
+              12.425,
+              18.05
+            ],
+            "segment_anchor": [
+              12.425,
+              17.2
+            ],
+            "pose": [
+              12.485,
+              18.842,
+              -1.335
+            ],
+            "available": true,
+            "floor_bins": [
+              650,
+              483,
+              385,
+              282,
+              231
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              219,
+              2612,
+              1701
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 2031,
+            "median_depth_m": 3.023,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              12.425,
+              17.2
+            ],
+            "segment_anchor": [
+              12.425,
+              17.2
+            ],
+            "pose": [
+              12.382,
+              18.175,
+              -1.408
+            ],
+            "available": true,
+            "floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 0,
+            "median_depth_m": null,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 292118,
+              "floor_points": 37854,
+              "height_range_m": [
+                -3.167,
+                0.697
+              ],
+              "world_z_range_of_plane_points_m": [
+                0.974,
+                1.45
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                8509,
+                13717,
+                4933,
+                2321,
+                1268,
+                756,
+                511
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  8509,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  13717,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4933,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2321,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1268,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  488,
+                  268,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  511,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": -1.527
+            },
+            "floor_mode": "short public connector from verified waypoint"
+          },
+          {
+            "target": [
+              11.367,
+              17.2
+            ],
+            "segment_anchor": [
+              9.25,
+              17.2
+            ],
+            "pose": [
+              12.405,
+              17.138,
+              -2.983
+            ],
+            "available": true,
+            "floor_bins": [
+              3891,
+              2673,
+              1901,
+              1371,
+              979
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              5774
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 10815,
+            "median_depth_m": 3.123,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              10.308,
+              17.2
+            ],
+            "segment_anchor": [
+              9.25,
+              17.2
+            ],
+            "pose": [
+              11.469,
+              17.22,
+              -2.933
+            ],
+            "available": true,
+            "floor_bins": [
+              4013,
+              2999,
+              2298,
+              1802,
+              1439
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              5745
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 12551,
+            "median_depth_m": 3.143,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              9.25,
+              17.2
+            ],
+            "segment_anchor": [
+              9.25,
+              17.2
+            ],
+            "pose": [
+              10.39,
+              17.212,
+              -2.808
+            ],
+            "available": true,
+            "floor_bins": [
+              4428,
+              3314,
+              2542,
+              1993,
+              1591
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              5352
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 13868,
+            "median_depth_m": 3.039,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              8.192,
+              17.2
+            ],
+            "segment_anchor": [
+              6.075,
+              17.2
+            ],
+            "pose": [
+              9.378,
+              17.209,
+              -2.836
+            ],
+            "available": true,
+            "floor_bins": [
+              4406,
+              3289,
+              2521,
+              3625,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              3249
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 13841,
+            "median_depth_m": 3.05,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              7.133,
+              17.2
+            ],
+            "segment_anchor": [
+              6.075,
+              17.2
+            ],
+            "pose": [
+              8.342,
+              17.215,
+              -2.781
+            ],
+            "available": true,
+            "floor_bins": [
+              5344,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              2784
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 5344,
+            "median_depth_m": 2.624,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 303579,
+              "floor_points": 96134,
+              "height_range_m": [
+                -0.059,
+                1.612
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.248,
+                -0.092
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                0,
+                14430,
+                24188,
+                11657,
+                0,
+                0
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  477,
+                  1797,
+                  3008,
+                  4107,
+                  5041
+                ],
+                [
+                  0,
+                  0,
+                  2798,
+                  5211,
+                  4691,
+                  4221,
+                  3812,
+                  3455
+                ],
+                [
+                  0,
+                  0,
+                  1689,
+                  2315,
+                  2138,
+                  1976,
+                  1836,
+                  1703
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": -3.13
+            },
+            "floor_mode": "sensor-confirmed corner approach"
+          },
+          {
+            "target": [
+              6.075,
+              17.2
+            ],
+            "segment_anchor": [
+              6.075,
+              17.2
+            ],
+            "pose": [
+              7.267,
+              17.24,
+              -2.763
+            ],
+            "available": true,
+            "floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 0,
+            "median_depth_m": null,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 307200,
+              "floor_points": 21166,
+              "height_range_m": [
+                -0.027,
+                1.524
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.244,
+                -0.1
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                0,
+                5289,
+                0,
+                0,
+                0,
+                0
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  620,
+                  1840,
+                  2829
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": -3.108
+            },
+            "floor_mode": "sensor-confirmed corner approach"
+          },
+          {
+            "target": [
+              6.075,
+              16.3
+            ],
+            "segment_anchor": [
+              6.075,
+              15.4
+            ],
+            "pose": [
+              6.131,
+              17.194,
+              -1.673
+            ],
+            "available": true,
+            "floor_bins": [
+              148,
+              0,
+              0,
+              4,
+              201
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              7019
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 353,
+            "median_depth_m": 3.786,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 295995,
+              "floor_points": 64999,
+              "height_range_m": [
+                -2.129,
+                1.507
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.14,
+                0.839
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                0,
+                18154,
+                23657,
+                965,
+                596,
+                399
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1791,
+                  2795,
+                  3049,
+                  3285,
+                  3508,
+                  3726
+                ],
+                [
+                  0,
+                  0,
+                  3163,
+                  4477,
+                  4320,
+                  4116,
+                  3885,
+                  3696
+                ],
+                [
+                  0,
+                  0,
+                  853,
+                  95,
+                  17,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  596,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  399,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": -1.723
+            },
+            "floor_mode": "short public connector from verified waypoint"
+          },
+          {
+            "target": [
+              6.075,
+              15.4
+            ],
+            "segment_anchor": [
+              6.075,
+              15.4
+            ],
+            "pose": [
+              6.081,
+              16.478,
+              -1.44
+            ],
+            "available": true,
+            "floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 0,
+            "median_depth_m": null,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 289651,
+              "floor_points": 21610,
+              "height_range_m": [
+                -2.932,
+                0.873
+              ],
+              "world_z_range_of_plane_points_m": [
+                0.631,
+                1.41
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                8,
+                4972,
+                2492,
+                1318,
+                785,
+                503
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  8,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  4972,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2492,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1318,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  785,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  503,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": -1.577
+            },
+            "floor_mode": "short public connector from verified waypoint"
+          },
+          {
+            "target": [
+              7.133,
+              15.4
+            ],
+            "segment_anchor": [
+              9.25,
+              15.4
+            ],
+            "pose": [
+              6.083,
+              15.432,
+              -0.182
+            ],
+            "available": true,
+            "floor_bins": [
+              3939,
+              2937,
+              2243,
+              1756,
+              1397
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6705
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 12272,
+            "median_depth_m": 3.164,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              8.192,
+              15.4
+            ],
+            "segment_anchor": [
+              9.25,
+              15.4
+            ],
+            "pose": [
+              7.034,
+              15.395,
+              0.12
+            ],
+            "available": true,
+            "floor_bins": [
+              4007,
+              3008,
+              2220,
+              1837,
+              1419
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              7715
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 12491,
+            "median_depth_m": 3.145,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              9.25,
+              15.4
+            ],
+            "segment_anchor": [
+              9.25,
+              15.4
+            ],
+            "pose": [
+              8.05,
+              15.37,
+              0.191
+            ],
+            "available": true,
+            "floor_bins": [
+              4014,
+              2961,
+              2204,
+              1685,
+              1312
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6508
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 12176,
+            "median_depth_m": 3.126,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              10.308,
+              15.4
+            ],
+            "segment_anchor": [
+              12.425,
+              15.4
+            ],
+            "pose": [
+              9.149,
+              15.398,
+              0.355
+            ],
+            "available": true,
+            "floor_bins": [
+              4558,
+              3401,
+              2607,
+              2039,
+              2017
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              3710
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 14622,
+            "median_depth_m": 3.027,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              11.367,
+              15.4
+            ],
+            "segment_anchor": [
+              12.425,
+              15.4
+            ],
+            "pose": [
+              10.206,
+              15.395,
+              0.288
+            ],
+            "available": true,
+            "floor_bins": [
+              6221,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              3379
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 6221,
+            "median_depth_m": 2.717,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 287470,
+              "floor_points": 78162,
+              "height_range_m": [
+                -0.059,
+                1.72
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.245,
+                -0.006
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                0,
+                4854,
+                17452,
+                13497,
+                0,
+                0
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  130,
+                  978,
+                  1844,
+                  539,
+                  0,
+                  1363
+                ],
+                [
+                  0,
+                  296,
+                  5313,
+                  5047,
+                  4609,
+                  701,
+                  0,
+                  1486
+                ],
+                [
+                  0,
+                  860,
+                  2895,
+                  2724,
+                  2563,
+                  1455,
+                  1259,
+                  1741
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": 0.004
+            },
+            "floor_mode": "sensor-confirmed corner approach"
+          },
+          {
+            "target": [
+              12.425,
+              15.4
+            ],
+            "segment_anchor": [
+              12.425,
+              15.4
+            ],
+            "pose": [
+              11.236,
+              15.37,
+              0.38
+            ],
+            "available": true,
+            "floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              294
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 0,
+            "median_depth_m": null,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 304919,
+              "floor_points": 20852,
+              "height_range_m": [
+                -0.017,
+                1.614
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.183,
+                -0.034
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                0,
+                4074,
+                0,
+                0,
+                0,
+                0
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  148,
+                  1143,
+                  1542,
+                  1241
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": 0.025
+            },
+            "floor_mode": "sensor-confirmed corner approach"
+          },
+          {
+            "target": [
+              12.425,
+              14.4
+            ],
+            "segment_anchor": [
+              12.425,
+              13.4
+            ],
+            "pose": [
+              12.469,
+              15.352,
+              -1.456
+            ],
+            "available": true,
+            "floor_bins": [
+              686,
+              501,
+              358,
+              0,
+              174
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              9
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 1719,
+            "median_depth_m": 2.937,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              12.425,
+              13.4
+            ],
+            "segment_anchor": [
+              12.425,
+              13.4
+            ],
+            "pose": [
+              12.433,
+              14.443,
+              -1.314
+            ],
+            "available": true,
+            "floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              3525
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 3525,
+            "median_depth_m": 3.685,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 272608,
+              "floor_points": 47864,
+              "height_range_m": [
+                -2.029,
+                1.013
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.037,
+                0.882
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                25072,
+                9340,
+                3755,
+                1727,
+                0,
+                0,
+                7944
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  25072,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  9340,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  3755,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1727,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1215,
+                  1582,
+                  1515,
+                  1422,
+                  1350,
+                  860,
+                  0
+                ]
+              ],
+              "route_heading_rad": -1.577
+            },
+            "floor_mode": "short public connector from verified waypoint"
+          },
+          {
+            "target": [
+              11.367,
+              13.4
+            ],
+            "segment_anchor": [
+              9.25,
+              13.4
+            ],
+            "pose": [
+              12.378,
+              13.374,
+              -2.979
+            ],
+            "available": true,
+            "floor_bins": [
+              3907,
+              2897,
+              2168,
+              1658,
+              1233
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              7086
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 11863,
+            "median_depth_m": 3.159,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              10.308,
+              13.4
+            ],
+            "segment_anchor": [
+              9.25,
+              13.4
+            ],
+            "pose": [
+              11.535,
+              13.413,
+              -2.954
+            ],
+            "available": true,
+            "floor_bins": [
+              4029,
+              3011,
+              2304,
+              1808,
+              1439
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6730
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 12591,
+            "median_depth_m": 3.137,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              9.25,
+              13.4
+            ],
+            "segment_anchor": [
+              9.25,
+              13.4
+            ],
+            "pose": [
+              10.484,
+              13.43,
+              -2.886
+            ],
+            "available": true,
+            "floor_bins": [
+              4206,
+              3143,
+              2410,
+              1884,
+              1508
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              7170
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 13151,
+            "median_depth_m": 3.095,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              8.192,
+              13.4
+            ],
+            "segment_anchor": [
+              6.075,
+              13.4
+            ],
+            "pose": [
+              9.38,
+              13.415,
+              -2.86
+            ],
+            "available": true,
+            "floor_bins": [
+              4266,
+              3185,
+              2442,
+              2259,
+              1331
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              5948
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 13483,
+            "median_depth_m": 3.086,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              7.133,
+              13.4
+            ],
+            "segment_anchor": [
+              6.075,
+              13.4
+            ],
+            "pose": [
+              8.358,
+              13.431,
+              -2.829
+            ],
+            "available": true,
+            "floor_bins": [
+              5274,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              5485
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 5274,
+            "median_depth_m": 2.673,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 304525,
+              "floor_points": 99273,
+              "height_range_m": [
+                -0.081,
+                1.597
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.236,
+                -0.057
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                0,
+                18229,
+                25775,
+                12811,
+                0,
+                0
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  659,
+                  1817,
+                  2767,
+                  3623,
+                  4389,
+                  4974
+                ],
+                [
+                  0,
+                  15,
+                  4774,
+                  5001,
+                  4553,
+                  4151,
+                  3800,
+                  3481
+                ],
+                [
+                  0,
+                  252,
+                  2387,
+                  2256,
+                  2139,
+                  2026,
+                  1926,
+                  1825
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": -3.116
+            },
+            "floor_mode": "sensor-confirmed corner approach"
+          },
+          {
+            "target": [
+              6.075,
+              13.4
+            ],
+            "segment_anchor": [
+              6.075,
+              13.4
+            ],
+            "pose": [
+              7.218,
+              13.439,
+              -2.766
+            ],
+            "available": true,
+            "floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              411,
+              0
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 0,
+            "median_depth_m": null,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 307200,
+              "floor_points": 27436,
+              "height_range_m": [
+                -0.037,
+                1.396
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.205,
+                -0.069
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                248,
+                9057,
+                0,
+                0,
+                0,
+                0
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  248
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  201,
+                  1664,
+                  3066,
+                  4126
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": -3.108
+            },
+            "floor_mode": "sensor-confirmed corner approach"
+          },
+          {
+            "target": [
+              6.075,
+              12.387
+            ],
+            "segment_anchor": [
+              6.075,
+              11.375
+            ],
+            "pose": [
+              6.101,
+              13.389,
+              -1.71
+            ],
+            "available": true,
+            "floor_bins": [
+              2673,
+              2266,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6734
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 4939,
+            "median_depth_m": 2.946,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 299644,
+              "floor_points": 56750,
+              "height_range_m": [
+                -0.058,
+                1.515
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.194,
+                -0.03
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                0,
+                16751,
+                24326,
+                10339,
+                0,
+                0
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2401,
+                  2792,
+                  2817,
+                  2907,
+                  2949,
+                  2885
+                ],
+                [
+                  0,
+                  0,
+                  2795,
+                  4184,
+                  4300,
+                  4277,
+                  4353,
+                  4417
+                ],
+                [
+                  0,
+                  0,
+                  1057,
+                  2143,
+                  1982,
+                  1866,
+                  1716,
+                  1575
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": -1.688
+            },
+            "floor_mode": "short public connector from verified waypoint"
+          },
+          {
+            "target": [
+              6.075,
+              11.375
+            ],
+            "segment_anchor": [
+              6.075,
+              11.375
+            ],
+            "pose": [
+              6.047,
+              12.51,
+              -1.402
+            ],
+            "available": true,
+            "floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              5576
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 0,
+            "median_depth_m": null,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 291108,
+              "floor_points": 18472,
+              "height_range_m": [
+                -0.031,
+                1.444
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.166,
+                -0.032
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                0,
+                14493,
+                0,
+                0,
+                0,
+                0
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  637,
+                  2727,
+                  2450,
+                  2183,
+                  1973,
+                  2005,
+                  2518
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": -1.546
+            },
+            "floor_mode": "short public connector from verified waypoint"
+          },
+          {
+            "target": [
+              7.133,
+              11.375
+            ],
+            "segment_anchor": [
+              9.25,
+              11.375
+            ],
+            "pose": [
+              6.083,
+              11.412,
+              -0.209
+            ],
+            "available": true,
+            "floor_bins": [
+              3924,
+              2831,
+              2048,
+              1498,
+              1113
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6468
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 11414,
+            "median_depth_m": 3.129,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              8.192,
+              11.375
+            ],
+            "segment_anchor": [
+              9.25,
+              11.375
+            ],
+            "pose": [
+              7.037,
+              11.377,
+              0.017
+            ],
+            "available": true,
+            "floor_bins": [
+              3905,
+              2893,
+              2226,
+              1741,
+              1385
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6592
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 12150,
+            "median_depth_m": 3.175,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              9.25,
+              11.375
+            ],
+            "segment_anchor": [
+              9.25,
+              11.375
+            ],
+            "pose": [
+              8.018,
+              11.356,
+              0.139
+            ],
+            "available": true,
+            "floor_bins": [
+              3999,
+              2980,
+              2282,
+              1784,
+              1424
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6877
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 12469,
+            "median_depth_m": 3.147,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              10.717,
+              11.375
+            ],
+            "segment_anchor": [
+              13.65,
+              11.375
+            ],
+            "pose": [
+              9.125,
+              11.369,
+              0.239
+            ],
+            "available": true,
+            "floor_bins": [
+              4263,
+              3169,
+              2429,
+              1900,
+              1514
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6203
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 13275,
+            "median_depth_m": 3.082,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              12.183,
+              11.375
+            ],
+            "segment_anchor": [
+              13.65,
+              11.375
+            ],
+            "pose": [
+              10.634,
+              11.339,
+              0.278
+            ],
+            "available": true,
+            "floor_bins": [
+              4265,
+              3175,
+              2436,
+              1906,
+              1521
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              3832
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 13303,
+            "median_depth_m": 3.082,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              13.65,
+              11.375
+            ],
+            "segment_anchor": [
+              13.65,
+              11.375
+            ],
+            "pose": [
+              12.068,
+              11.326,
+              0.288
+            ],
+            "available": true,
+            "floor_bins": [
+              4223,
+              3151,
+              2412,
+              1891,
+              1508
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              5469
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 13185,
+            "median_depth_m": 3.09,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          }
+        ],
+        "gap_falls": 0
+      }
+    }
+  ],
+  "total": {
+    "missions": 1,
+    "passed": 1,
+    "failed": 0,
+    "not_judged": 0,
+    "mission_seconds": 293.42,
+    "respawns": 0,
+    "penalty_seconds": 0.0,
+    "total_seconds": 293.42,
+    "run_seconds": 295.76,
+    "by_mission": [
+      "3 PASS 293.4s"
+    ],
+    "complete": true,
+    "updated_at": "2026-11-30T20:06:54+09:00"
+  }
+}

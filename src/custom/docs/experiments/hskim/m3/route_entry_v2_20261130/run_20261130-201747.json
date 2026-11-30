@@ -1,0 +1,182 @@
+{
+  "run": {
+    "started_at": "2026-11-30T20:17:47+09:00",
+    "package": "hskim-m3-20261127",
+    "mode": "auto",
+    "config": "/tmp/rai-headless.Dy8yCs.yaml",
+    "scenario": "/home/aril/rai-worktrees/hskim-m3-20261127/src/scenarios/default.yaml",
+    "referee": {
+      "goal_radius_m": 0.5,
+      "cone_box_m": 0.5,
+      "cone_box_offset_m": 0.75,
+      "m4_room": "classroom",
+      "m1_goal": [
+        15.5,
+        18.0,
+        90.0
+      ],
+      "m2_color": "green"
+    },
+    "plans": [],
+    "ended_at": "2026-11-30T20:21:39+09:00"
+  },
+  "missions": [
+    {
+      "mission": 1,
+      "label": "Point-goal navigation",
+      "verdict": "PASS",
+      "success": true,
+      "seconds": 22.6,
+      "started_at": "2026-11-30T20:17:47+09:00",
+      "ended_at": "2026-11-30T20:18:10+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": true,
+          "summary": "0.10 m < 0.50 m from goal world (15.50, 18.00)"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 1,
+        "pelvis": [
+          15.47,
+          18.093,
+          0.779
+        ],
+        "success": true,
+        "summary": "0.10 m < 0.50 m from goal world (15.50, 18.00)",
+        "goal": [
+          15.5,
+          18.0
+        ],
+        "goal_world": [
+          15.5,
+          18.0
+        ],
+        "distance_m": 0.098,
+        "threshold_m": 0.5
+      },
+      "data": {
+        "controller_reached": true,
+        "estimated_pose": [
+          15.532447329553262,
+          17.893643328457085,
+          1.8718435149311459
+        ]
+      }
+    },
+    {
+      "mission": 2,
+      "label": "Cone colour navigation",
+      "verdict": "PASS",
+      "success": true,
+      "seconds": 24.16,
+      "started_at": "2026-11-30T20:18:11+09:00",
+      "ended_at": "2026-11-30T20:18:35+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": true,
+          "summary": "green cone box: |dx| 0.03 < 0.25, |dy| 0.03 < 0.25 m"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 2,
+        "pelvis": [
+          15.533,
+          24.02,
+          0.779
+        ],
+        "success": true,
+        "summary": "green cone box: |dx| 0.03 < 0.25, |dy| 0.03 < 0.25 m",
+        "color": "green",
+        "box_center": [
+          15.5,
+          24.05
+        ],
+        "box_m": 0.5,
+        "dx_m": 0.033,
+        "dy_m": -0.03
+      },
+      "data": {
+        "color": "green",
+        "cone_xy": [
+          15.546639011380723,
+          24.622114390207596
+        ],
+        "reached": true
+      }
+    },
+    {
+      "mission": 3,
+      "label": "Cliff crossing",
+      "verdict": "FAIL",
+      "success": false,
+      "seconds": 180.1,
+      "started_at": "2026-11-30T20:18:37+09:00",
+      "ended_at": "2026-11-30T20:21:37+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": false,
+          "summary": "did not cross the course entrance -> exit; pelvis (14.56, 21.20) outside the exit zone x 13.00..14.20, y 10.78..11.97"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 3,
+        "pelvis": [
+          14.556,
+          21.202,
+          0.78
+        ],
+        "success": false,
+        "summary": "did not cross the course entrance -> exit; pelvis (14.56, 21.20) outside the exit zone x 13.00..14.20, y 10.78..11.97",
+        "crossed": false,
+        "in_exit_zone": false,
+        "exit_zone": [
+          13.0,
+          14.2,
+          10.775,
+          11.975
+        ]
+      },
+      "data": {
+        "error": "public hallway route to cliff entrance failed",
+        "route_waypoints_completed": 0,
+        "last_target": null,
+        "floor_samples": [],
+        "gap_falls": 0
+      }
+    }
+  ],
+  "total": {
+    "missions": 3,
+    "passed": 2,
+    "failed": 1,
+    "not_judged": 0,
+    "mission_seconds": 226.86,
+    "respawns": 0,
+    "penalty_seconds": 0.0,
+    "total_seconds": 226.86,
+    "run_seconds": 231.56,
+    "by_mission": [
+      "1 PASS 22.6s",
+      "2 PASS 24.2s",
+      "3 FAIL 180.1s"
+    ],
+    "complete": true,
+    "updated_at": "2026-11-30T20:21:39+09:00"
+  }
+}

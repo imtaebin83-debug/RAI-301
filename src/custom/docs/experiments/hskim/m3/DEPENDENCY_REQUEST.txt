@@ -45,3 +45,22 @@ Same far-field floor gate at 1.5 m max spacing: run_20261127-142846.json, FAIL 6
 The updated M3 candidate now checks near-field support before accepting a target when the far-field view is absent. It still stops if the localization estimate becomes stale, and does not retry until that shared pose/status API can indicate recovery. The near-field change has not yet had an official simulator run because another team's process held /tmp/rai-gpu-simulator.lock. No one else's process was stopped or controlled.
 
 Current request: please inspect why normal course turns/reanchors can shift estimated pose by roughly 0.6–0.9 m over 0.1–0.3 s, expose a mission-visible quality/recovery status, and advise whether bounded sensor-only reacquisition can safely resume from the public floor strip. Keep the existing stop-on-untrusted-pose behavior unless the recovery itself establishes trustworthy localization. Do not use /odom or referee state.
+
+
+Continuous-start reproduction — 2026-11-30
+------------------------------------------
+Base: origin/main 56f307d84934d3efc0076fa58a963ad9eb2204b2.
+Worktree: /home/aril/rai-worktrees/hskim-m3-20261127, branch opt/m3-hskim-20261127.
+Command: bash custom/tools/run_sim.sh --headless --missions 1 2 3
+Start: default public pose (16,11,0); no reset between missions.
+
+M1 PASS (22.6 s), M2 PASS (24.2 s), M3 FAIL (180.1 s), no falls or respawns.
+M3 used Navigator.route_to() through public waypoints but stalled at (15.5,20.3).
+The localizer logged rejected sensor reanchor #1: translation=0.272 m, turn=21.6 deg, dt=0.200 s.
+The referee's final pelvis was (14.56,21.20), outside the M3 exit zone.
+Official JSON: src/custom/docs/experiments/hskim/m3/route_entry_v2_20261130/run_20261130-201747.json
+No process was manually stopped. The wrapper exited after the bounded navigation timeout.
+
+Request: inspect the common pose/reanchor quality and hallway waypoint tracking using the captured
+public sensor/navigation log; provide a mission-safe, bounded recovery/status interface. M3 does not
+duplicate localization or resume from a stale/uncertain pose.
