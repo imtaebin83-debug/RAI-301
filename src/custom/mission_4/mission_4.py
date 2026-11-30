@@ -26,6 +26,14 @@ ROOM_HEADING_TIMEOUT = 30.
 # irregularly (about 1-2 Hz with multi-second gaps measured for Mission 2), and
 # the earlier 5 s bound failed a whole survey (ys_m4_opt_20261130.md).
 IMAGE_WAIT_SECONDS = 12.
+# ys-m24-opt-20261201 (custom/docs/experiments/ys_m24_opt_20261201.md):
+# corridor legs use 0.5 m/s (simulator cap 0.6; Navigator default 0.38), room
+# entry 0.35 m/s (was 0.20), and room-facing turns up to 0.6 rad/s (cap 0.7).
+TRAVEL_SPEED = .50
+ENTRY_SPEED = .35
+FACE_MAX_TURN = .6
+# The robot is stopped while the last view is scored: use more CPU threads.
+FINAL_VLM_THREADS = max(1, min(8, os.cpu_count() or 1))
 
 
 def _score_views(mission, views, tickets, timeout):
@@ -38,7 +46,7 @@ def _score_views(mission, views, tickets, timeout):
     if worker is not None:
         try:
             if tickets is None:
-                tickets = [worker.submit(view) for view in views]
+                tickets = [worker.submit(view, threads=FINAL_VLM_THREADS) for view in views]
             return worker.collect(tickets, timeout=timeout)
         except TimeoutError:
             raise
@@ -120,7 +128,7 @@ class Mission4(Mission):
             # Small commands can leave the walking policy stationary just
             # outside the heading tolerance. Keep the same acceptance gate,
             # but use a bounded minimum turn until it is reached.
-            turn = math.copysign(max(.18, min(.4, abs(error))), error)
+            turn = math.copysign(max(.18, min(FACE_MAX_TURN, abs(error))), error)
             self.cmd_vel(0, 0, turn)
             time.sleep(0.08)
         raise TimeoutError("could not face room before deadline")
@@ -161,7 +169,8 @@ class Mission4(Mission):
     def _travel(self, nav, door_y, remaining):
         """Use a single corridor line and avoid repeated cross-corridor turns."""
         if not self._navigate(nav, lambda timeout: nav.route_to(
-                16.0, door_y, tolerance=.18, timeout=timeout), remaining(100)):
+                16.0, door_y, tolerance=.18, timeout=timeout, speed=TRAVEL_SPEED),
+                remaining(100)):
             raise RuntimeError('Could not reach room observation waypoint')
 
     def _check_respawn(self):
@@ -233,14 +242,22 @@ class Mission4(Mission):
                     self.log(f'[mission 4] VLM warm-up not sent ({exc})')
                 if frame is None:
                     self.log('[mission 4] no camera frame yet; first view measures the reference')
-            images = []
-            for door_y in DOOR_Y:
+            # Sweep from the nearer end of the corridor: both end rooms must be
+            # seen, so this only removes the walk back past the start point
+            # (e.g. after a mission ending in the south). Answers stay north->south.
+            survey_order = [0, 1, 2]
+            y_now = nav.pose()[1]
+            if abs(y_now-DOOR_Y[2]) < abs(y_now-DOOR_Y[0]):
+                survey_order.reverse()
+            by_door = {}
+            for visit, index in enumerate(survey_order):
+                door_y = DOOR_Y[index]
                 stage = f'survey door {door_y}'
                 self._travel(nav, door_y, remaining)
-                mark(f'travel_{len(images)}')
+                mark(f'travel_{visit}')
                 self._navigate(nav, lambda timeout: self._face_room(
                     nav, time.monotonic()+timeout), remaining(ROOM_HEADING_TIMEOUT))
-                mark(f'face_{len(images)}')
+                mark(f'face_{visit}')
                 # The forward heading gives an actual sensor view, with no
                 # assumed room labels. No cached pre-turn image is accepted.
                 for yaw in (0.,):
@@ -253,19 +270,25 @@ class Mission4(Mission):
                     if capture:
                         directory = Path(capture)
                         directory.mkdir(parents=True, exist_ok=True)
-                        image.save(directory / f'view-{len(images)}.png')
-                    images.append(image)
-                    mark(f'image_{len(images)-1}')
+                        image.save(directory / f'view-{index}.png')  # north=0
+                    mark(f'image_{visit}')
+                    ticket = None
                     if self._vlm_worker is not None:
                         try:
-                            tickets.append(self._vlm_worker.submit(image))
+                            last = visit == len(survey_order)-1
+                            ticket = self._vlm_worker.submit(
+                                image, threads=FINAL_VLM_THREADS if last else None)
                         except Exception as exc:
                             self.log(f'[mission 4] streaming VLM failed ({exc}); batch survey')
                             self._vlm_worker.close()
                             self._vlm_worker = None
-                    view_metadata.append({'door_y': door_y, 'stamp': self._last_image_stamp,
-                                          'estimated_pose': list(nav.pose()),
-                                          'elapsed_seconds': time.monotonic()-started})
+                    by_door[index] = (image, ticket, {
+                        'door_y': door_y, 'visit': visit, 'stamp': self._last_image_stamp,
+                        'estimated_pose': list(nav.pose()),
+                        'elapsed_seconds': time.monotonic()-started})
+            images = [by_door[index][0] for index in range(3)]
+            tickets = [by_door[index][1] for index in range(3)]
+            view_metadata = [by_door[index][2] for index in range(3)]
             stage = 'VLM survey inference'
             raw = _score_views(self, images, tickets if self._vlm_worker else None,
                                     timeout=remaining(240))
@@ -315,13 +338,14 @@ class Mission4(Mission):
             # Aim well inside the published room, rather than stopping only
             # 0.4m beyond a doorway using a drifting global pose estimate.
             reached = self._navigate(nav, lambda timeout: nav.goto(
-                20.0, classroom_y, tolerance=.15, timeout=timeout, speed=.20), remaining(40))
+                20.0, classroom_y, tolerance=.15, timeout=timeout, speed=ENTRY_SPEED), remaining(40))
             if not reached:
                 raise RuntimeError("could not enter the classroom")
             self._check_respawn()
             mark('entered')
             self.log(f'[mission 4] phases {phases}')
             return self.result(rooms=answer, vlm_observations=observations, phase_seconds=phases,
+                               survey_order=survey_order,
                                pose_recoveries=self._pose_recoveries,
                                vlm_retries=vlm_retries,
                                room_assignment=assignment, views=view_metadata,

@@ -27,6 +27,9 @@ SURVEY_MAX_SECONDS = 6.0
 SURVEY_EARLY_DETECTIONS = 4
 # Previously 0.18 (no measured basis). 0.30 kept official stop errors <= 0.09 m in 6 runs.
 APPROACH_SPEED = .30
+# ys-m24-opt-20261201: the walk to the survey point (often the whole transition
+# from the previous mission) uses 0.5 m/s; Navigator default 0.38, simulator cap 0.6.
+TRAVEL_SPEED = .50
 # The previous 3.5 m measured-approach bound, measured from the old survey point; the point
 # moved back 1.7 m, so the bound moves with it.
 MAX_APPROACH_M = 5.2
@@ -87,7 +90,7 @@ class Mission2(Mission):
             nav = Navigator(self, None)
             # These are published doorway coordinates, not hidden cone positions.
             mark('begin')
-            if not nav.route_to(15.5, SURVEY_Y, timeout=remaining(140.)):
+            if not nav.route_to(15.5, SURVEY_Y, timeout=remaining(140.), speed=TRAVEL_SPEED):
                 raise RuntimeError('Could not reach cone observation point')
             mark('observation_point')
             sensor = ConeSensor(self, nav)

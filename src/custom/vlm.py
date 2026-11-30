@@ -237,10 +237,14 @@ class RoomWorker:
         """Measure the neutral reference for this camera size before any view."""
         return self._send({'warm': [int(size[0]), int(size[1])]})
 
-    def submit(self, image) -> int:
+    def submit(self, image, threads=None) -> int:
+        """Queue one view; `threads` (optional) sets the worker's CPU threads from now on."""
         path = Path(self._temp.name) / f'view-{self._next_id}.png'
         image.save(path)
-        return self._send({'path': str(path)})
+        request = {'path': str(path)}
+        if threads:
+            request['threads'] = int(threads)
+        return self._send(request)
 
     def collect(self, tickets, timeout: float) -> list[dict]:
         """Results for `tickets`, in order; bounded by one overall timeout."""
@@ -321,6 +325,7 @@ def _description_scorer(model, processor, model_name):
 
 def _serve():
     """Line protocol on stdin/stdout for RoomWorker: one JSON request per line."""
+    import torch
     from custom.mission_4.room_scoring import neutral_reference, score_room_image
     out, sys.stdout = sys.stdout, sys.stderr  # keep library prints off the reply stream
     model, processor, model_name, attention, load_seconds = _load_local_model()
@@ -332,6 +337,8 @@ def _serve():
         reply = {'id': request.get('id')}
         started = time.monotonic()
         try:
+            if request.get('threads'):
+                torch.set_num_threads(max(1, int(request['threads'])))
             if 'warm' in request:
                 neutral_reference(request['warm'], score, calibration_cache)
                 reply['warm_seconds'] = time.monotonic() - started
@@ -342,6 +349,7 @@ def _serve():
                 result['inference_seconds'] = time.monotonic() - started
                 result['attention_implementation'] = attention
                 result['worker'] = 'streaming'
+                result['threads'] = torch.get_num_threads()
                 first = False
                 reply['result'] = result
         except Exception as exc:  # report, keep serving; caller decides

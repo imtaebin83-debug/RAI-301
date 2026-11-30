@@ -250,6 +250,8 @@ class MissionFailureTests(unittest.TestCase):
         with patch('custom.mission_2.mission_2.Navigator', return_value=nav):
             result = Mission2.run(mission)
         self.assertIn('observation point', result['error'])
+        from custom.mission_2 import mission_2 as m2
+        self.assertEqual(nav.route_to.call_args.kwargs['speed'], m2.TRAVEL_SPEED)
         mission.log.assert_called_with('[mission 2] target cone: blue')
         mission.stop.assert_called_once()
 

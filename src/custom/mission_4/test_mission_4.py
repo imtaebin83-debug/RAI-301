@@ -8,6 +8,7 @@ import numpy as np
 from sensor_msgs.msg import Image
 
 from custom.mission_4.mission_4 import Mission4, ROOM_HEADING_TIMEOUT
+from custom.mission_4 import mission_4 as m4
 from custom.mission_4 import evaluate
 from custom.vlm import ROOM_LABELS, assign_rooms, classify_views, combine_views
 from custom.mission_4.room_scoring import calibrated_observation, score_room_image
@@ -175,7 +176,9 @@ class CameraTests(unittest.TestCase):
     def test_travel_uses_one_central_corridor_goal(self):
         nav = Mock()
         Mission4._travel(SimpleNamespace(_navigate=lambda nav, action, timeout: action(timeout)), nav, 17.5, lambda limit: limit)
-        nav.route_to.assert_called_once_with(16.0, 17.5, tolerance=.18, timeout=100)
+        from custom.mission_4.mission_4 import TRAVEL_SPEED
+        nav.route_to.assert_called_once_with(16.0, 17.5, tolerance=.18, timeout=100,
+                                             speed=TRAVEL_SPEED)
         nav.goto.assert_not_called()
 
     def test_failed_waypoint_prevents_room_entry(self):
@@ -205,7 +208,7 @@ class CameraTests(unittest.TestCase):
         self.assertEqual(result['failed_stage'], 'classroom entry')
         self.assertIn('could not enter', result['error'])
         nav.goto.assert_called_once_with(20.0, 3.59, tolerance=.15,
-                                        timeout=40, speed=.20)
+                                        timeout=40, speed=m4.ENTRY_SPEED)
         mission.stop.assert_called()
 
 
@@ -376,44 +379,52 @@ class FakeWorker:
     """Records the order of worker calls; returns fixed per-view observations."""
 
     def __init__(self, labels, log, fail=None):
-        self.labels, self.log, self.fail = list(labels), log, fail
-        self.submitted = []
+        # labels are north->south; each image carries the door it was taken at.
+        self.by_door = dict(zip(m4.DOOR_Y, labels))
+        self.log, self.fail = log, fail
+        self.submitted, self.doors = [], []
         self.closed = False
 
     def warm(self, size):
         self.log.append(('warm', tuple(size)))
 
-    def submit(self, image):
-        self.log.append(('submit', len(self.submitted)))
+    def submit(self, image, threads=None):
+        self.log.append(('submit', image.info.get('door'), threads))
         self.submitted.append(image)
+        self.doors.append(image.info.get('door'))
         return len(self.submitted) - 1
 
     def collect(self, tickets, timeout):
         self.log.append(('collect', tuple(tickets)))
         if self.fail:
             raise self.fail
-        return [observation(self.labels[t % 3]) for t in tickets]
+        return [observation(self.by_door[self.doors[t]]) for t in tickets]
 
     def close(self):
         self.closed = True
 
 
-class StreamingWorkerTests(unittest.TestCase):
+class SurveyHarness:
     labels = ('medical', 'cafeteria', 'classroom')
 
-    def run_with(self, worker_factory, classify=None):
+    def run_with(self, worker_factory, classify=None, start_y=11.):
         from PIL import Image as PILImage
         order = []
+
+        def image(**kwargs):
+            view = PILImage.new('RGB', (64, 48))
+            view.info['door'] = [e for e in order if e[0] == 'travel'][-1][1]
+            return view
         mission = mission_stub(begin_mission=Mock(return_value=None), stop=Mock(),
             log=Mock(), result=lambda **data: data, _face_room=Mock(),
-            _image=Mock(side_effect=lambda **k: PILImage.new('RGB', (64, 48))),
+            _image=Mock(side_effect=image),
             _last_image_stamp=[2, 0],
             latest=Mock(return_value=SimpleNamespace(width=640, height=480)),
             _navigate=lambda nav, action, timeout: action(timeout))
         mission._travel = Mock(side_effect=lambda nav, door_y, remaining: order.append(('travel', door_y)))
         self.mission = mission
         nav = Mock()
-        nav.pose.return_value = (16., 3.59, 0.)
+        nav.pose.return_value = (16., start_y, 0.)
         nav.goto.return_value = True
         worker = worker_factory(order)
         classify = classify or Mock(return_value=[observation(l) for l in self.labels])
@@ -425,6 +436,8 @@ class StreamingWorkerTests(unittest.TestCase):
             result = Mission4.run(mission)
         return result, order, worker, classify
 
+
+class StreamingWorkerTests(SurveyHarness, unittest.TestCase):
     def test_views_are_scored_while_walking_and_collected_once(self):
         result, order, worker, classify = self.run_with(lambda log: FakeWorker(self.labels, log))
         self.assertEqual(result['rooms'], list(self.labels))
@@ -433,11 +446,13 @@ class StreamingWorkerTests(unittest.TestCase):
         # Warm-up first; each view is submitted before travelling to the next door.
         self.assertEqual(order[0], ('warm', (640, 480)))
         self.assertEqual(self.mission.latest.call_count, 2)  # subscribe, then read size
-        self.assertEqual(order[1:7], [('travel', 17.5), ('submit', 0), ('travel', 10.5),
-                                      ('submit', 1), ('travel', 3.59), ('submit', 2)])
+        final = m4.FINAL_VLM_THREADS
+        self.assertEqual(order[1:7], [('travel', 17.5), ('submit', 17.5, None), ('travel', 10.5),
+                                      ('submit', 10.5, None), ('travel', 3.59), ('submit', 3.59, final)])
         self.assertEqual(order[7], ('collect', (0, 1, 2)))
         self.assertTrue(worker.closed)
         self.assertEqual(order[8], ('travel', 3.59))  # classroom return after scoring
+        self.assertEqual(result['survey_order'], [0, 1, 2])
         from custom.mission_4.mission_4 import IMAGE_WAIT_SECONDS
         self.assertEqual([c.kwargs['timeout'] for c in self.mission._image.call_args_list],
                          [IMAGE_WAIT_SECONDS] * 3)
@@ -465,7 +480,8 @@ class StreamingWorkerTests(unittest.TestCase):
                 self.log.append(('collect', tuple(tickets)))
                 if tickets[0] < 3:
                     return [{'label': 'medical', 'scores': {l: -5. for l in ROOM_LABELS}}] * 3
-                return [observation(self.labels[t % 3]) for t in tickets]
+                # crops are submitted north->south after the three views
+                return [observation(self.by_door[m4.DOOR_Y[t - 3]]) for t in tickets]
         result, order, worker, classify = self.run_with(lambda log: Ambiguous(self.labels, log))
         self.assertEqual(result['rooms'], list(self.labels))
         self.assertEqual(len(result['vlm_retries']), 1)
@@ -490,9 +506,12 @@ class ServeProtocolTests(unittest.TestCase):
             view = Path(directory) / 'view.png'
             PILImage.new('RGB', (32, 24)).save(view)
             requests = [{'id': 0, 'warm': [32, 24]}, {'id': 1, 'path': str(view)},
-                        {'id': 2, 'path': str(view)}, {'id': 3, 'path': '/missing.png'}]
+                        {'id': 2, 'path': str(view), 'threads': 2}, {'id': 3, 'path': '/missing.png'}]
             stdin = io.StringIO(''.join(json.dumps(r) + '\n' for r in requests))
             stdout = io.StringIO()
+            import torch
+            threads_before = torch.get_num_threads()
+            self.addCleanup(torch.set_num_threads, threads_before)
             with patch.object(vlm, '_load_local_model', return_value=(None, None, 'm', 'sdpa', .5)), \
                  patch.object(vlm, '_description_scorer', return_value=score), \
                  patch.object(vlm.sys, 'stdin', stdin), patch.object(vlm.sys, 'stdout', stdout):
@@ -505,6 +524,7 @@ class ServeProtocolTests(unittest.TestCase):
         self.assertEqual(first['scores']['medical'], 1.)  # raw minus measured neutral
         self.assertEqual((first['load_seconds'], second['load_seconds']), (.5, 0.))
         self.assertEqual(first['worker'], 'streaming')
+        self.assertEqual(second['threads'], 2)
         self.assertIn('error', replies[3])
 
     def test_room_worker_round_trip_timeout_and_exit(self):
@@ -541,3 +561,44 @@ class ServeProtocolTests(unittest.TestCase):
                 worker.collect([silent], timeout=10)
         finally:
             worker.close()
+
+
+class SurveyOrderTests(SurveyHarness, unittest.TestCase):
+    def test_south_start_sweeps_north_and_keeps_north_to_south_answers(self):
+        labels = ('classroom', 'medical', 'cafeteria')
+        result, order, worker, classify = self.run_with(
+            lambda log: FakeWorker(labels, log), start_y=2.0)
+        final = m4.FINAL_VLM_THREADS
+        self.assertEqual(order[1:7], [('travel', 3.59), ('submit', 3.59, None), ('travel', 10.5),
+                                      ('submit', 10.5, None), ('travel', 17.5), ('submit', 17.5, final)])
+        self.assertEqual(result['survey_order'], [2, 1, 0])
+        self.assertEqual(result['rooms'], list(labels))
+        self.assertEqual(order[7], ('collect', (2, 1, 0)))  # tickets reordered north->south
+        self.assertEqual([v['door_y'] for v in result['views']], list(m4.DOOR_Y))
+        self.assertEqual(order[8], ('travel', 17.5))  # classroom (north) return
+
+    def test_midpoint_start_keeps_north_first(self):
+        result, order, worker, classify = self.run_with(
+            lambda log: FakeWorker(self.labels, log), start_y=10.6)
+        self.assertEqual(result['survey_order'], [0, 1, 2])
+
+    def test_fallback_batch_keeps_north_to_south_images(self):
+        labels = ('classroom', 'medical', 'cafeteria')
+        classify = Mock(return_value=[observation(l) for l in labels])
+        result, order, worker, classify = self.run_with(
+            lambda log: FakeWorker(labels, log, fail=RuntimeError('worker exited')),
+            classify=classify, start_y=2.0)
+        doors = [image.info['door'] for image in classify.call_args.args[0]]
+        self.assertEqual(doors, list(m4.DOOR_Y))
+        self.assertEqual(result['rooms'], list(labels))
+
+
+class FaceTurnTests(unittest.TestCase):
+    def test_large_heading_error_turns_at_the_mission_cap(self):
+        nav = Mock()
+        nav.pose.side_effect = [(16., 3.5, -1.5), (16., 3.5, .0)]
+        mission = mission_stub(stop=Mock(), cmd_vel=Mock())
+        with patch('custom.mission_4.mission_4.time.monotonic', return_value=0.), \
+             patch('custom.mission_4.mission_4.time.sleep'):
+            Mission4._face_room(mission, nav, 1.)
+        mission.cmd_vel.assert_called_once_with(0, 0, m4.FACE_MAX_TURN)
