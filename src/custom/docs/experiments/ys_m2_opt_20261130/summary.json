@@ -1,0 +1,1518 @@
+{
+ "baseline": {
+  "description": "baseline (integration 58e43dd + timing)",
+  "m2_pass": "2/3",
+  "m2_pass_seconds_mean": 58.25,
+  "runs": [
+   {
+    "case": "order-0-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 62.25,
+    "dx_m": 0.042,
+    "dy_m": 0.004,
+    "error": null,
+    "cone_xy": [
+     14.05446027612086,
+     24.74574335291382
+    ],
+    "phase_seconds": {
+     "begin": 1.159,
+     "observation_point": 34.799,
+     "survey_0": 38.705,
+     "survey_1": 43.72,
+     "survey_2": 48.536,
+     "approach": 61.596,
+     "verified": 62.097
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": []
+   },
+   {
+    "case": "order-0-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 54.26,
+    "dx_m": -0.009,
+    "dy_m": -0.024,
+    "error": null,
+    "cone_xy": [
+     15.496329970851829,
+     24.702669761029835
+    ],
+    "phase_seconds": {
+     "begin": 0.859,
+     "observation_point": 34.892,
+     "survey_0": 39.102,
+     "survey_1": 43.998,
+     "approach": 53.611,
+     "verified": 54.112
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": []
+   },
+   {
+    "case": "order-0-orange",
+    "mission": 2,
+    "verdict": "FAIL",
+    "seconds": 49.13,
+    "dx_m": -1.452,
+    "dy_m": -1.792,
+    "error": "No stable RGB-D detection of orange cone",
+    "cone_xy": null,
+    "phase_seconds": null,
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": []
+   }
+  ]
+ },
+ "diag_frames": {
+  "description": "baseline + frame counters",
+  "m2_pass": "2/2",
+  "m2_pass_seconds_mean": 54.7,
+  "runs": [
+   {
+    "case": "order-0-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 52.65,
+    "dx_m": 0.04,
+    "dy_m": 0.016,
+    "error": null,
+    "cone_xy": [
+     14.051207117413387,
+     24.766344246889012
+    ],
+    "phase_seconds": {
+     "begin": 1.161,
+     "observation_point": 34.471,
+     "survey_0": 38.874,
+     "approach": 51.999,
+     "verified": 52.501
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 40, 'new_rgb': 7, 'new_depth': 33, 'paired': 7, 'projected': 5, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=5, accepted=True"
+    ]
+   },
+   {
+    "case": "order-0-orange",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 56.75,
+    "dx_m": -0.048,
+    "dy_m": -0.017,
+    "error": null,
+    "cone_xy": [
+     16.977947974786332,
+     24.728337639357267
+    ],
+    "phase_seconds": {
+     "begin": 1.213,
+     "observation_point": 34.989,
+     "survey_0": 39.076,
+     "survey_1": 43.892,
+     "approach": 56.102,
+     "verified": 56.603
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 35, 'new_rgb': 9, 'new_depth': 33, 'paired': 9, 'projected': 6, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=0, accepted=False",
+     "[cone] frames orange: {'polls': 40, 'new_rgb': 10, 'new_depth': 33, 'paired': 10, 'projected': 10, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=10, accepted=True"
+    ]
+   }
+  ]
+ },
+ "capture1": {
+  "description": "baseline + frame counters, capture on",
+  "m2_pass": "2/3",
+  "m2_pass_seconds_mean": 59.6,
+  "runs": [
+   {
+    "case": "order-0-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 63.78,
+    "dx_m": 0.052,
+    "dy_m": 0.001,
+    "error": null,
+    "cone_xy": [
+     14.038456969192708,
+     24.743677241783992
+    ],
+    "phase_seconds": {
+     "begin": 1.161,
+     "observation_point": 34.825,
+     "survey_0": 39.365,
+     "survey_1": 45.164,
+     "survey_2": 50.429,
+     "approach": 63.189,
+     "verified": 63.691
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/capture1-capture"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 40, 'new_rgb': 5, 'new_depth': 38, 'paired': 4, 'projected': 1, 'stamp_gap_rejects': 31, 'window_s': 2.2}, detections=1, accepted=False",
+     "[cone] frames blue: {'polls': 30, 'new_rgb': 21, 'new_depth': 27, 'paired': 21, 'projected': 21, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=0, accepted=False",
+     "[cone] frames blue: {'polls': 39, 'new_rgb': 10, 'new_depth': 34, 'paired': 10, 'projected': 10, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=9, accepted=True"
+    ]
+   },
+   {
+    "case": "order-0-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 55.42,
+    "dx_m": -0.01,
+    "dy_m": -0.003,
+    "error": null,
+    "cone_xy": [
+     15.493438281323424,
+     24.72963115872407
+    ],
+    "phase_seconds": {
+     "begin": 1.157,
+     "observation_point": 34.643,
+     "survey_0": 38.969,
+     "survey_1": 44.839,
+     "approach": 54.817,
+     "verified": 55.318
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/capture1-capture"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 40, 'new_rgb': 3, 'new_depth': 35, 'paired': 3, 'projected': 1, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=1, accepted=False",
+     "[cone] frames green: {'polls': 42, 'new_rgb': 4, 'new_depth': 27, 'paired': 4, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-0-orange",
+    "mission": 2,
+    "verdict": "FAIL",
+    "seconds": 53.76,
+    "dx_m": -0.29,
+    "dy_m": 0.132,
+    "error": null,
+    "cone_xy": [
+     16.739982663649315,
+     24.857028286065812
+    ],
+    "phase_seconds": {
+     "begin": 1.309,
+     "observation_point": 35.288,
+     "survey_0": 40.456,
+     "approach": 53.084,
+     "verified": 53.585
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/capture1-capture"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 33, 'new_rgb': 13, 'new_depth': 29, 'paired': 12, 'projected': 10, 'stamp_gap_rejects': 7, 'window_s': 2.2}, detections=10, accepted=True"
+    ]
+   }
+  ]
+ },
+ "view_y21.2": {
+  "description": "survey y=21.2, 3-side guard (bottom included), 0.18 m/s",
+  "m2_pass": "1/3",
+  "m2_pass_seconds_mean": 68.61,
+  "runs": [
+   {
+    "case": "order-0-blue",
+    "mission": 2,
+    "verdict": "FAIL",
+    "seconds": 61.41,
+    "dx_m": 1.692,
+    "dy_m": -2.752,
+    "error": "No stable RGB-D detection of blue cone",
+    "cone_xy": null,
+    "phase_seconds": null,
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/view_y21.2-capture"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 44, 'new_rgb': 0, 'new_depth': 39, 'paired': 0, 'projected': 0, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=0, accepted=False",
+     "[cone] frames blue: {'polls': 42, 'new_rgb': 4, 'new_depth': 40, 'paired': 4, 'projected': 3, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=0, accepted=False",
+     "[cone] frames blue: {'polls': 44, 'new_rgb': 3, 'new_depth': 38, 'paired': 3, 'projected': 3, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=0, accepted=False"
+    ]
+   },
+   {
+    "case": "order-0-green",
+    "mission": 2,
+    "verdict": "FAIL",
+    "seconds": 62.12,
+    "dx_m": 0.132,
+    "dy_m": -2.754,
+    "error": "No stable RGB-D detection of green cone",
+    "cone_xy": null,
+    "phase_seconds": null,
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/view_y21.2-capture"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 39, 'new_rgb': 10, 'new_depth': 31, 'paired': 9, 'projected': 8, 'stamp_gap_rejects': 13, 'window_s': 2.2}, detections=0, accepted=False",
+     "[cone] frames green: {'polls': 43, 'new_rgb': 2, 'new_depth': 29, 'paired': 2, 'projected': 2, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=0, accepted=False",
+     "[cone] frames green: {'polls': 41, 'new_rgb': 7, 'new_depth': 21, 'paired': 7, 'projected': 7, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=0, accepted=False"
+    ]
+   },
+   {
+    "case": "order-0-orange",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 68.61,
+    "dx_m": -0.063,
+    "dy_m": -0.085,
+    "error": null,
+    "cone_xy": [
+     16.952075400297772,
+     24.682562700115547
+    ],
+    "phase_seconds": {
+     "begin": 1.661,
+     "observation_point": 42.457,
+     "survey_0": 52.125,
+     "approach": 67.961,
+     "verified": 68.462
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/view_y21.2-capture"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 37, 'new_rgb': 12, 'new_depth': 27, 'paired': 12, 'projected': 11, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=9, accepted=True"
+    ]
+   }
+  ]
+ },
+ "view_y20.6": {
+  "description": "survey y=20.6, 3-side guard, 0.18 m/s",
+  "m2_pass": "3/3",
+  "m2_pass_seconds_mean": 57.35,
+  "runs": [
+   {
+    "case": "order-0-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 65.99,
+    "dx_m": 0.047,
+    "dy_m": -0.062,
+    "error": null,
+    "cone_xy": [
+     14.04066740681468,
+     24.682128036281288
+    ],
+    "phase_seconds": {
+     "begin": 1.209,
+     "observation_point": 30.465,
+     "survey_0": 35.308,
+     "survey_1": 40.708,
+     "survey_2": 46.041,
+     "approach": 65.341,
+     "verified": 65.842
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/view_y20.6-capture"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 34, 'new_rgb': 12, 'new_depth': 29, 'paired': 12, 'projected': 9, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=0, accepted=False",
+     "[cone] frames blue: {'polls': 42, 'new_rgb': 6, 'new_depth': 32, 'paired': 6, 'projected': 6, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=0, accepted=False",
+     "[cone] frames blue: {'polls': 41, 'new_rgb': 5, 'new_depth': 13, 'paired': 5, 'projected': 5, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=5, accepted=True"
+    ]
+   },
+   {
+    "case": "order-0-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 52.14,
+    "dx_m": 0.015,
+    "dy_m": -0.055,
+    "error": null,
+    "cone_xy": [
+     15.516920965591272,
+     24.679063931093452
+    ],
+    "phase_seconds": {
+     "begin": 1.21,
+     "observation_point": 28.867,
+     "survey_0": 33.227,
+     "approach": 51.492,
+     "verified": 51.993
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/view_y20.6-capture"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 31, 'new_rgb': 14, 'new_depth': 26, 'paired': 14, 'projected': 11, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=11, accepted=True"
+    ]
+   },
+   {
+    "case": "order-0-orange",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 53.91,
+    "dx_m": -0.048,
+    "dy_m": -0.073,
+    "error": null,
+    "cone_xy": [
+     16.946525842092264,
+     24.661370732528457
+    ],
+    "phase_seconds": {
+     "begin": 1.51,
+     "observation_point": 29.076,
+     "survey_0": 33.909,
+     "approach": 53.326,
+     "verified": 53.827
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/view_y20.6-capture"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 39, 'new_rgb': 5, 'new_depth': 35, 'paired': 5, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=4, accepted=True"
+    ]
+   }
+  ]
+ },
+ "side_guard_y20.6": {
+  "description": "survey y=20.6, side guard, 3 s survey, 0.18 m/s",
+  "m2_pass": "2/3",
+  "m2_pass_seconds_mean": 53.08,
+  "runs": [
+   {
+    "case": "order-0-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 53.6,
+    "dx_m": 0.059,
+    "dy_m": -0.056,
+    "error": null,
+    "cone_xy": [
+     14.072318523630267,
+     24.684523614238653
+    ],
+    "phase_seconds": {
+     "begin": 1.212,
+     "observation_point": 28.721,
+     "survey_0": 32.866,
+     "approach": 52.945,
+     "verified": 53.447
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/side_guard_y20.6-capture"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 34, 'new_rgb': 19, 'new_depth': 30, 'paired': 19, 'projected': 16, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=16, accepted=True"
+    ]
+   },
+   {
+    "case": "order-0-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 52.56,
+    "dx_m": -0.001,
+    "dy_m": -0.021,
+    "error": null,
+    "cone_xy": [
+     15.48849930577711,
+     24.717958622793752
+    ],
+    "phase_seconds": {
+     "begin": 1.461,
+     "observation_point": 28.964,
+     "survey_0": 33.024,
+     "approach": 51.908,
+     "verified": 52.409
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/side_guard_y20.6-capture"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 40, 'new_rgb': 5, 'new_depth': 13, 'paired': 5, 'projected': 3, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=3, accepted=True"
+    ]
+   },
+   {
+    "case": "order-0-orange",
+    "mission": 2,
+    "verdict": "FAIL",
+    "seconds": 43.26,
+    "dx_m": -1.439,
+    "dy_m": -3.488,
+    "error": "No stable RGB-D detection of orange cone",
+    "cone_xy": null,
+    "phase_seconds": null,
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/side_guard_y20.6-capture"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 39, 'new_rgb': 4, 'new_depth': 13, 'paired': 4, 'projected': 2, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=2, accepted=False",
+     "[cone] frames orange: {'polls': 44, 'new_rgb': 0, 'new_depth': 6, 'paired': 0, 'projected': 0, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=0, accepted=False",
+     "[cone] frames orange: {'polls': 40, 'new_rgb': 10, 'new_depth': 35, 'paired': 10, 'projected': 10, 'stamp_gap_rejects': 0, 'window_s': 2.2}, detections=0, accepted=False"
+    ]
+   }
+  ]
+ },
+ "adaptive_y20.6": {
+  "description": "y=20.6, side guard, adaptive survey, 0.18 m/s",
+  "m2_pass": "6/6",
+  "m2_pass_seconds_mean": 52.73,
+  "runs": [
+   {
+    "case": "order-0-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 52.59,
+    "dx_m": 0.036,
+    "dy_m": -0.055,
+    "error": null,
+    "cone_xy": [
+     14.039378919221317,
+     24.703898894828974
+    ],
+    "phase_seconds": {
+     "begin": 1.258,
+     "observation_point": 28.942,
+     "survey_0": 31.875,
+     "approach": 52.005,
+     "verified": 52.506
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/adaptive_y20.6-capture"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 15, 'new_rgb': 6, 'new_depth': 12, 'paired': 6, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-0-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 51.61,
+    "dx_m": -0.015,
+    "dy_m": -0.067,
+    "error": null,
+    "cone_xy": [
+     15.469563503711985,
+     24.667997040457642
+    ],
+    "phase_seconds": {
+     "begin": 1.409,
+     "observation_point": 29.184,
+     "survey_0": 32.878,
+     "approach": 50.934,
+     "verified": 51.435
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/adaptive_y20.6-capture"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 31, 'new_rgb': 6, 'new_depth': 22, 'paired': 6, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-0-orange",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 52.01,
+    "dx_m": -0.058,
+    "dy_m": -0.028,
+    "error": null,
+    "cone_xy": [
+     16.94101788334756,
+     24.720852940152565
+    ],
+    "phase_seconds": {
+     "begin": 0.958,
+     "observation_point": 28.467,
+     "survey_0": 31.886,
+     "approach": 51.356,
+     "verified": 51.856
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/adaptive_y20.6-capture"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 24, 'new_rgb': 5, 'new_depth': 22, 'paired': 5, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-1-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 50.46,
+    "dx_m": -0.031,
+    "dy_m": -0.062,
+    "error": null,
+    "cone_xy": [
+     15.477710056138296,
+     24.668895207160013
+    ],
+    "phase_seconds": {
+     "begin": 1.291,
+     "observation_point": 28.825,
+     "survey_0": 31.664,
+     "approach": 49.854,
+     "verified": 50.355
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/adaptive_y20.6-capture"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 11, 'new_rgb': 5, 'new_depth': 8, 'paired': 5, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-1-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 54.86,
+    "dx_m": -0.048,
+    "dy_m": -0.049,
+    "error": null,
+    "cone_xy": [
+     16.968197577582632,
+     24.67442965609488
+    ],
+    "phase_seconds": {
+     "begin": 1.161,
+     "observation_point": 28.606,
+     "survey_0": 34.638,
+     "approach": 54.207,
+     "verified": 54.708
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/adaptive_y20.6-capture"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 68, 'new_rgb': 7, 'new_depth': 63, 'paired': 7, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-1-orange",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 54.82,
+    "dx_m": 0.037,
+    "dy_m": -0.02,
+    "error": null,
+    "cone_xy": [
+     14.010847262888115,
+     24.716191802814564
+    ],
+    "phase_seconds": {
+     "begin": 1.259,
+     "observation_point": 28.82,
+     "survey_0": 33.645,
+     "approach": 54.164,
+     "verified": 54.665
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/adaptive_y20.6-capture"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 53, 'new_rgb': 5, 'new_depth': 48, 'paired': 5, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   }
+  ]
+ },
+ "speed030": {
+  "description": "y=20.6, side guard, adaptive survey, 0.30 m/s",
+  "m2_pass": "6/6",
+  "m2_pass_seconds_mean": 48.07,
+  "runs": [
+   {
+    "case": "order-0-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 50.22,
+    "dx_m": 0.003,
+    "dy_m": -0.058,
+    "error": null,
+    "cone_xy": [
+     14.042926005234147,
+     24.681967030908837
+    ],
+    "phase_seconds": {
+     "begin": 1.51,
+     "observation_point": 28.966,
+     "survey_0": 36.343,
+     "approach": 49.573,
+     "verified": 50.074
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/speed030-capture"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 101, 'new_rgb': 5, 'new_depth': 87, 'paired': 4, 'projected': 3, 'stamp_gap_rejects': 7, 'window_s': 5.2}, detections=3, accepted=True"
+    ]
+   },
+   {
+    "case": "order-0-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 44.78,
+    "dx_m": -0.022,
+    "dy_m": -0.075,
+    "error": null,
+    "cone_xy": [
+     15.487935851869086,
+     24.67604749538509
+    ],
+    "phase_seconds": {
+     "begin": 1.51,
+     "observation_point": 28.899,
+     "survey_0": 32.248,
+     "approach": 44.163,
+     "verified": 44.664
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/speed030-capture"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 21, 'new_rgb': 6, 'new_depth': 17, 'paired': 6, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-0-orange",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 53.58,
+    "dx_m": -0.008,
+    "dy_m": -0.081,
+    "error": null,
+    "cone_xy": [
+     16.99181704022024,
+     24.63909380187941
+    ],
+    "phase_seconds": {
+     "begin": 1.164,
+     "observation_point": 28.671,
+     "survey_0": 36.012,
+     "survey_1": 39.994,
+     "approach": 52.927,
+     "verified": 53.428
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/speed030-capture"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 84, 'new_rgb': 33, 'new_depth': 60, 'paired': 33, 'projected': 30, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=0, accepted=False",
+     "[cone] frames orange: {'polls': 16, 'new_rgb': 4, 'new_depth': 15, 'paired': 4, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-1-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 47.87,
+    "dx_m": -0.008,
+    "dy_m": -0.033,
+    "error": null,
+    "cone_xy": [
+     15.480143144937177,
+     24.69594078213725
+    ],
+    "phase_seconds": {
+     "begin": 1.541,
+     "observation_point": 29.167,
+     "survey_0": 35.038,
+     "approach": 47.258,
+     "verified": 47.759
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/speed030-capture"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 73, 'new_rgb': 6, 'new_depth': 63, 'paired': 6, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-1-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 45.75,
+    "dx_m": -0.09,
+    "dy_m": -0.015,
+    "error": null,
+    "cone_xy": [
+     16.940518415545608,
+     24.714691936189332
+    ],
+    "phase_seconds": {
+     "begin": 1.562,
+     "observation_point": 29.125,
+     "survey_0": 32.122,
+     "approach": 45.16,
+     "verified": 45.661
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/speed030-capture"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 17, 'new_rgb': 7, 'new_depth': 12, 'paired': 7, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-1-orange",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 46.2,
+    "dx_m": 0.029,
+    "dy_m": -0.076,
+    "error": null,
+    "cone_xy": [
+     14.045630489452307,
+     24.67154732644098
+    ],
+    "phase_seconds": {
+     "begin": 1.41,
+     "observation_point": 29.175,
+     "survey_0": 32.421,
+     "approach": 45.544,
+     "verified": 46.045
+    },
+    "commit": "d9a73c5a07022cec82957db2bd0104db1ea626a2",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4",
+     "HAIC_M2_CAPTURE_DIR": "/home/aril/rai-worktrees/ys-m2-opt-20261130/experiments/ys/m2-opt-20261130/speed030-capture"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 14, 'new_rgb': 7, 'new_depth': 12, 'paired': 7, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   }
+  ]
+ },
+ "final_matrix": {
+  "description": "final commit bc4fd0a (= speed030 settings in code)",
+  "m2_pass": "21/21",
+  "m2_pass_seconds_mean": 45.31,
+  "runs": [
+   {
+    "case": "after-m1-blue",
+    "mission": 1,
+    "verdict": "PASS",
+    "seconds": 23.65,
+    "dx_m": null,
+    "dy_m": null,
+    "error": null,
+    "cone_xy": null,
+    "phase_seconds": null,
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    }
+   },
+   {
+    "case": "after-m1-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 23.89,
+    "dx_m": -0.019,
+    "dy_m": -0.053,
+    "error": null,
+    "cone_xy": [
+     15.497170962645537,
+     24.70061279909502
+    ],
+    "phase_seconds": {
+     "begin": 0.106,
+     "observation_point": 6.937,
+     "survey_0": 11.32,
+     "approach": 23.296,
+     "verified": 23.797
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 33, 'new_rgb': 6, 'new_depth': 26, 'paired': 6, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "after-m1-green",
+    "mission": 1,
+    "verdict": "PASS",
+    "seconds": 14.33,
+    "dx_m": null,
+    "dy_m": null,
+    "error": null,
+    "cone_xy": null,
+    "phase_seconds": null,
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    }
+   },
+   {
+    "case": "after-m1-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 54.75,
+    "dx_m": -0.085,
+    "dy_m": -0.002,
+    "error": null,
+    "cone_xy": [
+     16.9498625101414,
+     24.707160489530057
+    ],
+    "phase_seconds": {
+     "begin": 0.186,
+     "observation_point": 38.433,
+     "survey_0": 41.132,
+     "approach": 54.189,
+     "verified": 54.69
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 34, 'new_rgb': 6, 'new_depth': 31, 'paired': 6, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "after-m1-orange",
+    "mission": 1,
+    "verdict": "PASS",
+    "seconds": 10.75,
+    "dx_m": null,
+    "dy_m": null,
+    "error": null,
+    "cone_xy": null,
+    "phase_seconds": null,
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    }
+   },
+   {
+    "case": "after-m1-orange",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 50.11,
+    "dx_m": 0.046,
+    "dy_m": -0.021,
+    "error": null,
+    "cone_xy": [
+     14.038304840952916,
+     24.690461182312603
+    ],
+    "phase_seconds": {
+     "begin": 0.109,
+     "observation_point": 34.243,
+     "survey_0": 36.091,
+     "approach": 49.548,
+     "verified": 50.048
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 17, 'new_rgb': 6, 'new_depth': 15, 'paired': 6, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-0-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 45.61,
+    "dx_m": 0.046,
+    "dy_m": -0.041,
+    "error": null,
+    "cone_xy": [
+     14.045721329238926,
+     24.690883218768445
+    ],
+    "phase_seconds": {
+     "begin": 1.37,
+     "observation_point": 29.111,
+     "survey_0": 31.666,
+     "approach": 44.961,
+     "verified": 45.462
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 18, 'new_rgb': 6, 'new_depth': 13, 'paired': 6, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-0-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 44.25,
+    "dx_m": -0.023,
+    "dy_m": -0.08,
+    "error": null,
+    "cone_xy": [
+     15.492834392602603,
+     24.6693497954695
+    ],
+    "phase_seconds": {
+     "begin": 1.309,
+     "observation_point": 28.933,
+     "survey_0": 31.751,
+     "approach": 43.665,
+     "verified": 44.166
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 11, 'new_rgb': 8, 'new_depth': 9, 'paired': 7, 'projected': 4, 'stamp_gap_rejects': 2, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-0-orange",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 45.36,
+    "dx_m": -0.069,
+    "dy_m": 0.0,
+    "error": null,
+    "cone_xy": [
+     16.961236053475563,
+     24.71586676956741
+    ],
+    "phase_seconds": {
+     "begin": 1.258,
+     "observation_point": 28.93,
+     "survey_0": 31.521,
+     "approach": 44.682,
+     "verified": 45.183
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 14, 'new_rgb': 6, 'new_depth': 11, 'paired': 6, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-1-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 45.49,
+    "dx_m": -0.0,
+    "dy_m": -0.031,
+    "error": null,
+    "cone_xy": [
+     15.513156789393392,
+     24.681564900665627
+    ],
+    "phase_seconds": {
+     "begin": 1.409,
+     "observation_point": 29.106,
+     "survey_0": 32.741,
+     "approach": 44.904,
+     "verified": 45.405
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 34, 'new_rgb': 6, 'new_depth': 27, 'paired': 6, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-1-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 45.42,
+    "dx_m": -0.049,
+    "dy_m": -0.048,
+    "error": null,
+    "cone_xy": [
+     16.969292947813987,
+     24.682885366982717
+    ],
+    "phase_seconds": {
+     "begin": 1.16,
+     "observation_point": 28.789,
+     "survey_0": 31.882,
+     "approach": 44.774,
+     "verified": 45.275
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 17, 'new_rgb': 8, 'new_depth': 12, 'paired': 8, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-1-orange",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 45.59,
+    "dx_m": 0.034,
+    "dy_m": -0.057,
+    "error": null,
+    "cone_xy": [
+     14.033426884497997,
+     24.673445960868914
+    ],
+    "phase_seconds": {
+     "begin": 1.56,
+     "observation_point": 29.01,
+     "survey_0": 31.772,
+     "approach": 45.005,
+     "verified": 45.506
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 12, 'new_rgb': 9, 'new_depth': 9, 'paired': 9, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-2-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 44.9,
+    "dx_m": -0.103,
+    "dy_m": -0.013,
+    "error": null,
+    "cone_xy": [
+     16.94334307987623,
+     24.707428084725986
+    ],
+    "phase_seconds": {
+     "begin": 1.209,
+     "observation_point": 28.716,
+     "survey_0": 31.193,
+     "approach": 44.314,
+     "verified": 44.816
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 12, 'new_rgb': 7, 'new_depth': 10, 'paired': 7, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-2-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 45.68,
+    "dx_m": 0.025,
+    "dy_m": -0.004,
+    "error": null,
+    "cone_xy": [
+     14.014269463280675,
+     24.742674640089376
+    ],
+    "phase_seconds": {
+     "begin": 1.407,
+     "observation_point": 28.854,
+     "survey_0": 31.594,
+     "approach": 45.067,
+     "verified": 45.568
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 18, 'new_rgb': 7, 'new_depth': 15, 'paired': 7, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-2-orange",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 46.58,
+    "dx_m": -0.004,
+    "dy_m": -0.024,
+    "error": null,
+    "cone_xy": [
+     15.499546883850947,
+     24.692583959071168
+    ],
+    "phase_seconds": {
+     "begin": 1.159,
+     "observation_point": 28.858,
+     "survey_0": 33.652,
+     "approach": 45.988,
+     "verified": 46.489
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 60, 'new_rgb': 5, 'new_depth': 37, 'paired': 5, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-3-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 46.15,
+    "dx_m": 0.006,
+    "dy_m": -0.012,
+    "error": null,
+    "cone_xy": [
+     14.037641053576419,
+     24.71615037620699
+    ],
+    "phase_seconds": {
+     "begin": 1.409,
+     "observation_point": 28.906,
+     "survey_0": 31.618,
+     "approach": 45.539,
+     "verified": 46.04
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 17, 'new_rgb': 7, 'new_depth': 11, 'paired': 6, 'projected': 4, 'stamp_gap_rejects': 4, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-3-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 45.11,
+    "dx_m": -0.042,
+    "dy_m": 0.019,
+    "error": null,
+    "cone_xy": [
+     16.98387284333606,
+     24.760323946756323
+    ],
+    "phase_seconds": {
+     "begin": 1.258,
+     "observation_point": 28.699,
+     "survey_0": 31.21,
+     "approach": 44.518,
+     "verified": 45.019
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 14, 'new_rgb': 7, 'new_depth': 10, 'paired': 7, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-3-orange",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 45.8,
+    "dx_m": 0.015,
+    "dy_m": -0.044,
+    "error": null,
+    "cone_xy": [
+     15.504485347498331,
+     24.67870623806982
+    ],
+    "phase_seconds": {
+     "begin": 1.46,
+     "observation_point": 29.198,
+     "survey_0": 32.937,
+     "approach": 45.21,
+     "verified": 45.71
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 39, 'new_rgb': 5, 'new_depth': 37, 'paired': 5, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-4-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 44.31,
+    "dx_m": -0.001,
+    "dy_m": -0.037,
+    "error": null,
+    "cone_xy": [
+     15.49544458411502,
+     24.695550719924398
+    ],
+    "phase_seconds": {
+     "begin": 1.463,
+     "observation_point": 29.18,
+     "survey_0": 31.577,
+     "approach": 43.727,
+     "verified": 44.228
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 9, 'new_rgb': 7, 'new_depth': 7, 'paired': 7, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-4-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 49.65,
+    "dx_m": 0.028,
+    "dy_m": -0.055,
+    "error": null,
+    "cone_xy": [
+     14.04160058372246,
+     24.66886139030253
+    ],
+    "phase_seconds": {
+     "begin": 1.461,
+     "observation_point": 28.919,
+     "survey_0": 35.826,
+     "approach": 49.056,
+     "verified": 49.558
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 99, 'new_rgb': 5, 'new_depth': 86, 'paired': 5, 'projected': 3, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=3, accepted=True"
+    ]
+   },
+   {
+    "case": "order-4-orange",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 45.25,
+    "dx_m": -0.037,
+    "dy_m": -0.079,
+    "error": null,
+    "cone_xy": [
+     16.98059213186893,
+     24.66006185139482
+    ],
+    "phase_seconds": {
+     "begin": 1.209,
+     "observation_point": 28.782,
+     "survey_0": 31.874,
+     "approach": 44.631,
+     "verified": 45.132
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 16, 'new_rgb': 7, 'new_depth': 14, 'paired': 7, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-5-blue",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 45.64,
+    "dx_m": -0.063,
+    "dy_m": 0.022,
+    "error": null,
+    "cone_xy": [
+     16.961172470388853,
+     24.7214789866183
+    ],
+    "phase_seconds": {
+     "begin": 1.56,
+     "observation_point": 29.04,
+     "survey_0": 31.865,
+     "approach": 45.049,
+     "verified": 45.55
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames blue: {'polls': 19, 'new_rgb': 6, 'new_depth': 17, 'paired': 6, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-5-green",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 45.81,
+    "dx_m": 0.012,
+    "dy_m": -0.044,
+    "error": null,
+    "cone_xy": [
+     15.509602905034978,
+     24.679535186302196
+    ],
+    "phase_seconds": {
+     "begin": 1.562,
+     "observation_point": 29.304,
+     "survey_0": 32.939,
+     "approach": 45.161,
+     "verified": 45.662
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames green: {'polls': 36, 'new_rgb': 6, 'new_depth': 25, 'paired': 6, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   },
+   {
+    "case": "order-5-orange",
+    "mission": 2,
+    "verdict": "PASS",
+    "seconds": 46.23,
+    "dx_m": 0.046,
+    "dy_m": -0.015,
+    "error": null,
+    "cone_xy": [
+     14.043145925230721,
+     24.719336664380762
+    ],
+    "phase_seconds": {
+     "begin": 1.615,
+     "observation_point": 29.435,
+     "survey_0": 32.183,
+     "approach": 45.607,
+     "verified": 46.108
+    },
+    "commit": "bc4fd0ad4852b386cb2dde23763ef8f3457839dd",
+    "env": {
+     "HAIC_MAP_CORRECTION": "0",
+     "HAIC_VLM_THREADS": "4"
+    },
+    "survey_logs": [
+     "[cone] frames orange: {'polls': 13, 'new_rgb': 7, 'new_depth': 10, 'paired': 7, 'projected': 4, 'stamp_gap_rejects': 0, 'window_s': 5.2}, detections=4, accepted=True"
+    ]
+   }
+  ]
+ }
+}

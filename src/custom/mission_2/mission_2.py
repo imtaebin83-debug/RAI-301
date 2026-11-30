@@ -16,6 +16,21 @@ from mission_api import MissionResult, run_standalone  # noqa: E402
 from custom.navigation import Navigator
 from custom.mission_2.perception import ConeSensor
 
+# ys-m2-opt-20261130 (custom/docs/experiments/ys_m2_opt_20261130.md):
+# Survey from the corridor end on the published doorway axis, not from inside the cone room. From
+# y=22.3 the camera footprint started at y~24.6, so the cone bodies (y~24.7) were cut by the image
+# bottom and the side cones (31 deg off-axis) by the image sides: detections varied 0-10 per survey
+# and one cut-off cone gave a 0.26 m bias. From y=20.6 all three cones are in one straight view.
+SURVEY_Y = 20.6
+# End the survey once 4 detections agree; wait up to 6 s because v2 RGB delivery varies 0-9 frames/s.
+SURVEY_MAX_SECONDS = 6.0
+SURVEY_EARLY_DETECTIONS = 4
+# Previously 0.18 (no measured basis). 0.30 kept official stop errors <= 0.09 m in 6 runs.
+APPROACH_SPEED = .30
+# The previous 3.5 m measured-approach bound, measured from the old survey point; the point
+# moved back 1.7 m, so the bound moves with it.
+MAX_APPROACH_M = 5.2
+
 
 class Mission2(Mission):
     MISSION = 2
@@ -48,6 +63,12 @@ class Mission2(Mission):
         deadline = time.monotonic() + 240.
         measurements = []
         final_stop = None
+        # Phase timings (monotonic seconds since run() start) for optimization reports only.
+        started = time.monotonic()
+        phases = {}
+
+        def mark(name):
+            phases[name] = round(time.monotonic() - started, 3)
 
         def remaining(limit):
             self._check_respawn()
@@ -65,14 +86,18 @@ class Mission2(Mission):
             self._check_respawn()
             nav = Navigator(self, None)
             # These are published doorway coordinates, not hidden cone positions.
-            if not nav.route_to(15.5, 22.3, timeout=remaining(140.)):
+            mark('begin')
+            if not nav.route_to(15.5, SURVEY_Y, timeout=remaining(140.)):
                 raise RuntimeError('Could not reach cone observation point')
+            mark('observation_point')
             sensor = ConeSensor(self, nav)
             detection = None
             for yaw in (math.pi/2, math.pi/2-.4, math.pi/2+.4):
                 if not nav.face(yaw, timeout=remaining(12.)):
                     raise RuntimeError('Could not face cone survey heading')
-                detection = sensor.observe_cone(color, seconds=remaining(3.0))
+                detection = sensor.observe_cone(color, seconds=remaining(SURVEY_MAX_SECONDS),
+                                                early_detections=SURVEY_EARLY_DETECTIONS)
+                mark(f'survey_{len([k for k in phases if k.startswith("survey_")])}')
                 self._check_respawn()
                 if detection is not None:
                     break
@@ -90,13 +115,14 @@ class Mission2(Mission):
             distance = math.hypot(target[0]-px, target[1]-py)
             measurements.append({'surface_xy': [detection.x, detection.y],
                                  'target_xy': list(target), 'error_m': distance})
-            if distance > 3.5:
+            if distance > MAX_APPROACH_M:
                 raise RuntimeError('Measured cone approach exceeds observation-point range')
             # Live testing confirmed that the fixed camera loses the cone even
             # during approach. Navigate to the fresh measured target using the
             # shared continuous LiDAR pose, as the passing baseline does.
-            if not nav.goto(*target, tolerance=.08, timeout=remaining(40.), speed=.18):
+            if not nav.goto(*target, tolerance=.08, timeout=remaining(40.), speed=APPROACH_SPEED):
                 raise RuntimeError('Final cone approach was not reached')
+            mark('approach')
             # Mission 2 judges position only. An extra final rotation can move
             # the pelvis out of the reached stop box and trigger pose drift.
             # Hold the arrival heading, let walking settle, then verify position.
@@ -113,7 +139,8 @@ class Mission2(Mission):
             if error >= .15:
                 raise RuntimeError('Settled stop moved outside the estimated cone target')
             self._check_respawn()
-            return self.result(color=color, reached=True,
+            mark('verified')
+            return self.result(color=color, reached=True, phase_seconds=phases,
                 cone_xy=[detection.x, detection.y], measurements=measurements,
                 surface_correction_m=surface_correction,
                 final_leg_m=distance, final_pose_error_m=error,
@@ -121,7 +148,7 @@ class Mission2(Mission):
                 final_verification='settled_sensor_pose_against_fresh_cone_target')
         except Exception as exc:
             invalidated = self.respawn_count != self._run_respawn_count
-            return self.result(error=str(exc), reached=False,
+            return self.result(error=str(exc), reached=False, phase_seconds=phases,
                                measurements=[] if invalidated else measurements,
                                final_stop=None if invalidated else final_stop,
                                observations_invalidated=invalidated,
