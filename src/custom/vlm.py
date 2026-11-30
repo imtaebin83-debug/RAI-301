@@ -15,6 +15,8 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
+import queue
 import time
 import urllib.request
 import urllib.parse
@@ -187,11 +189,108 @@ def classify_room(image, timeout: float = 65.0) -> dict:
     return json.loads(completed.stdout.strip().splitlines()[-1])
 
 
-def _local_batch(image_paths: list[str]) -> list[dict]:
+class RoomWorker:
+    """Persistent local CPU worker that scores each room view when it is captured.
+
+    Same model loader, description scorer and neutral calibration as the batch
+    worker (`_local_batch`); only the scheduling changes, so inference overlaps
+    the walk to the next door instead of starting after the last view. The
+    worker runs at lower CPU priority (nice 10) so simulator, localisation and
+    control processes keep precedence while the robot is moving.
+    """
+
+    def __init__(self, niceness: int = 10):
+        self._temp = tempfile.TemporaryDirectory(prefix='haic-room-stream-')
+        self._stderr = open(Path(self._temp.name) / 'worker.err', 'w+')
+        command = [sys.executable, '-m', 'custom.vlm', '--serve']
+        if niceness:
+            command = ['nice', '-n', str(int(niceness)), *command]
+        self._process = subprocess.Popen(command, stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=self._stderr, text=True, bufsize=1,
+            env={**os.environ, 'CUDA_VISIBLE_DEVICES': ''})
+        self._lines = queue.Queue()
+        threading.Thread(target=self._read, daemon=True).start()
+        self._next_id = 0
+        self._done = {}
+        self.events = []
+
+    def _read(self):
+        for line in self._process.stdout:
+            self._lines.put(line)
+        self._lines.put(None)
+
+    def _send(self, request):
+        if self._process.poll() is not None:
+            raise RuntimeError('local VLM worker exited: ' + self._error_tail())
+        request = {**request, 'id': self._next_id}
+        self._next_id += 1
+        self._process.stdin.write(json.dumps(request) + '\n')
+        self._process.stdin.flush()
+        return request['id']
+
+    def _error_tail(self):
+        self._stderr.flush()
+        self._stderr.seek(0)
+        return self._stderr.read()[-500:]
+
+    def warm(self, size):
+        """Measure the neutral reference for this camera size before any view."""
+        return self._send({'warm': [int(size[0]), int(size[1])]})
+
+    def submit(self, image) -> int:
+        path = Path(self._temp.name) / f'view-{self._next_id}.png'
+        image.save(path)
+        return self._send({'path': str(path)})
+
+    def collect(self, tickets, timeout: float) -> list[dict]:
+        """Results for `tickets`, in order; bounded by one overall timeout."""
+        if not math.isfinite(timeout) or timeout <= 0:
+            raise TimeoutError('VLM survey timeout')
+        deadline = time.monotonic() + timeout
+        while not all(ticket in self._done for ticket in tickets):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError('VLM survey timeout')
+            try:
+                line = self._lines.get(timeout=remaining)
+            except queue.Empty:
+                raise TimeoutError('VLM survey timeout') from None
+            if line is None:
+                self._process.wait(timeout=5)
+                raise RuntimeError('local VLM worker exited: ' + self._error_tail())
+            reply = json.loads(line)
+            if 'error' in reply:
+                raise RuntimeError('local VLM worker failed: ' + str(reply['error'])[-500:])
+            if 'result' in reply:
+                self._done[reply['id']] = reply['result']
+            else:
+                self.events.append(reply)
+        return [self._done[ticket] for ticket in tickets]
+
+    def close(self):
+        try:
+            if self._process.poll() is None:
+                try:
+                    self._process.stdin.close()
+                except OSError:
+                    pass
+                try:
+                    self._process.wait(timeout=1)
+                except subprocess.TimeoutExpired:
+                    self._process.terminate()
+                    try:
+                        self._process.wait(timeout=3)
+                    except subprocess.TimeoutExpired:
+                        self._process.kill()
+                        self._process.wait()
+        finally:
+            self._stderr.close()
+            self._temp.cleanup()
+
+
+def _load_local_model():
     import torch
-    from PIL import Image
     from transformers import AutoConfig, AutoModelForVision2Seq, AutoProcessor
-    from custom.mission_4.room_scoring import DESCRIPTION_PROMPT, DESCRIPTIONS, score_room_image
 
     default = Path(__file__).resolve().parent / "models" / "SmolVLM-500M-Instruct"
     model_name = os.getenv("HAIC_VLM_MODEL", str(default))
@@ -208,11 +307,56 @@ def _local_batch(image_paths: list[str]) -> list[dict]:
     model = AutoModelForVision2Seq.from_pretrained(model_name, torch_dtype=torch.float32,
         config=config, attn_implementation=attention, local_files_only=True).to('cpu').eval()
     load_seconds = time.monotonic() - started
-    results = []
-    calibration_cache = {}
+    return model, processor, model_name, attention, load_seconds
+
+
+def _description_scorer(model, processor, model_name):
+    from custom.mission_4.room_scoring import DESCRIPTION_PROMPT, DESCRIPTIONS
+
     def score(path):
         return _score_image(path, model, processor, model_name,
                             prompt_text=DESCRIPTION_PROMPT, answers=DESCRIPTIONS)
+    return score
+
+
+def _serve():
+    """Line protocol on stdin/stdout for RoomWorker: one JSON request per line."""
+    from custom.mission_4.room_scoring import neutral_reference, score_room_image
+    out, sys.stdout = sys.stdout, sys.stderr  # keep library prints off the reply stream
+    model, processor, model_name, attention, load_seconds = _load_local_model()
+    score = _description_scorer(model, processor, model_name)
+    calibration_cache = {}
+    first = True
+    for line in sys.stdin:
+        request = json.loads(line)
+        reply = {'id': request.get('id')}
+        started = time.monotonic()
+        try:
+            if 'warm' in request:
+                neutral_reference(request['warm'], score, calibration_cache)
+                reply['warm_seconds'] = time.monotonic() - started
+                reply['load_seconds'] = load_seconds
+            else:
+                result = score_room_image(request['path'], score, calibration_cache)
+                result['load_seconds'] = load_seconds if first else 0.
+                result['inference_seconds'] = time.monotonic() - started
+                result['attention_implementation'] = attention
+                result['worker'] = 'streaming'
+                first = False
+                reply['result'] = result
+        except Exception as exc:  # report, keep serving; caller decides
+            reply['error'] = f'{type(exc).__name__}: {exc}'
+        out.write(json.dumps(reply) + '\n')
+        out.flush()
+
+
+def _local_batch(image_paths: list[str]) -> list[dict]:
+    from custom.mission_4.room_scoring import score_room_image
+
+    model, processor, model_name, attention, load_seconds = _load_local_model()
+    results = []
+    calibration_cache = {}
+    score = _description_scorer(model, processor, model_name)
     for image_path in image_paths:
         started = time.monotonic()
         result = score_room_image(image_path, score, calibration_cache)
@@ -270,7 +414,9 @@ def _local(image_path: str) -> dict:
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == '--batch':
+    if sys.argv[1] == '--serve':
+        _serve()
+    elif sys.argv[1] == '--batch':
         print(json.dumps(_local_batch(sys.argv[2:])))
     else:
         print(json.dumps(_local(sys.argv[1])))

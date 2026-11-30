@@ -15,13 +15,38 @@ if str(SRC_ROOT) not in sys.path:
 from custom.sensor_mission import Mission
 from mission_api import MissionResult, run_standalone  # noqa: E402
 from custom.navigation import Navigator
-from custom.vlm import assign_rooms, classify_views, combine_views
+from custom.vlm import RoomWorker, assign_rooms, classify_views, combine_views
 from geometry_msgs.msg import PoseStamped
 
 DOOR_Y = (17.5, 10.5, 3.59)  # Published north-to-south door geometry.
 # Two observed stopped recoveries consumed 11.4s of the old 18s alignment leg.
 # Keep a fixed leg bound, allowing recovery time without relaxing pose freshness.
 ROOM_HEADING_TIMEOUT = 30.
+# Two post-alignment RGB frames are still required. Starter v2 delivers RGB
+# irregularly (about 1-2 Hz with multi-second gaps measured for Mission 2), and
+# the earlier 5 s bound failed a whole survey (ys_m4_opt_20261130.md).
+IMAGE_WAIT_SECONDS = 12.
+
+
+def _score_views(mission, views, tickets, timeout):
+    """Scores for `views`: streamed worker results if available, else one batch.
+
+    A worker failure (not a timeout) falls back to the original batch path on
+    the same captured pixels within the same deadline.
+    """
+    worker = getattr(mission, '_vlm_worker', None)
+    if worker is not None:
+        try:
+            if tickets is None:
+                tickets = [worker.submit(view) for view in views]
+            return worker.collect(tickets, timeout=timeout)
+        except TimeoutError:
+            raise
+        except Exception as exc:
+            mission.log(f'[mission 4] streaming VLM failed ({exc}); scoring as one batch')
+            mission._vlm_worker = None
+            worker.close()
+    return classify_views(views, timeout=timeout)
 
 
 class Mission4(Mission):
@@ -181,11 +206,28 @@ class Mission4(Mission):
                 raise TimeoutError("room survey deadline reached")
             return min(limit, seconds)
 
+        self._vlm_worker, tickets = None, []
         try:
+            if not os.getenv('HAIC_VLM_BASE_URL'):
+                try:
+                    # Load the local model and measure its neutral reference
+                    # while walking; views are scored as they are captured.
+                    self._vlm_worker = RoomWorker()
+                except Exception as exc:
+                    self.log(f'[mission 4] streaming VLM unavailable ({exc}); batch survey')
             self.begin_mission(4, timeout=remaining(60))
             self._check_respawn()
             nav = Navigator(self, None)
             mark('begin')
+            if self._vlm_worker is not None:
+                from sensor_msgs.msg import Image
+                frame = self.latest("/camera/color/image_raw", Image, timeout=0.)
+                try:
+                    if frame is not None:
+                        self._vlm_worker.warm((frame.width, frame.height))
+                except Exception as exc:
+                    # The first view then measures the reference itself.
+                    self.log(f'[mission 4] VLM warm-up not sent ({exc})')
             images = []
             for door_y in DOOR_Y:
                 stage = f'survey door {door_y}'
@@ -201,7 +243,7 @@ class Mission4(Mission):
                         raise RuntimeError('Room observation heading was not reached')
                     self.stop()
                     time.sleep(remaining(.3))
-                    image = self._image(timeout=remaining(5))
+                    image = self._image(timeout=remaining(IMAGE_WAIT_SECONDS))
                     capture = os.getenv('HAIC_M4_CAPTURE_DIR')
                     if capture:
                         directory = Path(capture)
@@ -209,11 +251,19 @@ class Mission4(Mission):
                         image.save(directory / f'view-{len(images)}.png')
                     images.append(image)
                     mark(f'image_{len(images)-1}')
+                    if self._vlm_worker is not None:
+                        try:
+                            tickets.append(self._vlm_worker.submit(image))
+                        except Exception as exc:
+                            self.log(f'[mission 4] streaming VLM failed ({exc}); batch survey')
+                            self._vlm_worker.close()
+                            self._vlm_worker = None
                     view_metadata.append({'door_y': door_y, 'stamp': self._last_image_stamp,
                                           'estimated_pose': list(nav.pose()),
                                           'elapsed_seconds': time.monotonic()-started})
             stage = 'VLM survey inference'
-            raw = classify_views(images, timeout=remaining(240))
+            raw = _score_views(self, images, tickets if self._vlm_worker else None,
+                                    timeout=remaining(240))
             self._check_respawn()
             observations = [combine_views([item]) for item in raw]
             # A small nonzero margin is a rejection threshold, not a calibrated
@@ -240,12 +290,15 @@ class Mission4(Mission):
                 vlm_retries.append({'reason': str(exc), 'crop_boxes': boxes,
                                     'source': 'same captured camera frames'})
                 self.log('[mission 4] ambiguous VLM survey; scoring fixed room crops once')
-                cropped = classify_views(crops, timeout=remaining(180))
+                cropped = _score_views(self, crops, None, timeout=remaining(180))
                 self._check_respawn()
                 observations = [combine_views([full, crop]) for full, crop in zip(raw, cropped)]
                 answer, assignment = assign_rooms(observations, min_margin=.25)
             mark('vlm')
             self.log(f"[mission 4] VLM joint assignment {answer}: {assignment}")
+            if self._vlm_worker is not None:
+                self._vlm_worker.close()
+                self._vlm_worker = None
             classroom_y = DOOR_Y[answer.index("classroom")]
             stage = 'classroom return'
             self._travel(nav, classroom_y, remaining)
@@ -286,6 +339,9 @@ class Mission4(Mission):
                                respawns_during_run=self.respawn_count-self._run_respawn_count,
                                elapsed_seconds=time.monotonic()-started)
         finally:
+            if getattr(self, '_vlm_worker', None) is not None:
+                self._vlm_worker.close()
+                self._vlm_worker = None
             self.stop()
 
 
