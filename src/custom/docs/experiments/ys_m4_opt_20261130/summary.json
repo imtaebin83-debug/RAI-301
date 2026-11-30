@@ -1,0 +1,1233 @@
+[
+ {
+  "run": "baseline_attempt1",
+  "note": "baseline code 9f6d61a; rooms-0 valid, rooms-2 interrupted and discarded",
+  "case": "rooms-0",
+  "commit": "9f6d61af37f06d1527616d95917f6caeba1b3ef5",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 4,
+    "success": false,
+    "seconds": 84.42,
+    "rooms": [],
+    "truth": [
+     "classroom",
+     "medical",
+     "cafeteria"
+    ],
+    "error": "Fresh room camera frames unavailable after alignment",
+    "failed_stage": "survey door 3.59",
+    "phase_seconds": {
+     "begin": 0.956,
+     "travel_0": 20.244,
+     "face_0": 26.114,
+     "image_0": 26.754,
+     "travel_1": 49.27,
+     "face_1": 52.81,
+     "image_1": 53.509,
+     "travel_2": 75.12,
+     "face_2": 79.058
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": null,
+    "vlm_inference_seconds": [],
+    "vlm_worker": []
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "26abd0af4ad3e0395a5864e6b352b8e8b90f2c4fa7619b567c0e22c1add9c6fb",
+   "custom/mission_4/room_scoring.py": "fa3df5ec75b5e4e0a6feac3186622ef75f4457a9bf0386c158166864188fbba6",
+   "custom/mission_4/mission_4.py": "1c42aaf17f4ab2755b13223dea6be917d33d30593c83a5ff25a3756f732b0d44",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "94ca1deb948c177819897890b56105107b4f76bddec5c8bb162c5c89192f6e96",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "0658ca6256543adb8655d7123a38b7bb417e573bbdea5a5adba924c5ef195bc3",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "c581bd9ea5bbd485b0f3ba0b25382d2624f40b0d8216de4e64675f4bac8a8c04",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "a8d7a3e44f5409e85ec49037fcb23be5836def347e5a42b0455cb3071ca77191",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "8e1a1f07268a26c7c11e327c4b274e9f85c392bcbdd3f58faeefe9ac85fb7b8c",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "baseline",
+  "note": "baseline code 9f6d61a (integration 58e43dd + phase timing)",
+  "case": "rooms-0",
+  "commit": "9f6d61af37f06d1527616d95917f6caeba1b3ef5",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 200.91,
+    "rooms": [
+     "classroom",
+     "medical",
+     "cafeteria"
+    ],
+    "truth": [
+     "classroom",
+     "medical",
+     "cafeteria"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 1.358,
+     "travel_0": 20.947,
+     "face_0": 26.819,
+     "image_0": 27.85,
+     "travel_1": 50.44,
+     "face_1": 54.054,
+     "image_1": 57.035,
+     "travel_2": 78.652,
+     "face_2": 83.477,
+     "image_2": 87.545,
+     "vlm": 150.064,
+     "return_travel": 181.799,
+     "return_face": 186.056,
+     "entered": 200.844
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 8.36343765258789,
+    "vlm_inference_seconds": [
+     29.48,
+     14.62,
+     14.57
+    ],
+    "vlm_worker": [
+     "batch"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "26abd0af4ad3e0395a5864e6b352b8e8b90f2c4fa7619b567c0e22c1add9c6fb",
+   "custom/mission_4/room_scoring.py": "fa3df5ec75b5e4e0a6feac3186622ef75f4457a9bf0386c158166864188fbba6",
+   "custom/mission_4/mission_4.py": "1c42aaf17f4ab2755b13223dea6be917d33d30593c83a5ff25a3756f732b0d44",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "94ca1deb948c177819897890b56105107b4f76bddec5c8bb162c5c89192f6e96",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "0658ca6256543adb8655d7123a38b7bb417e573bbdea5a5adba924c5ef195bc3",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "c581bd9ea5bbd485b0f3ba0b25382d2624f40b0d8216de4e64675f4bac8a8c04",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "a8d7a3e44f5409e85ec49037fcb23be5836def347e5a42b0455cb3071ca77191",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "8e1a1f07268a26c7c11e327c4b274e9f85c392bcbdd3f58faeefe9ac85fb7b8c",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "baseline",
+  "note": "baseline code 9f6d61a (integration 58e43dd + phase timing)",
+  "case": "rooms-2",
+  "commit": "9f6d61af37f06d1527616d95917f6caeba1b3ef5",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 185.02,
+    "rooms": [
+     "medical",
+     "classroom",
+     "cafeteria"
+    ],
+    "truth": [
+     "medical",
+     "classroom",
+     "cafeteria"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 1.559,
+     "travel_0": 21.523,
+     "face_0": 26.916,
+     "image_0": 27.626,
+     "travel_1": 49.548,
+     "face_1": 53.495,
+     "image_1": 54.166,
+     "travel_2": 75.831,
+     "face_2": 79.856,
+     "image_2": 80.745,
+     "vlm": 142.929,
+     "return_travel": 160.261,
+     "return_face": 166.05,
+     "entered": 184.939
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 6.537479400634766,
+    "vlm_inference_seconds": [
+     29.36,
+     14.54,
+     14.55
+    ],
+    "vlm_worker": [
+     "batch"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "26abd0af4ad3e0395a5864e6b352b8e8b90f2c4fa7619b567c0e22c1add9c6fb",
+   "custom/mission_4/room_scoring.py": "fa3df5ec75b5e4e0a6feac3186622ef75f4457a9bf0386c158166864188fbba6",
+   "custom/mission_4/mission_4.py": "1c42aaf17f4ab2755b13223dea6be917d33d30593c83a5ff25a3756f732b0d44",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "94ca1deb948c177819897890b56105107b4f76bddec5c8bb162c5c89192f6e96",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "0658ca6256543adb8655d7123a38b7bb417e573bbdea5a5adba924c5ef195bc3",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "c581bd9ea5bbd485b0f3ba0b25382d2624f40b0d8216de4e64675f4bac8a8c04",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "a8d7a3e44f5409e85ec49037fcb23be5836def347e5a42b0455cb3071ca77191",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "8e1a1f07268a26c7c11e327c4b274e9f85c392bcbdd3f58faeefe9ac85fb7b8c",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "baseline",
+  "note": "baseline code 9f6d61a (integration 58e43dd + phase timing)",
+  "case": "rooms-3",
+  "commit": "9f6d61af37f06d1527616d95917f6caeba1b3ef5",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 165.85,
+    "rooms": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "truth": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 1.334,
+     "travel_0": 20.931,
+     "face_0": 26.722,
+     "image_0": 27.327,
+     "travel_1": 50.58,
+     "face_1": 54.92,
+     "image_1": 55.405,
+     "travel_2": 77.516,
+     "face_2": 81.619,
+     "image_2": 82.178,
+     "vlm": 145.68,
+     "return_travel": 146.042,
+     "return_face": 146.042,
+     "entered": 165.736
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 10.822643280029297,
+    "vlm_inference_seconds": [
+     29.97,
+     14.67,
+     14.66
+    ],
+    "vlm_worker": [
+     "batch"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "26abd0af4ad3e0395a5864e6b352b8e8b90f2c4fa7619b567c0e22c1add9c6fb",
+   "custom/mission_4/room_scoring.py": "fa3df5ec75b5e4e0a6feac3186622ef75f4457a9bf0386c158166864188fbba6",
+   "custom/mission_4/mission_4.py": "1c42aaf17f4ab2755b13223dea6be917d33d30593c83a5ff25a3756f732b0d44",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "94ca1deb948c177819897890b56105107b4f76bddec5c8bb162c5c89192f6e96",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "0658ca6256543adb8655d7123a38b7bb417e573bbdea5a5adba924c5ef195bc3",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "c581bd9ea5bbd485b0f3ba0b25382d2624f40b0d8216de4e64675f4bac8a8c04",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "a8d7a3e44f5409e85ec49037fcb23be5836def347e5a42b0455cb3071ca77191",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "8e1a1f07268a26c7c11e327c4b274e9f85c392bcbdd3f58faeefe9ac85fb7b8c",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "stream",
+  "note": "candidate f25e2c1 (streaming VLM + 12 s camera wait)",
+  "case": "rooms-0",
+  "commit": "f25e2c1e45d7943f5def3463696d2600ab1ddd97",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 163.58,
+    "rooms": [
+     "classroom",
+     "medical",
+     "cafeteria"
+    ],
+    "truth": [
+     "classroom",
+     "medical",
+     "cafeteria"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 1.33,
+     "travel_0": 20.881,
+     "face_0": 26.675,
+     "image_0": 27.233,
+     "travel_1": 50.743,
+     "face_1": 54.766,
+     "image_1": 55.326,
+     "travel_2": 75.689,
+     "face_2": 79.63,
+     "image_2": 84.986,
+     "vlm": 99.804,
+     "return_travel": 138.375,
+     "return_face": 144.166,
+     "entered": 163.463
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 18.884960174560547,
+    "vlm_inference_seconds": [
+     30.1,
+     14.83,
+     14.79
+    ],
+    "vlm_worker": [
+     "streaming"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "9fb592b48f5c6ed6a20a666d0eaef0d2f40724b9b796738dc51d404f6af96bce",
+   "custom/mission_4/room_scoring.py": "c13855c6fd8e17d04cae9a13403ec0b6cc5da3a1f25a4d331938eeabbf222bbb",
+   "custom/mission_4/mission_4.py": "3486391770ece221da9139ab399b20d329c98b27f2e9439bde318b597d032ab5",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "1218db6196228878da155327da780d626978000e9f1ae938b01f5473426edce7",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "6d484a21c573df180c5bffe88fee7db442a0af8b59d1ce9d2b335f7edc228b86",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "c581bd9ea5bbd485b0f3ba0b25382d2624f40b0d8216de4e64675f4bac8a8c04",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "a8d7a3e44f5409e85ec49037fcb23be5836def347e5a42b0455cb3071ca77191",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "8e1a1f07268a26c7c11e327c4b274e9f85c392bcbdd3f58faeefe9ac85fb7b8c",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "stream",
+  "note": "candidate f25e2c1 (streaming VLM + 12 s camera wait)",
+  "case": "rooms-2",
+  "commit": "f25e2c1e45d7943f5def3463696d2600ab1ddd97",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 143.68,
+    "rooms": [
+     "medical",
+     "classroom",
+     "cafeteria"
+    ],
+    "truth": [
+     "medical",
+     "classroom",
+     "cafeteria"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 1.186,
+     "travel_0": 20.563,
+     "face_0": 26.438,
+     "image_0": 27.086,
+     "travel_1": 50.303,
+     "face_1": 54.0,
+     "image_1": 54.816,
+     "travel_2": 75.507,
+     "face_2": 79.446,
+     "image_2": 83.425,
+     "vlm": 98.383,
+     "return_travel": 119.068,
+     "return_face": 124.937,
+     "entered": 143.548
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 7.6920623779296875,
+    "vlm_inference_seconds": [
+     30.09,
+     14.8,
+     14.94
+    ],
+    "vlm_worker": [
+     "streaming"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "9fb592b48f5c6ed6a20a666d0eaef0d2f40724b9b796738dc51d404f6af96bce",
+   "custom/mission_4/room_scoring.py": "c13855c6fd8e17d04cae9a13403ec0b6cc5da3a1f25a4d331938eeabbf222bbb",
+   "custom/mission_4/mission_4.py": "3486391770ece221da9139ab399b20d329c98b27f2e9439bde318b597d032ab5",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "1218db6196228878da155327da780d626978000e9f1ae938b01f5473426edce7",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "6d484a21c573df180c5bffe88fee7db442a0af8b59d1ce9d2b335f7edc228b86",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "c581bd9ea5bbd485b0f3ba0b25382d2624f40b0d8216de4e64675f4bac8a8c04",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "a8d7a3e44f5409e85ec49037fcb23be5836def347e5a42b0455cb3071ca77191",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "8e1a1f07268a26c7c11e327c4b274e9f85c392bcbdd3f58faeefe9ac85fb7b8c",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "stream",
+  "note": "candidate f25e2c1 (streaming VLM + 12 s camera wait)",
+  "case": "rooms-3",
+  "commit": "f25e2c1e45d7943f5def3463696d2600ab1ddd97",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 115.15,
+    "rooms": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "truth": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 1.258,
+     "travel_0": 20.687,
+     "face_0": 26.563,
+     "image_0": 27.48,
+     "travel_1": 52.307,
+     "face_1": 55.925,
+     "image_1": 56.532,
+     "travel_2": 75.357,
+     "face_2": 79.293,
+     "image_2": 79.912,
+     "vlm": 94.888,
+     "return_travel": 96.006,
+     "return_face": 96.006,
+     "entered": 115.087
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 17.719940185546875,
+    "vlm_inference_seconds": [
+     29.79,
+     14.96,
+     14.94
+    ],
+    "vlm_worker": [
+     "streaming"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "9fb592b48f5c6ed6a20a666d0eaef0d2f40724b9b796738dc51d404f6af96bce",
+   "custom/mission_4/room_scoring.py": "c13855c6fd8e17d04cae9a13403ec0b6cc5da3a1f25a4d331938eeabbf222bbb",
+   "custom/mission_4/mission_4.py": "3486391770ece221da9139ab399b20d329c98b27f2e9439bde318b597d032ab5",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "1218db6196228878da155327da780d626978000e9f1ae938b01f5473426edce7",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "6d484a21c573df180c5bffe88fee7db442a0af8b59d1ce9d2b335f7edc228b86",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "c581bd9ea5bbd485b0f3ba0b25382d2624f40b0d8216de4e64675f4bac8a8c04",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "a8d7a3e44f5409e85ec49037fcb23be5836def347e5a42b0455cb3071ca77191",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "8e1a1f07268a26c7c11e327c4b274e9f85c392bcbdd3f58faeefe9ac85fb7b8c",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "final6",
+  "note": "candidate 74c22e7 (+ early camera subscription)",
+  "case": "rooms-0",
+  "commit": "74c22e7dd38f051f7eda0f638a3c051b2f062e8c",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 165.39,
+    "rooms": [
+     "classroom",
+     "medical",
+     "cafeteria"
+    ],
+    "truth": [
+     "classroom",
+     "medical",
+     "cafeteria"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 1.646,
+     "travel_0": 21.601,
+     "face_0": 26.993,
+     "image_0": 27.895,
+     "travel_1": 55.149,
+     "face_1": 59.741,
+     "image_1": 60.42,
+     "travel_2": 81.608,
+     "face_2": 85.222,
+     "image_2": 91.5,
+     "vlm": 106.313,
+     "return_travel": 140.216,
+     "return_face": 146.009,
+     "entered": 165.284
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 15.857833862304688,
+    "vlm_inference_seconds": [
+     12.24,
+     12.85,
+     14.78
+    ],
+    "vlm_worker": [
+     "streaming"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "9fb592b48f5c6ed6a20a666d0eaef0d2f40724b9b796738dc51d404f6af96bce",
+   "custom/mission_4/room_scoring.py": "c13855c6fd8e17d04cae9a13403ec0b6cc5da3a1f25a4d331938eeabbf222bbb",
+   "custom/mission_4/mission_4.py": "5f95c70eb341547857575bca724143bc0495d1317cc8995eae53d7b5cdc8d837",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "c5b82cdc21c3c6177829dd491dbf055ba2b01c14daed237087b9179439ff6cab",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "6d484a21c573df180c5bffe88fee7db442a0af8b59d1ce9d2b335f7edc228b86",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "c581bd9ea5bbd485b0f3ba0b25382d2624f40b0d8216de4e64675f4bac8a8c04",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "a8d7a3e44f5409e85ec49037fcb23be5836def347e5a42b0455cb3071ca77191",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "8e1a1f07268a26c7c11e327c4b274e9f85c392bcbdd3f58faeefe9ac85fb7b8c",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "final6",
+  "note": "candidate 74c22e7 (+ early camera subscription)",
+  "case": "rooms-1",
+  "commit": "74c22e7dd38f051f7eda0f638a3c051b2f062e8c",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 164.79,
+    "rooms": [
+     "classroom",
+     "cafeteria",
+     "medical"
+    ],
+    "truth": [
+     "classroom",
+     "cafeteria",
+     "medical"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 1.427,
+     "travel_0": 21.2,
+     "face_0": 26.911,
+     "image_0": 27.675,
+     "travel_1": 51.65,
+     "face_1": 55.912,
+     "image_1": 58.948,
+     "travel_2": 81.052,
+     "face_2": 84.831,
+     "image_2": 85.329,
+     "vlm": 100.185,
+     "return_travel": 139.496,
+     "return_face": 145.203,
+     "entered": 164.725
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 13.94107437133789,
+    "vlm_inference_seconds": [
+     14.73,
+     14.75,
+     14.82
+    ],
+    "vlm_worker": [
+     "streaming"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "9fb592b48f5c6ed6a20a666d0eaef0d2f40724b9b796738dc51d404f6af96bce",
+   "custom/mission_4/room_scoring.py": "c13855c6fd8e17d04cae9a13403ec0b6cc5da3a1f25a4d331938eeabbf222bbb",
+   "custom/mission_4/mission_4.py": "5f95c70eb341547857575bca724143bc0495d1317cc8995eae53d7b5cdc8d837",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "c5b82cdc21c3c6177829dd491dbf055ba2b01c14daed237087b9179439ff6cab",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "6d484a21c573df180c5bffe88fee7db442a0af8b59d1ce9d2b335f7edc228b86",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "c581bd9ea5bbd485b0f3ba0b25382d2624f40b0d8216de4e64675f4bac8a8c04",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "a8d7a3e44f5409e85ec49037fcb23be5836def347e5a42b0455cb3071ca77191",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "8e1a1f07268a26c7c11e327c4b274e9f85c392bcbdd3f58faeefe9ac85fb7b8c",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "final6",
+  "note": "candidate 74c22e7 (+ early camera subscription)",
+  "case": "rooms-2",
+  "commit": "74c22e7dd38f051f7eda0f638a3c051b2f062e8c",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 141.36,
+    "rooms": [
+     "medical",
+     "classroom",
+     "cafeteria"
+    ],
+    "truth": [
+     "medical",
+     "classroom",
+     "cafeteria"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 1.143,
+     "travel_0": 21.753,
+     "face_0": 27.469,
+     "image_0": 28.884,
+     "travel_1": 56.19,
+     "face_1": 60.773,
+     "image_1": 61.27,
+     "travel_2": 82.302,
+     "face_2": 85.685,
+     "image_2": 86.653,
+     "vlm": 101.475,
+     "return_travel": 119.177,
+     "return_face": 123.601,
+     "entered": 141.246
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 15.037776947021484,
+    "vlm_inference_seconds": [
+     15.04,
+     15.08,
+     14.8
+    ],
+    "vlm_worker": [
+     "streaming"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "9fb592b48f5c6ed6a20a666d0eaef0d2f40724b9b796738dc51d404f6af96bce",
+   "custom/mission_4/room_scoring.py": "c13855c6fd8e17d04cae9a13403ec0b6cc5da3a1f25a4d331938eeabbf222bbb",
+   "custom/mission_4/mission_4.py": "5f95c70eb341547857575bca724143bc0495d1317cc8995eae53d7b5cdc8d837",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "c5b82cdc21c3c6177829dd491dbf055ba2b01c14daed237087b9179439ff6cab",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "6d484a21c573df180c5bffe88fee7db442a0af8b59d1ce9d2b335f7edc228b86",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "c581bd9ea5bbd485b0f3ba0b25382d2624f40b0d8216de4e64675f4bac8a8c04",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "a8d7a3e44f5409e85ec49037fcb23be5836def347e5a42b0455cb3071ca77191",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "8e1a1f07268a26c7c11e327c4b274e9f85c392bcbdd3f58faeefe9ac85fb7b8c",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "final6",
+  "note": "candidate 74c22e7 (+ early camera subscription)",
+  "case": "rooms-3",
+  "commit": "74c22e7dd38f051f7eda0f638a3c051b2f062e8c",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 119.6,
+    "rooms": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "truth": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 1.146,
+     "travel_0": 21.631,
+     "face_0": 27.502,
+     "image_0": 28.168,
+     "travel_1": 51.725,
+     "face_1": 56.145,
+     "image_1": 58.76,
+     "travel_2": 79.883,
+     "face_2": 83.021,
+     "image_2": 84.659,
+     "vlm": 99.567,
+     "return_travel": 100.757,
+     "return_face": 100.758,
+     "entered": 119.484
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 10.350765228271484,
+    "vlm_inference_seconds": [
+     14.96,
+     14.82,
+     14.86
+    ],
+    "vlm_worker": [
+     "streaming"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "9fb592b48f5c6ed6a20a666d0eaef0d2f40724b9b796738dc51d404f6af96bce",
+   "custom/mission_4/room_scoring.py": "c13855c6fd8e17d04cae9a13403ec0b6cc5da3a1f25a4d331938eeabbf222bbb",
+   "custom/mission_4/mission_4.py": "5f95c70eb341547857575bca724143bc0495d1317cc8995eae53d7b5cdc8d837",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "c5b82cdc21c3c6177829dd491dbf055ba2b01c14daed237087b9179439ff6cab",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "6d484a21c573df180c5bffe88fee7db442a0af8b59d1ce9d2b335f7edc228b86",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "c581bd9ea5bbd485b0f3ba0b25382d2624f40b0d8216de4e64675f4bac8a8c04",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "a8d7a3e44f5409e85ec49037fcb23be5836def347e5a42b0455cb3071ca77191",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "8e1a1f07268a26c7c11e327c4b274e9f85c392bcbdd3f58faeefe9ac85fb7b8c",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "final6",
+  "note": "candidate 74c22e7 (+ early camera subscription)",
+  "case": "rooms-4",
+  "commit": "74c22e7dd38f051f7eda0f638a3c051b2f062e8c",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 161.06,
+    "rooms": [
+     "cafeteria",
+     "classroom",
+     "medical"
+    ],
+    "truth": [
+     "cafeteria",
+     "classroom",
+     "medical"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 1.226,
+     "travel_0": 20.806,
+     "face_0": 26.517,
+     "image_0": 26.95,
+     "travel_1": 49.588,
+     "face_1": 54.092,
+     "image_1": 54.719,
+     "travel_2": 80.947,
+     "face_2": 85.932,
+     "image_2": 86.532,
+     "vlm": 101.206,
+     "return_travel": 131.054,
+     "return_face": 138.693,
+     "entered": 160.997
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 13.282081604003906,
+    "vlm_inference_seconds": [
+     14.86,
+     12.76,
+     14.62
+    ],
+    "vlm_worker": [
+     "streaming"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "9fb592b48f5c6ed6a20a666d0eaef0d2f40724b9b796738dc51d404f6af96bce",
+   "custom/mission_4/room_scoring.py": "c13855c6fd8e17d04cae9a13403ec0b6cc5da3a1f25a4d331938eeabbf222bbb",
+   "custom/mission_4/mission_4.py": "5f95c70eb341547857575bca724143bc0495d1317cc8995eae53d7b5cdc8d837",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "c5b82cdc21c3c6177829dd491dbf055ba2b01c14daed237087b9179439ff6cab",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "6d484a21c573df180c5bffe88fee7db442a0af8b59d1ce9d2b335f7edc228b86",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "c581bd9ea5bbd485b0f3ba0b25382d2624f40b0d8216de4e64675f4bac8a8c04",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "a8d7a3e44f5409e85ec49037fcb23be5836def347e5a42b0455cb3071ca77191",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "8e1a1f07268a26c7c11e327c4b274e9f85c392bcbdd3f58faeefe9ac85fb7b8c",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "final6",
+  "note": "candidate 74c22e7 (+ early camera subscription)",
+  "case": "rooms-5",
+  "commit": "74c22e7dd38f051f7eda0f638a3c051b2f062e8c",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 117.76,
+    "rooms": [
+     "cafeteria",
+     "medical",
+     "classroom"
+    ],
+    "truth": [
+     "cafeteria",
+     "medical",
+     "classroom"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 1.225,
+     "travel_0": 21.176,
+     "face_0": 26.645,
+     "image_0": 27.402,
+     "travel_1": 49.38,
+     "face_1": 53.884,
+     "image_1": 54.407,
+     "travel_2": 77.07,
+     "face_2": 80.85,
+     "image_2": 83.718,
+     "vlm": 98.37,
+     "return_travel": 99.499,
+     "return_face": 99.901,
+     "entered": 117.694
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 13.3427734375,
+    "vlm_inference_seconds": [
+     15.04,
+     14.83,
+     14.61
+    ],
+    "vlm_worker": [
+     "streaming"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "9fb592b48f5c6ed6a20a666d0eaef0d2f40724b9b796738dc51d404f6af96bce",
+   "custom/mission_4/room_scoring.py": "c13855c6fd8e17d04cae9a13403ec0b6cc5da3a1f25a4d331938eeabbf222bbb",
+   "custom/mission_4/mission_4.py": "5f95c70eb341547857575bca724143bc0495d1317cc8995eae53d7b5cdc8d837",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "c5b82cdc21c3c6177829dd491dbf055ba2b01c14daed237087b9179439ff6cab",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "6d484a21c573df180c5bffe88fee7db442a0af8b59d1ce9d2b335f7edc228b86",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "c581bd9ea5bbd485b0f3ba0b25382d2624f40b0d8216de4e64675f4bac8a8c04",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "a8d7a3e44f5409e85ec49037fcb23be5836def347e5a42b0455cb3071ca77191",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "8e1a1f07268a26c7c11e327c4b274e9f85c392bcbdd3f58faeefe9ac85fb7b8c",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "chain",
+  "note": "candidate 74c22e7 with Mission 2 from opt/m2-ys-20261130 (8e4c89c) overlaid",
+  "case": "after-cone",
+  "commit": "74c22e7dd38f051f7eda0f638a3c051b2f062e8c",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 2,
+    "success": true,
+    "seconds": 46.1,
+    "rooms": null,
+    "truth": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 1.308,
+     "observation_point": 28.935,
+     "survey_0": 32.643,
+     "approach": 45.444,
+     "verified": 45.945
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": null,
+    "vlm_inference_seconds": [],
+    "vlm_worker": []
+   },
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 119.61,
+    "rooms": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "truth": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 0.169,
+     "travel_0": 26.152,
+     "face_0": 29.451,
+     "image_0": 29.999,
+     "travel_1": 51.545,
+     "face_1": 55.887,
+     "image_1": 57.008,
+     "travel_2": 78.026,
+     "face_2": 81.89,
+     "image_2": 84.343,
+     "vlm": 99.325,
+     "return_travel": 100.565,
+     "return_face": 100.565,
+     "entered": 119.595
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 6.520486831665039,
+    "vlm_inference_seconds": [
+     14.99,
+     15.07,
+     14.96
+    ],
+    "vlm_worker": [
+     "streaming"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "9fb592b48f5c6ed6a20a666d0eaef0d2f40724b9b796738dc51d404f6af96bce",
+   "custom/mission_4/room_scoring.py": "c13855c6fd8e17d04cae9a13403ec0b6cc5da3a1f25a4d331938eeabbf222bbb",
+   "custom/mission_4/mission_4.py": "5f95c70eb341547857575bca724143bc0495d1317cc8995eae53d7b5cdc8d837",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "c5b82cdc21c3c6177829dd491dbf055ba2b01c14daed237087b9179439ff6cab",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "6d484a21c573df180c5bffe88fee7db442a0af8b59d1ce9d2b335f7edc228b86",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "76a10e2f29f3610c5c7d7ec3dd025acc393290bb37719ef7ab23fea5b495fc94",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "f29d2471a32fab0ef616d8e110f338d9a868f6e432a574f1a645e29b4fb668c4",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "3eb51178556fb282fa44f3be6e9ee987033a0c009881bfc2538ef73d2228c4c9",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "chain",
+  "note": "candidate 74c22e7 with Mission 2 from opt/m2-ys-20261130 (8e4c89c) overlaid",
+  "case": "after-cone-blue",
+  "commit": "74c22e7dd38f051f7eda0f638a3c051b2f062e8c",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 2,
+    "success": true,
+    "seconds": 46.22,
+    "rooms": null,
+    "truth": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 1.263,
+     "observation_point": 28.762,
+     "survey_0": 32.757,
+     "approach": 45.537,
+     "verified": 46.038
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": null,
+    "vlm_inference_seconds": [],
+    "vlm_worker": []
+   },
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 121.17,
+    "rooms": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "truth": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 0.054,
+     "travel_0": 27.668,
+     "face_0": 31.692,
+     "image_0": 32.21,
+     "travel_1": 55.698,
+     "face_1": 59.397,
+     "image_1": 60.012,
+     "travel_2": 78.774,
+     "face_2": 82.234,
+     "image_2": 86.376,
+     "vlm": 101.246,
+     "return_travel": 102.424,
+     "return_face": 102.424,
+     "entered": 121.154
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 4.8475341796875,
+    "vlm_inference_seconds": [
+     29.69,
+     14.95,
+     14.84
+    ],
+    "vlm_worker": [
+     "streaming"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "9fb592b48f5c6ed6a20a666d0eaef0d2f40724b9b796738dc51d404f6af96bce",
+   "custom/mission_4/room_scoring.py": "c13855c6fd8e17d04cae9a13403ec0b6cc5da3a1f25a4d331938eeabbf222bbb",
+   "custom/mission_4/mission_4.py": "5f95c70eb341547857575bca724143bc0495d1317cc8995eae53d7b5cdc8d837",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "c5b82cdc21c3c6177829dd491dbf055ba2b01c14daed237087b9179439ff6cab",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "6d484a21c573df180c5bffe88fee7db442a0af8b59d1ce9d2b335f7edc228b86",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "76a10e2f29f3610c5c7d7ec3dd025acc393290bb37719ef7ab23fea5b495fc94",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "f29d2471a32fab0ef616d8e110f338d9a868f6e432a574f1a645e29b4fb668c4",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "3eb51178556fb282fa44f3be6e9ee987033a0c009881bfc2538ef73d2228c4c9",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ },
+ {
+  "run": "chain",
+  "note": "candidate 74c22e7 with Mission 2 from opt/m2-ys-20261130 (8e4c89c) overlaid",
+  "case": "after-m1-cone-blue",
+  "commit": "74c22e7dd38f051f7eda0f638a3c051b2f062e8c",
+  "interrupted": null,
+  "missions": [
+   {
+    "mission": 1,
+    "success": true,
+    "seconds": 17.22,
+    "rooms": null,
+    "truth": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": null,
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": null,
+    "vlm_inference_seconds": [],
+    "vlm_worker": []
+   },
+   {
+    "mission": 2,
+    "success": true,
+    "seconds": 60.5,
+    "rooms": null,
+    "truth": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 0.067,
+     "observation_point": 43.206,
+     "survey_0": 47.097,
+     "approach": 59.915,
+     "verified": 60.417
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": null,
+    "vlm_inference_seconds": [],
+    "vlm_worker": []
+   },
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 118.67,
+    "rooms": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "truth": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "error": null,
+    "failed_stage": null,
+    "phase_seconds": {
+     "begin": 0.156,
+     "travel_0": 25.799,
+     "face_0": 29.099,
+     "image_0": 29.577,
+     "travel_1": 51.972,
+     "face_1": 55.832,
+     "image_1": 56.415,
+     "travel_2": 78.142,
+     "face_2": 82.241,
+     "image_2": 83.461,
+     "vlm": 98.032,
+     "return_travel": 99.221,
+     "return_face": 100.025,
+     "entered": 118.652
+    },
+    "pose_recoveries": 0,
+    "vlm_retries": 0,
+    "runner_up_margin": 12.062538146972656,
+    "vlm_inference_seconds": [
+     29.8,
+     14.67,
+     14.53
+    ],
+    "vlm_worker": [
+     "streaming"
+    ]
+   }
+  ],
+  "custom_code_sha256": {
+   "custom/vlm.py": "9fb592b48f5c6ed6a20a666d0eaef0d2f40724b9b796738dc51d404f6af96bce",
+   "custom/mission_4/room_scoring.py": "c13855c6fd8e17d04cae9a13403ec0b6cc5da3a1f25a4d331938eeabbf222bbb",
+   "custom/mission_4/mission_4.py": "5f95c70eb341547857575bca724143bc0495d1317cc8995eae53d7b5cdc8d837",
+   "custom/mission_4/evaluate.py": "3f7e9774ae5c5d98ade894f93433923428506197ccae093a0824a7ed1d11fcc3",
+   "custom/mission_4/test_mission_4.py": "c5b82cdc21c3c6177829dd491dbf055ba2b01c14daed237087b9179439ff6cab",
+   "custom/mission_4/recognition_replay.py": "7370b8f9d4852796b940205ff45eeaceda0a2d334ef75ff1b090502c69e5216e",
+   "custom/mission_4/test_v2.py": "6d484a21c573df180c5bffe88fee7db442a0af8b59d1ce9d2b335f7edc228b86",
+   "custom/mission_4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_4/inference_replay.py": "03a2a673d6214f0cc73ddccd3d603198647491df3ec80b2adbc7829d4b9b5800",
+   "custom/mission_2/test_mission_2.py": "76a10e2f29f3610c5c7d7ec3dd025acc393290bb37719ef7ab23fea5b495fc94",
+   "custom/mission_2/evaluate.py": "f5b0ceeb5902dc5dc2cd65b75655df2363faadd8cd2634b58edd9aceec32b5b2",
+   "custom/mission_2/replay_frame.py": "83e7c45ec52f2547cc309fb6e3717e3555eafdeff00be498510eeee83b69aece",
+   "custom/mission_2/perception.py": "f29d2471a32fab0ef616d8e110f338d9a868f6e432a574f1a645e29b4fb668c4",
+   "custom/mission_2/test_v2.py": "268a8c51c96623b4f9d0040efa0155ad55d2671dbabfb4dd641e24f1417a0df3",
+   "custom/mission_2/mission_2.py": "3eb51178556fb282fa44f3be6e9ee987033a0c009881bfc2538ef73d2228c4c9",
+   "custom/mission_2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "custom/mission_2/perception_replay.py": "f8e64db17af935639df00c511eec4d23788de2f6eeb7adb7f62b2e1c1d44bab6"
+  }
+ }
+]

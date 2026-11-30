@@ -1,0 +1,108 @@
+[
+  {
+    "dir": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-0/camera",
+    "batch_seconds": 61.561514834989794,
+    "stream_seconds": 66.50599428196438,
+    "max_score_difference": 0.0,
+    "same_labels": true,
+    "batch_assignment": [
+      [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      {
+        "method": "vlm_likelihood_unique_room_assignment",
+        "unconstrained_labels": [
+          "classroom",
+          "medical",
+          "classroom"
+        ],
+        "score": 3.044443130493164,
+        "runner_up_margin": 4.3291473388671875
+      }
+    ],
+    "stream_assignment": [
+      [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      {
+        "method": "vlm_likelihood_unique_room_assignment",
+        "unconstrained_labels": [
+          "classroom",
+          "medical",
+          "classroom"
+        ],
+        "score": 3.044443130493164,
+        "runner_up_margin": 4.3291473388671875
+      }
+    ],
+    "stream_events": [
+      {
+        "id": 0,
+        "warm_seconds": 15.889325360069051,
+        "load_seconds": 0.4303072419716045
+      }
+    ],
+    "stream_inference_seconds": [
+      15.428589222021401,
+      15.618604293907993,
+      15.62504303699825
+    ]
+  },
+  {
+    "dir": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-3/camera",
+    "batch_seconds": 61.92123110103421,
+    "stream_seconds": 65.36534939403646,
+    "max_score_difference": 0.0,
+    "same_labels": true,
+    "batch_assignment": [
+      [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      {
+        "method": "vlm_likelihood_unique_room_assignment",
+        "unconstrained_labels": [
+          "medical",
+          "classroom",
+          "classroom"
+        ],
+        "score": 8.420217514038086,
+        "runner_up_margin": 2.5303115844726562
+      }
+    ],
+    "stream_assignment": [
+      [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      {
+        "method": "vlm_likelihood_unique_room_assignment",
+        "unconstrained_labels": [
+          "medical",
+          "classroom",
+          "classroom"
+        ],
+        "score": 8.420217514038086,
+        "runner_up_margin": 2.5303115844726562
+      }
+    ],
+    "stream_events": [
+      {
+        "id": 0,
+        "warm_seconds": 15.386693019070663,
+        "load_seconds": 0.48663083789870143
+      }
+    ],
+    "stream_inference_seconds": [
+      15.456410654936917,
+      15.287479787017219,
+      15.309845543000847
+    ]
+  }
+]
