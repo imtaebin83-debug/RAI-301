@@ -36,6 +36,11 @@ def cases():
                        'missions': [1, 2, 4], 'm1_goal': [16.3, 6.0, 90.],
                        'm2_color': 'blue', 'cone_order': ['orange', 'green', 'blue'],
                        'room_order': ['medical', 'cafeteria', 'classroom']})
+        # Transition case (ys-m24-opt-20261201): Mission 1 (unchanged) ends at the
+        # south end of the corridor, as a south-ending predecessor would.
+        result.append({'id': 'from-south-m1', 'split': 'transition', 'missions': [1, 4],
+                       'm1_goal': [15.5, 2.5, 90.],
+                       'room_order': ['medical', 'classroom', 'cafeteria']})
         return result
     result = []
     for index, order in enumerate((['blue', 'green', 'orange'],

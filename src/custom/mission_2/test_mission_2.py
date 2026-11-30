@@ -158,7 +158,9 @@ class ConsensusTests(unittest.TestCase):
 
     def test_manifest_covers_three_colors_and_prior_mission_endpoints(self):
         cases = evaluate.cases()
-        self.assertEqual(len({item['id'] for item in cases}), 21)
+        self.assertEqual(len({item['id'] for item in cases}), 23)
+        transitions = [item for item in cases if item['split'] == 'transition']
+        self.assertEqual(sorted(item['missions'][0] for item in transitions), [1, 4])
         for color in ('blue', 'green', 'orange'):
             self.assertTrue(any(item['m2_color'] == color and item['missions'] == [1, 2]
                                 for item in cases))

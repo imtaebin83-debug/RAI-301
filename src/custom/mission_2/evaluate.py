@@ -48,6 +48,14 @@ def cases():
                        'cone_order': order, 'm2_color': color,
                        'm1_goal': [round(rng.uniform(14.3, 16.7), 2),
                                    round(rng.uniform(4., 19.), 2), 90.]})
+    # Transition cases (ys-m24-opt-20261201): the walk from the previous mission's
+    # endpoint is scored inside Mission 2. Other missions' code runs unchanged.
+    result.append({'id': 'after-m1-south', 'split': 'transition', 'missions': [1, 2],
+                   'cone_order': ['blue', 'green', 'orange'], 'm2_color': 'orange',
+                   'm1_goal': [15.5, 2.5, 90.]})
+    result.append({'id': 'after-m4-south', 'split': 'transition', 'missions': [4, 2],
+                   'cone_order': ['orange', 'blue', 'green'], 'm2_color': 'green',
+                   'room_order': ['medical', 'cafeteria', 'classroom']})
     return result
 
 
