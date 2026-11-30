@@ -215,12 +215,15 @@ class Mission4(Mission):
                     self._vlm_worker = RoomWorker()
                 except Exception as exc:
                     self.log(f'[mission 4] streaming VLM unavailable ({exc}); batch survey')
+            if self._vlm_worker is not None:
+                from sensor_msgs.msg import Image
+                # Subscribe now (nonblocking) so a frame size is cached by warm-up.
+                self.latest("/camera/color/image_raw", Image, timeout=0.)
             self.begin_mission(4, timeout=remaining(60))
             self._check_respawn()
             nav = Navigator(self, None)
             mark('begin')
             if self._vlm_worker is not None:
-                from sensor_msgs.msg import Image
                 frame = self.latest("/camera/color/image_raw", Image, timeout=0.)
                 try:
                     if frame is not None:
@@ -228,6 +231,8 @@ class Mission4(Mission):
                 except Exception as exc:
                     # The first view then measures the reference itself.
                     self.log(f'[mission 4] VLM warm-up not sent ({exc})')
+                if frame is None:
+                    self.log('[mission 4] no camera frame yet; first view measures the reference')
             images = []
             for door_y in DOOR_Y:
                 stage = f'survey door {door_y}'

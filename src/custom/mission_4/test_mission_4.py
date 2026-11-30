@@ -432,6 +432,7 @@ class StreamingWorkerTests(unittest.TestCase):
         classify.assert_not_called()
         # Warm-up first; each view is submitted before travelling to the next door.
         self.assertEqual(order[0], ('warm', (640, 480)))
+        self.assertEqual(self.mission.latest.call_count, 2)  # subscribe, then read size
         self.assertEqual(order[1:7], [('travel', 17.5), ('submit', 0), ('travel', 10.5),
                                       ('submit', 1), ('travel', 3.59), ('submit', 2)])
         self.assertEqual(order[7], ('collect', (0, 1, 2)))
