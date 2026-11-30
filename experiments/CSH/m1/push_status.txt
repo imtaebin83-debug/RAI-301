@@ -1,18 +1,16 @@
-Server authentication completed as brysslkex on 2026-11-27.
-Publication is blocked by repository authorization, not missing authentication.
-Repository imtaebin83-debug/RAI-301 reports permissions.push=false.
-Actual explicit-branch HTTPS push returned exit 128 / HTTP 403:
-  Permission to imtaebin83-debug/RAI-301.git denied to brysslkex.
+Publication succeeded on 2026-11-30.
+Repository: https://github.com/imtaebin83-debug/RAI-301
+Branch: opt/m1-CSH-20261127-02
+Authenticated account: brysslkex
+Repository API confirmed permissions.push=true.
+Actual explicit-branch HTTPS push succeeded (exit 0), publishing 58db20e and
+its ancestors. This status update is committed and pushed subsequently;
+delivery_manifest.json records the final commit and remote verification.
 
-Required action: repository owner imtaebin83-debug invites brysslkex as a
-collaborator; brysslkex accepts the invitation. Alternatively authenticate an
-account that already has repository write access. Repeating login with the same
-account does not grant permission.
-
-After access is granted, push only opt/m1-CSH-20261127-02 with the authenticated
-Git credential helper. Never push main or force.
-Earlier HTTPS missing-credential, GitHub App 403, and SSH publickey failures
-remain historical evidence. No credentials or private keys were printed or
-committed. Shared Git configuration was not changed.
-Code and report are committed locally. delivery.patch, delivery.bundle,
-delivery_push.log and delivery_manifest.json are ignored local artifacts.
+Earlier authenticated attempts returned HTTP 403 with permissions.push=false;
+earlier missing HTTPS credentials, GitHub App 403 and SSH publickey failures
+are historical evidence. Repository write access is now available.
+No force push or main merge was performed. Shared Git configuration was not
+changed; credentials and private keys were not printed or committed.
+Local delivery.patch, delivery.bundle, delivery_push.log and
+delivery_manifest.json remain ignored generated artifacts.
