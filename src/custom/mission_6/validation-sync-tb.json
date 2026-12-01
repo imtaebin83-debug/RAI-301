@@ -1,0 +1,857 @@
+{
+  "stable": true,
+  "confirm_variant": "recovery",
+  "trials": {
+    "base": [
+      {
+        "case": "dev-default",
+        "commit": "a9457feeb255768b4f7e7fde2a67eb680a2a0ca0",
+        "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+        "config_sha256": {
+          "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+          "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+        },
+        "pass": true,
+        "wall_s": 309.86,
+        "respawns": 0,
+        "initial_s": 1.6,
+        "first_reobserve_s": 22.66,
+        "first_advance_m": 0.13,
+        "cycles": [
+          {
+            "cycle": 1,
+            "ball_y": 8.171,
+            "next_ball_y": 8.032,
+            "seconds": 76.03
+          },
+          {
+            "cycle": 2,
+            "ball_y": 8.032,
+            "next_ball_y": 4.038,
+            "seconds": 52.15
+          },
+          {
+            "cycle": 3,
+            "ball_y": 4.038,
+            "next_ball_y": 2.278,
+            "seconds": 65.26
+          },
+          {
+            "cycle": 4,
+            "ball_y": 2.278,
+            "next_ball_y": 0.882,
+            "seconds": 93.94
+          }
+        ],
+        "recovered_camera_stances": 0,
+        "later_side_views": 0,
+        "later_side_found": 0,
+        "error": null,
+        "ball": [
+          8.132,
+          0.951,
+          0.11
+        ],
+        "timing": {
+          "frames": 124,
+          "steady_detected_frames": 53,
+          "depth_projection_skew_p95_ms": 400.0,
+          "depth_observe_pose_skew_p95_ms": 400.0,
+          "rgb_depth_skew_p95_ms": 150.0,
+          "lateral_pose_delta_p95_cm": 1.461965723253673,
+          "missing_capture_tf_requests": 0,
+          "capture_pose_compared_frames": 124,
+          "projection_vs_capture_xy_p95_cm": 4.278806529117737,
+          "projection_vs_capture_yaw_p95_deg": 0.9110251491102569
+        },
+        "record": "/home/aril/rai-backups/20261201-m6-sync/base-dev-default.w3Gakf/run/dev-default/record.json"
+      },
+      {
+        "case": "dev-north-east",
+        "commit": "a9457feeb255768b4f7e7fde2a67eb680a2a0ca0",
+        "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+        "config_sha256": {
+          "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+          "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+        },
+        "pass": true,
+        "wall_s": 383.18,
+        "respawns": 0,
+        "initial_s": 57.17,
+        "first_reobserve_s": 71.63,
+        "first_advance_m": 1.044,
+        "cycles": [
+          {
+            "cycle": 1,
+            "ball_y": 8.337,
+            "next_ball_y": 7.466,
+            "seconds": 134.29
+          },
+          {
+            "cycle": 2,
+            "ball_y": 7.466,
+            "next_ball_y": 6.183,
+            "seconds": 106.43
+          },
+          {
+            "cycle": 3,
+            "ball_y": 6.183,
+            "next_ball_y": 2.74,
+            "seconds": 12.73
+          },
+          {
+            "cycle": 4,
+            "ball_y": 2.74,
+            "next_ball_y": 0.765,
+            "seconds": 51.25
+          }
+        ],
+        "recovered_camera_stances": 0,
+        "later_side_views": 0,
+        "later_side_found": 0,
+        "error": null,
+        "ball": [
+          9.518,
+          0.799,
+          0.11
+        ],
+        "timing": {
+          "frames": 685,
+          "steady_detected_frames": 36,
+          "depth_projection_skew_p95_ms": 500.0,
+          "depth_observe_pose_skew_p95_ms": 450.0,
+          "rgb_depth_skew_p95_ms": 150.0,
+          "lateral_pose_delta_p95_cm": 0.0,
+          "missing_capture_tf_requests": 0,
+          "capture_pose_compared_frames": 685,
+          "projection_vs_capture_xy_p95_cm": 2.994204397749961,
+          "projection_vs_capture_yaw_p95_deg": 1.1045632285488594
+        },
+        "record": "/home/aril/rai-backups/20261201-m6-sync/base-dev-north-east.bciFhY/run/dev-north-east/record.json"
+      },
+      {
+        "case": "dev-default",
+        "commit": "a9457feeb255768b4f7e7fde2a67eb680a2a0ca0",
+        "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+        "config_sha256": {
+          "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+          "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+        },
+        "pass": true,
+        "wall_s": 293.31,
+        "respawns": 0,
+        "initial_s": 1.87,
+        "first_reobserve_s": 49.67,
+        "first_advance_m": 2.133,
+        "cycles": [
+          {
+            "cycle": 1,
+            "ball_y": 8.152,
+            "next_ball_y": 6.004,
+            "seconds": 97.11
+          },
+          {
+            "cycle": 2,
+            "ball_y": 6.004,
+            "next_ball_y": 1.459,
+            "seconds": 36.34
+          },
+          {
+            "cycle": 3,
+            "ball_y": 1.459,
+            "next_ball_y": 4.684,
+            "seconds": 50.37
+          },
+          {
+            "cycle": 4,
+            "ball_y": 4.684,
+            "next_ball_y": 1.353,
+            "seconds": 86.6
+          }
+        ],
+        "recovered_camera_stances": 0,
+        "later_side_views": 0,
+        "later_side_found": 0,
+        "error": null,
+        "ball": [
+          10.02,
+          1.339,
+          0.11
+        ],
+        "timing": {
+          "frames": 400,
+          "steady_detected_frames": 30,
+          "depth_projection_skew_p95_ms": 400.0,
+          "depth_observe_pose_skew_p95_ms": 400.0,
+          "rgb_depth_skew_p95_ms": 200.0,
+          "lateral_pose_delta_p95_cm": 1.2509415758829618,
+          "missing_capture_tf_requests": 0,
+          "capture_pose_compared_frames": 400,
+          "projection_vs_capture_xy_p95_cm": 2.791748598822189,
+          "projection_vs_capture_yaw_p95_deg": 0.9371657431221314
+        },
+        "record": "/home/aril/rai-backups/20261201-m6-sync/base-dev-default.UkGLWK/run/dev-default/record.json"
+      },
+      {
+        "case": "dev-north-east",
+        "commit": "a9457feeb255768b4f7e7fde2a67eb680a2a0ca0",
+        "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+        "config_sha256": {
+          "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+          "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+        },
+        "pass": false,
+        "wall_s": 540.19,
+        "respawns": 0,
+        "initial_s": 57.1,
+        "first_reobserve_s": 73.33,
+        "first_advance_m": 0.382,
+        "cycles": [
+          {
+            "cycle": 1,
+            "ball_y": 8.298,
+            "next_ball_y": 8.001,
+            "seconds": 134.53
+          },
+          {
+            "cycle": 2,
+            "ball_y": 8.001,
+            "next_ball_y": 7.96,
+            "seconds": 37.88
+          },
+          {
+            "cycle": 3,
+            "ball_y": 7.96,
+            "next_ball_y": 7.248,
+            "seconds": 102.36
+          },
+          {
+            "cycle": 4,
+            "ball_y": 7.248,
+            "next_ball_y": 5.89,
+            "seconds": 93.06
+          },
+          {
+            "cycle": 5,
+            "ball_y": 5.89,
+            "next_ball_y": 4.793,
+            "seconds": 77.7
+          },
+          {
+            "cycle": 6,
+            "ball_y": 4.793,
+            "seconds": 16.3
+          }
+        ],
+        "recovered_camera_stances": 0,
+        "later_side_views": 0,
+        "later_side_found": 0,
+        "error": "TimeoutError: Soccer mission deadline reached",
+        "ball": [
+          9.263,
+          4.782,
+          0.11
+        ],
+        "timing": {
+          "frames": 1067,
+          "steady_detected_frames": 44,
+          "depth_projection_skew_p95_ms": 450.0,
+          "depth_observe_pose_skew_p95_ms": 400.0,
+          "rgb_depth_skew_p95_ms": 200.0,
+          "lateral_pose_delta_p95_cm": 2.075964171825426,
+          "missing_capture_tf_requests": 0,
+          "capture_pose_compared_frames": 1067,
+          "projection_vs_capture_xy_p95_cm": 2.471808615841781,
+          "projection_vs_capture_yaw_p95_deg": 1.1035376777012809
+        },
+        "record": "/home/aril/rai-backups/20261201-m6-sync/base-dev-north-east.5a35Nd/run/dev-north-east/record.json"
+      }
+    ],
+    "align": [
+      {
+        "case": "dev-default",
+        "commit": "fbd27e08f9991affe5c9bb8eed3aa8ddb3245a23",
+        "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+        "config_sha256": {
+          "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+          "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+        },
+        "pass": true,
+        "wall_s": 540.14,
+        "respawns": 0,
+        "initial_s": 1.95,
+        "first_reobserve_s": 75.27,
+        "first_advance_m": 1.01,
+        "cycles": [
+          {
+            "cycle": 1,
+            "ball_y": 8.141,
+            "next_ball_y": 7.122,
+            "seconds": 122.2
+          },
+          {
+            "cycle": 2,
+            "ball_y": 7.122,
+            "next_ball_y": 5.561,
+            "seconds": 108.52
+          },
+          {
+            "cycle": 3,
+            "ball_y": 5.561,
+            "next_ball_y": 3.916,
+            "seconds": 91.54
+          },
+          {
+            "cycle": 4,
+            "ball_y": 3.916,
+            "next_ball_y": 2.825,
+            "seconds": 65.8
+          },
+          {
+            "cycle": 5,
+            "ball_y": 2.825,
+            "seconds": 128.72
+          }
+        ],
+        "recovered_camera_stances": 0,
+        "later_side_views": 0,
+        "later_side_found": 0,
+        "error": "TimeoutError: Soccer mission deadline reached",
+        "ball": [
+          9.136,
+          1.055,
+          0.11
+        ],
+        "timing": {
+          "frames": 468,
+          "steady_detected_frames": 52,
+          "depth_projection_skew_p95_ms": 0.0,
+          "depth_observe_pose_skew_p95_ms": 100.0,
+          "rgb_depth_skew_p95_ms": 50.0,
+          "lateral_pose_delta_p95_cm": 0.3368057253723077,
+          "missing_capture_tf_requests": 0,
+          "capture_pose_compared_frames": 468,
+          "projection_vs_capture_xy_p95_cm": 0.0,
+          "projection_vs_capture_yaw_p95_deg": 9.882966444074176e-05
+        },
+        "record": "/home/aril/rai-backups/20261201-m6-sync/align-dev-default.sLzpIj/run/dev-default/record.json"
+      },
+      {
+        "case": "dev-north-east",
+        "commit": "fbd27e08f9991affe5c9bb8eed3aa8ddb3245a23",
+        "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+        "config_sha256": {
+          "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+          "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+        },
+        "pass": true,
+        "wall_s": 261.72,
+        "respawns": 0,
+        "initial_s": 58.06,
+        "first_reobserve_s": 1.36,
+        "first_advance_m": 3.927,
+        "cycles": [
+          {
+            "cycle": 1,
+            "ball_y": 8.291,
+            "next_ball_y": 4.727,
+            "seconds": 64.2
+          },
+          {
+            "cycle": 2,
+            "ball_y": 4.727,
+            "next_ball_y": 0.768,
+            "seconds": 117.5
+          }
+        ],
+        "recovered_camera_stances": 0,
+        "later_side_views": 0,
+        "later_side_found": 0,
+        "error": null,
+        "ball": [
+          8.096,
+          0.778,
+          0.11
+        ],
+        "timing": {
+          "frames": 99,
+          "steady_detected_frames": 20,
+          "depth_projection_skew_p95_ms": 0.0,
+          "depth_observe_pose_skew_p95_ms": 100.0,
+          "rgb_depth_skew_p95_ms": 50.0,
+          "lateral_pose_delta_p95_cm": 0.562561175492597,
+          "missing_capture_tf_requests": 0,
+          "capture_pose_compared_frames": 99,
+          "projection_vs_capture_xy_p95_cm": 0.0,
+          "projection_vs_capture_yaw_p95_deg": 7.765057419232039e-05
+        },
+        "record": "/home/aril/rai-backups/20261201-m6-sync/align-dev-north-east.rq4mnh/run/dev-north-east/record.json"
+      },
+      {
+        "case": "dev-default",
+        "commit": "fbd27e08f9991affe5c9bb8eed3aa8ddb3245a23",
+        "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+        "config_sha256": {
+          "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+          "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+        },
+        "pass": true,
+        "wall_s": 148.71,
+        "respawns": 0,
+        "initial_s": 1.5,
+        "first_reobserve_s": 50.61,
+        "first_advance_m": 2.497,
+        "cycles": [
+          {
+            "cycle": 1,
+            "ball_y": 8.135,
+            "next_ball_y": 5.644,
+            "seconds": 100.23
+          },
+          {
+            "cycle": 2,
+            "ball_y": 5.644,
+            "next_ball_y": 0.769,
+            "seconds": 25.89
+          }
+        ],
+        "recovered_camera_stances": 0,
+        "later_side_views": 0,
+        "later_side_found": 0,
+        "error": null,
+        "ball": [
+          8.648,
+          0.782,
+          0.11
+        ],
+        "timing": {
+          "frames": 96,
+          "steady_detected_frames": 20,
+          "depth_projection_skew_p95_ms": 0.0,
+          "depth_observe_pose_skew_p95_ms": 100.0,
+          "rgb_depth_skew_p95_ms": 50.0,
+          "lateral_pose_delta_p95_cm": 0.2056385588712168,
+          "missing_capture_tf_requests": 0,
+          "capture_pose_compared_frames": 96,
+          "projection_vs_capture_xy_p95_cm": 0.0,
+          "projection_vs_capture_yaw_p95_deg": 9.953516868981381e-05
+        },
+        "record": "/home/aril/rai-backups/20261201-m6-sync/align-dev-default.2JE7sU/run/dev-default/record.json"
+      },
+      {
+        "case": "dev-north-east",
+        "commit": "fbd27e08f9991affe5c9bb8eed3aa8ddb3245a23",
+        "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+        "config_sha256": {
+          "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+          "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+        },
+        "pass": true,
+        "wall_s": 540.2,
+        "respawns": 0,
+        "initial_s": 57.5,
+        "first_reobserve_s": 67.03,
+        "first_advance_m": 3.084,
+        "cycles": [
+          {
+            "cycle": 1,
+            "ball_y": 8.3,
+            "next_ball_y": 5.401,
+            "seconds": 130.55
+          },
+          {
+            "cycle": 2,
+            "ball_y": 5.401,
+            "next_ball_y": 3.772,
+            "seconds": 112.11
+          },
+          {
+            "cycle": 3,
+            "ball_y": 3.772,
+            "next_ball_y": 2.248,
+            "seconds": 67.66
+          },
+          {
+            "cycle": 4,
+            "ball_y": 2.248,
+            "seconds": 151.17
+          }
+        ],
+        "recovered_camera_stances": 0,
+        "later_side_views": 0,
+        "later_side_found": 0,
+        "error": "TimeoutError: Soccer mission deadline reached",
+        "ball": [
+          10.56,
+          0.962,
+          0.11
+        ],
+        "timing": {
+          "frames": 420,
+          "steady_detected_frames": 58,
+          "depth_projection_skew_p95_ms": 0.0,
+          "depth_observe_pose_skew_p95_ms": 50.0,
+          "rgb_depth_skew_p95_ms": 50.0,
+          "lateral_pose_delta_p95_cm": 0.4244577186067394,
+          "missing_capture_tf_requests": 0,
+          "capture_pose_compared_frames": 420,
+          "projection_vs_capture_xy_p95_cm": 0.0,
+          "projection_vs_capture_yaw_p95_deg": 1.0309655474483799e-05
+        },
+        "record": "/home/aril/rai-backups/20261201-m6-sync/align-dev-north-east.4UyrrZ/run/dev-north-east/record.json"
+      }
+    ],
+    "recovery": [
+      {
+        "case": "dev-default",
+        "commit": "368bf6e944bec31ba7591910aa79955cd2b2e9e2",
+        "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+        "config_sha256": {
+          "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+          "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+        },
+        "pass": true,
+        "wall_s": 283.25,
+        "respawns": 0,
+        "initial_s": 1.75,
+        "first_reobserve_s": 1.38,
+        "first_advance_m": 3.24,
+        "cycles": [
+          {
+            "cycle": 1,
+            "ball_y": 8.143,
+            "next_ball_y": 4.892,
+            "seconds": 48.96
+          },
+          {
+            "cycle": 2,
+            "ball_y": 4.892,
+            "next_ball_y": 3.519,
+            "seconds": 119.58
+          },
+          {
+            "cycle": 3,
+            "ball_y": 3.519,
+            "next_ball_y": 0.836,
+            "seconds": 92.22
+          }
+        ],
+        "recovered_camera_stances": 0,
+        "later_side_views": 0,
+        "later_side_found": 0,
+        "error": null,
+        "ball": [
+          7.982,
+          0.838,
+          0.11
+        ],
+        "timing": {
+          "frames": 64,
+          "steady_detected_frames": 36,
+          "depth_projection_skew_p95_ms": 0.0,
+          "depth_observe_pose_skew_p95_ms": 142.49999999999972,
+          "rgb_depth_skew_p95_ms": 50.0,
+          "lateral_pose_delta_p95_cm": 0.440459553596792,
+          "missing_capture_tf_requests": 0,
+          "capture_pose_compared_frames": 64,
+          "projection_vs_capture_xy_p95_cm": 0.0,
+          "projection_vs_capture_yaw_p95_deg": 8.471962039368137e-05
+        },
+        "record": "/home/aril/rai-backups/20261201-m6-sync/recovery-dev-default.SCZV3D/run/dev-default/record.json"
+      },
+      {
+        "case": "dev-north-east",
+        "commit": "368bf6e944bec31ba7591910aa79955cd2b2e9e2",
+        "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+        "config_sha256": {
+          "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+          "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+        },
+        "pass": true,
+        "wall_s": 441.09,
+        "respawns": 0,
+        "initial_s": 58.71,
+        "first_reobserve_s": 21.46,
+        "first_advance_m": 1.221,
+        "cycles": [
+          {
+            "cycle": 1,
+            "ball_y": 8.285,
+            "next_ball_y": 7.235,
+            "seconds": 87.13
+          },
+          {
+            "cycle": 2,
+            "ball_y": 7.235,
+            "next_ball_y": 6.315,
+            "seconds": 53.8
+          },
+          {
+            "cycle": 3,
+            "ball_y": 6.315,
+            "next_ball_y": 5.424,
+            "seconds": 56.67
+          },
+          {
+            "cycle": 4,
+            "ball_y": 5.424,
+            "next_ball_y": 4.154,
+            "seconds": 53.79
+          },
+          {
+            "cycle": 5,
+            "ball_y": 4.154,
+            "next_ball_y": 0.791,
+            "seconds": 109.47
+          }
+        ],
+        "recovered_camera_stances": 0,
+        "later_side_views": 3,
+        "later_side_found": 3,
+        "error": null,
+        "ball": [
+          8.864,
+          0.81,
+          0.11
+        ],
+        "timing": {
+          "frames": 177,
+          "steady_detected_frames": 42,
+          "depth_projection_skew_p95_ms": 0.0,
+          "depth_observe_pose_skew_p95_ms": 100.0,
+          "rgb_depth_skew_p95_ms": 50.0,
+          "lateral_pose_delta_p95_cm": 1.1886291606184718,
+          "missing_capture_tf_requests": 0,
+          "capture_pose_compared_frames": 177,
+          "projection_vs_capture_xy_p95_cm": 0.0,
+          "projection_vs_capture_yaw_p95_deg": 0.0004600013660732443
+        },
+        "record": "/home/aril/rai-backups/20261201-m6-sync/recovery-dev-north-east.m2rrFY/run/dev-north-east/record.json"
+      },
+      {
+        "case": "dev-default",
+        "commit": "368bf6e944bec31ba7591910aa79955cd2b2e9e2",
+        "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+        "config_sha256": {
+          "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+          "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+        },
+        "pass": true,
+        "wall_s": 130.51,
+        "respawns": 0,
+        "initial_s": 1.66,
+        "first_reobserve_s": 25.5,
+        "first_advance_m": 1.601,
+        "cycles": [
+          {
+            "cycle": 1,
+            "ball_y": 8.137,
+            "next_ball_y": 6.518,
+            "seconds": 72.95
+          },
+          {
+            "cycle": 2,
+            "ball_y": 6.518,
+            "next_ball_y": 1.323,
+            "seconds": 34.28
+          }
+        ],
+        "recovered_camera_stances": 0,
+        "later_side_views": 0,
+        "later_side_found": 0,
+        "error": null,
+        "ball": [
+          8.871,
+          1.298,
+          0.11
+        ],
+        "timing": {
+          "frames": 36,
+          "steady_detected_frames": 20,
+          "depth_projection_skew_p95_ms": 0.0,
+          "depth_observe_pose_skew_p95_ms": 150.0,
+          "rgb_depth_skew_p95_ms": 50.0,
+          "lateral_pose_delta_p95_cm": 1.8098014135111298,
+          "missing_capture_tf_requests": 0,
+          "capture_pose_compared_frames": 36,
+          "projection_vs_capture_xy_p95_cm": 0.0,
+          "projection_vs_capture_yaw_p95_deg": 0.0003643103532429721
+        },
+        "record": "/home/aril/rai-backups/20261201-m6-sync/recovery-dev-default.ZhZ1XU/run/dev-default/record.json"
+      },
+      {
+        "case": "dev-north-east",
+        "commit": "368bf6e944bec31ba7591910aa79955cd2b2e9e2",
+        "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+        "config_sha256": {
+          "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+          "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+        },
+        "pass": true,
+        "wall_s": 426.0,
+        "respawns": 0,
+        "initial_s": 58.87,
+        "first_reobserve_s": 41.66,
+        "first_advance_m": 0.772,
+        "cycles": [
+          {
+            "cycle": 1,
+            "ball_y": 8.299,
+            "next_ball_y": 7.674,
+            "seconds": 107.08
+          },
+          {
+            "cycle": 2,
+            "ball_y": 7.674,
+            "next_ball_y": 4.813,
+            "seconds": 56.72
+          },
+          {
+            "cycle": 3,
+            "ball_y": 4.813,
+            "next_ball_y": 3.631,
+            "seconds": 64.95
+          },
+          {
+            "cycle": 4,
+            "ball_y": 3.631,
+            "next_ball_y": 0.765,
+            "seconds": 117.15
+          }
+        ],
+        "recovered_camera_stances": 0,
+        "later_side_views": 1,
+        "later_side_found": 0,
+        "error": null,
+        "ball": [
+          8.713,
+          0.771,
+          0.11
+        ],
+        "timing": {
+          "frames": 278,
+          "steady_detected_frames": 39,
+          "depth_projection_skew_p95_ms": 0.0,
+          "depth_observe_pose_skew_p95_ms": 100.0,
+          "rgb_depth_skew_p95_ms": 50.0,
+          "lateral_pose_delta_p95_cm": 1.3157409667589304,
+          "missing_capture_tf_requests": 0,
+          "capture_pose_compared_frames": 278,
+          "projection_vs_capture_xy_p95_cm": 0.0,
+          "projection_vs_capture_yaw_p95_deg": 0.0002637636827414323
+        },
+        "record": "/home/aril/rai-backups/20261201-m6-sync/recovery-dev-north-east.Wql0Fi/run/dev-north-east/record.json"
+      }
+    ],
+    "confirm": [
+      {
+        "case": "dev-default",
+        "commit": "368bf6e944bec31ba7591910aa79955cd2b2e9e2",
+        "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+        "config_sha256": {
+          "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+          "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+        },
+        "pass": true,
+        "wall_s": 262.97,
+        "respawns": 0,
+        "initial_s": 1.72,
+        "first_reobserve_s": 1.35,
+        "first_advance_m": 4.002,
+        "cycles": [
+          {
+            "cycle": 1,
+            "ball_y": 8.127,
+            "next_ball_y": 4.129,
+            "seconds": 49.62
+          },
+          {
+            "cycle": 2,
+            "ball_y": 4.129,
+            "next_ball_y": 2.616,
+            "seconds": 112.45
+          },
+          {
+            "cycle": 3,
+            "ball_y": 2.616,
+            "next_ball_y": 1.395,
+            "seconds": 78.23
+          }
+        ],
+        "recovered_camera_stances": 0,
+        "later_side_views": 0,
+        "later_side_found": 0,
+        "error": null,
+        "ball": [
+          8.308,
+          1.406,
+          0.11
+        ],
+        "timing": {
+          "frames": 62,
+          "steady_detected_frames": 48,
+          "depth_projection_skew_p95_ms": 0.0,
+          "depth_observe_pose_skew_p95_ms": 100.0,
+          "rgb_depth_skew_p95_ms": 50.0,
+          "lateral_pose_delta_p95_cm": 0.6230712463001915,
+          "missing_capture_tf_requests": 0,
+          "capture_pose_compared_frames": 62,
+          "projection_vs_capture_xy_p95_cm": 0.0,
+          "projection_vs_capture_yaw_p95_deg": 6.676603030277973e-05
+        },
+        "record": "/home/aril/rai-backups/20261201-m6-sync/confirm-dev-default.xWgjTz/run/dev-default/record.json"
+      },
+      {
+        "case": "dev-north-east",
+        "commit": "368bf6e944bec31ba7591910aa79955cd2b2e9e2",
+        "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+        "config_sha256": {
+          "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+          "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+        },
+        "pass": true,
+        "wall_s": 327.03,
+        "respawns": 0,
+        "initial_s": 58.91,
+        "first_reobserve_s": 1.93,
+        "first_advance_m": 5.27,
+        "cycles": [
+          {
+            "cycle": 1,
+            "ball_y": 8.304,
+            "next_ball_y": 3.45,
+            "seconds": 67.48
+          },
+          {
+            "cycle": 2,
+            "ball_y": 3.45,
+            "next_ball_y": 0.787,
+            "seconds": 178.4
+          }
+        ],
+        "recovered_camera_stances": 0,
+        "later_side_views": 0,
+        "later_side_found": 0,
+        "error": null,
+        "ball": [
+          8.435,
+          0.79,
+          0.11
+        ],
+        "timing": {
+          "frames": 218,
+          "steady_detected_frames": 20,
+          "depth_projection_skew_p95_ms": 0.0,
+          "depth_observe_pose_skew_p95_ms": 100.0,
+          "rgb_depth_skew_p95_ms": 50.0,
+          "lateral_pose_delta_p95_cm": 1.3513834426859677,
+          "missing_capture_tf_requests": 0,
+          "capture_pose_compared_frames": 218,
+          "projection_vs_capture_xy_p95_cm": 0.0,
+          "projection_vs_capture_yaw_p95_deg": 5.649556122755393e-05
+        },
+        "record": "/home/aril/rai-backups/20261201-m6-sync/confirm-dev-north-east.9eTx1x/run/dev-north-east/record.json"
+      }
+    ]
+  }
+}
