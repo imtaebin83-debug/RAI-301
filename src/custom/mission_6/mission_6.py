@@ -24,7 +24,8 @@ if str(SRC_ROOT) not in sys.path:
 from custom.sensor_mission import Mission
 from mission_api import MissionResult, run_standalone  # noqa: E402
 from custom.navigation import Navigator, wrap  # noqa: E402
-from custom.vision import RGBD, BALL_RADIUS  # noqa: E402
+from custom.vision import BALL_RADIUS  # noqa: E402
+from custom.mission_6.sync_rgbd import SoccerRGBD as RGBD, body_xy  # noqa: E402
 
 # Public pitch geometry (README coordinate table).
 GOAL_CENTRE = np.array([9.25, 1.4])
@@ -202,18 +203,19 @@ class Mission6(Mission):
         while time.monotonic() < deadline:
             creep()
             det = self.sensor.ball(prior=prior, gate=gate)
-            px, py, yaw = self._pose()
+            pose = self._pose()
+            yaw = pose[2]
             steady = abs(wrap(yaw-previous_yaw)) < .05
             previous_yaw = yaw
             if self.sensor._stamp != last_stamp:
                 frames += 1
                 raw += det is not None
+                ball_xy = (det.x, det.y) if det is not None else None
+                relative = body_xy(ball_xy, pose) if ball_xy is not None else None
                 if det is not None and steady:
-                    points.append((det.x, det.y))
-                    # Ball in the pelvis frame: world projection and its inverse
-                    # use the same pose estimate, so absolute pose error cancels.
-                    dx, dy = det.x-px, det.y-py
-                    rel.append((math.cos(yaw)*dx+math.sin(yaw)*dy, -math.sin(yaw)*dx+math.cos(yaw)*dy))
+                    points.append(ball_xy)
+                    rel.append(relative)
+                self.sensor.frame_event(pose, ball_xy, relative, steady)
                 last_stamp = self.sensor._stamp
                 if len(points) >= enough:
                     break
@@ -340,6 +342,11 @@ class Mission6(Mission):
         """
         start = np.array(self._pose()[:2])
         heading = math.atan2(direction[1], direction[0])
+        event = getattr(getattr(self, 'sensor', None), 'event', None)
+        if event is not None:
+            event('push', index=self.stats['pushes'] + 1, heading=heading, start=start.tolist(),
+                  relative=None if self.last_rel is None else list(self.last_rel),
+                  length=length, speed=speed or PUSH_SPEED)
         deadline = min(self.deadline, time.monotonic()+length/.18+8.)
         at_goal = False
         try:
@@ -535,7 +542,12 @@ class Mission6(Mission):
 
     def _observe_after_push(self, ball, direction, at_goal):
         if self.stats['pushes'] != 1:
-            return self._after_push(ball, direction, at_goal)
+            started = time.monotonic()
+            fresh = self._after_push(ball, direction, at_goal)
+            self.sensor.event('after_push', index=self.stats['pushes'], at_goal=at_goal,
+                              seconds=time.monotonic() - started, ball=ball.tolist(),
+                              fresh=None if fresh is None else fresh.tolist())
+            return fresh
         started = time.monotonic()
         try:
             fresh = self._after_push(ball, direction, at_goal)
@@ -548,6 +560,8 @@ class Mission6(Mission):
             used = round(time.monotonic() - started, 2)
             self.stats['first_reobserve_seconds'] = used
             self.log(f'[mission 6] first reobserve: {used:.2f} s')
+            self.sensor.event('first_reobserve', seconds=used, at_goal=at_goal, ball=ball.tolist(),
+                              advance=self.stats.get('first_push_advance_m'))
 
     def _expired(self):
         return time.monotonic() > self.deadline
@@ -861,6 +875,12 @@ class Mission6(Mission):
                                **getattr(self, 'stats', {}))
         finally:
             self.stop()
+            flush = getattr(getattr(self, 'sensor', None), 'flush', None)
+            if flush is not None:
+                try:
+                    flush()
+                except (OSError, ValueError) as error:
+                    self.log(f'[mission 6] could not save observation trace: {error}')
 
 
 if __name__ == "__main__":

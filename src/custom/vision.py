@@ -231,6 +231,9 @@ class RGBD:
         self._floor_z = 0.
         self._floor_normal = np.array([0.,0.,1.])
 
+    def _project_depth(self, points, depth_header, rgb_header):
+        return self.nav.camera_to_world(points, depth_header.frame_id)
+
     def frame(self, timeout=4.):
         m = self.mission
         rgb = m.latest('/camera/color/image_raw', Image, timeout=timeout)
@@ -255,7 +258,7 @@ class RGBD:
         optical = np.stack(((cols-cx)*depth/fx, (rows-cy)*depth/fy, depth), axis=-1)
         valid = np.isfinite(optical).all(-1) & (depth > .15) & (depth < 12.)
         try:
-            world = np.asarray(self.nav.camera_to_world(optical.reshape(-1,3), dep.header.frame_id)).reshape(optical.shape)
+            world = np.asarray(self._project_depth(optical.reshape(-1,3), dep.header, rgb.header)).reshape(optical.shape)
         except Exception:
             return None
         valid &= np.isfinite(world).all(-1)
