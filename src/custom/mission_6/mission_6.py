@@ -456,9 +456,26 @@ class Mission6(Mission):
             miss = np.array([shot_x, 3.35])
             heading = math.atan2(*(miss - np.array(self._pose()[:2]))[::-1])
             fresh = self._scan((heading,), prior=miss, gate=3.)
-        if fresh is not None and in_goal(fresh):
+        if self._confirm_goal_observation(fresh):
             self.stats['goal_confirmed_after_push'] += 1
         return True, fresh
+
+    def _confirm_goal_observation(self, ball):
+        if ball is None:
+            return False
+        if in_goal(ball):
+            return True
+        # Pose projection can put a ball held by the back net slightly past
+        # its published boundary. A second RGB-D observation must agree,
+        # deep inside the posts and well beyond the scoring line.
+        if not (POST_X[0] + .55 < ball[0] < POST_X[1] - .55 and .46 <= ball[1] <= .66):
+            return False
+        confirmed = self._observe(2.5, prior=ball, gate=.4, min_frames=3, settle=.35)
+        if confirmed is None or float(np.linalg.norm(confirmed - ball)) > .24:
+            return False
+        self.stats['back_net_goal_confirmed'] = True
+        self.log(f'[mission 6] repeat RGB-D observation at back net ({confirmed[0]:.2f},{confirmed[1]:.2f})')
+        return True
 
     def _look_back_at_goal(self, direction, allow_early):
         heading = math.atan2(direction[1], direction[0])
@@ -472,7 +489,7 @@ class Mission6(Mission):
         self._face(math.atan2(*(GOAL_CENTRE-here)[::-1]), timeout=10.)
         fresh = self._observe(3., prior=GOAL_CENTRE, gate=GOAL_GATE, settle=.6)
         if allow_early and fresh is not None:
-            if in_goal(fresh):
+            if self._confirm_goal_observation(fresh):
                 self.stats['goal_confirmed_after_push'] += 1
             return fresh
         if allow_early and retreat < 3.5:
@@ -786,7 +803,7 @@ class Mission6(Mission):
             self.nav = Navigator(self, None)
             self.sensor = RGBD(self, self.nav)
             while not self._expired():
-                if ball is not None and in_goal(ball):
+                if ball is not None and (in_goal(ball) or self.stats.get('back_net_goal_confirmed')):
                     self.log(f'[mission 6] ball observed inside goal ({ball[0]:.2f},{ball[1]:.2f})')
                     return self.result(ball_xy=np.round(ball, 3).tolist(), **self.stats)
                 try:

@@ -136,6 +136,18 @@ class AlignAndRecoveryTests(unittest.TestCase):
         self.assertGreater(pushes[0][0], .9)
         self.assertLess(pushes[0][1], 0.)
 
+    def test_back_net_correction_requires_corroboration_deep_inside_posts(self):
+        mission = bare_mission()
+        mission.stats = {}
+        near_net = np.array([9.23, .61])
+        mission._observe = lambda *a, **k: None
+        self.assertFalse(mission._confirm_goal_observation(near_net))
+        mission._observe = lambda *a, **k: np.array([9.19, .72])
+        self.assertFalse(mission._confirm_goal_observation(np.array([6.98, .61])))
+        self.assertFalse(mission._confirm_goal_observation(np.array([9.23, 2.01])))
+        self.assertTrue(mission._confirm_goal_observation(near_net))
+        self.assertTrue(mission.stats['back_net_goal_confirmed'])
+
     def test_entry_detection_uses_direct_observation_first(self):
         mission = bare_mission()
         ball = np.array([9.25, 8.15])
