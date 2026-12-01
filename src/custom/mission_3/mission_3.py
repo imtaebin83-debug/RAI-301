@@ -20,30 +20,24 @@ from custom.navigation import Navigator
 class Mission3(Mission):
     MISSION = 3
 
-    # Public route from the launch point through the alternating floor strips.
+    # Stop at the public entry, strip corners and exit. Intermediate strip centers are collinear.
     ENTRY = (14.0, 20.125)
     COURSE = (
         (12.4, 20.125),
-        (9.25, 20.125),
         (6.075, 20.125),
         (6.075, 18.9),
-        (9.25, 18.9),
         (12.425, 18.9),
         (12.425, 17.2),
-        (9.25, 17.2),
         (6.075, 17.2),
         (6.075, 15.4),
-        (9.25, 15.4),
         (12.425, 15.4),
         (12.425, 13.4),
-        (9.25, 13.4),
         (6.075, 13.4),
         (6.075, 11.375),
-        (9.25, 11.375),
         (13.65, 11.375),
     )
     ENTRY_SPEED = .38
-    STRAIGHT_SPEED = .28
+    STRAIGHT_SPEED = .34
     CONNECTOR_SPEED = .28
 
     def _sim_seconds(self):
