@@ -1,0 +1,7879 @@
+{
+ "surveys": [
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": 5.20782470703125,
+     "medical": -4.407173156738281,
+     "cafeteria": -7.765766143798828
+    },
+    {
+     "classroom": -3.7484169006347656,
+     "medical": 6.80219841003418,
+     "cafeteria": -11.488140106201172
+    },
+    {
+     "classroom": -0.7196435928344727,
+     "medical": -6.536807060241699,
+     "cafeteria": -5.32979679107666
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -47.77050971984863,
+     "medical": -41.11182403564453,
+     "cafeteria": -51.02681922912598
+    },
+    {
+     "classroom": -56.72675132751465,
+     "medical": -29.90245246887207,
+     "cafeteria": -54.74919319152832
+    },
+    {
+     "classroom": -53.697978019714355,
+     "medical": -43.24145793914795,
+     "cafeteria": -48.59084987640381
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "medical",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -5.843034744262695,
+     "medical": 10.29607105255127,
+     "cafeteria": -11.019330978393555
+    },
+    {
+     "classroom": 2.8673572540283203,
+     "medical": -3.6971492767333984,
+     "cafeteria": -10.101980209350586
+    },
+    {
+     "classroom": 1.738785743713379,
+     "medical": -4.636183738708496,
+     "cafeteria": -4.693072319030762
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -58.82136917114258,
+     "medical": -26.40857982635498,
+     "cafeteria": -54.2803840637207
+    },
+    {
+     "classroom": -50.11097717285156,
+     "medical": -40.40180015563965,
+     "cafeteria": -53.363033294677734
+    },
+    {
+     "classroom": -51.239548683166504,
+     "medical": -41.340834617614746,
+     "cafeteria": -47.95412540435791
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -6.3591814041137695,
+     "medical": 8.5408296585083,
+     "cafeteria": -12.040299415588379
+    },
+    {
+     "classroom": 1.9625635147094727,
+     "medical": -4.189406394958496,
+     "cafeteria": -0.7537908554077148
+    },
+    {
+     "classroom": 2.9656600952148438,
+     "medical": -6.447986602783203,
+     "cafeteria": -10.57333755493164
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -59.33751583099365,
+     "medical": -28.16382122039795,
+     "cafeteria": -55.30135250091553
+    },
+    {
+     "classroom": -51.01577091217041,
+     "medical": -40.894057273864746,
+     "cafeteria": -44.01484394073486
+    },
+    {
+     "classroom": -50.01267433166504,
+     "medical": -43.15263748168945,
+     "cafeteria": -53.83439064025879
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-cone-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -7.46086311340332,
+     "medical": 6.478717803955078,
+     "cafeteria": -12.013620376586914
+    },
+    {
+     "classroom": 1.1138267517089844,
+     "medical": -5.287227630615234,
+     "cafeteria": -4.2301025390625
+    },
+    {
+     "classroom": 6.602307319641113,
+     "medical": -3.197737693786621,
+     "cafeteria": -3.589156150817871
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -60.4391975402832,
+     "medical": -30.225933074951172,
+     "cafeteria": -55.27467346191406
+    },
+    {
+     "classroom": -51.8645076751709,
+     "medical": -41.991878509521484,
+     "cafeteria": -47.49115562438965
+    },
+    {
+     "classroom": -46.37602710723877,
+     "medical": -39.90238857269287,
+     "cafeteria": -46.85020923614502
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -9.95534610748291,
+     "medical": 6.022782325744629,
+     "cafeteria": -11.66051959991455
+    },
+    {
+     "classroom": 0.42797279357910156,
+     "medical": -5.172460556030273,
+     "cafeteria": -4.191194534301758
+    },
+    {
+     "classroom": 8.774614334106445,
+     "medical": -3.8246994018554688,
+     "cafeteria": -2.365039825439453
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -62.93368053436279,
+     "medical": -30.68186855316162,
+     "cafeteria": -54.9215726852417
+    },
+    {
+     "classroom": -52.55036163330078,
+     "medical": -41.87711143493652,
+     "cafeteria": -47.452247619628906
+    },
+    {
+     "classroom": -44.20372009277344,
+     "medical": -40.52935028076172,
+     "cafeteria": -45.6260929107666
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-m1-cone-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -4.328088760375977,
+     "medical": 8.567062377929688,
+     "cafeteria": -9.552927017211914
+    },
+    {
+     "classroom": -2.483883857727051,
+     "medical": -5.211174964904785,
+     "cafeteria": -4.518277168273926
+    },
+    {
+     "classroom": 6.8646697998046875,
+     "medical": -4.007978439331055,
+     "cafeteria": -7.232261657714844
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -57.30642318725586,
+     "medical": -28.137588500976562,
+     "cafeteria": -52.81398010253906
+    },
+    {
+     "classroom": -55.462218284606934,
+     "medical": -41.915825843811035,
+     "cafeteria": -47.779330253601074
+    },
+    {
+     "classroom": -46.113664627075195,
+     "medical": -40.712629318237305,
+     "cafeteria": -50.49331474304199
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": 11.457877159118652,
+     "medical": -6.986565589904785,
+     "cafeteria": -9.537610054016113
+    },
+    {
+     "classroom": -4.82773494720459,
+     "medical": 8.735694885253906,
+     "cafeteria": -11.056868553161621
+    },
+    {
+     "classroom": -0.09700775146484375,
+     "medical": -3.472797393798828,
+     "cafeteria": -5.234661102294922
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -41.52045726776123,
+     "medical": -43.691216468811035,
+     "cafeteria": -52.79866313934326
+    },
+    {
+     "classroom": -57.80606937408447,
+     "medical": -27.968955993652344,
+     "cafeteria": -54.31792163848877
+    },
+    {
+     "classroom": -53.07534217834473,
+     "medical": -40.17744827270508,
+     "cafeteria": -48.49571418762207
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "medical",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "cal": [
+    {
+     "classroom": 7.783893585205078,
+     "medical": -5.120243072509766,
+     "cafeteria": -8.698417663574219
+    },
+    {
+     "classroom": -2.275432586669922,
+     "medical": -7.116870880126953,
+     "cafeteria": -4.816669464111328
+    },
+    {
+     "classroom": -4.293750762939453,
+     "medical": 7.0104217529296875,
+     "cafeteria": -11.124092102050781
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -45.194440841674805,
+     "medical": -41.824893951416016,
+     "cafeteria": -51.95947074890137
+    },
+    {
+     "classroom": -55.253767013549805,
+     "medical": -43.8215217590332,
+     "cafeteria": -48.07772254943848
+    },
+    {
+     "classroom": -57.272085189819336,
+     "medical": -29.694229125976562,
+     "cafeteria": -54.38514518737793
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "classroom",
+    "medical"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -5.205239295959473,
+     "medical": 6.119894981384277,
+     "cafeteria": -11.074162483215332
+    },
+    {
+     "classroom": 10.417489051818848,
+     "medical": -6.931500434875488,
+     "cafeteria": -9.278300285339355
+    },
+    {
+     "classroom": -0.9373092651367188,
+     "medical": -4.914924621582031,
+     "cafeteria": -5.5953216552734375
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -58.183573722839355,
+     "medical": -30.584755897521973,
+     "cafeteria": -54.33521556854248
+    },
+    {
+     "classroom": -42.560845375061035,
+     "medical": -43.63615131378174,
+     "cafeteria": -52.539353370666504
+    },
+    {
+     "classroom": -53.9156436920166,
+     "medical": -41.61957550048828,
+     "cafeteria": -48.856374740600586
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -5.339509010314941,
+     "medical": 8.414445877075195,
+     "cafeteria": -11.50893497467041
+    },
+    {
+     "classroom": 0.43360137939453125,
+     "medical": -5.121494293212891,
+     "cafeteria": -4.097949981689453
+    },
+    {
+     "classroom": 6.437049865722656,
+     "medical": -3.52203369140625,
+     "cafeteria": -8.445266723632812
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -58.317843437194824,
+     "medical": -28.290205001831055,
+     "cafeteria": -54.76998805999756
+    },
+    {
+     "classroom": -52.54473304748535,
+     "medical": -41.82614517211914,
+     "cafeteria": -47.3590030670166
+    },
+    {
+     "classroom": -46.54128456115723,
+     "medical": -40.2266845703125,
+     "cafeteria": -51.70631980895996
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "cal": [
+    {
+     "classroom": 3.7678909301757812,
+     "medical": -6.474966049194336,
+     "cafeteria": -2.7014846801757812
+    },
+    {
+     "classroom": 9.495372772216797,
+     "medical": -5.828184127807617,
+     "cafeteria": -10.256084442138672
+    },
+    {
+     "classroom": -6.580162048339844,
+     "medical": 7.075700759887695,
+     "cafeteria": -10.899280548095703
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -49.2104434967041,
+     "medical": -43.179616928100586,
+     "cafeteria": -45.96253776550293
+    },
+    {
+     "classroom": -43.482961654663086,
+     "medical": -42.53283500671387,
+     "cafeteria": -53.51713752746582
+    },
+    {
+     "classroom": -59.55849647521973,
+     "medical": -29.628950119018555,
+     "cafeteria": -54.16033363342285
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "classroom",
+    "medical"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -3.529928207397461,
+     "medical": -6.113903045654297,
+     "cafeteria": -6.242826461791992
+    },
+    {
+     "classroom": -7.136435508728027,
+     "medical": 8.783804893493652,
+     "cafeteria": -11.471129417419434
+    },
+    {
+     "classroom": 6.192317008972168,
+     "medical": -5.368523597717285,
+     "cafeteria": -9.863354682922363
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -56.508262634277344,
+     "medical": -42.81855392456055,
+     "cafeteria": -49.50387954711914
+    },
+    {
+     "classroom": -60.11476993560791,
+     "medical": -27.920845985412598,
+     "cafeteria": -54.73218250274658
+    },
+    {
+     "classroom": -46.786017417907715,
+     "medical": -42.073174476623535,
+     "cafeteria": -53.12440776824951
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "medical",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": 7.294868469238281,
+     "medical": -4.071846008300781,
+     "cafeteria": -10.798881530761719
+    },
+    {
+     "classroom": -5.6746063232421875,
+     "medical": 7.399713516235352,
+     "cafeteria": -11.013668060302734
+    },
+    {
+     "classroom": -4.247580528259277,
+     "medical": -5.127717018127441,
+     "cafeteria": -3.4563703536987305
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -45.6834659576416,
+     "medical": -40.77649688720703,
+     "cafeteria": -54.05993461608887
+    },
+    {
+     "classroom": -58.65294075012207,
+     "medical": -29.3049373626709,
+     "cafeteria": -54.27472114562988
+    },
+    {
+     "classroom": -57.22591495513916,
+     "medical": -41.83236789703369,
+     "cafeteria": -46.71742343902588
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -2.1899681091308594,
+     "medical": 7.781597137451172,
+     "cafeteria": -9.69168472290039
+    },
+    {
+     "classroom": 7.641669273376465,
+     "medical": -4.849076271057129,
+     "cafeteria": -7.327179908752441
+    },
+    {
+     "classroom": -0.011401176452636719,
+     "medical": -4.42177677154541,
+     "cafeteria": -7.2881879806518555
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -55.16830253601074,
+     "medical": -28.923053741455078,
+     "cafeteria": -52.95273780822754
+    },
+    {
+     "classroom": -45.33666515350342,
+     "medical": -41.55372714996338,
+     "cafeteria": -50.58823299407959
+    },
+    {
+     "classroom": -52.98973560333252,
+     "medical": -41.12642765045166,
+     "cafeteria": -50.549241065979004
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -8.84743881225586,
+     "medical": 4.800525665283203,
+     "cafeteria": -11.446586608886719
+    },
+    {
+     "classroom": -3.8068647384643555,
+     "medical": -7.074063301086426,
+     "cafeteria": -3.518050193786621
+    },
+    {
+     "classroom": 8.505278587341309,
+     "medical": -4.602841377258301,
+     "cafeteria": -8.925847053527832
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -61.82577323913574,
+     "medical": -31.904125213623047,
+     "cafeteria": -54.70763969421387
+    },
+    {
+     "classroom": -56.78519916534424,
+     "medical": -43.778714179992676,
+     "cafeteria": -46.77910327911377
+    },
+    {
+     "classroom": -44.473055839538574,
+     "medical": -41.30749225616455,
+     "cafeteria": -52.18690013885498
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/base_trans_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -6.045829772949219,
+     "medical": 7.086294174194336,
+     "cafeteria": -10.692054748535156
+    },
+    {
+     "classroom": 1.8629674911499023,
+     "medical": -5.661297798156738,
+     "cafeteria": -6.497174263000488
+    },
+    {
+     "classroom": 6.4641218185424805,
+     "medical": -3.548466682434082,
+     "cafeteria": -4.430245399475098
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -59.0241641998291,
+     "medical": -29.618356704711914,
+     "cafeteria": -53.953107833862305
+    },
+    {
+     "classroom": -51.11536693572998,
+     "medical": -42.36594867706299,
+     "cafeteria": -49.75822734832764
+    },
+    {
+     "classroom": -46.5142126083374,
+     "medical": -40.25311756134033,
+     "cafeteria": -47.691298484802246
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/base_trans_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -5.066229820251465,
+     "medical": 7.744790077209473,
+     "cafeteria": -10.368636131286621
+    },
+    {
+     "classroom": 6.364927291870117,
+     "medical": -3.648561477661133,
+     "cafeteria": -7.758283615112305
+    },
+    {
+     "classroom": -1.5187501907348633,
+     "medical": -4.058571815490723,
+     "cafeteria": -7.6701860427856445
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -58.04456424713135,
+     "medical": -28.959860801696777,
+     "cafeteria": -53.62968921661377
+    },
+    {
+     "classroom": -46.613407135009766,
+     "medical": -40.35321235656738,
+     "cafeteria": -51.01933670043945
+    },
+    {
+     "classroom": -54.497084617614746,
+     "medical": -40.76322269439697,
+     "cafeteria": -50.93123912811279
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand2_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -8.716466903686523,
+     "medical": 6.670965194702148,
+     "cafeteria": -11.36796760559082
+    },
+    {
+     "classroom": 0.34981727600097656,
+     "medical": -5.011539459228516,
+     "cafeteria": -1.9875354766845703
+    },
+    {
+     "classroom": 8.25865364074707,
+     "medical": -6.552162170410156,
+     "cafeteria": -9.891477584838867
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -61.694801330566406,
+     "medical": -30.0336856842041,
+     "cafeteria": -54.62902069091797
+    },
+    {
+     "classroom": -52.628517150878906,
+     "medical": -41.716190338134766,
+     "cafeteria": -45.24858856201172
+    },
+    {
+     "classroom": -44.71968078613281,
+     "medical": -43.256813049316406,
+     "cafeteria": -53.152530670166016
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -8.85533618927002,
+     "medical": 7.663485527038574,
+     "cafeteria": -9.716801643371582
+    },
+    {
+     "classroom": -2.0736045837402344,
+     "medical": -6.015626907348633,
+     "cafeteria": -5.141693115234375
+    },
+    {
+     "classroom": 6.878661155700684,
+     "medical": -5.926165580749512,
+     "cafeteria": -8.181378364562988
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -61.8336706161499,
+     "medical": -29.041165351867676,
+     "cafeteria": -52.97785472869873
+    },
+    {
+     "classroom": -55.05193901062012,
+     "medical": -42.72027778625488,
+     "cafeteria": -48.40274620056152
+    },
+    {
+     "classroom": -46.0996732711792,
+     "medical": -42.63081645965576,
+     "cafeteria": -51.44243144989014
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "cal": [
+    {
+     "classroom": 11.788591384887695,
+     "medical": -1.6119117736816406,
+     "cafeteria": -8.65274429321289
+    },
+    {
+     "classroom": 3.6894569396972656,
+     "medical": -5.064704895019531,
+     "cafeteria": -3.64501953125
+    },
+    {
+     "classroom": -7.2411088943481445,
+     "medical": 8.451629638671875,
+     "cafeteria": -11.0973482131958
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -41.18974304199219,
+     "medical": -38.31656265258789,
+     "cafeteria": -51.91379737854004
+    },
+    {
+     "classroom": -49.28887748718262,
+     "medical": -41.76935577392578,
+     "cafeteria": -46.90607261657715
+    },
+    {
+     "classroom": -60.21944332122803,
+     "medical": -28.253021240234375,
+     "cafeteria": -54.35840129852295
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "classroom",
+    "medical"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -4.321474075317383,
+     "medical": 8.230836868286133,
+     "cafeteria": -10.96153450012207
+    },
+    {
+     "classroom": 7.233360290527344,
+     "medical": -4.453517913818359,
+     "cafeteria": -6.169399261474609
+    },
+    {
+     "classroom": 1.8800783157348633,
+     "medical": -4.159623146057129,
+     "cafeteria": -4.285384178161621
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -57.299808502197266,
+     "medical": -28.473814010620117,
+     "cafeteria": -54.22258758544922
+    },
+    {
+     "classroom": -45.74497413635254,
+     "medical": -41.15816879272461,
+     "cafeteria": -49.43045234680176
+    },
+    {
+     "classroom": -51.09825611114502,
+     "medical": -40.86427402496338,
+     "cafeteria": -47.54643726348877
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -9.37118148803711,
+     "medical": 8.30837631225586,
+     "cafeteria": -10.436988830566406
+    },
+    {
+     "classroom": -0.34592247009277344,
+     "medical": -5.822998046875,
+     "cafeteria": -3.183584213256836
+    },
+    {
+     "classroom": 8.209784507751465,
+     "medical": -3.3195276260375977,
+     "cafeteria": -6.358292579650879
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -62.34951591491699,
+     "medical": -28.39627456665039,
+     "cafeteria": -53.698041915893555
+    },
+    {
+     "classroom": -53.324256896972656,
+     "medical": -42.52764892578125,
+     "cafeteria": -46.444637298583984
+    },
+    {
+     "classroom": -44.76854991912842,
+     "medical": -40.02417850494385,
+     "cafeteria": -49.61934566497803
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "cal": [
+    {
+     "classroom": 5.1721391677856445,
+     "medical": -6.246088981628418,
+     "cafeteria": -3.4094419479370117
+    },
+    {
+     "classroom": 10.317808151245117,
+     "medical": -7.607196807861328,
+     "cafeteria": -5.139139175415039
+    },
+    {
+     "classroom": -5.040545463562012,
+     "medical": 7.85115909576416,
+     "cafeteria": -11.158160209655762
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -47.80619525909424,
+     "medical": -42.95073986053467,
+     "cafeteria": -46.67049503326416
+    },
+    {
+     "classroom": -42.660526275634766,
+     "medical": -44.31184768676758,
+     "cafeteria": -48.40019226074219
+    },
+    {
+     "classroom": -58.018879890441895,
+     "medical": -28.85349178314209,
+     "cafeteria": -54.41921329498291
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "classroom",
+    "medical"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": 4.657163619995117,
+     "medical": -5.934429168701172,
+     "cafeteria": -1.860891342163086
+    },
+    {
+     "classroom": -5.078866958618164,
+     "medical": 6.2201690673828125,
+     "cafeteria": -11.319700241088867
+    },
+    {
+     "classroom": 10.481761932373047,
+     "medical": -3.4023361206054688,
+     "cafeteria": -7.64747428894043
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -48.321170806884766,
+     "medical": -42.63908004760742,
+     "cafeteria": -45.121944427490234
+    },
+    {
+     "classroom": -58.05720138549805,
+     "medical": -30.484481811523438,
+     "cafeteria": -54.580753326416016
+    },
+    {
+     "classroom": -42.496572494506836,
+     "medical": -40.10698699951172,
+     "cafeteria": -50.90852737426758
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "medical",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_trans_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -9.371331214904785,
+     "medical": 5.518813133239746,
+     "cafeteria": -12.130921363830566
+    },
+    {
+     "classroom": 2.098539352416992,
+     "medical": -6.073299407958984,
+     "cafeteria": -1.6217823028564453
+    },
+    {
+     "classroom": 6.998186111450195,
+     "medical": -3.6437950134277344,
+     "cafeteria": -7.096906661987305
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -62.34966564178467,
+     "medical": -31.185837745666504,
+     "cafeteria": -55.391974449157715
+    },
+    {
+     "classroom": -50.87979507446289,
+     "medical": -42.777950286865234,
+     "cafeteria": -44.882835388183594
+    },
+    {
+     "classroom": -45.98014831542969,
+     "medical": -40.348445892333984,
+     "cafeteria": -50.35795974731445
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_trans_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -5.733705520629883,
+     "medical": 8.616606712341309,
+     "cafeteria": -11.577028274536133
+    },
+    {
+     "classroom": 6.571800231933594,
+     "medical": -4.069169998168945,
+     "cafeteria": -6.826576232910156
+    },
+    {
+     "classroom": -1.9500312805175781,
+     "medical": -4.671789169311523,
+     "cafeteria": -6.176265716552734
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -58.712039947509766,
+     "medical": -28.08804416656494,
+     "cafeteria": -54.83808135986328
+    },
+    {
+     "classroom": -46.40653419494629,
+     "medical": -40.773820877075195,
+     "cafeteria": -50.087629318237305
+    },
+    {
+     "classroom": -54.92836570739746,
+     "medical": -41.37644004821777,
+     "cafeteria": -49.43731880187988
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -7.632969856262207,
+     "medical": 8.855717658996582,
+     "cafeteria": -12.265233039855957
+    },
+    {
+     "classroom": -0.1278829574584961,
+     "medical": -7.193825721740723,
+     "cafeteria": -4.144782066345215
+    },
+    {
+     "classroom": 0.5499486923217773,
+     "medical": -3.238162040710449,
+     "cafeteria": -6.345585823059082
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -60.61130428314209,
+     "medical": -27.848933219909668,
+     "cafeteria": -55.526286125183105
+    },
+    {
+     "classroom": -53.10621738433838,
+     "medical": -43.89847660064697,
+     "cafeteria": -47.40583515167236
+    },
+    {
+     "classroom": -52.428385734558105,
+     "medical": -39.9428129196167,
+     "cafeteria": -49.60663890838623
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -4.919883728027344,
+     "medical": 6.781782150268555,
+     "cafeteria": -11.309467315673828
+    },
+    {
+     "classroom": 8.059141159057617,
+     "medical": -5.835456848144531,
+     "cafeteria": -8.618579864501953
+    },
+    {
+     "classroom": -2.9175424575805664,
+     "medical": -6.7663373947143555,
+     "cafeteria": -4.26461124420166
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -57.89821815490723,
+     "medical": -29.922868728637695,
+     "cafeteria": -54.57052040100098
+    },
+    {
+     "classroom": -44.919193267822266,
+     "medical": -42.54010772705078,
+     "cafeteria": -51.8796329498291
+    },
+    {
+     "classroom": -55.89587688446045,
+     "medical": -43.470988273620605,
+     "cafeteria": -47.52566432952881
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": 11.854019165039062,
+     "medical": -6.580440521240234,
+     "cafeteria": -8.770284652709961
+    },
+    {
+     "classroom": -5.28140926361084,
+     "medical": 7.147950172424316,
+     "cafeteria": -11.449801445007324
+    },
+    {
+     "classroom": -0.057514190673828125,
+     "medical": -5.908639907836914,
+     "cafeteria": -3.3081283569335938
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -41.12431526184082,
+     "medical": -43.285091400146484,
+     "cafeteria": -52.03133773803711
+    },
+    {
+     "classroom": -58.25974369049072,
+     "medical": -29.556700706481934,
+     "cafeteria": -54.71085453033447
+    },
+    {
+     "classroom": -53.03584861755371,
+     "medical": -42.613290786743164,
+     "cafeteria": -46.56918144226074
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "medical",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -4.567116737365723,
+     "medical": 6.474503517150879,
+     "cafeteria": -12.094986915588379
+    },
+    {
+     "classroom": 1.304229736328125,
+     "medical": -5.008689880371094,
+     "cafeteria": -9.108818054199219
+    },
+    {
+     "classroom": 6.634395599365234,
+     "medical": -7.046072006225586,
+     "cafeteria": -9.749073028564453
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -57.545451164245605,
+     "medical": -30.23014736175537,
+     "cafeteria": -55.35604000091553
+    },
+    {
+     "classroom": -51.67410469055176,
+     "medical": -41.713340759277344,
+     "cafeteria": -52.36987113952637
+    },
+    {
+     "classroom": -46.34393882751465,
+     "medical": -43.750722885131836,
+     "cafeteria": -53.0101261138916
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "cal": [
+    {
+     "classroom": 11.083442687988281,
+     "medical": -6.745674133300781,
+     "cafeteria": -9.340595245361328
+    },
+    {
+     "classroom": -0.2360677719116211,
+     "medical": -5.6886701583862305,
+     "cafeteria": -1.311812400817871
+    },
+    {
+     "classroom": -6.66677188873291,
+     "medical": 9.331676483154297,
+     "cafeteria": -10.415772438049316
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -41.8948917388916,
+     "medical": -43.45032501220703,
+     "cafeteria": -52.60164833068848
+    },
+    {
+     "classroom": -53.214402198791504,
+     "medical": -42.39332103729248,
+     "cafeteria": -44.57286548614502
+    },
+    {
+     "classroom": -59.64510631561279,
+     "medical": -27.372974395751953,
+     "cafeteria": -53.676825523376465
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "classroom",
+    "medical"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -9.360138893127441,
+     "medical": 7.3666276931762695,
+     "cafeteria": -11.390416145324707
+    },
+    {
+     "classroom": 5.115983963012695,
+     "medical": -4.912805557250977,
+     "cafeteria": -7.094274520874023
+    },
+    {
+     "classroom": -0.2701120376586914,
+     "medical": -4.5793657302856445,
+     "cafeteria": -4.035401344299316
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -62.338473320007324,
+     "medical": -29.33802318572998,
+     "cafeteria": -54.651469230651855
+    },
+    {
+     "classroom": -47.86235046386719,
+     "medical": -41.61745643615723,
+     "cafeteria": -50.35532760620117
+    },
+    {
+     "classroom": -53.248446464538574,
+     "medical": -41.284016609191895,
+     "cafeteria": -47.296454429626465
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -6.332338333129883,
+     "medical": 6.782556533813477,
+     "cafeteria": -10.520212173461914
+    },
+    {
+     "classroom": 3.8724517822265625,
+     "medical": -5.876291275024414,
+     "cafeteria": -3.49859619140625
+    },
+    {
+     "classroom": 8.379312515258789,
+     "medical": -3.884258270263672,
+     "cafeteria": -7.179773330688477
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -59.310672760009766,
+     "medical": -29.922094345092773,
+     "cafeteria": -53.78126525878906
+    },
+    {
+     "classroom": -49.10588264465332,
+     "medical": -42.580942153930664,
+     "cafeteria": -46.7596492767334
+    },
+    {
+     "classroom": -44.599021911621094,
+     "medical": -40.58890914916992,
+     "cafeteria": -50.440826416015625
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "cal": [
+    {
+     "classroom": 2.5232887268066406,
+     "medical": -4.995489120483398,
+     "cafeteria": -1.6100654602050781
+    },
+    {
+     "classroom": 3.629850387573242,
+     "medical": -4.550592422485352,
+     "cafeteria": -10.564760208129883
+    },
+    {
+     "classroom": -6.699795722961426,
+     "medical": 9.694997787475586,
+     "cafeteria": -11.022625923156738
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -50.45504570007324,
+     "medical": -41.70013999938965,
+     "cafeteria": -44.87111854553223
+    },
+    {
+     "classroom": -49.34848403930664,
+     "medical": -41.2552433013916,
+     "cafeteria": -53.82581329345703
+    },
+    {
+     "classroom": -59.67813014984131,
+     "medical": -27.009653091430664,
+     "cafeteria": -54.28367900848389
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "classroom",
+    "medical"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": 2.672342300415039,
+     "medical": -5.368833541870117,
+     "cafeteria": -3.204923629760742
+    },
+    {
+     "classroom": -7.684806823730469,
+     "medical": 5.1071319580078125,
+     "cafeteria": -10.76632308959961
+    },
+    {
+     "classroom": 10.956522941589355,
+     "medical": -3.092198371887207,
+     "cafeteria": -4.340228080749512
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -50.305992126464844,
+     "medical": -42.07348442077637,
+     "cafeteria": -46.46597671508789
+    },
+    {
+     "classroom": -60.66314125061035,
+     "medical": -31.597518920898438,
+     "cafeteria": -54.02737617492676
+    },
+    {
+     "classroom": -42.02181148529053,
+     "medical": -39.79684925079346,
+     "cafeteria": -47.60128116607666
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "medical",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/probe_m4/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": 6.142376899719238,
+     "medical": -5.107184410095215,
+     "cafeteria": -8.587340354919434
+    },
+    {
+     "classroom": -6.393355369567871,
+     "medical": 7.541499137878418,
+     "cafeteria": -10.68287181854248
+    },
+    {
+     "classroom": -4.2948808670043945,
+     "medical": -4.417263984680176,
+     "cafeteria": -4.266732215881348
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -46.835957527160645,
+     "medical": -41.811835289001465,
+     "cafeteria": -51.84839344024658
+    },
+    {
+     "classroom": -59.371689796447754,
+     "medical": -29.163151741027832,
+     "cafeteria": -53.94392490386963
+    },
+    {
+     "classroom": -57.27321529388428,
+     "medical": -41.121914863586426,
+     "cafeteria": -47.527785301208496
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ]
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/six/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -8.040223121643066,
+     "medical": 3.634293556213379,
+     "cafeteria": -12.283967018127441
+    },
+    {
+     "classroom": -2.457270622253418,
+     "medical": -6.056008338928223,
+     "cafeteria": -1.1332883834838867
+    },
+    {
+     "classroom": 8.023340225219727,
+     "medical": -5.799440383911133,
+     "cafeteria": -10.90556526184082
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -61.01855754852295,
+     "medical": -33.07035732269287,
+     "cafeteria": -55.54502010345459
+    },
+    {
+     "classroom": -55.4356050491333,
+     "medical": -42.76065921783447,
+     "cafeteria": -44.394341468811035
+    },
+    {
+     "classroom": -44.954994201660156,
+     "medical": -42.50409126281738,
+     "cafeteria": -54.16661834716797
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/chain-baseline/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -7.778481483459473,
+     "medical": 6.672419548034668,
+     "cafeteria": -11.639203071594238
+    },
+    {
+     "classroom": -1.0262699127197266,
+     "medical": -5.4512481689453125,
+     "cafeteria": -1.2990493774414062
+    },
+    {
+     "classroom": 4.209622383117676,
+     "medical": -6.94303035736084,
+     "cafeteria": -9.113863945007324
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -60.756815910339355,
+     "medical": -30.032231330871582,
+     "cafeteria": -54.90025615692139
+    },
+    {
+     "classroom": -54.00460433959961,
+     "medical": -42.15589904785156,
+     "cafeteria": -44.560102462768555
+    },
+    {
+     "classroom": -48.76871204376221,
+     "medical": -43.64768123626709,
+     "cafeteria": -52.37491703033447
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/chain-final/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -7.901398658752441,
+     "medical": 4.457306861877441,
+     "cafeteria": -11.437573432922363
+    },
+    {
+     "classroom": 2.3014888763427734,
+     "medical": -4.750051498413086,
+     "cafeteria": -5.434545516967773
+    },
+    {
+     "classroom": 2.1591434478759766,
+     "medical": -5.860675811767578,
+     "cafeteria": -8.84339714050293
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -60.879733085632324,
+     "medical": -32.24734401702881,
+     "cafeteria": -54.69862651824951
+    },
+    {
+     "classroom": -50.67684555053711,
+     "medical": -41.454702377319336,
+     "cafeteria": -48.69559860229492
+    },
+    {
+     "classroom": -50.819190979003906,
+     "medical": -42.56532669067383,
+     "cafeteria": -52.10445022583008
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/finish-fix1/finish-4-5-6/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -8.363347053527832,
+     "medical": 5.831816673278809,
+     "cafeteria": -12.515843391418457
+    },
+    {
+     "classroom": 3.5255680084228516,
+     "medical": -5.4725341796875,
+     "cafeteria": -5.82347297668457
+    },
+    {
+     "classroom": 4.172243118286133,
+     "medical": -4.429710388183594,
+     "cafeteria": -9.093496322631836
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -61.341681480407715,
+     "medical": -30.87283420562744,
+     "cafeteria": -55.776896476745605
+    },
+    {
+     "classroom": -49.45276641845703,
+     "medical": -42.17718505859375,
+     "cafeteria": -49.08452606201172
+    },
+    {
+     "classroom": -48.80609130859375,
+     "medical": -41.134361267089844,
+     "cafeteria": -52.354549407958984
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m2-m4-opt-live-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -6.550180435180664,
+     "medical": 7.864636421203613,
+     "cafeteria": -10.628080368041992
+    },
+    {
+     "classroom": 0.5198888778686523,
+     "medical": -4.423432350158691,
+     "cafeteria": -5.492730140686035
+    },
+    {
+     "classroom": -3.585526466369629,
+     "medical": -6.174502372741699,
+     "cafeteria": -11.23574161529541
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -59.52851486206055,
+     "medical": -28.840014457702637,
+     "cafeteria": -53.88913345336914
+    },
+    {
+     "classroom": -52.45844554901123,
+     "medical": -41.12808322906494,
+     "cafeteria": -48.753783226013184
+    },
+    {
+     "classroom": -56.56386089324951,
+     "medical": -42.87915325164795,
+     "cafeteria": -54.49679470062256
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-baseline-1122/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -13.911297670550994,
+     "medical": -12.73837947845459,
+     "cafeteria": -18.96227783896029
+    },
+    {
+     "classroom": -16.762814262707252,
+     "medical": -8.39505672454834,
+     "cafeteria": -19.128301549702883
+    },
+    {
+     "classroom": -14.558511626790278,
+     "medical": -9.417680740356445,
+     "cafeteria": -16.038550915196538
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-1122/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -12.907991627042065,
+     "medical": -10.462603569030762,
+     "cafeteria": -16.466140624135733
+    },
+    {
+     "classroom": -16.356171355757397,
+     "medical": -8.015911102294922,
+     "cafeteria": -19.295176301151514
+    },
+    {
+     "classroom": -14.696612944826484,
+     "medical": -8.959735870361328,
+     "cafeteria": -16.422123465687037
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-combined-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -11.263998985290527,
+     "medical": 5.221627235412598,
+     "cafeteria": -10.152804374694824
+    },
+    {
+     "classroom": 1.8388385772705078,
+     "medical": -4.1836090087890625,
+     "cafeteria": -3.5044994354248047
+    },
+    {
+     "classroom": 3.736501693725586,
+     "medical": -4.9927520751953125,
+     "cafeteria": -15.264730453491211
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -64.2423448562622,
+     "medical": -31.483033180236816,
+     "cafeteria": -53.41386127471924
+    },
+    {
+     "classroom": -51.13950729370117,
+     "medical": -40.88826942443848,
+     "cafeteria": -46.76555633544922
+    },
+    {
+     "classroom": -49.241844177246094,
+     "medical": -41.69741249084473,
+     "cafeteria": -58.525787353515625
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": 8.300773620605469,
+     "medical": -4.933496475219727,
+     "cafeteria": -5.272422790527344
+    },
+    {
+     "classroom": -3.6349306106567383,
+     "medical": 2.9828310012817383,
+     "cafeteria": -3.895909309387207
+    },
+    {
+     "classroom": 0.7504158020019531,
+     "medical": -5.689540863037109,
+     "cafeteria": -8.239147186279297
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -44.67757225036621,
+     "medical": -41.63815689086914,
+     "cafeteria": -48.53347969055176
+    },
+    {
+     "classroom": -56.61327648162842,
+     "medical": -33.721829414367676,
+     "cafeteria": -47.15696620941162
+    },
+    {
+     "classroom": -52.22793006896973,
+     "medical": -42.39420127868652,
+     "cafeteria": -51.50020408630371
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "medical",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "cal": [
+    {
+     "classroom": 8.869729995727539,
+     "medical": -4.89872932434082,
+     "cafeteria": -8.427846908569336
+    },
+    {
+     "classroom": 2.9193334579467773,
+     "medical": -6.213671684265137,
+     "cafeteria": -5.869973182678223
+    },
+    {
+     "classroom": -8.186293601989746,
+     "medical": 9.094635009765625,
+     "cafeteria": -13.33869457244873
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -44.10861587524414,
+     "medical": -41.603389739990234,
+     "cafeteria": -51.68890380859375
+    },
+    {
+     "classroom": -50.0590124130249,
+     "medical": -42.91833209991455,
+     "cafeteria": -49.13103008270264
+    },
+    {
+     "classroom": -61.164639472961426,
+     "medical": -27.61002540588379,
+     "cafeteria": -56.599751472473145
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "classroom",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -8.334303855895996,
+     "medical": 4.6557722091674805,
+     "cafeteria": -10.074053764343262
+    },
+    {
+     "classroom": 4.024325370788574,
+     "medical": -4.571497917175293,
+     "cafeteria": -6.454991340637207
+    },
+    {
+     "classroom": -4.63859748840332,
+     "medical": -6.827390670776367,
+     "cafeteria": -3.267892837524414
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -61.312649726867676,
+     "medical": -32.048888206481934,
+     "cafeteria": -53.335110664367676
+    },
+    {
+     "classroom": -48.954020500183105,
+     "medical": -41.27615833282471,
+     "cafeteria": -49.71604824066162
+    },
+    {
+     "classroom": -57.616943359375,
+     "medical": -43.53205108642578,
+     "cafeteria": -46.52894973754883
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -5.341717720031738,
+     "medical": 7.915524482727051,
+     "cafeteria": -10.699971199035645
+    },
+    {
+     "classroom": 5.371393203735352,
+     "medical": -3.260396957397461,
+     "cafeteria": -4.869699478149414
+    },
+    {
+     "classroom": 5.374443054199219,
+     "medical": -4.359378814697266,
+     "cafeteria": -7.396980285644531
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -58.32006359100342,
+     "medical": -28.789135932922363,
+     "cafeteria": -53.96102809906006
+    },
+    {
+     "classroom": -47.60695266723633,
+     "medical": -39.965057373046875,
+     "cafeteria": -48.13075637817383
+    },
+    {
+     "classroom": -47.60390281677246,
+     "medical": -41.06403923034668,
+     "cafeteria": -50.658037185668945
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "cal": [
+    {
+     "classroom": 1.0142402648925781,
+     "medical": -6.68339729309082,
+     "cafeteria": -4.533832550048828
+    },
+    {
+     "classroom": 7.261446952819824,
+     "medical": -3.722365379333496,
+     "cafeteria": -5.735772132873535
+    },
+    {
+     "classroom": -6.989370346069336,
+     "medical": 7.70671272277832,
+     "cafeteria": -10.78553581237793
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -51.9641056060791,
+     "medical": -43.388057708740234,
+     "cafeteria": -47.79488945007324
+    },
+    {
+     "classroom": -45.716898918151855,
+     "medical": -40.42702579498291,
+     "cafeteria": -48.99682903289795
+    },
+    {
+     "classroom": -59.967716217041016,
+     "medical": -28.997947692871094,
+     "cafeteria": -54.046592712402344
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "classroom",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -0.2194528579711914,
+     "medical": -6.813454627990723,
+     "cafeteria": -5.887001991271973
+    },
+    {
+     "classroom": -4.309920310974121,
+     "medical": 9.09599494934082,
+     "cafeteria": -9.531920433044434
+    },
+    {
+     "classroom": 5.942445755004883,
+     "medical": -5.390073776245117,
+     "cafeteria": -11.084157943725586
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -53.19779872894287,
+     "medical": -43.51811504364014,
+     "cafeteria": -49.14805889129639
+    },
+    {
+     "classroom": -57.2882661819458,
+     "medical": -27.608665466308594,
+     "cafeteria": -52.79297733306885
+    },
+    {
+     "classroom": -47.0359001159668,
+     "medical": -42.09473419189453,
+     "cafeteria": -54.34521484375
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "medical",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-fix2/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -13.924942169338465,
+     "medical": -9.585293769836426,
+     "cafeteria": -17.415589429438114
+    },
+    {
+     "classroom": -16.405930567649193,
+     "medical": -8.468437194824219,
+     "cafeteria": -19.24801032245159
+    },
+    {
+     "classroom": -13.77296441164799,
+     "medical": -8.811241149902344,
+     "cafeteria": -16.483729353174567
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-fix3/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -13.572620603372343,
+     "medical": -10.06631851196289,
+     "cafeteria": -16.704513931646943
+    },
+    {
+     "classroom": -15.325912593863904,
+     "medical": -8.070183753967285,
+     "cafeteria": -17.77134670317173
+    },
+    {
+     "classroom": -14.737351529940497,
+     "medical": -9.62186050415039,
+     "cafeteria": -16.613690422847867
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-heading-combined-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -8.914240837097168,
+     "medical": 4.523125648498535,
+     "cafeteria": -11.923602104187012
+    },
+    {
+     "classroom": 2.096843719482422,
+     "medical": -1.8837890625,
+     "cafeteria": -3.574451446533203
+    },
+    {
+     "classroom": 4.209201812744141,
+     "medical": -7.0840606689453125,
+     "cafeteria": -12.781940460205078
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -61.89258670806885,
+     "medical": -32.18153476715088,
+     "cafeteria": -55.184659004211426
+    },
+    {
+     "classroom": -50.88150215148926,
+     "medical": -38.588449478149414,
+     "cafeteria": -46.83550834655762
+    },
+    {
+     "classroom": -48.76914405822754,
+     "medical": -43.78872108459473,
+     "cafeteria": -56.04299736022949
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-heading-repeat-1124/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "cal": [
+    {
+     "classroom": -1.8720817565917969,
+     "medical": -3.6045188903808594,
+     "cafeteria": -5.963764190673828
+    },
+    {
+     "classroom": 7.082517623901367,
+     "medical": -3.9896984100341797,
+     "cafeteria": -8.935319900512695
+    },
+    {
+     "classroom": -9.273446083068848,
+     "medical": 8.12348747253418,
+     "cafeteria": -12.39003849029541
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -54.85042762756348,
+     "medical": -40.30917930603027,
+     "cafeteria": -49.22482109069824
+    },
+    {
+     "classroom": -45.89582824707031,
+     "medical": -40.694358825683594,
+     "cafeteria": -52.19637680053711
+    },
+    {
+     "classroom": -62.25179195404053,
+     "medical": -28.581172943115234,
+     "cafeteria": -55.651095390319824
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "classroom",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-latest-combined-1124/after-cone/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -16.135185002465732,
+     "medical": -8.84563159942627,
+     "cafeteria": -18.94783439859748
+    },
+    {
+     "classroom": -13.75319296316593,
+     "medical": -9.859002113342285,
+     "cafeteria": -16.177872143685818
+    },
+    {
+     "classroom": -14.121511295350501,
+     "medical": -9.628965377807617,
+     "cafeteria": -17.12726061604917
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-mapdiag/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -13.409956886665896,
+     "medical": -11.355270385742188,
+     "cafeteria": -17.968711161985993
+    },
+    {
+     "classroom": -16.07483919803053,
+     "medical": -7.8825249671936035,
+     "cafeteria": -18.89616678096354
+    },
+    {
+     "classroom": -13.958055417169817,
+     "medical": -9.82056999206543,
+     "cafeteria": -16.621171664446592
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-permutations/rooms-1/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "cal": [
+    {
+     "classroom": -12.927332010236569,
+     "medical": -10.086775779724121,
+     "cafeteria": -15.68097884580493
+    },
+    {
+     "classroom": -13.031975621823221,
+     "medical": -9.257554054260254,
+     "cafeteria": -15.213281216099858
+    },
+    {
+     "classroom": -16.56437818252016,
+     "medical": -7.881042957305908,
+     "cafeteria": -18.835363898426294
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-permutations/rooms-2/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -16.072836601524614,
+     "medical": -8.835453033447266,
+     "cafeteria": -18.36319152638316
+    },
+    {
+     "classroom": -13.342687119118636,
+     "medical": -13.026833534240723,
+     "cafeteria": -18.270398680120707
+    },
+    {
+     "classroom": -12.950211784162093,
+     "medical": -9.268596649169922,
+     "cafeteria": -15.420654598623514
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-permutations/rooms-4/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "cal": [
+    {
+     "classroom": -13.345479541225359,
+     "medical": -9.437005043029785,
+     "cafeteria": -15.374054657295346
+    },
+    {
+     "classroom": -13.478506898274645,
+     "medical": -11.852527618408203,
+     "cafeteria": -17.344378519803286
+    },
+    {
+     "classroom": -15.395069410908036,
+     "medical": -8.317299842834473,
+     "cafeteria": -18.376988764852285
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-permutations/rooms-5/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -13.182431744935457,
+     "medical": -10.211966514587402,
+     "cafeteria": -15.979194913059473
+    },
+    {
+     "classroom": -15.001426684320904,
+     "medical": -8.584664344787598,
+     "cafeteria": -17.9606895968318
+    },
+    {
+     "classroom": -13.40852278334205,
+     "medical": -10.555150032043457,
+     "cafeteria": -17.151124134659767
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-baseline/rooms-3/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -16.563976932084188,
+     "medical": -8.39685344696045,
+     "cafeteria": -19.45088028907776
+    },
+    {
+     "classroom": -13.541303059551865,
+     "medical": -9.062134742736816,
+     "cafeteria": -15.281717972829938
+    },
+    {
+     "classroom": -13.433816058386583,
+     "medical": -9.665369987487793,
+     "cafeteria": -15.73684898391366
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -13.398082717932994,
+     "medical": -10.89040756225586,
+     "cafeteria": -18.24271158594638
+    },
+    {
+     "classroom": -15.298503309953958,
+     "medical": -8.63012981414795,
+     "cafeteria": -19.04213718138635
+    },
+    {
+     "classroom": -12.811990965623409,
+     "medical": -8.895357131958008,
+     "cafeteria": -15.936496848240495
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-1/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "cal": [
+    {
+     "classroom": -13.394077513250522,
+     "medical": -10.673188209533691,
+     "cafeteria": -17.8763889092952
+    },
+    {
+     "classroom": -14.052125282672932,
+     "medical": -9.528034210205078,
+     "cafeteria": -16.1155204474926
+    },
+    {
+     "classroom": -14.5977219545166,
+     "medical": -8.255820274353027,
+     "cafeteria": -18.22218498401344
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-2/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -17.131409952184185,
+     "medical": -7.8605170249938965,
+     "cafeteria": -18.367379866540432
+    },
+    {
+     "classroom": -13.087362852675142,
+     "medical": -10.587996482849121,
+     "cafeteria": -16.947779392823577
+    },
+    {
+     "classroom": -12.872441319312202,
+     "medical": -9.54544734954834,
+     "cafeteria": -15.675112426280975
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-3/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -14.199167570681311,
+     "medical": -8.35726547241211,
+     "cafeteria": -17.594184210523963
+    },
+    {
+     "classroom": -13.44361745857168,
+     "medical": -10.119812965393066,
+     "cafeteria": -16.205820299685
+    },
+    {
+     "classroom": -13.00841958617093,
+     "medical": -10.257209777832031,
+     "cafeteria": -17.37208261154592
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-4/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "cal": [
+    {
+     "classroom": -13.421520390140358,
+     "medical": -9.698683738708496,
+     "cafeteria": -14.894626451656222
+    },
+    {
+     "classroom": -13.17370273146662,
+     "medical": -10.526257514953613,
+     "cafeteria": -16.022908579558134
+    },
+    {
+     "classroom": -14.297764704038855,
+     "medical": -8.023603439331055,
+     "cafeteria": -17.403988691046834
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-5/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -12.605323633819353,
+     "medical": -9.526270866394043,
+     "cafeteria": -14.593701615929604
+    },
+    {
+     "classroom": -14.767845577560365,
+     "medical": -8.043471336364746,
+     "cafeteria": -17.572300625965
+    },
+    {
+     "classroom": -12.660871160944225,
+     "medical": -9.954299926757812,
+     "cafeteria": -15.565723199397326
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-recovery/rooms-2/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -14.508057913684752,
+     "medical": -8.585309982299805,
+     "cafeteria": -18.469665240496397
+    },
+    {
+     "classroom": -13.581150883503142,
+     "medical": -13.572903633117676,
+     "cafeteria": -19.427563048899174
+    },
+    {
+     "classroom": -13.549243938789004,
+     "medical": -9.192668914794922,
+     "cafeteria": -15.40712864510715
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-recovery/rooms-3/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -16.18236769537907,
+     "medical": -8.936153411865234,
+     "cafeteria": -19.436240654438734
+    },
+    {
+     "classroom": -12.749620735208737,
+     "medical": -10.28335952758789,
+     "cafeteria": -15.182156343013048
+    },
+    {
+     "classroom": -14.426231495453976,
+     "medical": -8.854655265808105,
+     "cafeteria": -16.820900639519095
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-sustained/rooms-2/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -16.442986101843417,
+     "medical": -8.263082504272461,
+     "cafeteria": -18.688603598624468
+    },
+    {
+     "classroom": -14.306530828340328,
+     "medical": -13.634976387023926,
+     "cafeteria": -20.082719091326
+    },
+    {
+     "classroom": -14.041666987002827,
+     "medical": -8.779582023620605,
+     "cafeteria": -16.89303981512785
+    }
+   ],
+   "raw": [
+    null,
+    null,
+    null
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "medical",
+    "medical"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": 6.671070098876953,
+     "medical": -3.9613990783691406,
+     "cafeteria": -7.176937103271484
+    },
+    {
+     "classroom": -6.670319557189941,
+     "medical": 8.672772407531738,
+     "cafeteria": -13.017643928527832
+    },
+    {
+     "classroom": -2.9225893020629883,
+     "medical": -5.452988624572754,
+     "cafeteria": -3.933701515197754
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -46.30726432800293,
+     "medical": -40.66604995727539,
+     "cafeteria": -50.43799018859863
+    },
+    {
+     "classroom": -59.648653984069824,
+     "medical": -28.03187847137451,
+     "cafeteria": -56.27869701385498
+    },
+    {
+     "classroom": -55.90092372894287,
+     "medical": -42.157639503479004,
+     "cafeteria": -47.1947546005249
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "classroom",
+    "medical",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "cal": [
+    {
+     "classroom": -3.410677909851074,
+     "medical": 7.628325462341309,
+     "cafeteria": -9.764525413513184
+    },
+    {
+     "classroom": 9.51470947265625,
+     "medical": -5.275320053100586,
+     "cafeteria": -5.942808151245117
+    },
+    {
+     "classroom": 1.9799785614013672,
+     "medical": -4.634326934814453,
+     "cafeteria": -9.706975936889648
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -56.38901233673096,
+     "medical": -29.07632541656494,
+     "cafeteria": -53.02557849884033
+    },
+    {
+     "classroom": -43.46362495422363,
+     "medical": -41.979970932006836,
+     "cafeteria": -49.203861236572266
+    },
+    {
+     "classroom": -50.998355865478516,
+     "medical": -41.3389778137207,
+     "cafeteria": -52.9680290222168
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "classroom",
+    "classroom"
+   ]
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "cal": [
+    {
+     "classroom": -8.45219898223877,
+     "medical": 6.36002254486084,
+     "cafeteria": -10.61556339263916
+    },
+    {
+     "classroom": -4.715815544128418,
+     "medical": -5.898177146911621,
+     "cafeteria": -4.147047996520996
+    },
+    {
+     "classroom": 6.08079719543457,
+     "medical": -6.027767181396484,
+     "cafeteria": -7.461610794067383
+    }
+   ],
+   "raw": [
+    {
+     "classroom": -61.43053340911865,
+     "medical": -30.34462833404541,
+     "cafeteria": -53.87661647796631
+    },
+    {
+     "classroom": -57.6941499710083,
+     "medical": -42.60282802581787,
+     "cafeteria": -47.408101081848145
+    },
+    {
+     "classroom": -46.89753723144531,
+     "medical": -42.732418060302734,
+     "cafeteria": -50.72266387939453
+    }
+   ],
+   "retry": false,
+   "independent_cal": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 12.973590850830078,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 3.2563095092773438,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 4.6101531982421875,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 5.107128143310547,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 12.969337463378906,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 3.252056121826172,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 0.056888580322265625,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 3.09588623046875,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.7163543701171875,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 7.000926971435547,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 3.4356155395507812,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/baseline/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": false,
+   "margin": 3.7392501831054688,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-cone-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 5.343929290771484,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-cone-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 4.37335205078125,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-cone-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 1.0571250915527344,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-cone-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": false,
+   "margin": 0.9743614196777344,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 4.619167327880859,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 5.098114013671875,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 0.9812660217285156,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 1.422372817993164,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-m1-cone-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.034393310546875,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-m1-cone-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 7.682888031005859,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-m1-cone-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 0.6928977966308594,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/chain/after-m1-cone-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 0.46246910095214844,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 19.792563438415527,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 11.278205871582031,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 5.137653350830078,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 4.579627990722656,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 2.300201416015625,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 0.8866539001464844,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.5412368774414062,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 7.176044464111328,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 17.19405746459961,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 9.978507995605469,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 0.6803970336914062,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 7.236799240112305,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 4.531551361083984,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 5.18572998046875,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 1.0235443115234375,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": false,
+   "margin": 0.7817420959472656,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "cafeteria",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 3.7734813690185547,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 1.832794189453125,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 17.9749813079834,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 10.034175872802734,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 2.7128982543945312,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 7.004383087158203,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 16.05567169189453,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/final6/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 6.338390350341797,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 18.09375,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 8.376468658447266,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 0.7912101745605469,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 10.508491516113281,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 14.968849182128906,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 5.251567840576172,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.8664112091064453,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 5.251567840576172,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 0.2888145446777344,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 10.006095886230469,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 3.5560131072998047,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m4-opt-20261130/experiments/ys/m4-opt-20261130/stream/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": false,
+   "margin": 0.1651744842529297,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/base_trans_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 8.36014175415039,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/base_trans_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 1.3571395874023438,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/base_trans_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 0.83587646484375,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/base_trans_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 1.1311836242675781,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/base_trans_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 14.123210906982422,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/base_trans_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 4.4059295654296875,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/base_trans_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 3.611614227294922,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/base_trans_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 3.9078216552734375,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand2_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.337352752685547,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand2_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 7.3799285888671875,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand2_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 3.0240039825439453,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand2_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 2.069530487060547,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 3.0680885314941406,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 6.649192810058594,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 0.8739337921142578,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 2.213611602783203,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 1.4196853637695312,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 2.2635364532470703,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 7.334476470947266,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 2.3828048706054688,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 13.402759552001953,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 3.6854782104492188,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 0.1257610321044922,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.095357894897461,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.8376617431640625,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 6.879619598388672,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 2.639413833618164,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": false,
+   "margin": 0.8273830413818359,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "cafeteria",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 2.8366470336914062,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 3.719755172729492,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 15.456947326660156,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 5.739665985107422,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 6.518054962158203,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 3.1992263793945312,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 17.53986930847168,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_m4/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 8.411954879760742,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_trans_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 3.7203216552734375,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_trans_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 5.996959686279297,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_trans_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 4.451517105102539,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_trans_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": false,
+   "margin": 3.5268173217773438,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_trans_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 13.39837646484375,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_trans_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 3.6810951232910156,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_trans_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 1.504476547241211,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/cand_trans_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.4281654357910156,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 4.016899108886719,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 5.700382232666016,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 0.2287883758544922,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m2/after-m4-south/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": false,
+   "margin": 5.700382232666016,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 16.67772102355957,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 6.960439682006836,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 2.5017261505126953,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4/from-south-m1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 1.6755905151367188,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 18.59775161743164,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 10.907022476196289,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 3.2506141662597656,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 6.466667175292969,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 10.413047790527344,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 0.6957664489746094,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 4.100128173828125,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 6.666187286376953,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 4.376857757568359,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 2.179544448852539,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 1.07574462890625,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 8.641536712646484,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 12.210258483886719,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 2.4929771423339844,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 0.5439643859863281,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 0.23245620727539062,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 7.3710479736328125,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 2.346233367919922,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 2.377695083618164,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 0.1685943603515625,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "cafeteria",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 3.3854236602783203,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 4.922262191772461,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 14.194610595703125,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 4.477329254150391,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 5.877265930175781,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 3.840015411376953,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 15.296751022338867,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/fast06_m4_all/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 5.579469680786133,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/probe_m4/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 14.729717254638672,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/probe_m4/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 5.0124359130859375,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/probe_m4/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 0.028148651123046875,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/probe_m4/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 9.745429992675781,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/six/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 1.3239822387695312,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/six/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 11.041263580322266,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/six/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 4.922719955444336,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/home/aril/rai-worktrees/ys-m24-opt-20261201/experiments/ys/m24-opt-20261201/six/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": false,
+   "margin": 0.8172206878662109,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/chain-baseline/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 0.2727794647216797,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/chain-baseline/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 9.444501876831055,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/chain-baseline/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 4.152198791503906,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/chain-baseline/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": false,
+   "margin": 2.716827392578125,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/chain-final/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 7.736034393310547,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/chain-final/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 1.9812469482421875,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/chain-final/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 0.6844940185546875,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/chain-final/all-six-blue/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": false,
+   "margin": 1.0129680633544922,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/finish-fix1/finish-4-5-6/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 9.349040985107422,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/finish-fix1/finish-4-5-6/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 0.3682403564453125,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/finish-fix1/finish-4-5-6/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 0.396148681640625,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-all-v2-20261127/finish-fix1/finish-4-5-6/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": false,
+   "margin": 0.3682403564453125,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m2-m4-opt-live-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 6.0126190185546875,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m2-m4-opt-live-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 3.704662322998047,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m2-m4-opt-live-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.3543453216552734,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m2-m4-opt-live-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": false,
+   "margin": 3.704662322998047,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-baseline-1122/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 5.050980168409296,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-baseline-1122/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 1.4800392884062603,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-1122/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 3.5581489970936673,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-1122/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 1.7255105208605528,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-combined-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 5.3433380126953125,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-combined-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 4.373950958251953,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-combined-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 0.6791095733642578,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-combined-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": false,
+   "margin": 1.667144775390625,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 6.878740310668945,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 3.855907440185547,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 6.878740310668945,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 0.7277259826660156,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 0.34369850158691406,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 3.7074718475341797,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 8.789306640625,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-1/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 0.9279823303222656,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 10.479316711425781,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 0.7620277404785156,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 3.559497833251953,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 4.680963516235352,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 10.241092681884766,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 0.5238037109375,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 1.1020317077636719,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 1.1020317077636719,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "cafeteria",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 2.149564743041992,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 0.8830413818359375,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 12.99721908569336,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 3.2799301147460938,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 5.667549133300781,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 4.049739837646484,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 17.02660369873047,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-descriptions-live-1124/rooms-5/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 7.309314727783203,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-fix2/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 3.4906472600996494,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-fix2/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 2.710764941526577,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-fix3/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 3.1318933282746,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-fix3/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 1.8763388929073699,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-heading-combined-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 5.671295166015625,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-heading-combined-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 4.045993804931641,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-heading-combined-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 1.6906623840332031,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-heading-combined-1124/after-cone/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 3.2666358947753906,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-heading-repeat-1124/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.3592453002929688,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-heading-repeat-1124/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 3.71417236328125,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-heading-repeat-1124/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 16.017837524414062,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-heading-repeat-1124/rooms-4/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 6.300548553466797,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-latest-combined-1124/after-cone/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.424679180519888,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-latest-combined-1124/after-cone/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 0.5983550677192397,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-mapdiag/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 4.558754275320098,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-mapdiag/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 2.6631162472767755,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-permutations/rooms-1/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 0.9338653370505199,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-permutations/rooms-1/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.181305594276637,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-permutations/rooms-2/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 4.92771156100207,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-permutations/rooms-2/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 3.3657615501142573,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-permutations/rooms-4/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.2824952183291316,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-permutations/rooms-4/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 3.8658716215286404,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-permutations/rooms-5/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 2.7967631681240164,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-permutations/rooms-5/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 3.5633895882347133,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-baseline/rooms-3/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 1.740414913278073,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-baseline/rooms-3/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 0.7107222459162585,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 4.160698340128874,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-0/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 2.751739662140608,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-1/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 1.8032017687510233,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-1/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 1.8178106076957192,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-2/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 3.860416540148435,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-2/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 0.8276275999378413,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-3/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.5180976050905883,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-3/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 0.5725946848397143,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-4/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 1.0753914349188562,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-4/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 2.849205848091515,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-5/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 1.9883779821102507,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-final-six/rooms-5/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 2.9048520384531002,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-recovery/rooms-2/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 5.846412165396032,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-recovery/rooms-2/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 4.3483277736086166,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-recovery/rooms-3/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.4325356078043114,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-recovery/rooms-3/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 2.4325356078043114,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-sustained/rooms-2/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 5.77618826298567,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-candidate-reattempt-sustained/rooms-2/record.json",
+   "kind": "answer_sequence_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 4.590530522065819,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 13.848007202148438,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 4.130725860595703,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 1.0111122131347656,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-0/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ],
+   "pred": [
+    "cafeteria",
+    "medical"
+   ],
+   "correct": true,
+   "margin": 8.706169128417969,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 15.457517623901367,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": true,
+   "margin": 5.740236282348633,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 5.072649002075195,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-2/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ],
+   "pred": [
+    "medical",
+    "classroom"
+   ],
+   "correct": false,
+   "margin": 5.740236282348633,
+   "classroom_visit": 1
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 0.5687675476074219,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "N->S",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "medical",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 10.286048889160156,
+   "classroom_visit": 2
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "cal",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "cafeteria"
+   ],
+   "correct": true,
+   "margin": 1.751129150390625,
+   "classroom_visit": 0
+  },
+  {
+   "record": "/tmp/ys-m4-opt-live-1124/rooms-3/record.json",
+   "kind": "neutral_calibrated_description_log_likelihood",
+   "scores": "raw",
+   "direction": "S->N",
+   "truth": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ],
+   "pred": [
+    "classroom",
+    "medical"
+   ],
+   "correct": false,
+   "margin": 0.6401538848876953,
+   "classroom_visit": 0
+  }
+ ]
+}
