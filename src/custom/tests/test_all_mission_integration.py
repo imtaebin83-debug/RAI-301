@@ -52,12 +52,17 @@ class IntegrationTests(unittest.TestCase):
 
     def test_cliff_routes_to_entry_before_course_waypoints(self):
         node=SimpleNamespace(begin_mission=Mock(return_value=None),result=lambda **d:d,
-            stop=Mock(),log=Mock(),gap_falls=0,ENTRY=Mission3.ENTRY,COURSE=Mission3.COURSE)
+            stop=Mock(),log=Mock(),gap_falls=0,latest=Mock(return_value=None),
+            ENTRY=Mission3.ENTRY,ENTRY_SPEED=Mission3.ENTRY_SPEED)
+        node._sim_seconds = Mission3._sim_seconds.__get__(node)
+        node._drive_segment = Mission3._drive_segment.__get__(node)
         nav=Mock()
         nav.route_to.return_value=False
         with patch('custom.mission_3.mission_3.Navigator',return_value=nav):
             result=Mission3.run(node)
-        self.assertIn('public doors',result['error'])
+        self.assertIn("public doors",result["error"])
+        self.assertEqual(result["segment_timings"][0]["kind"], "entry")
+        self.assertFalse(result["segment_timings"][0]["reached"])
         nav.goto.assert_not_called()
 
     def test_soccer_begin_error_still_stops(self):
