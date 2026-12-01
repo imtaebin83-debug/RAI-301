@@ -64,6 +64,34 @@ class PlanTests(unittest.TestCase):
 
 
 class AlignAndRecoveryTests(unittest.TestCase):
+    def test_later_shot_checks_the_scoring_depth_inside_the_posts(self):
+        mission = bare_mission()
+        mission.last_rel = (2.2, .04)
+        mission._pose = lambda: (9., 5., -math.pi / 2)
+        distance, direction = mission._measured_shot(np.array([9.0, 3.2]))
+        self.assertAlmostEqual(distance, math.hypot(2.2, .04))
+        self.assertTrue(m6.kick_enters_goal(np.array([9., 3.2]), direction, target_y=m6.SHOT_TARGET_Y))
+        mission._pose = lambda: (9., 5., math.radians(-44))
+        ball = np.array([9.7, 3.5])
+        azimuth = math.radians(-44) + math.atan2(.04, 2.2)
+        through = np.array([math.cos(azimuth), math.sin(azimuth)])
+        self.assertTrue(m6.kick_enters_goal(ball, through))
+        self.assertIsNone(mission._measured_shot(ball))
+
+    def test_goal_check_can_finish_from_a_shorter_retreat(self):
+        mission = bare_mission()
+        mission.stats = {'goal_confirmed_after_push': 0}
+        mission._pose = lambda: (9.25, 1.75, -math.pi / 2)
+        mission._face = lambda *a, **k: None
+        moves = []
+        mission._back_up = lambda distance, **k: moves.append(distance)
+        goal = np.array([9.25, 1.39])
+        mission._observe = lambda *a, **k: goal
+        np.testing.assert_array_equal(mission._look_back_at_goal(np.array([0., -1.]), True), goal)
+        self.assertEqual(len(moves), 1)
+        self.assertAlmostEqual(moves[0], 2.60)
+        self.assertEqual(mission.stats['goal_confirmed_after_push'], 1)
+
     def test_entry_detection_uses_direct_observation_first(self):
         mission = bare_mission()
         ball = np.array([9.25, 8.15])
