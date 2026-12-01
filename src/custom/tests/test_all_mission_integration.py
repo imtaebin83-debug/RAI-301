@@ -37,11 +37,14 @@ class IntegrationTests(unittest.TestCase):
     def test_goal_push_reobserves_after_retreat_before_wide_search(self):
         import numpy as np
         fresh=np.array([9.2,1.4])
-        node=SimpleNamespace(_face=Mock(),_back_up=Mock(),
-                             _observe=Mock(return_value=fresh),_scan=Mock(),
-                             _pose=Mock(return_value=(9.2,6.5,-1.57)),
-                             stats={'goal_confirmed_after_push':0})
-        result=Mission6._after_push(node,np.array([9.2,3.]),np.array([0.,-1.]),True)
+        node = Mission6.__new__(Mission6)
+        node._face = Mock()
+        node._back_up = Mock()
+        node._observe = Mock(return_value=fresh)
+        node._scan = Mock()
+        node._pose = Mock(return_value=(9.2, 6.5, -1.57))
+        node.stats = {'goal_confirmed_after_push': 0}
+        result = node._after_push(np.array([9.2, 3.]), np.array([0., -1.]), True)
         np.testing.assert_array_equal(result,fresh)
         node._back_up.assert_called_once_with(3.5,seconds=30.)
         node._scan.assert_not_called()
