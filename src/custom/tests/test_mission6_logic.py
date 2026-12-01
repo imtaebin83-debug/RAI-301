@@ -183,10 +183,24 @@ class AlignAndRecoveryTests(unittest.TestCase):
         mission._pose = lambda: positions[-1]
         mission._goto = lambda x, y, **k: positions.append((x, y, 0.)) or True
         mission._scan = lambda headings, **k: detected
-        result = mission._look_across_first_push(old_ball, np.array([0., -1.]))
+        result = mission._look_across_push(old_ball, np.array([0., -1.]))
         np.testing.assert_array_equal(result, detected)
         self.assertLess(positions[-1][0], old_ball[0])
         self.assertEqual(mission.stats['first_side_view'], 'found')
+
+    def test_near_post_recovery_finds_a_visible_stance_and_clear_lane(self):
+        mission = bare_mission()
+        ball = np.array([7.11, 2.58])
+        direction, stand = mission._camera_standoff(ball)
+        self.assertGreaterEqual(np.linalg.norm(stand - ball), 2.09)
+        np.testing.assert_allclose(m6.clamp_robot(stand), stand)
+        self.assertTrue(m6.later_shot_enters_goal(ball, direction))
+
+    def test_recovery_between_goal_line_and_full_ball_threshold(self):
+        ball = np.array([7.36, 1.98])
+        self.assertFalse(m6.in_goal(ball))
+        self.assertTrue(m6.later_shot_enters_goal(ball, np.array([0., -1.])))
+        self.assertFalse(m6.later_shot_enters_goal(np.array([6.9, 1.98]), np.array([0., -1.])))
 
     def test_small_offset_kicks_through_the_ball_without_turning(self):
         mission = bare_mission()

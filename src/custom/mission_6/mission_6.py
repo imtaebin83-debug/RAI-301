@@ -91,6 +91,12 @@ def kick_enters_goal(ball, direction, margin=KICK_MARGIN, target_y=GOAL_LINE_Y) 
     return t >= 0 and POST_X[0]+margin < x < POST_X[1]-margin
 
 
+def later_shot_enters_goal(ball, direction):
+    at_entry = (POST_X[0] + KICK_MARGIN < ball[0] < POST_X[1] - KICK_MARGIN
+                if ball[1] < GOAL_LINE_Y else kick_enters_goal(ball, direction))
+    return at_entry and kick_enters_goal(ball, direction, target_y=SHOT_TARGET_Y)
+
+
 def unit(v):
     n = float(np.linalg.norm(v))
     return v/n if n > 1e-6 else np.array([0., -1.])
@@ -414,7 +420,9 @@ class Mission6(Mission):
         fresh = self._observe(3., prior=guess, gate=4.5, settle=.6)
         first_push = self.stats.get('pushes') == 1 and not at_goal
         if first_push and fresh is None:
-            fresh = self._look_across_first_push(ball, direction)
+            fresh = self._look_across_push(ball, direction)
+        elif later_push and not at_goal and fresh is None:
+            fresh = self._look_across_push(ball, direction, first=False)
         if first_push and fresh is None:
             # A glancing first kick can throw the ball back towards the north
             # wall. Check that sector before spending time on a full sweep.
@@ -518,7 +526,7 @@ class Mission6(Mission):
             return fresh
         return None
 
-    def _look_across_first_push(self, ball, direction):
+    def _look_across_push(self, ball, direction, first=True):
         """Use a single side view of a short roll before turning a full circle."""
         here = np.array(self._pose()[:2])
         side = np.array([-direction[1], direction[0]])
@@ -537,13 +545,19 @@ class Mission6(Mission):
         if not viewpoints:
             return None
         point = min(viewpoints, key=lambda p: float(np.linalg.norm(p - here)))
-        self.stats['first_side_view'] = 'move'
+        if first:
+            self.stats['first_side_view'] = 'move'
+        else:
+            self.stats['later_side_views'] = self.stats.get('later_side_views', 0) + 1
         if not self._goto(*point, tolerance=.25, timeout=14.):
             return None
         here = np.array(self._pose()[:2])
         look = math.atan2(*(guess - here)[::-1])
         fresh = self._scan((look,), prior=guess, gate=3.)
-        self.stats['first_side_view'] = 'found' if fresh is not None else 'unseen'
+        if first:
+            self.stats['first_side_view'] = 'found' if fresh is not None else 'unseen'
+        elif fresh is not None:
+            self.stats['later_side_found'] = self.stats.get('later_side_found', 0) + 1
         return fresh
 
     def _observe_after_push(self, ball, direction, at_goal):
@@ -580,8 +594,7 @@ class Mission6(Mission):
             return None
         azimuth = self._observation_heading() + math.atan2(lateral, ahead)
         through = np.array([math.cos(azimuth), math.sin(azimuth)])
-        if (not kick_enters_goal(ball, through)
-                or not kick_enters_goal(ball, through, target_y=SHOT_TARGET_Y)):
+        if not later_shot_enters_goal(ball, through):
             return None
         return math.hypot(ahead, lateral), through
 
@@ -658,6 +671,19 @@ class Mission6(Mission):
                 return p
         return None
 
+    def _camera_standoff(self, ball):
+        """Try a legal goal lane reachable at a visible distance."""
+        targets = np.linspace(POST_X[0] + .65, POST_X[1] - .65, 65)
+        for x in sorted(targets, key=lambda value: abs(value - GOAL_CENTRE[0])):
+            direction = unit(np.array([x, SHOT_TARGET_Y]) - ball)
+            if not later_shot_enters_goal(ball, direction):
+                continue
+            for distance in (VIEW_RANGE, 2.10):
+                stand = ball - direction * distance
+                if np.allclose(clamp_robot(stand), stand, atol=1e-6):
+                    return direction, stand
+        return None
+
     def _cycle(self, ball):
         """Stand off, align on the camera, dribble; returns the new estimate or None."""
         direction, stand, toward_goal = self._plan(ball)
@@ -669,11 +695,17 @@ class Mission6(Mission):
             distance = float(np.linalg.norm(relative))
             heading = math.atan2(relative[1], relative[0])
             if (2.05 <= distance <= 3.35 and abs(wrap(heading - yaw)) <= .35
-                    and kick_enters_goal(ball, relative / distance)
-                    and kick_enters_goal(ball, relative / distance, target_y=SHOT_TARGET_Y)):
+                    and later_shot_enters_goal(ball, relative / distance)):
                 direction = relative / distance
                 reuse = True
                 self.log('[mission 6] reuse current shooting lane')
+        if later and not reuse and (not toward_goal or np.linalg.norm(stand - ball) < BLIND_STANDOFF):
+            alternative = self._camera_standoff(ball)
+            if alternative is not None:
+                direction, stand = alternative
+                toward_goal = True
+                self.stats['recovered_camera_stances'] = self.stats.get('recovered_camera_stances', 0) + 1
+                self.log('[mission 6] reuse a visible approach at a different goal angle')
         self.log(f'[mission 6] cycle {self.stats["cycles"]}: ball=({ball[0]:.2f},{ball[1]:.2f}) '
                  f'stand=({stand[0]:.2f},{stand[1]:.2f}) aim={math.degrees(math.atan2(direction[1], direction[0])):.0f}deg '
                  f'{"goal" if toward_goal else "off-wall"}')
