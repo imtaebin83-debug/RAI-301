@@ -1,5 +1,6 @@
 """Mission 6 observation timestamps and pose association."""
 
+from collections import deque
 import json
 import math
 import os
@@ -7,8 +8,15 @@ from pathlib import Path
 import time
 
 import numpy as np
+from rclpy.time import Time
+from scipy.spatial.transform import Rotation
+from tf2_ros import TransformException
 
 from custom.vision import RGBD
+
+PAIR_NS = 80_000_000
+FRAME_LAG_NS = 500_000_000
+FRAME_WALL_AGE = .65
 
 
 def stamp_ns(stamp):
@@ -26,22 +34,90 @@ def body_xy(ball, pose):
     return math.cos(yaw) * dx + math.sin(yaw) * dy, -math.sin(yaw) * dx + math.cos(yaw) * dy
 
 
+def transform_matrix(transform):
+    q, p = transform.rotation, transform.translation
+    matrix = np.eye(4)
+    matrix[:3, :3] = Rotation.from_quat([q.x, q.y, q.z, q.w]).as_matrix()
+    matrix[:3, 3] = (p.x, p.y, p.z)
+    return matrix
+
+
+def match_images(colors, depths, pose_ns, now):
+    """Pick the newest usable depth with a close RGB stamp and TF coverage."""
+    if not colors or not depths:
+        return None, None
+    newest = depths[-1][0]
+    for stamp, depth, received in reversed(depths):
+        if stamp > pose_ns or newest - stamp > FRAME_LAG_NS or now - received > FRAME_WALL_AGE:
+            continue
+        rgb_stamp, rgb, _ = min(colors, key=lambda row: (abs(row[0] - stamp), row[0]))
+        if abs(rgb_stamp - stamp) <= PAIR_NS:
+            return rgb, depth
+    return None, None
+
+
 class SoccerRGBD(RGBD):
     def __init__(self, mission, nav):
         super().__init__(mission, nav)
         self.trace_path = os.getenv("RAI_M6_SYNC_TRACE")
         self.rows = []
         self.projection = None
+        self.colors = deque(maxlen=12)
+        self.depths = deque(maxlen=12)
+        self.respawn_count = mission.respawn_count
+        self.reset_ns = -1
+        self.tf = mission._tf()
+        self.last_missing_stamp = None
+
+    def _read_images(self, timeout):
+        rgb, depth, info = super()._read_images(timeout)
+        if rgb is None or depth is None or info is None:
+            return None, None, info
+        now = time.monotonic()
+        if self.respawn_count != self.mission.respawn_count:
+            self.respawn_count = self.mission.respawn_count
+            self.colors.clear()
+            self.depths.clear()
+            self.projection = self._cache = self._stamp = None
+            self.reset_ns = max(stamp_ns(rgb.header.stamp), stamp_ns(depth.header.stamp))
+        for queue, frame in ((self.colors, rgb), (self.depths, depth)):
+            stamp = stamp_ns(frame.header.stamp)
+            if stamp > self.reset_ns and (not queue or stamp > queue[-1][0]):
+                queue.append((stamp, frame, now))
+        localizer = self.nav.localizer
+        localizer.update()
+        if localizer.stale or localizer._stamp is None:
+            return None, None, info
+        sec, nano = localizer._stamp
+        rgb, depth = match_images(self.colors, self.depths, sec * 1_000_000_000 + nano, now)
+        if depth is not None and self._stamp is not None:
+            stamp = (depth.header.stamp.sec, depth.header.stamp.nanosec)
+            if stamp < self._stamp:
+                return None, None, info
+        return rgb, depth, info
 
     def _project_depth(self, points, depth_header, rgb_header):
-        world = super()._project_depth(points, depth_header, rgb_header)
-        if self.trace_path:
-            secs, nanos = self.nav.localizer._stamp
-            self.projection = (
-                stamp_ns(depth_header.stamp), stamp_ns(rgb_header.stamp),
-                secs * 1_000_000_000 + nanos, pose_xy_yaw(self.nav.localizer.T_world_pelvis)
+        depth = stamp_ns(depth_header.stamp)
+        at = Time(nanoseconds=depth)
+        try:
+            map_pelvis = transform_matrix(self.tf.lookup_transform("map", "pelvis", at).transform)
+            pelvis_camera = transform_matrix(
+                self.tf.lookup_transform("pelvis", depth_header.frame_id, at).transform
             )
-        return world
+        except TransformException:
+            if depth != self.last_missing_stamp:
+                self.event("missing_capture_tf", depth_ns=depth)
+                self.last_missing_stamp = depth
+            raise
+        self.projection = (depth, stamp_ns(rgb_header.stamp), depth, pose_xy_yaw(map_pelvis))
+        world = map_pelvis @ pelvis_camera
+        return np.asarray(points) @ world[:3, :3].T + world[:3, 3]
+
+    def observation_pose(self, current):
+        return current if self.projection is None else self.projection[3]
+
+    def _viewer_xy(self):
+        return None if self.projection is None else self.projection[3][:2]
 
     def event(self, kind, **values):
         if self.trace_path:
@@ -56,7 +132,8 @@ class SoccerRGBD(RGBD):
         reference = body_xy(ball, projected_pose) if ball is not None else None
         self.event("observation", depth_ns=depth, rgb_ns=rgb, projected_pose_ns=projected_at,
                    observed_pose_ns=sampled_at, projector_pose=projected_pose, current_pose=pose,
-                   ball_xy=ball, relative=relative, same_pose_relative=reference, steady=steady)
+                   ball_xy=ball, relative=relative, same_pose_relative=reference,
+                   current_pose_relative=body_xy(ball, pose) if ball is not None else None, steady=steady)
 
     def flush(self):
         if self.trace_path:

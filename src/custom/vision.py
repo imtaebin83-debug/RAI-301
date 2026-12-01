@@ -234,11 +234,15 @@ class RGBD:
     def _project_depth(self, points, depth_header, rgb_header):
         return self.nav.camera_to_world(points, depth_header.frame_id)
 
-    def frame(self, timeout=4.):
+    def _read_images(self, timeout):
         m = self.mission
         rgb = m.latest('/camera/color/image_raw', Image, timeout=timeout)
         dep = m.latest('/camera/depth/image_raw', Image, timeout=timeout)
         info = m.latest('/camera/camera_info', CameraInfo, timeout=timeout)
+        return rgb, dep, info
+
+    def frame(self, timeout=4.):
+        rgb, dep, info = self._read_images(timeout)
         if rgb is None or dep is None or info is None:
             return None
         stamp = (dep.header.stamp.sec, dep.header.stamp.nanosec)
@@ -349,6 +353,12 @@ class RGBD:
         except Exception as exc:  # never let diagnostics stop a mission
             self.mission.log(f'[vision] capture skipped: {exc}')
 
+    def _viewer_xy(self):
+        try:
+            return self.nav.localizer.T_world_pelvis[:2, 3].copy()
+        except Exception:
+            return None
+
     def ball(self, prior=None, gate=None):
         """Best soccer-ball candidate in the newest RGB-D frame.
 
@@ -360,12 +370,7 @@ class RGBD:
             return None
         info = self.mission.latest('/camera/camera_info', CameraInfo, timeout=0.)
         fx = float(info.k[0]) if info is not None and info.k[0] > 0 else None
-        viewer = None
-        try:
-            viewer = self.nav.localizer.T_world_pelvis[:2, 3].copy()
-        except Exception:
-            pass
-        choices = detect_balls(*data, fx=fx, viewer_xy=viewer) if fx else []
+        choices = detect_balls(*data, fx=fx, viewer_xy=self._viewer_xy()) if fx else []
         if prior is not None and gate is not None:
             choices = [c for c in choices if math.hypot(c.x-prior[0], c.y-prior[1]) <= gate]
         result = max(choices, key=lambda c: c.score, default=None)

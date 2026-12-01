@@ -197,7 +197,8 @@ class Mission6(Mission):
             creep()
             time.sleep(.05)
         deadline = min(self.deadline, time.monotonic()+seconds)
-        points, rel, last_stamp = [], [], None
+        points, rel, frame_yaws, last_stamp = [], [], [], None
+        self.last_observation_yaw = None
         previous_yaw = self._pose()[2]
         frames = raw = 0
         while time.monotonic() < deadline:
@@ -211,10 +212,12 @@ class Mission6(Mission):
                 frames += 1
                 raw += det is not None
                 ball_xy = (det.x, det.y) if det is not None else None
-                relative = body_xy(ball_xy, pose) if ball_xy is not None else None
+                frame_pose = self.sensor.observation_pose(pose)
+                relative = body_xy(ball_xy, frame_pose) if ball_xy is not None else None
                 if det is not None and steady:
                     points.append(ball_xy)
                     rel.append(relative)
+                    frame_yaws.append(frame_pose[2])
                 self.sensor.frame_event(pose, ball_xy, relative, steady)
                 last_stamp = self.sensor._stamp
                 if len(points) >= enough:
@@ -233,6 +236,9 @@ class Mission6(Mission):
         if len(near) < min_frames:
             self.log(f'[mission 6] inconsistent ball frames n={len(pts)} spread={np.ptp(pts, axis=0).round(2).tolist()}')
             return None
+        # Preserve the heading reference for the capture-relative bearing.
+        yaws = np.asarray(frame_yaws)[keep]
+        self.last_observation_yaw = math.atan2(float(np.sin(yaws).mean()), float(np.cos(yaws).mean()))
         self.stats['observed_frames'] += len(near)
         return np.median(near, axis=0)
 
@@ -572,12 +578,16 @@ class Mission6(Mission):
         ahead, lateral = (float(value) for value in self.last_rel)
         if ahead < MIN_RUNUP or abs(lateral) > TURN_ALIGN_MAX:
             return None
-        azimuth = self._pose()[2] + math.atan2(lateral, ahead)
+        azimuth = self._observation_heading() + math.atan2(lateral, ahead)
         through = np.array([math.cos(azimuth), math.sin(azimuth)])
         if (not kick_enters_goal(ball, through)
                 or not kick_enters_goal(ball, through, target_y=SHOT_TARGET_Y)):
             return None
         return math.hypot(ahead, lateral), through
+
+    def _observation_heading(self):
+        yaw = getattr(self, 'last_observation_yaw', None)
+        return self._pose()[2] if yaw is None else yaw
 
     def _align(self, ball, direction, use_measured_line=False):
         """Put the ball straight ahead in the pelvis frame before a kick.
@@ -617,7 +627,7 @@ class Mission6(Mission):
             # 2.2 m, and in the 11/30 dev-default run six turn rounds flipped
             # the offset sign every time; the off-centre contact then sent the
             # ball 30 deg wide. _push holds this heading while walking.
-            through = self._pose()[2]+math.atan2(lateral, ahead)
+            through = self._observation_heading()+math.atan2(lateral, ahead)
             through_dir = np.array([math.cos(through), math.sin(through)])
             if not use_measured_line and abs(lateral) <= TURN_ALIGN_MAX and kick_enters_goal(ball, through_dir):
                 self.stats['turn_aligns'] += 1
