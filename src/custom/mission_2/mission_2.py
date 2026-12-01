@@ -21,12 +21,18 @@ from custom.mission_2.perception import ConeSensor
 # y=22.3 the camera footprint started at y~24.6, so the cone bodies (y~24.7) were cut by the image
 # bottom and the side cones (31 deg off-axis) by the image sides: detections varied 0-10 per survey
 # and one cut-off cone gave a 0.26 m bias. From y=20.6 all three cones are in one straight view.
-SURVEY_Y = 20.6
+SURVEY_Y = 20.15
+# ys-m24-opt-20261201: 20.15 is the published Mission 2 start pose (cone-room door). From 20.6 the
+# side cones sat ~20 deg off-axis, near the ~27 deg image edge; with the 0.07 rad face tolerance
+# a cone could touch the edge and be rejected (3/15 runs needed a second heading). 0.45 m further
+# back adds ~2 deg of margin; the image bottom still falls well short of the cones.
 # End the survey once 4 detections agree; wait up to 6 s because v2 RGB delivery varies 0-9 frames/s.
 SURVEY_MAX_SECONDS = 6.0
 SURVEY_EARLY_DETECTIONS = 4
+# Leave a heading after 2 s and 8 projected frames with no detection at all (was: wait the full 6 s).
+SURVEY_EMPTY_GIVE_UP = (2.0, 8)
 # Previously 0.18 (no measured basis). 0.30 kept official stop errors <= 0.09 m in 6 runs.
-APPROACH_SPEED = .30
+APPROACH_SPEED = .45  # ys-m24-opt-20261201 (was .30; stop errors <= 0.11 m at .30 in 36 runs)
 # ys-m24-opt-20261201: the walk to the survey point (often the whole transition
 # from the previous mission) uses 0.5 m/s; Navigator default 0.38, simulator cap 0.6.
 TRAVEL_SPEED = .50
@@ -99,7 +105,8 @@ class Mission2(Mission):
                 if not nav.face(yaw, timeout=remaining(12.)):
                     raise RuntimeError('Could not face cone survey heading')
                 detection = sensor.observe_cone(color, seconds=remaining(SURVEY_MAX_SECONDS),
-                                                early_detections=SURVEY_EARLY_DETECTIONS)
+                                                early_detections=SURVEY_EARLY_DETECTIONS,
+                                                give_up=SURVEY_EMPTY_GIVE_UP)
                 mark(f'survey_{len([k for k in phases if k.startswith("survey_")])}')
                 self._check_respawn()
                 if detection is not None:

@@ -108,6 +108,40 @@ class ConsensusTests(unittest.TestCase):
         world[:,:,2] = .3
         self.assertIsNone(sensor.cone('blue',data))
 
+    def test_empty_heading_is_left_early_but_a_partly_visible_cone_is_not(self):
+        # ys-m24-opt-20261201: no detection at all after 2 s and 8 frames -> next heading.
+        ends = {}
+        for name, hit_every in (('empty', None), ('rare', 10), ('no_give_up', None)):
+            clock = [0.]
+            calls = []
+            mission = mission_stub(stop=lambda: None, log=Mock())
+
+            def latest(topic, *a, **k):
+                return SimpleNamespace(
+                    header=SimpleNamespace(stamp=SimpleNamespace(sec=int(clock[0] * 1000), nanosec=0)),
+                    encoding='rgb8' if 'color' in topic else '32FC1')
+            mission.latest = latest
+            sensor = ConeSensor(mission, Mock())
+            sensor._projection = SimpleNamespace(frame=lambda timeout=0.: ('frame',))
+
+            def cone(color, data=None, hit_every=hit_every):
+                calls.append(1)
+                if hit_every and len(calls) % hit_every == 0:
+                    return Detection(16.9, 24.7, 3., (1, 1), 100.)
+                return None
+            sensor.cone = cone
+
+            def sleep(seconds):
+                clock[0] += max(seconds, .05)
+            give_up = None if name == 'no_give_up' else (2.0, 8)
+            with patch('custom.mission_2.perception.time.monotonic', side_effect=lambda: clock[0]), \
+                 patch('custom.mission_2.perception.time.sleep', side_effect=sleep):
+                sensor.observe_cone('orange', 6.0, give_up=give_up)
+            ends[name] = clock[0]
+        self.assertLess(ends['empty'], 3.2)          # 0.8 s settle + 2 s + one poll
+        self.assertGreaterEqual(ends['rare'], 5.9)   # some detections: keep the full window
+        self.assertGreaterEqual(ends['no_give_up'], 5.9)
+
     def test_survey_stops_early_once_detections_agree(self):
         # ys-m2-opt-20261130: with early_detections the survey ends at the first agreeing set
         # instead of waiting out the window; without it the whole window is used.
