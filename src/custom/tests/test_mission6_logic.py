@@ -113,6 +113,29 @@ class AlignAndRecoveryTests(unittest.TestCase):
         self.assertLess(positions[1][1], positions[2][1])
         self.assertEqual(mission.stats['goal_confirmed_after_push'], 1)
 
+    def test_north_wall_escape_approaches_from_the_field_and_pushes_inward(self):
+        mission = bare_mission()
+        mission.stats = {}
+        ball = np.array([7.37, 9.82])
+        poses = [(8.9, 8.7, 1.)]
+        pushes = []
+
+        def go(x, y, **options):
+            poses.append((x, y, 0.))
+            return True
+
+        mission._goto = go
+        mission._pose = lambda: poses[-1]
+        mission._face = lambda *a, **k: None
+        mission._push = lambda heading, distance, speed: pushes.append(heading) or False
+        mission._observe_after_push = lambda estimate, heading, at_goal: estimate
+        np.testing.assert_array_equal(mission._escape_north_wall(ball), ball)
+        self.assertLess(poses[1][1], ball[1])
+        self.assertGreater(poses[2][1], ball[1])
+        self.assertLess(poses[2][1], 10.5)
+        self.assertGreater(pushes[0][0], .9)
+        self.assertLess(pushes[0][1], 0.)
+
     def test_entry_detection_uses_direct_observation_first(self):
         mission = bare_mission()
         ball = np.array([9.25, 8.15])

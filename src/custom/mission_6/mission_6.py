@@ -37,6 +37,7 @@ ENTRY = (12.0, 9.1)
 EAST_VIEW = (12.2, 4.2)
 ROBOT_X = (6.15, 12.35)     # pelvis >= 0.65 m from the side walls (contact tilts the head camera)
 ROBOT_Y_MAX = 9.8           # >= 0.7 m from the north wall
+NORTH_SIDE_STAND_Y = 10.16  # >= 0.34 m clearance, for a sideways escape only
 ROBOT_Y_FIELD = 2.55        # pelvis stays outside the goal unless between posts
 ROBOT_Y_MOUTH = 1.75
 # --- Camera geometry (head camera pitch 15 deg in robot.yaml) -------------
@@ -401,6 +402,11 @@ class Mission6(Mission):
         first_push = self.stats.get('pushes') == 1 and not at_goal
         if first_push and fresh is None:
             fresh = self._look_across_first_push(ball, direction)
+        if first_push and fresh is None:
+            # A glancing first kick can throw the ball back towards the north
+            # wall. Check that sector before spending time on a full sweep.
+            back = math.atan2(-direction[1], -direction[0])
+            fresh = self._scan((back + .45, back - .15), prior=ball, gate=5.)
         if fresh is None:
             # The ball can deflect sideways or behind off a leg: look around
             # here (it is >2 m away unless it rests at the feet) before backing.
@@ -630,7 +636,10 @@ class Mission6(Mission):
         self.log(f'[mission 6] cycle {self.stats["cycles"]}: ball=({ball[0]:.2f},{ball[1]:.2f}) '
                  f'stand=({stand[0]:.2f},{stand[1]:.2f}) aim={math.degrees(math.atan2(direction[1], direction[0])):.0f}deg '
                  f'{"goal" if toward_goal else "off-wall"}')
-        if not reuse and np.linalg.norm(stand-ball) < BLIND_STANDOFF:
+        stand_distance = float(np.linalg.norm(stand - ball))
+        if later and not reuse and ball[1] > ROBOT_Y_MAX - .35 and stand_distance < MIN_RUNUP - .05:
+            return self._escape_north_wall(ball)
+        if not reuse and stand_distance < BLIND_STANDOFF:
             return self._wall_kick(ball, direction, stand)
         if not reuse and not self._go_behind(ball, direction, stand):
             self.log('[mission 6] stand-off point not reached')
@@ -663,6 +672,31 @@ class Mission6(Mission):
         self.log(f'[mission 6] {"kick" if toward_goal else "nudge"} {ahead+extra:.1f} m at {speed:.2f} m/s, '
                  f'ball ({ball[0]:.2f},{ball[1]:.2f}) {ahead:.2f} m ahead')
         return self._observe_after_push(ball, direction, self._push(direction, ahead+extra, speed))
+
+    def _escape_north_wall(self, ball):
+        """Approach from the south, then free a ball beyond the normal run-up."""
+        sign = 1. if ball[0] < GOAL_CENTRE[0] else -1.
+        stand_x = float(np.clip(ball[0] - sign * 1.35, *ROBOT_X))
+        stand_y = min(NORTH_SIDE_STAND_Y, float(ball[1]) + .25)
+        self.log(f'[mission 6] north wall escape via ({stand_x:.2f},{stand_y:.2f})')
+        self.stats['north_wall_escapes'] = self.stats.get('north_wall_escapes', 0) + 1
+        if not self._goto(stand_x, ball[1] - 1.20, tolerance=.30, timeout=16.):
+            return ball
+        if not self._goto(stand_x, stand_y, tolerance=.16, timeout=12., speed=.28):
+            return ball
+        here = np.array(self._pose()[:2])
+        face = math.atan2(*(ball - here)[::-1])
+        self._face(face, timeout=8.)
+        displacement = ball - np.array(self._pose()[:2])
+        distance = float(np.linalg.norm(displacement))
+        # Stay lateral and away from the wall. A ball ahead of the foot is
+        # required; the original clipped goal stance could drive away empty.
+        if not (.48 <= distance <= 1.8 and sign * displacement[0] > .48
+                and displacement[1] < .3):
+            return ball
+        direction = displacement / distance
+        at_goal = self._push(direction, distance + NUDGE_THROUGH, .36)
+        return self._observe_after_push(ball, direction, at_goal)
 
     def _wall_kick(self, ball, direction, stand):
         """Ball near a wall: the stand-off point is inside the camera blind
