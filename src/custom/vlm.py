@@ -211,6 +211,7 @@ class RoomWorker:
         self._lines = queue.Queue()
         threading.Thread(target=self._read, daemon=True).start()
         self._next_id = 0
+        self._send_lock = threading.Lock()  # warm-up may be sent from another thread
         self._done = {}
         self.events = []
 
@@ -220,13 +221,14 @@ class RoomWorker:
         self._lines.put(None)
 
     def _send(self, request):
-        if self._process.poll() is not None:
-            raise RuntimeError('local VLM worker exited: ' + self._error_tail())
-        request = {**request, 'id': self._next_id}
-        self._next_id += 1
-        self._process.stdin.write(json.dumps(request) + '\n')
-        self._process.stdin.flush()
-        return request['id']
+        with self._send_lock:
+            if self._process.poll() is not None:
+                raise RuntimeError('local VLM worker exited: ' + self._error_tail())
+            request = {**request, 'id': self._next_id}
+            self._next_id += 1
+            self._process.stdin.write(json.dumps(request) + '\n')
+            self._process.stdin.flush()
+            return request['id']
 
     def _error_tail(self):
         self._stderr.flush()

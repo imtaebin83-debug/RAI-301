@@ -34,6 +34,13 @@ ENTRY_SPEED = .35
 FACE_MAX_TURN = .6
 # The robot is stopped while the last view is scored: use more CPU threads.
 FINAL_VLM_THREADS = max(1, min(8, os.cpu_count() or 1))
+# Two-room decision (ys-m4-two-room-20261201): medical is recognized reliably on
+# its own, cafeteria is usually mistaken for classroom on its own, but the two
+# compare correctly within one run. If neither of the first two rooms is medical,
+# they are classroom and cafeteria, and the third room must be medical. Offline
+# on 53 saved surveys: 42/42 such decisions correct, smallest gap 1.64.
+EARLY_DECISION = True
+EARLY_MIN_GAP = 1.0
 
 
 def _score_views(mission, views, tickets, timeout):
@@ -55,6 +62,66 @@ def _score_views(mission, views, tickets, timeout):
             mission._vlm_worker = None
             worker.close()
     return classify_views(views, timeout=timeout)
+
+
+def two_room_decision(first, second, min_gap=EARLY_MIN_GAP):
+    """(door_index, observation) for the first two visited rooms -> (answer, details) or None.
+
+    Requires calibrated per-label scores. Returns None (survey the third room) when
+    either room looks medical, scores are missing or invalid, or the classroom-vs-
+    cafeteria comparison between the two rooms is closer than min_gap.
+    """
+    rooms = []
+    for index, observation in (first, second):
+        scores = observation.get('scores') if isinstance(observation, dict) else None
+        if (not isinstance(scores, dict) or set(scores) != {'classroom', 'medical', 'cafeteria'}
+                or any(type(v) not in (int, float) or not math.isfinite(v) for v in scores.values())):
+            return None
+        rooms.append((index, scores, max(scores, key=scores.get)))
+    if any(label == 'medical' for _, _, label in rooms):
+        return None
+    (a, sa, la), (b, sb, lb) = rooms
+    gap = (sa['classroom']-sa['cafeteria']) - (sb['classroom']-sb['cafeteria'])
+    if not math.isfinite(gap) or abs(gap) < min_gap:
+        return None
+    classroom, cafeteria = (a, b) if gap > 0 else (b, a)
+    answer = [None] * 3
+    answer[classroom], answer[cafeteria] = 'classroom', 'cafeteria'
+    answer[3-a-b] = 'medical'
+    return answer, {'method': 'two_room_medical_gated', 'visited_doors': [a, b],
+                    'independent_labels': [la, lb], 'classroom_minus_cafeteria_gap': gap,
+                    'inferred_medical_door': 3-a-b, 'min_gap': min_gap}
+
+
+def _try_two_room_decision(mission, survey_order, by_door, remaining):
+    """After two views: (answer, assignment, observations) or None to survey the third room.
+
+    The first view was normally scored during the walk. If it is medical the
+    rule cannot apply, so the robot continues without waiting for the second
+    score. Any worker problem here also continues the normal three-room survey.
+    """
+    first, second = survey_order[:2]
+    try:
+        observation = mission._vlm_worker.collect([by_door[first][1]], timeout=remaining(30))[0]
+        mission._check_respawn()
+        scores = observation.get('scores') or {}
+        if scores and max(scores, key=scores.get) == 'medical':
+            return None
+        other = mission._vlm_worker.collect([by_door[second][1]], timeout=remaining(30))[0]
+        mission._check_respawn()
+    except (TimeoutError, RuntimeError, ValueError, KeyError, TypeError) as exc:
+        if 'respawn' in str(exc).lower():
+            raise
+        mission.log(f'[mission 4] two-room decision skipped ({exc})')
+        return None
+    decision = two_room_decision((first, observation), (second, other))
+    if decision is None:
+        return None
+    answer, details = decision
+    observations = [{**combine_views([observation]), 'door': first},
+                    {**combine_views([other]), 'door': second}]
+    mission.log(f'[mission 4] two-room decision {answer}: {details}')
+    return answer, details, observations
 
 
 class Mission4(Mission):
@@ -233,15 +300,25 @@ class Mission4(Mission):
             nav = Navigator(self, None)
             mark('begin')
             if self._vlm_worker is not None:
-                frame = self.latest("/camera/color/image_raw", Image, timeout=0.)
-                try:
-                    if frame is not None:
-                        self._vlm_worker.warm((frame.width, frame.height))
-                except Exception as exc:
-                    # The first view then measures the reference itself.
-                    self.log(f'[mission 4] VLM warm-up not sent ({exc})')
-                if frame is None:
-                    self.log('[mission 4] no camera frame yet; first view measures the reference')
+                worker = self._vlm_worker
+
+                def warm(wait):
+                    # In a chain Mission 4 starts before any frame is cached; wait
+                    # briefly off the main thread rather than measure the reference
+                    # in front of the first view (about 15 s of extra backlog).
+                    try:
+                        frame = self.latest("/camera/color/image_raw", Image, timeout=wait)
+                        if frame is not None:
+                            worker.warm((frame.width, frame.height))
+                        else:
+                            self.log('[mission 4] no camera frame; first view measures the reference')
+                    except Exception as exc:
+                        self.log(f'[mission 4] VLM warm-up not sent ({exc})')
+                if self.latest("/camera/color/image_raw", Image, timeout=0.) is not None:
+                    warm(0.)
+                else:
+                    import threading
+                    threading.Thread(target=warm, args=(5.,), daemon=True).start()
             # Sweep from the nearer end of the corridor: both end rooms must be
             # seen, so this only removes the walk back past the start point
             # (e.g. after a mission ending in the south). Answers stay north->south.
@@ -249,7 +326,7 @@ class Mission4(Mission):
             y_now = nav.pose()[1]
             if abs(y_now-DOOR_Y[2]) < abs(y_now-DOOR_Y[0]):
                 survey_order.reverse()
-            by_door = {}
+            by_door, early = {}, None
             for visit, index in enumerate(survey_order):
                 door_y = DOOR_Y[index]
                 stage = f'survey door {door_y}'
@@ -275,9 +352,9 @@ class Mission4(Mission):
                     ticket = None
                     if self._vlm_worker is not None:
                         try:
-                            last = visit == len(survey_order)-1
+                            # The robot may wait for the second and third views.
                             ticket = self._vlm_worker.submit(
-                                image, threads=FINAL_VLM_THREADS if last else None)
+                                image, threads=FINAL_VLM_THREADS if visit >= 1 else None)
                         except Exception as exc:
                             self.log(f'[mission 4] streaming VLM failed ({exc}); batch survey')
                             self._vlm_worker.close()
@@ -286,44 +363,54 @@ class Mission4(Mission):
                         'door_y': door_y, 'visit': visit, 'stamp': self._last_image_stamp,
                         'estimated_pose': list(nav.pose()),
                         'elapsed_seconds': time.monotonic()-started})
-            images = [by_door[index][0] for index in range(3)]
-            tickets = [by_door[index][1] for index in range(3)]
-            view_metadata = [by_door[index][2] for index in range(3)]
-            stage = 'VLM survey inference'
-            raw = _score_views(self, images, tickets if self._vlm_worker else None,
-                                    timeout=remaining(240))
-            self._check_respawn()
-            observations = [combine_views([item]) for item in raw]
-            # A small nonzero margin is a rejection threshold, not a calibrated
-            # confidence probability. Record it for simulation calibration.
-            try:
-                answer, assignment = assign_rooms(observations, min_margin=.25)
-            except ValueError as exc:
-                if str(exc) != 'VLM scores do not distinguish a room assignment':
-                    raise
-                stage = 'VLM crop retry'
-                # Reuse actual captured pixels; this adds a second view of
-                # the evidence, not an independent sensor observation.
-                crops = []
-                boxes = []
-                for index, image in enumerate(images):
-                    width, height = image.size
-                    box = (width//10, 0, 9*width//10, 4*height//5)
-                    crop = image.crop(box)
-                    crops.append(crop)
-                    boxes.append(list(box))
-                    capture = os.getenv('HAIC_M4_CAPTURE_DIR')
-                    if capture:
-                        crop.save(Path(capture) / f'crop-{index}.png')
-                vlm_retries.append({'reason': str(exc), 'crop_boxes': boxes,
-                                    'source': 'same captured camera frames'})
-                self.log('[mission 4] ambiguous VLM survey; scoring fixed room crops once')
-                cropped = _score_views(self, crops, None, timeout=remaining(180))
+                if visit == 1 and EARLY_DECISION and self._vlm_worker is not None:
+                    stage = 'two-room decision'
+                    early = _try_two_room_decision(self, survey_order, by_door, remaining)
+                    if early is not None:
+                        mark('early_decision')
+                        break
+            if early is not None:
+                answer, assignment, observations = early
+                view_metadata = [by_door[index][2] for index in survey_order[:2]]
+            else:
+                view_metadata = [by_door[index][2] for index in range(3)]
+                images = [by_door[index][0] for index in range(3)]
+                tickets = [by_door[index][1] for index in range(3)]
+                stage = 'VLM survey inference'
+                raw = _score_views(self, images, tickets if self._vlm_worker else None,
+                                        timeout=remaining(240))
                 self._check_respawn()
-                observations = [combine_views([full, crop]) for full, crop in zip(raw, cropped)]
-                answer, assignment = assign_rooms(observations, min_margin=.25)
+                observations = [combine_views([item]) for item in raw]
+                # A small nonzero margin is a rejection threshold, not a calibrated
+                # confidence probability. Record it for simulation calibration.
+                try:
+                    answer, assignment = assign_rooms(observations, min_margin=.25)
+                except ValueError as exc:
+                    if str(exc) != 'VLM scores do not distinguish a room assignment':
+                        raise
+                    stage = 'VLM crop retry'
+                    # Reuse actual captured pixels; this adds a second view of
+                    # the evidence, not an independent sensor observation.
+                    crops = []
+                    boxes = []
+                    for index, image in enumerate(images):
+                        width, height = image.size
+                        box = (width//10, 0, 9*width//10, 4*height//5)
+                        crop = image.crop(box)
+                        crops.append(crop)
+                        boxes.append(list(box))
+                        capture = os.getenv('HAIC_M4_CAPTURE_DIR')
+                        if capture:
+                            crop.save(Path(capture) / f'crop-{index}.png')
+                    vlm_retries.append({'reason': str(exc), 'crop_boxes': boxes,
+                                        'source': 'same captured camera frames'})
+                    self.log('[mission 4] ambiguous VLM survey; scoring fixed room crops once')
+                    cropped = _score_views(self, crops, None, timeout=remaining(180))
+                    self._check_respawn()
+                    observations = [combine_views([full, crop]) for full, crop in zip(raw, cropped)]
+                    answer, assignment = assign_rooms(observations, min_margin=.25)
             mark('vlm')
-            self.log(f"[mission 4] VLM joint assignment {answer}: {assignment}")
+            self.log(f"[mission 4] VLM assignment {answer}: {assignment}")
             if self._vlm_worker is not None:
                 self._vlm_worker.close()
                 self._vlm_worker = None
@@ -346,6 +433,7 @@ class Mission4(Mission):
             self.log(f'[mission 4] phases {phases}')
             return self.result(rooms=answer, vlm_observations=observations, phase_seconds=phases,
                                survey_order=survey_order,
+                               early_decision=early is not None,
                                pose_recoveries=self._pose_recoveries,
                                vlm_retries=vlm_retries,
                                room_assignment=assignment, views=view_metadata,
