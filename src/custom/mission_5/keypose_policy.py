@@ -89,6 +89,18 @@ def validate_model(model):
     c = model["controller"]
     if any(not math.isfinite(float(c[k])) or float(c[k]) <= 0 for k in required):
         raise ValueError("Invalid finite servo configuration")
+    execution = model.get('phase_execution', {})
+    if not isinstance(execution, dict) or not execution.keys() <= ({'lift', 'carry'} & set(names)):
+        raise ValueError('Phase execution options apply only to learned lift and carry')
+    durations = {phase['name']: phase['minimum_seconds'] for phase in model['phases']}
+    for name, options in execution.items():
+        if not isinstance(options, dict) or not options.keys() <= {'minimum_seconds', 'max_position_step_m'}:
+            raise ValueError(f'Invalid execution options for {name}')
+        dwell = options.get('minimum_seconds', durations[name])
+        step = options.get('max_position_step_m', c['max_position_step_m'])
+        if (type(dwell) not in (int, float) or not 0 <= dwell <= durations[name]
+                or type(step) not in (int, float) or not 0 < step <= .025):
+            raise ValueError(f'Invalid dwell or position step limit for {name}')
     return model
 
 
@@ -105,6 +117,11 @@ class Policy:
         self.camera = camera or CameraModel.from_pose(calibration["k"], calibration["position"],
                                                       calibration["quaternion_wxyz"])
         self.controller = self.model["controller"]
+        self.phase_execution = self.model.get('phase_execution', {})
+        self.phase_controllers = {
+            name: {**self.controller, 'max_position_step_m': options.get(
+                'max_position_step_m', self.controller['max_position_step_m'])}
+            for name, options in self.phase_execution.items()}
         self.reset()
 
     def reset(self):
@@ -178,7 +195,9 @@ class Policy:
                 self._grasp_anchor[:3, 3] = observation['state'][:3]
                 self._grasp_anchor[:3, :3] = Rotation.from_rotvec(observation['state'][3:6]).as_matrix()
             target = self._grasp_anchor
-        action, distance, angular = servo_action(observation["state"], target, self._grip, self.controller)
+        controller = self.phase_controllers.get(phase['name'], self.controller)
+        dwell = self.phase_execution.get(phase['name'], {}).get('minimum_seconds', phase['minimum_seconds'])
+        action, distance, angular = servo_action(observation["state"], target, self._grip, controller)
         elapsed = now - self._stage_started
         self.debug.update(stage=self.stage, learned_target_xyz=learned_target[:3, 3].tolist(),
                           command_target_xyz=target[:3, 3].tolist(),
@@ -210,7 +229,11 @@ class Policy:
         if now != self._last_hit_time:
             self._hits = self._hits + 1 if hit else 0
             self._last_hit_time = now
-        if self._hits >= 2 and elapsed >= phase["minimum_seconds"]:
+        self.debug.update(ready=self._hits >= 2,
+                          dwell_required_seconds=dwell,
+                          position_step_limited=(distance * controller['position_gain']
+                                                 > controller['max_position_step_m']))
+        if self._hits >= 2 and elapsed >= dwell:
             self._index += 1
             self._hits = 0
             self._grasp_anchor = None
