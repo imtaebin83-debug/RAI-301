@@ -34,8 +34,8 @@ SURVEY_EMPTY_GIVE_UP = (2.0, 8)
 # Previously 0.18 (no measured basis). 0.30 kept official stop errors <= 0.09 m in 6 runs.
 APPROACH_SPEED = .45  # ys-m24-opt-20261201 (was .30; stop errors <= 0.11 m at .30 in 36 runs)
 # ys-m24-opt-20261201: the walk to the survey point (often the whole transition
-# from the previous mission) uses 0.5 m/s; Navigator default 0.38, simulator cap 0.6.
-TRAVEL_SPEED = .50
+# from the previous mission) uses the 0.6 m/s simulator cap; Navigator default 0.38.
+TRAVEL_SPEED = .60
 # The previous 3.5 m measured-approach bound, measured from the old survey point; the point
 # moved back 1.7 m, so the bound moves with it.
 MAX_APPROACH_M = 5.2

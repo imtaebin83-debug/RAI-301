@@ -27,9 +27,9 @@ ROOM_HEADING_TIMEOUT = 30.
 # the earlier 5 s bound failed a whole survey (ys_m4_opt_20261130.md).
 IMAGE_WAIT_SECONDS = 12.
 # ys-m24-opt-20261201 (custom/docs/experiments/ys_m24_opt_20261201.md):
-# corridor legs use 0.5 m/s (simulator cap 0.6; Navigator default 0.38), room
+# corridor legs use the 0.6 m/s simulator cap (Navigator default 0.38), room
 # entry 0.35 m/s (was 0.20), and room-facing turns up to 0.6 rad/s (cap 0.7).
-TRAVEL_SPEED = .50
+TRAVEL_SPEED = .60
 ENTRY_SPEED = .35
 FACE_MAX_TURN = .6
 # The robot is stopped while the last view is scored: use more CPU threads.
