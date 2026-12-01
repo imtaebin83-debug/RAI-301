@@ -388,11 +388,13 @@ class Mission6(Mission):
         """
         guess = ball+direction*1.5
         later_push = self.stats.get('pushes', 0) > 1
+        observed_from_side = False
         if at_goal:
-            # At the mouth a missed ball can be behind the pelvis, while a
-            # scored ball is hidden immediately ahead. Retreat before sweeping:
-            # a 3.5 m retreat exposes either case beyond the camera blind zone.
-            fresh = self._look_back_at_goal(direction, later_push)
+            fresh = None
+            if later_push:
+                observed_from_side, fresh = self._look_from_goal_side(ball, direction)
+            if not observed_from_side:
+                fresh = self._look_back_at_goal(direction, later_push)
             if fresh is not None:
                 return fresh
         fresh = self._observe(3., prior=guess, gate=4.5, settle=.6)
@@ -406,7 +408,7 @@ class Mission6(Mission):
             offsets = ((.9, 1.8, math.pi, -1.8, -.9) if first_push or later_push
                        else (.9, -.9, 1.8, -1.8, math.pi))
             fresh = self._scan([yaw+o for o in offsets], prior=guess, gate=5.)
-        if fresh is None:
+        if fresh is None and not observed_from_side:
             self._face(math.atan2(direction[1], direction[0]), timeout=10.)
             self._back_up(2.5, seconds=22.)
             here = np.array(self._pose()[:2])
@@ -422,6 +424,35 @@ class Mission6(Mission):
             self.stats['reacquisitions'] += 1
             fresh = self._acquire()
         return fresh
+
+    def _look_from_goal_side(self, ball, direction):
+        """Clear the shot line before walking back towards a missed ball."""
+        here = np.array(self._pose()[:2])
+        if here[1] > 2.6 or direction[1] > -.5:
+            return False, None
+        # Make the first step beyond the goal line, with clearance on both
+        # sides of the posts. Keep the return path off the line of the kick.
+        stand_y = max(2.60, here[1])
+        shot_x = ball[0] + (3.35 - ball[1]) * direction[0] / direction[1]
+        available = (POST_X[0] + .85, POST_X[1] - .85)
+        side_x = max(available, key=lambda x: abs(x - shot_x))
+        if abs(side_x - here[0]) < .9:
+            return False, None
+        if not self._goto(side_x, stand_y, tolerance=.25, timeout=14., speed=.33):
+            return False, None
+        if not self._goto(side_x, 4.80, tolerance=.25, timeout=14., speed=.38):
+            return False, None
+        self.log(f'[mission 6] confirm from goal side ({side_x:.2f},4.80)')
+        here = np.array(self._pose()[:2])
+        heading = math.atan2(*(GOAL_CENTRE - here)[::-1])
+        fresh = self._scan((heading,), prior=GOAL_CENTRE, gate=GOAL_GATE)
+        if fresh is None:
+            miss = np.array([shot_x, 3.35])
+            heading = math.atan2(*(miss - np.array(self._pose()[:2]))[::-1])
+            fresh = self._scan((heading,), prior=miss, gate=3.)
+        if fresh is not None and in_goal(fresh):
+            self.stats['goal_confirmed_after_push'] += 1
+        return True, fresh
 
     def _look_back_at_goal(self, direction, allow_early):
         heading = math.atan2(direction[1], direction[0])
@@ -506,7 +537,8 @@ class Mission6(Mission):
             return None
         azimuth = self._pose()[2] + math.atan2(lateral, ahead)
         through = np.array([math.cos(azimuth), math.sin(azimuth)])
-        if not kick_enters_goal(ball, through, target_y=SHOT_TARGET_Y):
+        if (not kick_enters_goal(ball, through)
+                or not kick_enters_goal(ball, through, target_y=SHOT_TARGET_Y)):
             return None
         return math.hypot(ahead, lateral), through
 
@@ -590,6 +622,7 @@ class Mission6(Mission):
             distance = float(np.linalg.norm(relative))
             heading = math.atan2(relative[1], relative[0])
             if (2.05 <= distance <= 3.35 and abs(wrap(heading - yaw)) <= .35
+                    and kick_enters_goal(ball, relative / distance)
                     and kick_enters_goal(ball, relative / distance, target_y=SHOT_TARGET_Y)):
                 direction = relative / distance
                 reuse = True

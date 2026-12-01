@@ -92,6 +92,27 @@ class AlignAndRecoveryTests(unittest.TestCase):
         self.assertAlmostEqual(moves[0], 2.60)
         self.assertEqual(mission.stats['goal_confirmed_after_push'], 1)
 
+    def test_goal_side_view_clears_shot_line_before_heading_upfield(self):
+        mission = bare_mission()
+        mission.stats = {'goal_confirmed_after_push': 0}
+        positions = [(9.35, 1.72, -math.pi / 2)]
+
+        def go(x, y, **options):
+            positions.append((x, y, 0.))
+            return True
+
+        mission._pose = lambda: positions[-1]
+        mission._goto = go
+        scored = np.array([9.3, 1.4])
+        mission._scan = lambda *a, **k: scored
+        moved, result = mission._look_from_goal_side(np.array([9.35, 4.6]), np.array([0., -1.]))
+        self.assertTrue(moved)
+        np.testing.assert_array_equal(result, scored)
+        self.assertGreater(abs(positions[1][0] - 9.35), 1.)
+        self.assertEqual(positions[1][0], positions[2][0])
+        self.assertLess(positions[1][1], positions[2][1])
+        self.assertEqual(mission.stats['goal_confirmed_after_push'], 1)
+
     def test_entry_detection_uses_direct_observation_first(self):
         mission = bare_mission()
         ball = np.array([9.25, 8.15])
