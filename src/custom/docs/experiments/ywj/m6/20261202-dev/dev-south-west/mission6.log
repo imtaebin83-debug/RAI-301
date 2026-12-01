@@ -1,0 +1,36 @@
+[nav] pose=(16.00,11.00,-0.00) target=(14.00,9.10) error=2.76
+[nav] pose=(16.05,10.96,-1.86) target=(14.00,9.10) error=2.76
+[nav] pose=(14.80,9.82,-2.36) target=(14.00,9.10) error=1.07
+[nav] pose=(13.80,9.15,-2.95) target=(12.00,9.10) error=1.80
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] initial search: 7.46 s
+[mission 6] acquired ball (7.51,5.69)
+[mission 6] cycle 1: ball=(7.51,5.69) stand=(6.64,7.82) aim=-68deg goal
+[nav] pose=(11.99,9.05,-2.51) target=(6.64,7.82) error=5.49
+[nav] pose=(10.27,8.74,-2.87) target=(6.64,7.82) error=3.74
+[nav] pose=(8.41,8.26,-2.86) target=(6.64,7.82) error=1.82
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.19 m ahead, -0.01 m left
+[mission 6] kick 3.4 m at 0.50 m/s, ball (7.50,5.71) 2.19 m ahead
+[nav] pose=(8.01,4.24,-1.16) target=(6.15,3.37) error=2.06
+[nav] pose=(7.58,4.04,-2.65) target=(6.15,3.37) error=1.58
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] first reobserve: 73.77 s
+[mission 6] cycle 2: ball=(7.82,5.37) stand=(7.05,7.54) aim=-70deg goal
+[mission 6] detour around ball via (6.65,5.38)
+[nav] pose=(6.02,3.32,0.95) target=(6.65,5.38) error=2.15
+[nav] pose=(6.43,4.79,1.26) target=(6.65,5.38) error=0.63
+[nav] pose=(6.74,6.23,1.39) target=(7.05,7.54) error=1.34
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] shoot from recovered camera line
+[mission 6] kick 3.5 m at 0.50 m/s, ball (7.82,5.37) 2.26 m ahead
+[mission 6] observe: frames=6 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 3: ball=(8.03,1.98) stand=(6.16,2.94) aim=-27deg goal
+[nav] pose=(8.19,3.86,-1.27) target=(6.16,2.94) error=2.23
+[nav] pose=(7.92,3.74,-2.61) target=(6.16,2.94) error=1.93
+[nav] pose=(6.42,3.04,-2.64) target=(6.16,2.94) error=0.28
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.17 m ahead, -0.19 m left
+[mission 6] ball observed inside goal (8.06,1.65)
+[INFO] [1796150514.530765579] [mujoco_sim]: referee: mission 6 PASS -- ball (8.03, 1.64) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)

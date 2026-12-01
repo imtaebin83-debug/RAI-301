@@ -1,0 +1,16 @@
+[nav] pose=(16.00,11.00,0.00) target=(14.00,9.10) error=2.76
+[nav] pose=(16.05,10.96,-1.92) target=(14.00,9.10) error=2.76
+[nav] pose=(14.76,9.80,-2.36) target=(14.00,9.10) error=1.04
+[nav] pose=(13.73,9.15,-2.95) target=(12.00,9.10) error=1.73
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] initial search: 20.62 s
+[mission 6] acquired ball (11.00,5.70)
+[mission 6] cycle 1: ball=(11.00,5.70) stand=(11.87,7.83) aim=-112deg goal
+[nav] pose=(11.88,9.04,-2.04) target=(11.87,7.83) error=1.21
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.29 m ahead, -0.04 m left
+[mission 6] kick 3.5 m at 0.50 m/s, ball (11.00,5.70) 2.29 m ahead
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] first reobserve: 1.56 s
+[mission 6] ball observed inside goal (8.32,1.49)
+[INFO] [1796150582.141038815] [mujoco_sim]: referee: mission 6 PASS -- ball (8.03, 1.05) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)
