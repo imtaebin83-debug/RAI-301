@@ -405,6 +405,22 @@ class Mission6(Mission):
             fresh = self._acquire()
         return fresh
 
+    def _observe_after_push(self, ball, direction, at_goal):
+        if self.stats['pushes'] != 1:
+            return self._after_push(ball, direction, at_goal)
+        started = time.monotonic()
+        try:
+            fresh = self._after_push(ball, direction, at_goal)
+            if fresh is not None:
+                displacement = fresh - ball
+                self.stats['first_push_advance_m'] = round(float(np.dot(displacement, direction)), 3)
+                self.stats['first_push_cross_m'] = round(float(np.cross(direction, displacement)), 3)
+            return fresh
+        finally:
+            used = round(time.monotonic() - started, 2)
+            self.stats['first_reobserve_seconds'] = used
+            self.log(f'[mission 6] first reobserve: {used:.2f} s')
+
     def _expired(self):
         return time.monotonic() > self.deadline
 
@@ -494,7 +510,7 @@ class Mission6(Mission):
             extra, speed = NUDGE_THROUGH, NUDGE_SPEED      # free it from the wall gently
         self.log(f'[mission 6] {"kick" if toward_goal else "nudge"} {ahead+extra:.1f} m at {speed:.2f} m/s, '
                  f'ball ({ball[0]:.2f},{ball[1]:.2f}) {ahead:.2f} m ahead')
-        return self._after_push(ball, direction, self._push(direction, ahead+extra, speed))
+        return self._observe_after_push(ball, direction, self._push(direction, ahead+extra, speed))
 
     def _wall_kick(self, ball, direction, stand):
         """Ball near a wall: the stand-off point is inside the camera blind
@@ -531,7 +547,7 @@ class Mission6(Mission):
         here = np.array(self._pose()[:2])
         ahead = max(float(np.dot(ball-here, direction)), 0.)
         self.log(f'[mission 6] wall kick {ahead+DRIBBLE_SEGMENT:.1f} m, ball ({ball[0]:.2f},{ball[1]:.2f}) {ahead:.2f} m ahead (blind)')
-        return self._after_push(ball, direction, self._push(direction, ahead+DRIBBLE_SEGMENT))
+        return self._observe_after_push(ball, direction, self._push(direction, ahead+DRIBBLE_SEGMENT))
 
     def _wait_for_localization(self, seconds=8.):
         self.nav.stop()
@@ -593,7 +609,13 @@ class Mission6(Mission):
                             return self.result(error='Could not enter soccer field', **self.stats)
                         entered = True
                     if ball is None:
-                        fresh = self._acquire()
+                        started = time.monotonic()
+                        try:
+                            fresh = self._acquire()
+                        finally:
+                            used = round(time.monotonic() - started, 2)
+                            self.stats.setdefault('initial_search_seconds', []).append(used)
+                            self.log(f'[mission 6] initial search: {used:.2f} s')
                         if fresh is None:
                             return self.result(error='Ball not found from any vantage point', **self.stats)
                         self.log(f'[mission 6] acquired ball ({fresh[0]:.2f},{fresh[1]:.2f})')
