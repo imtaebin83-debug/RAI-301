@@ -1,6 +1,6 @@
 # Mission 4 two-room decision — ys — December 1, 2026 (KST)
 
-Branch `opt/m24-ys-20261201`, runtime commit `d1262aa` (on top of `5f35632`). Only
+Branch `opt/m24-ys-20261201`, runtime commit `d1262aa` (parent `ca1d714`; speed changes from `5f35632`). Only
 `custom/mission_4/` and `custom/vlm.py` changed.
 
 ## Rule
