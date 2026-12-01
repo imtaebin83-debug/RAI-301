@@ -28,9 +28,16 @@
 
 원시 시나리오·공식 판정·로그는 `/home/aril/rai-backups/20261201-m3-opt/pair-blue/{baseline,candidate}/m3-chain-blue/`에 있다. 시나리오 SHA-256은 양쪽 모두 `bb257cf816accad988048351a217c0c39179bae453cba52d74fef397d5e79e26`이다. 같은 폴더의 상위 `pair-blue/summary.json`에 각 실행기 wall time (302.41→287.24초)과 세부 결과를 남겼다. 실행기 wall time에는 M1과 M2, 초기화·종료가 포함된다.
 
+### 별도 선행 조건
+
+평가기의 `after-m1-orange`를 M1→M2→M3로 늘려 후보를 한 번 실행했다. M1 목표는 (15.42, 9.65)m, 콘 순서는 주황·파랑·초록, 목표는 반대편 슬롯의 주황색이다. M2는 조사에서 유효 검출이 두 건뿐이어서 실패했다. M3은 실제 M2 종료 위치인 약 (15.62, 22.27)m에서 시작해 **205.85초 PASS**였다. 12개 목표를 모두 지나 출구 (13.689, 11.370)m에 도달했고 리스폰은 0회였다. 주행 코드는 파랑 배치와 동일하다.
+
+후보의 M3 결과는 두 배치에서 **2/2 PASS**다. 주황 배치의 연속 판정은 M1 PASS, M2 FAIL, M3 PASS였다. 주황 콘 통과 후의 출발 자세와 이 배치의 기준본 시간은 다음 시험에서 확인한다. 원본은 `/home/aril/rai-backups/20261201-m3-opt/holdout-orange/candidate/m3-chain-orange/record.json`, 단계별 집계는 `holdout-orange/summary.json`에 있다.
+
 ```bash
 B=/home/aril/rai-backups/20261201-m3-opt
 bash "$B/runner-v2/run_m3_pair.sh" "$B/pair-blue-retest" blue
+bash "$B/runner-v2/run_m3_pair.sh" "$B/orange-retest" orange candidate
 ```
 
 ## 이전 브랜치에서 확인한 상태
@@ -50,7 +57,7 @@ bash "$B/runner-v2/run_m3_pair.sh" "$B/pair-blue-retest" blue
 
 ## TODO
 
-1. **선행 종료 위치를 바꿔 검증.** `after-m1-green`을 M1→M2→M3로 연장하고 색·슬롯을 바꾼 경우를 추가한다. 적어도 한 번은 M4까지 이어 M3 출구를 다음 미션이 정상적으로 사용하는지 확인한다. 최종 후보를 고정한 뒤 `all-six-blue` 전체를 재실행한다. 각 경우 M3의 공식 PASS, 리스폰 0, 출구 판정과 시간 변화를 기록한다.
+1. **정상 M2 완료 뒤 다양한 출발점 검증.** M2 담당자의 개선본 `7a594a2`와 통합하는 검증 worktree에서 주황색 슬롯과 가운데 슬롯을 다시 시험한다. 적어도 한 번은 M4까지 이어 M3 출구를 다음 미션이 정상적으로 사용하는지 확인한다. 최종 통합 후보를 고정한 뒤 `all-six-blue` 전체를 재실행한다. 각 경우 M3의 공식 PASS, 리스폰 0, 출구 판정과 시간 변화를 기록한다.
 2. **두 변경의 기여도 분리.** 속도나 waypoint 수를 추가로 튜닝하기 전에 12개 경로에서 직선 속도만 0.28m/s로 돌린 비교를 한 번 실행한다. 긴 직선에서 정체·횡편차·추락이 나타나면 먼저 속도를 낮추고, 재현 구간의 중간점만 복구해 원인을 좁힌다. 센서 유효성과 리스폰 정지 계약을 유지한다.
 3. **기존 RGB-D 후보 재검토.** 입구 센서 게이트가 필요하면 `75e1ed1`의 바닥 프로파일을 현재 입구 경로 위에서 처음에는 관찰용으로 기록한다. 같은 M2 종료 위치에서 자세 시각, RGB-D/TF 지연, 측방 바닥 분포와 ICP 거절을 기록해 복도 정체와 좁은 바닥 프로파일 실패를 구분한다. 바닥 근거가 불충분할 때 게이트를 완화해 통과시키는 방식은 피한다.
 
