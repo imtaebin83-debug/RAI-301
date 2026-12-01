@@ -64,6 +64,46 @@ class PlanTests(unittest.TestCase):
 
 
 class AlignAndRecoveryTests(unittest.TestCase):
+    def test_entry_detection_uses_direct_observation_first(self):
+        mission = bare_mission()
+        ball = np.array([9.25, 8.15])
+        mission._pose = lambda: (*m6.ENTRY, 0.)
+        mission._observe = lambda *a, **k: ball
+        mission._goto = lambda *a, **k: self.fail('an extra view is unnecessary')
+        np.testing.assert_array_equal(mission._acquire(from_entry=True), ball)
+
+    def test_entry_moves_to_east_view_after_three_missed_headings(self):
+        mission = bare_mission()
+        scans = []
+        moves = []
+        ball = np.array([11., 8.3])
+        mission._pose = lambda: (*m6.ENTRY, 0.)
+        mission._observe = lambda *a, **k: None
+        mission._goto = lambda x, y, **k: moves.append((x, y)) or True
+
+        def scan(headings, **options):
+            scans.append(list(headings))
+            return ball if moves else None
+
+        mission._scan = scan
+        np.testing.assert_array_equal(mission._acquire(from_entry=True), ball)
+        self.assertEqual(moves, [m6.EAST_VIEW])
+        self.assertEqual(len(scans[0]), 3)
+
+    def test_first_side_view_can_use_inward_side_near_east_wall(self):
+        mission = bare_mission()
+        mission.stats = {}
+        positions = [(11., 7., -math.pi/2)]
+        old_ball = np.array([11., 8.3])
+        detected = np.array([11.1, 7.35])
+        mission._pose = lambda: positions[-1]
+        mission._goto = lambda x, y, **k: positions.append((x, y, 0.)) or True
+        mission._scan = lambda headings, **k: detected
+        result = mission._look_across_first_push(old_ball, np.array([0., -1.]))
+        np.testing.assert_array_equal(result, detected)
+        self.assertLess(positions[-1][0], old_ball[0])
+        self.assertEqual(mission.stats['first_side_view'], 'found')
+
     def test_small_offset_kicks_through_the_ball_without_turning(self):
         mission = bare_mission()
         mission.stats = {'turn_aligns': 0}
@@ -122,7 +162,7 @@ class RespawnRestartTests(unittest.TestCase):
                               stop=lambda: None, localizer=localizer)
         calls = {'n': 0}
 
-        def acquire():
+        def acquire(**options):
             calls['n'] += 1
             if calls['n'] <= respawns_during_acquire:
                 mission._respawn_count += 1      # a /g1/respawned notification

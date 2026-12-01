@@ -33,6 +33,7 @@ GOAL_GATE = 2.7            # m around the goal centre: covers the whole scoring 
 KICK_MARGIN = .5           # m inside each post for an accepted kick line
 POST_X = (6.82, 11.68)
 ENTRY = (12.0, 9.1)
+EAST_VIEW = (12.2, 4.2)
 ROBOT_X = (6.15, 12.35)     # pelvis >= 0.65 m from the side walls (contact tilts the head camera)
 ROBOT_Y_MAX = 9.8           # >= 0.7 m from the north wall
 ROBOT_Y_FIELD = 2.55        # pelvis stays outside the goal unless between posts
@@ -241,26 +242,45 @@ class Mission6(Mission):
                 return ball
         return None
 
-    def _acquire(self):
-        """First detection: scan from the entry, then from public vantage points."""
-        x, y, yaw = self._pose()
+    def _scan_vantage(self, viewpoint):
+        x, y = viewpoint
+        self.log(f'[mission 6] search vantage ({x},{y})')
+        if not self._goto(x, y, tolerance=.3, timeout=35.):
+            return None
+        centre = math.atan2(7.0-y, 9.25-x)
+        return self._scan([centre+o for o in (0., -.45, .45, -.9, .9, -1.35, 1.35)])
+
+    def _acquire(self, from_entry=False):
+        """Move to a second viewing angle early if the entry view is blind."""
+        x, y, _ = self._pose()
         ball = self._observe(3.)           # look first without turning
         if ball is not None:
             return ball
         # Centre on the public random-ball area, then sweep in half-FOV steps.
         centre = math.atan2(7.0-y, 9.25-x)
-        offsets = (0., -.45, .45, -.9, .9, -1.35, 1.35, math.pi)
-        ball = self._scan([centre+o for o in offsets])
-        if ball is not None:
-            return ball
-        for vx, vy in ((12.2, 4.2), (9.25, 3.3), (6.5, 4.2), (6.5, 9.4), (12.1, 9.4)):
+        near_offsets = (0., -.45, .45)
+        far_offsets = (-.9, .9, -1.35, 1.35, math.pi)
+        vantages = (EAST_VIEW, (9.25, 3.3), (6.5, 4.2), (6.5, 9.4), (12.1, 9.4))
+        if from_entry:
+            ball = self._scan([centre+o for o in near_offsets])
+            if ball is not None:
+                return ball
+            ball = self._scan_vantage(EAST_VIEW)
+            if ball is not None:
+                return ball
+            if self._goto(x, y, tolerance=.3, timeout=25.):
+                ball = self._scan([centre+o for o in far_offsets])
+                if ball is not None:
+                    return ball
+            vantages = vantages[1:]
+        else:
+            ball = self._scan([centre+o for o in near_offsets + far_offsets])
+            if ball is not None:
+                return ball
+        for viewpoint in vantages:
             if self._expired():
                 return None
-            self.log(f'[mission 6] search vantage ({vx},{vy})')
-            if not self._goto(vx, vy, tolerance=.3, timeout=35.):
-                continue
-            centre = math.atan2(7.0-vy, 9.25-vx)
-            ball = self._scan([centre+o for o in (0., -.45, .45, -.9, .9, -1.35, 1.35)])
+            ball = self._scan_vantage(viewpoint)
             if ball is not None:
                 return ball
         return None
@@ -383,11 +403,16 @@ class Mission6(Mission):
                 self.stats['goal_confirmed_after_push'] += 1
                 return scored
         fresh = self._observe(3., prior=guess, gate=4.5, settle=.6)
+        first_push = self.stats.get('pushes') == 1 and not at_goal
+        if first_push and fresh is None:
+            fresh = self._look_across_first_push(ball, direction)
         if fresh is None:
             # The ball can deflect sideways or behind off a leg: look around
             # here (it is >2 m away unless it rests at the feet) before backing.
             yaw = self._pose()[2]
-            fresh = self._scan([yaw+.9, yaw-.9, yaw+1.8, yaw-1.8, yaw+math.pi], prior=guess, gate=5.)
+            offsets = ((.9, 1.8, math.pi, -1.8, -.9) if first_push
+                       else (.9, -.9, 1.8, -1.8, math.pi))
+            fresh = self._scan([yaw+o for o in offsets], prior=guess, gate=5.)
         if fresh is None:
             self._face(math.atan2(direction[1], direction[0]), timeout=10.)
             self._back_up(2.5, seconds=22.)
@@ -403,6 +428,34 @@ class Mission6(Mission):
         if fresh is None:
             self.stats['reacquisitions'] += 1
             fresh = self._acquire()
+        return fresh
+
+    def _look_across_first_push(self, ball, direction):
+        """Use a single side view of a short roll before turning a full circle."""
+        here = np.array(self._pose()[:2])
+        side = np.array([-direction[1], direction[0]])
+        guess = ball + .9 * direction
+        viewpoints = []
+        for sign in (1., -1.):
+            viewpoint = clamp_robot(here + sign * VIEW_RANGE * side)
+            step = viewpoint - here
+            gap = float(np.linalg.norm(viewpoint - guess))
+            length_sq = float(np.dot(step, step))
+            if length_sq < 1.5**2 or not 2.05 <= gap <= 3.8:
+                continue
+            fraction = float(np.clip(np.dot(ball - here, step) / length_sq, 0., 1.))
+            if float(np.linalg.norm(here + fraction * step - ball)) >= .65:
+                viewpoints.append(viewpoint)
+        if not viewpoints:
+            return None
+        point = min(viewpoints, key=lambda p: float(np.linalg.norm(p - here)))
+        self.stats['first_side_view'] = 'move'
+        if not self._goto(*point, tolerance=.25, timeout=14.):
+            return None
+        here = np.array(self._pose()[:2])
+        look = math.atan2(*(guess - here)[::-1])
+        fresh = self._scan((look,), prior=guess, gate=3.)
+        self.stats['first_side_view'] = 'found' if fresh is not None else 'unseen'
         return fresh
 
     def _observe_after_push(self, ball, direction, at_goal):
@@ -611,7 +664,7 @@ class Mission6(Mission):
                     if ball is None:
                         started = time.monotonic()
                         try:
-                            fresh = self._acquire()
+                            fresh = self._acquire(from_entry=True)
                         finally:
                             used = round(time.monotonic() - started, 2)
                             self.stats.setdefault('initial_search_seconds', []).append(used)
