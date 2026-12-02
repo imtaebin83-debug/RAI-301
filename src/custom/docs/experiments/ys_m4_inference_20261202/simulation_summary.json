@@ -1,0 +1,1923 @@
+[
+ {
+  "run": "chain_control_bfloat16_0",
+  "record": "/home/aril/rai-worktrees/ys-m4-inference-20261202/experiments/ys/inference-20261202/chain_control_bfloat16_0/all-six-blue/record.json",
+  "commit": "26f8443b94079ac13977c2384c2e1b5edb019fd5",
+  "case": {
+   "id": "all-six-blue",
+   "missions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "split": "integration-development",
+   "m1_goal": [
+    15.5,
+    18.0,
+    90.0
+   ],
+   "m2_color": "blue",
+   "cone_order": [
+    "orange",
+    "green",
+    "blue"
+   ],
+   "room_order": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ]
+  },
+  "total": {
+   "missions": 6,
+   "passed": 5,
+   "failed": 1,
+   "not_judged": 0,
+   "mission_seconds": 814.81,
+   "respawns": 0,
+   "penalty_seconds": 0.0,
+   "total_seconds": 814.81,
+   "run_seconds": 823.43,
+   "by_mission": [
+    "1 PASS 22.3s",
+    "2 PASS 18.9s",
+    "3 PASS 240.0s",
+    "4 PASS 78.4s",
+    "5 PASS 35.2s",
+    "6 FAIL 420.0s"
+   ],
+   "complete": true,
+   "updated_at": "2026-12-02T12:58:44+09:00"
+  },
+  "missions": [
+   {
+    "mission": 1,
+    "success": true,
+    "seconds": 22.33,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "0.05 m < 0.50 m from goal world (15.50, 18.00)"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 2,
+    "success": true,
+    "seconds": 18.85,
+    "rooms": null,
+    "early": null,
+    "phases": {
+     "begin": 0.136,
+     "observation_point": 4.964,
+     "survey_0": 6.633,
+     "approach": 18.29,
+     "verified": 18.79
+    },
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "blue cone box: |dx| 0.02 < 0.25, |dy| 0.01 < 0.25 m"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 3,
+    "success": true,
+    "seconds": 239.99,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "crossed entrance -> exit; pelvis (13.68, 11.36) inside the exit zone x 13.00..14.20, y 10.78..11.97"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 78.41,
+    "rooms": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "early": false,
+    "phases": {
+     "begin": 0.144,
+     "travel_0": 13.908,
+     "face_0": 17.362,
+     "image_0": 17.753,
+     "travel_1": 34.217,
+     "face_1": 37.831,
+     "image_1": 38.814,
+     "travel_2": 54.533,
+     "face_2": 57.829,
+     "image_2": 58.493,
+     "vlm": 63.484,
+     "return_travel": 64.734,
+     "return_face": 66.181,
+     "entered": 78.39
+    },
+    "recoveries": [],
+    "error": null,
+    "checks": [
+     {
+      "name": "rooms",
+      "ok": true,
+      "summary": "3/3 rooms right"
+     },
+     {
+      "name": "delivery",
+      "ok": true,
+      "summary": "pelvis (20.01, 3.59) in classroom; target classroom x 18.25..23.00, y 0.10..6.90"
+     }
+    ],
+    "vlm": [
+     {
+      "scores": {
+       "classroom": -7.68204402923584,
+       "medical": 8.135710716247559,
+       "cafeteria": -9.98490047454834
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 6.988464700989425,
+      "threads": 4,
+      "load_seconds": 0.28497257095295936
+     },
+     {
+      "scores": {
+       "classroom": -0.7353963851928711,
+       "medical": -6.936638832092285,
+       "cafeteria": -4.589835166931152
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 5.280084139085375,
+      "threads": 8,
+      "load_seconds": 0.0
+     },
+     {
+      "scores": {
+       "classroom": -0.4848604202270508,
+       "medical": -6.01589298248291,
+       "cafeteria": -8.116276741027832
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 4.898764436948113,
+      "threads": 8,
+      "load_seconds": 0.0
+     }
+    ]
+   },
+   {
+    "mission": 5,
+    "success": true,
+    "seconds": 35.21,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "pencil tip 0.143 > 0.02 m below the rim, inside the opening, released"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 6,
+    "success": false,
+    "seconds": 420.02,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": "TimeoutError: Soccer mission deadline reached",
+    "checks": [
+     {
+      "name": "check",
+      "ok": false,
+      "summary": "ball (10.08, 5.42) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)"
+     }
+    ],
+    "vlm": []
+   }
+  ],
+  "hashes": {
+   "custom/navigation.py": "da3fc31fb3f61a47efcfba8819fb31c29a4a9250489fcaf1c7fc1a7e11293831",
+   "custom/vlm.py": "d705c9438fdfc6f10baaebedc70373f26482964c80eb9d9d1009e167295afcbe",
+   "custom/mission_6/mission_6.py": "5ca06d62582ad719386e0f186f9384b21c918ea3511c355673d5396aa026d812",
+   "custom/mission_4/mission_4.py": "1ca2a64e1dc5173df2b9060f5f6cb1729ef8001661f66f01b9fd5d9000b5146c"
+  }
+ },
+ {
+  "run": "chain_control_float32_0",
+  "record": "/home/aril/rai-worktrees/ys-m4-inference-20261202/experiments/ys/inference-20261202/chain_control_float32_0/all-six-blue/record.json",
+  "commit": "26f8443b94079ac13977c2384c2e1b5edb019fd5",
+  "case": {
+   "id": "all-six-blue",
+   "missions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "split": "integration-development",
+   "m1_goal": [
+    15.5,
+    18.0,
+    90.0
+   ],
+   "m2_color": "blue",
+   "cone_order": [
+    "orange",
+    "green",
+    "blue"
+   ],
+   "room_order": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ]
+  },
+  "total": {
+   "missions": 6,
+   "passed": 5,
+   "failed": 1,
+   "not_judged": 0,
+   "mission_seconds": 826.93,
+   "respawns": 0,
+   "penalty_seconds": 0.0,
+   "total_seconds": 826.93,
+   "run_seconds": 835.8,
+   "by_mission": [
+    "1 PASS 22.4s",
+    "2 PASS 18.8s",
+    "3 PASS 242.6s",
+    "4 PASS 87.0s",
+    "5 PASS 36.1s",
+    "6 FAIL 420.0s"
+   ],
+   "complete": true,
+   "updated_at": "2026-12-02T12:44:54+09:00"
+  },
+  "missions": [
+   {
+    "mission": 1,
+    "success": true,
+    "seconds": 22.37,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "0.07 m < 0.50 m from goal world (15.50, 18.00)"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 2,
+    "success": true,
+    "seconds": 18.76,
+    "rooms": null,
+    "early": null,
+    "phases": {
+     "begin": 0.061,
+     "observation_point": 4.717,
+     "survey_0": 7.919,
+     "approach": 18.2,
+     "verified": 18.701
+    },
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "blue cone box: |dx| 0.03 < 0.25, |dy| 0.04 < 0.25 m"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 3,
+    "success": true,
+    "seconds": 242.64,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "crossed entrance -> exit; pelvis (13.62, 11.38) inside the exit zone x 13.00..14.20, y 10.78..11.97"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 87.05,
+    "rooms": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "early": false,
+    "phases": {
+     "begin": 0.054,
+     "travel_0": 11.771,
+     "face_0": 14.183,
+     "image_0": 14.611,
+     "travel_1": 30.057,
+     "face_1": 33.273,
+     "image_1": 41.963,
+     "travel_2": 58.545,
+     "face_2": 62.72,
+     "image_2": 63.382,
+     "vlm": 72.371,
+     "return_travel": 74.598,
+     "return_face": 74.598,
+     "entered": 87.034
+    },
+    "recoveries": [],
+    "error": null,
+    "checks": [
+     {
+      "name": "rooms",
+      "ok": true,
+      "summary": "3/3 rooms right"
+     },
+     {
+      "name": "delivery",
+      "ok": true,
+      "summary": "pelvis (20.01, 3.60) in classroom; target classroom x 18.25..23.00, y 0.10..6.90"
+     }
+    ],
+    "vlm": [
+     {
+      "scores": {
+       "classroom": -4.064626693725586,
+       "medical": 10.575916290283203,
+       "cafeteria": -12.370832443237305
+      },
+      "precision": "torch.float32",
+      "inference_seconds": 15.042261604918167,
+      "threads": 4,
+      "load_seconds": 0.46514889399986714
+     },
+     {
+      "scores": {
+       "classroom": -0.841649055480957,
+       "medical": -4.7260847091674805,
+       "cafeteria": -0.642216682434082
+      },
+      "precision": "torch.float32",
+      "inference_seconds": 9.1862433119677,
+      "threads": 8,
+      "load_seconds": 0.0
+     },
+     {
+      "scores": {
+       "classroom": 3.959918975830078,
+       "medical": -3.0418033599853516,
+       "cafeteria": -8.241889953613281
+      },
+      "precision": "torch.float32",
+      "inference_seconds": 8.949750759988092,
+      "threads": 8,
+      "load_seconds": 0.0
+     }
+    ]
+   },
+   {
+    "mission": 5,
+    "success": true,
+    "seconds": 36.09,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "pencil tip 0.144 > 0.02 m below the rim, inside the opening, released"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 6,
+    "success": false,
+    "seconds": 420.02,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": "TimeoutError: Soccer mission deadline reached",
+    "checks": [
+     {
+      "name": "check",
+      "ok": false,
+      "summary": "ball (8.72, 3.21) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)"
+     }
+    ],
+    "vlm": []
+   }
+  ],
+  "hashes": {
+   "custom/navigation.py": "da3fc31fb3f61a47efcfba8819fb31c29a4a9250489fcaf1c7fc1a7e11293831",
+   "custom/vlm.py": "d705c9438fdfc6f10baaebedc70373f26482964c80eb9d9d1009e167295afcbe",
+   "custom/mission_6/mission_6.py": "5ca06d62582ad719386e0f186f9384b21c918ea3511c355673d5396aa026d812",
+   "custom/mission_4/mission_4.py": "1ca2a64e1dc5173df2b9060f5f6cb1729ef8001661f66f01b9fd5d9000b5146c"
+  }
+ },
+ {
+  "run": "full_chain",
+  "record": "/home/aril/rai-worktrees/ys-m4-inference-20261202/experiments/ys/inference-20261202/full_chain/all-six-blue/record.json",
+  "commit": "26f8443b94079ac13977c2384c2e1b5edb019fd5",
+  "case": {
+   "id": "all-six-blue",
+   "missions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "split": "integration-development",
+   "m1_goal": [
+    15.5,
+    18.0,
+    90.0
+   ],
+   "m2_color": "blue",
+   "cone_order": [
+    "orange",
+    "green",
+    "blue"
+   ],
+   "room_order": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ]
+  },
+  "total": {
+   "missions": 6,
+   "passed": 5,
+   "failed": 1,
+   "not_judged": 0,
+   "mission_seconds": 813.38,
+   "respawns": 0,
+   "penalty_seconds": 0.0,
+   "total_seconds": 813.38,
+   "run_seconds": 822.31,
+   "by_mission": [
+    "1 PASS 22.4s",
+    "2 PASS 18.5s",
+    "3 PASS 242.6s",
+    "4 PASS 80.0s",
+    "5 PASS 29.8s",
+    "6 FAIL 420.0s"
+   ],
+   "complete": true,
+   "updated_at": "2026-12-02T12:16:21+09:00"
+  },
+  "missions": [
+   {
+    "mission": 1,
+    "success": true,
+    "seconds": 22.44,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "0.05 m < 0.50 m from goal world (15.50, 18.00)"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 2,
+    "success": true,
+    "seconds": 18.54,
+    "rooms": null,
+    "early": null,
+    "phases": {
+     "begin": 0.085,
+     "observation_point": 4.558,
+     "survey_0": 6.845,
+     "approach": 17.972,
+     "verified": 18.473
+    },
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "blue cone box: |dx| 0.05 < 0.25, |dy| 0.05 < 0.25 m"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 3,
+    "success": true,
+    "seconds": 242.62,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "crossed entrance -> exit; pelvis (13.65, 11.39) inside the exit zone x 13.00..14.20, y 10.78..11.97"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 79.95,
+    "rooms": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "early": false,
+    "phases": {
+     "begin": 0.103,
+     "travel_0": 14.0,
+     "face_0": 17.295,
+     "image_0": 17.97,
+     "travel_1": 35.286,
+     "face_1": 38.581,
+     "image_1": 39.968,
+     "travel_2": 56.783,
+     "face_2": 59.758,
+     "image_2": 60.621,
+     "vlm": 65.567,
+     "return_travel": 66.887,
+     "return_face": 66.887,
+     "entered": 79.934
+    },
+    "recoveries": [],
+    "error": null,
+    "checks": [
+     {
+      "name": "rooms",
+      "ok": true,
+      "summary": "3/3 rooms right"
+     },
+     {
+      "name": "delivery",
+      "ok": true,
+      "summary": "pelvis (20.13, 3.59) in classroom; target classroom x 18.25..23.00, y 0.10..6.90"
+     }
+    ],
+    "vlm": [
+     {
+      "scores": {
+       "classroom": -7.279611587524414,
+       "medical": 6.079263687133789,
+       "cafeteria": -12.75389289855957
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 6.72930046194233,
+      "threads": 4,
+      "load_seconds": 0.29538584500551224
+     },
+     {
+      "scores": {
+       "classroom": -2.2689456939697266,
+       "medical": -8.174934387207031,
+       "cafeteria": -4.189626693725586
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 4.942023001960479,
+      "threads": 8,
+      "load_seconds": 0.0
+     },
+     {
+      "scores": {
+       "classroom": 7.159884452819824,
+       "medical": -5.42905330657959,
+       "cafeteria": -8.26965045928955
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 4.902417024015449,
+      "threads": 8,
+      "load_seconds": 0.0
+     }
+    ]
+   },
+   {
+    "mission": 5,
+    "success": true,
+    "seconds": 29.8,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "pencil tip 0.143 > 0.02 m below the rim, inside the opening, released"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 6,
+    "success": false,
+    "seconds": 420.03,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": "TimeoutError: Soccer mission deadline reached",
+    "checks": [
+     {
+      "name": "check",
+      "ok": false,
+      "summary": "ball (9.48, 3.30) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)"
+     }
+    ],
+    "vlm": []
+   }
+  ],
+  "hashes": {
+   "custom/navigation.py": "da3fc31fb3f61a47efcfba8819fb31c29a4a9250489fcaf1c7fc1a7e11293831",
+   "custom/vlm.py": "d705c9438fdfc6f10baaebedc70373f26482964c80eb9d9d1009e167295afcbe",
+   "custom/mission_6/mission_6.py": "5ca06d62582ad719386e0f186f9384b21c918ea3511c355673d5396aa026d812",
+   "custom/mission_4/mission_4.py": "1ca2a64e1dc5173df2b9060f5f6cb1729ef8001661f66f01b9fd5d9000b5146c"
+  }
+ },
+ {
+  "run": "sim_after-cone_0",
+  "record": "/home/aril/rai-worktrees/ys-m4-inference-20261202/experiments/ys/inference-20261202/sim_after-cone_0/after-cone/record.json",
+  "commit": "26f8443b94079ac13977c2384c2e1b5edb019fd5",
+  "case": {
+   "id": "after-cone",
+   "split": "integration",
+   "missions": [
+    2,
+    4
+   ],
+   "room_order": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ]
+  },
+  "total": {
+   "missions": 2,
+   "passed": 2,
+   "failed": 0,
+   "not_judged": 0,
+   "mission_seconds": 111.95,
+   "respawns": 0,
+   "penalty_seconds": 0.0,
+   "total_seconds": 111.95,
+   "run_seconds": 115.57,
+   "by_mission": [
+    "2 PASS 32.1s",
+    "4 PASS 79.8s"
+   ],
+   "complete": true,
+   "updated_at": "2026-12-02T12:02:32+09:00"
+  },
+  "missions": [
+   {
+    "mission": 2,
+    "success": true,
+    "seconds": 32.13,
+    "rooms": null,
+    "early": null,
+    "phases": {
+     "begin": 1.224,
+     "observation_point": 19.366,
+     "survey_0": 21.927,
+     "approach": 31.551,
+     "verified": 32.052
+    },
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "green cone box: |dx| 0.00 < 0.25, |dy| 0.05 < 0.25 m"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 79.82,
+    "rooms": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "early": false,
+    "phases": {
+     "begin": 0.056,
+     "travel_0": 20.278,
+     "face_0": 22.689,
+     "image_0": 23.168,
+     "travel_1": 38.344,
+     "face_1": 41.721,
+     "image_1": 42.21,
+     "travel_2": 57.311,
+     "face_2": 60.446,
+     "image_2": 60.964,
+     "vlm": 65.91,
+     "return_travel": 67.17,
+     "return_face": 67.17,
+     "entered": 79.796
+    },
+    "recoveries": [],
+    "error": null,
+    "checks": [
+     {
+      "name": "rooms",
+      "ok": true,
+      "summary": "3/3 rooms right"
+     },
+     {
+      "name": "delivery",
+      "ok": true,
+      "summary": "pelvis (20.03, 3.59) in classroom; target classroom x 18.25..23.00, y 0.10..6.90"
+     }
+    ],
+    "vlm": [
+     {
+      "scores": {
+       "classroom": -4.343324661254883,
+       "medical": 4.452974319458008,
+       "cafeteria": -10.399492263793945
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 6.899003690923564,
+      "threads": 4,
+      "load_seconds": 0.27159395604394376
+     },
+     {
+      "scores": {
+       "classroom": -5.1371259689331055,
+       "medical": -7.352967262268066,
+       "cafeteria": -7.292006492614746
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 4.740848093060777,
+      "threads": 8,
+      "load_seconds": 0.0
+     },
+     {
+      "scores": {
+       "classroom": 3.295804023742676,
+       "medical": -8.948586463928223,
+       "cafeteria": -6.737727165222168
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 4.887824464938603,
+      "threads": 8,
+      "load_seconds": 0.0
+     }
+    ]
+   }
+  ],
+  "hashes": {
+   "custom/navigation.py": "da3fc31fb3f61a47efcfba8819fb31c29a4a9250489fcaf1c7fc1a7e11293831",
+   "custom/vlm.py": "d705c9438fdfc6f10baaebedc70373f26482964c80eb9d9d1009e167295afcbe",
+   "custom/mission_6/mission_6.py": "5ca06d62582ad719386e0f186f9384b21c918ea3511c355673d5396aa026d812",
+   "custom/mission_4/mission_4.py": "1ca2a64e1dc5173df2b9060f5f6cb1729ef8001661f66f01b9fd5d9000b5146c"
+  }
+ },
+ {
+  "run": "sim_from-south-m1-b_0",
+  "record": "/home/aril/rai-worktrees/ys-m4-inference-20261202/experiments/ys/inference-20261202/sim_from-south-m1-b_0/from-south-m1-b/record.json",
+  "commit": "26f8443b94079ac13977c2384c2e1b5edb019fd5",
+  "case": {
+   "id": "from-south-m1-b",
+   "split": "transition",
+   "missions": [
+    1,
+    4
+   ],
+   "m1_goal": [
+    15.5,
+    2.5,
+    90.0
+   ],
+   "room_order": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ]
+  },
+  "total": {
+   "missions": 2,
+   "passed": 2,
+   "failed": 0,
+   "not_judged": 0,
+   "mission_seconds": 100.03,
+   "respawns": 0,
+   "penalty_seconds": 0.0,
+   "total_seconds": 100.03,
+   "run_seconds": 103.66,
+   "by_mission": [
+    "1 PASS 27.3s",
+    "4 PASS 72.8s"
+   ],
+   "complete": true,
+   "updated_at": "2026-12-02T11:58:38+09:00"
+  },
+  "missions": [
+   {
+    "mission": 1,
+    "success": true,
+    "seconds": 27.27,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "0.05 m < 0.50 m from goal world (15.50, 2.50)"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 72.76,
+    "rooms": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "early": true,
+    "phases": {
+     "begin": 0.115,
+     "travel_0": 9.723,
+     "face_0": 13.742,
+     "image_0": 15.129,
+     "travel_1": 31.131,
+     "face_1": 35.79,
+     "image_1": 36.841,
+     "early_decision": 41.637,
+     "vlm": 41.637,
+     "return_travel": 57.802,
+     "return_face": 60.942,
+     "entered": 72.725
+    },
+    "recoveries": [],
+    "error": null,
+    "checks": [
+     {
+      "name": "rooms",
+      "ok": true,
+      "summary": "3/3 rooms right"
+     },
+     {
+      "name": "delivery",
+      "ok": true,
+      "summary": "pelvis (19.94, 3.59) in classroom; target classroom x 18.25..23.00, y 0.10..6.90"
+     }
+    ],
+    "vlm": [
+     {
+      "scores": {
+       "classroom": 6.236413955688477,
+       "medical": -6.654552459716797,
+       "cafeteria": -7.537893295288086
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 7.1873334989650175,
+      "threads": 4,
+      "load_seconds": 0.28140193701256067
+     },
+     {
+      "scores": {
+       "classroom": -5.662233352661133,
+       "medical": -6.729400634765625,
+       "cafeteria": -3.361734390258789
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 4.772512826952152,
+      "threads": 8,
+      "load_seconds": 0.0
+     }
+    ]
+   }
+  ],
+  "hashes": {
+   "custom/navigation.py": "da3fc31fb3f61a47efcfba8819fb31c29a4a9250489fcaf1c7fc1a7e11293831",
+   "custom/vlm.py": "d705c9438fdfc6f10baaebedc70373f26482964c80eb9d9d1009e167295afcbe",
+   "custom/mission_6/mission_6.py": "5ca06d62582ad719386e0f186f9384b21c918ea3511c355673d5396aa026d812",
+   "custom/mission_4/mission_4.py": "1ca2a64e1dc5173df2b9060f5f6cb1729ef8001661f66f01b9fd5d9000b5146c"
+  }
+ },
+ {
+  "run": "sim_from-south-m1-c_0",
+  "record": "/home/aril/rai-worktrees/ys-m4-inference-20261202/experiments/ys/inference-20261202/sim_from-south-m1-c_0/from-south-m1-c/record.json",
+  "commit": "26f8443b94079ac13977c2384c2e1b5edb019fd5",
+  "case": {
+   "id": "from-south-m1-c",
+   "split": "transition",
+   "missions": [
+    1,
+    4
+   ],
+   "m1_goal": [
+    15.5,
+    2.5,
+    90.0
+   ],
+   "room_order": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ]
+  },
+  "total": {
+   "missions": 2,
+   "passed": 2,
+   "failed": 0,
+   "not_judged": 0,
+   "mission_seconds": 101.94,
+   "respawns": 0,
+   "penalty_seconds": 0.0,
+   "total_seconds": 101.94,
+   "run_seconds": 105.38,
+   "by_mission": [
+    "1 PASS 26.9s",
+    "4 PASS 75.0s"
+   ],
+   "complete": true,
+   "updated_at": "2026-12-02T12:00:30+09:00"
+  },
+  "missions": [
+   {
+    "mission": 1,
+    "success": true,
+    "seconds": 26.94,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "0.04 m < 0.50 m from goal world (15.50, 2.50)"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 75.0,
+    "rooms": [
+     "classroom",
+     "medical",
+     "cafeteria"
+    ],
+    "early": false,
+    "phases": {
+     "begin": 0.218,
+     "travel_0": 7.873,
+     "face_0": 11.571,
+     "image_0": 12.492,
+     "travel_1": 26.875,
+     "face_1": 31.135,
+     "image_1": 32.12,
+     "travel_2": 52.069,
+     "face_2": 56.092,
+     "image_2": 57.869,
+     "vlm": 62.104,
+     "return_travel": 63.236,
+     "return_face": 63.236,
+     "entered": 74.97
+    },
+    "recoveries": [],
+    "error": null,
+    "checks": [
+     {
+      "name": "rooms",
+      "ok": true,
+      "summary": "3/3 rooms right"
+     },
+     {
+      "name": "delivery",
+      "ok": true,
+      "summary": "pelvis (20.00, 17.51) in classroom; target classroom x 18.25..23.00, y 14.10..20.90"
+     }
+    ],
+    "vlm": [
+     {
+      "scores": {
+       "classroom": 7.966436386108398,
+       "medical": -4.590620040893555,
+       "cafeteria": -7.571073532104492
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 4.20735726505518,
+      "threads": 8,
+      "load_seconds": 0.0
+     },
+     {
+      "scores": {
+       "classroom": -8.09953498840332,
+       "medical": 6.787738800048828,
+       "cafeteria": -11.10704231262207
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 5.269834609003738,
+      "threads": 8,
+      "load_seconds": 0.0
+     },
+     {
+      "scores": {
+       "classroom": -6.075643539428711,
+       "medical": -5.633884429931641,
+       "cafeteria": -5.222105026245117
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 7.156654449994676,
+      "threads": 4,
+      "load_seconds": 0.2762072520563379
+     }
+    ]
+   }
+  ],
+  "hashes": {
+   "custom/navigation.py": "da3fc31fb3f61a47efcfba8819fb31c29a4a9250489fcaf1c7fc1a7e11293831",
+   "custom/vlm.py": "d705c9438fdfc6f10baaebedc70373f26482964c80eb9d9d1009e167295afcbe",
+   "custom/mission_6/mission_6.py": "5ca06d62582ad719386e0f186f9384b21c918ea3511c355673d5396aa026d812",
+   "custom/mission_4/mission_4.py": "1ca2a64e1dc5173df2b9060f5f6cb1729ef8001661f66f01b9fd5d9000b5146c"
+  }
+ },
+ {
+  "run": "sim_from-south-m1_0",
+  "record": "/home/aril/rai-worktrees/ys-m4-inference-20261202/experiments/ys/inference-20261202/sim_from-south-m1_0/from-south-m1/record.json",
+  "commit": "26f8443b94079ac13977c2384c2e1b5edb019fd5",
+  "case": {
+   "id": "from-south-m1",
+   "split": "transition",
+   "missions": [
+    1,
+    4
+   ],
+   "m1_goal": [
+    15.5,
+    2.5,
+    90.0
+   ],
+   "room_order": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ]
+  },
+  "total": {
+   "missions": 2,
+   "passed": 2,
+   "failed": 0,
+   "not_judged": 0,
+   "mission_seconds": 80.42,
+   "respawns": 0,
+   "penalty_seconds": 0.0,
+   "total_seconds": 80.42,
+   "run_seconds": 83.88,
+   "by_mission": [
+    "1 PASS 28.3s",
+    "4 PASS 52.1s"
+   ],
+   "complete": true,
+   "updated_at": "2026-12-02T11:56:48+09:00"
+  },
+  "missions": [
+   {
+    "mission": 1,
+    "success": true,
+    "seconds": 28.28,
+    "rooms": null,
+    "early": null,
+    "phases": null,
+    "recoveries": null,
+    "error": null,
+    "checks": [
+     {
+      "name": "check",
+      "ok": true,
+      "summary": "0.05 m < 0.50 m from goal world (15.50, 2.50)"
+     }
+    ],
+    "vlm": []
+   },
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 52.14,
+    "rooms": [
+     "medical",
+     "classroom",
+     "cafeteria"
+    ],
+    "early": true,
+    "phases": {
+     "begin": 0.233,
+     "travel_0": 9.659,
+     "face_0": 14.244,
+     "image_0": 17.149,
+     "travel_1": 33.128,
+     "face_1": 36.745,
+     "image_1": 37.189,
+     "early_decision": 41.915,
+     "vlm": 41.915,
+     "return_travel": 42.974,
+     "return_face": 42.974,
+     "entered": 52.103
+    },
+    "recoveries": [],
+    "error": null,
+    "checks": [
+     {
+      "name": "rooms",
+      "ok": true,
+      "summary": "3/3 rooms right"
+     },
+     {
+      "name": "delivery",
+      "ok": true,
+      "summary": "pelvis (20.03, 10.52) in classroom; target classroom x 18.25..23.00, y 7.10..13.90"
+     }
+    ],
+    "vlm": [
+     {
+      "scores": {
+       "classroom": -7.30640983581543,
+       "medical": -7.425937652587891,
+       "cafeteria": -8.874734878540039
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 6.927353686071001,
+      "threads": 4,
+      "load_seconds": 0.27015894500073045
+     },
+     {
+      "scores": {
+       "classroom": 4.490408897399902,
+       "medical": -6.022858619689941,
+       "cafeteria": -10.757676124572754
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 4.664809899986722,
+      "threads": 8,
+      "load_seconds": 0.0
+     }
+    ]
+   }
+  ],
+  "hashes": {
+   "custom/navigation.py": "da3fc31fb3f61a47efcfba8819fb31c29a4a9250489fcaf1c7fc1a7e11293831",
+   "custom/vlm.py": "d705c9438fdfc6f10baaebedc70373f26482964c80eb9d9d1009e167295afcbe",
+   "custom/mission_6/mission_6.py": "5ca06d62582ad719386e0f186f9384b21c918ea3511c355673d5396aa026d812",
+   "custom/mission_4/mission_4.py": "1ca2a64e1dc5173df2b9060f5f6cb1729ef8001661f66f01b9fd5d9000b5146c"
+  }
+ },
+ {
+  "run": "sim_rooms-0_0",
+  "record": "/home/aril/rai-worktrees/ys-m4-inference-20261202/experiments/ys/inference-20261202/sim_rooms-0_0/rooms-0/record.json",
+  "commit": "26f8443b94079ac13977c2384c2e1b5edb019fd5",
+  "case": {
+   "id": "rooms-0",
+   "split": "development",
+   "missions": [
+    4
+   ],
+   "room_order": [
+    "classroom",
+    "medical",
+    "cafeteria"
+   ]
+  },
+  "total": {
+   "missions": 1,
+   "passed": 1,
+   "failed": 0,
+   "not_judged": 0,
+   "mission_seconds": 113.99,
+   "respawns": 0,
+   "penalty_seconds": 0.0,
+   "total_seconds": 113.99,
+   "run_seconds": 116.27,
+   "by_mission": [
+    "4 PASS 114.0s"
+   ],
+   "complete": true,
+   "updated_at": "2026-12-02T11:47:45+09:00"
+  },
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 113.99,
+    "rooms": [
+     "classroom",
+     "medical",
+     "cafeteria"
+    ],
+    "early": false,
+    "phases": {
+     "begin": 1.241,
+     "travel_0": 15.273,
+     "face_0": 19.215,
+     "image_0": 19.855,
+     "travel_1": 36.97,
+     "face_1": 41.391,
+     "image_1": 43.21,
+     "travel_2": 64.859,
+     "face_2": 68.397,
+     "image_2": 69.105,
+     "vlm": 74.247,
+     "return_travel": 97.762,
+     "return_face": 101.867,
+     "entered": 113.888
+    },
+    "recoveries": [],
+    "error": null,
+    "checks": [
+     {
+      "name": "rooms",
+      "ok": true,
+      "summary": "3/3 rooms right"
+     },
+     {
+      "name": "delivery",
+      "ok": true,
+      "summary": "pelvis (20.00, 17.51) in classroom; target classroom x 18.25..23.00, y 14.10..20.90"
+     }
+    ],
+    "vlm": [
+     {
+      "scores": {
+       "classroom": 7.8052873611450195,
+       "medical": -6.9525251388549805,
+       "cafeteria": -9.182976722717285
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 7.475819665007293,
+      "threads": 4,
+      "load_seconds": 0.27793931495398283
+     },
+     {
+      "scores": {
+       "classroom": -7.226823806762695,
+       "medical": 5.699796676635742,
+       "cafeteria": -10.604482650756836
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 4.878785615903325,
+      "threads": 8,
+      "load_seconds": 0.0
+     },
+     {
+      "scores": {
+       "classroom": -5.657619476318359,
+       "medical": -5.9811248779296875,
+       "cafeteria": -2.3252410888671875
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 5.095701792975888,
+      "threads": 8,
+      "load_seconds": 0.0
+     }
+    ]
+   }
+  ],
+  "hashes": {
+   "custom/navigation.py": "da3fc31fb3f61a47efcfba8819fb31c29a4a9250489fcaf1c7fc1a7e11293831",
+   "custom/vlm.py": "d705c9438fdfc6f10baaebedc70373f26482964c80eb9d9d1009e167295afcbe",
+   "custom/mission_6/mission_6.py": "5ca06d62582ad719386e0f186f9384b21c918ea3511c355673d5396aa026d812",
+   "custom/mission_4/mission_4.py": "1ca2a64e1dc5173df2b9060f5f6cb1729ef8001661f66f01b9fd5d9000b5146c"
+  }
+ },
+ {
+  "run": "sim_rooms-1_0",
+  "record": "/home/aril/rai-worktrees/ys-m4-inference-20261202/experiments/ys/inference-20261202/sim_rooms-1_0/rooms-1/record.json",
+  "commit": "26f8443b94079ac13977c2384c2e1b5edb019fd5",
+  "case": {
+   "id": "rooms-1",
+   "split": "development",
+   "missions": [
+    4
+   ],
+   "room_order": [
+    "classroom",
+    "cafeteria",
+    "medical"
+   ]
+  },
+  "total": {
+   "missions": 1,
+   "passed": 1,
+   "failed": 0,
+   "not_judged": 0,
+   "mission_seconds": 76.55,
+   "respawns": 0,
+   "penalty_seconds": 0.0,
+   "total_seconds": 76.55,
+   "run_seconds": 78.78,
+   "by_mission": [
+    "4 PASS 76.5s"
+   ],
+   "complete": true,
+   "updated_at": "2026-12-02T11:50:47+09:00"
+  },
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 76.55,
+    "rooms": [
+     "classroom",
+     "cafeteria",
+     "medical"
+    ],
+    "early": true,
+    "phases": {
+     "begin": 1.14,
+     "travel_0": 14.813,
+     "face_0": 19.076,
+     "image_0": 19.554,
+     "travel_1": 35.43,
+     "face_1": 38.811,
+     "image_1": 42.387,
+     "early_decision": 47.469,
+     "vlm": 47.469,
+     "return_travel": 62.246,
+     "return_face": 65.221,
+     "entered": 76.447
+    },
+    "recoveries": [],
+    "error": null,
+    "checks": [
+     {
+      "name": "rooms",
+      "ok": true,
+      "summary": "3/3 rooms right"
+     },
+     {
+      "name": "delivery",
+      "ok": true,
+      "summary": "pelvis (19.95, 17.51) in classroom; target classroom x 18.25..23.00, y 14.10..20.90"
+     }
+    ],
+    "vlm": [
+     {
+      "scores": {
+       "classroom": 3.86627197265625,
+       "medical": -4.822824478149414,
+       "cafeteria": -9.594436645507812
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 7.068387420033105,
+      "threads": 4,
+      "load_seconds": 0.27879799401853234
+     },
+     {
+      "scores": {
+       "classroom": -2.402165412902832,
+       "medical": -8.22602367401123,
+       "cafeteria": -2.1777162551879883
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 5.059690627967939,
+      "threads": 8,
+      "load_seconds": 0.0
+     }
+    ]
+   }
+  ],
+  "hashes": {
+   "custom/navigation.py": "da3fc31fb3f61a47efcfba8819fb31c29a4a9250489fcaf1c7fc1a7e11293831",
+   "custom/vlm.py": "d705c9438fdfc6f10baaebedc70373f26482964c80eb9d9d1009e167295afcbe",
+   "custom/mission_6/mission_6.py": "5ca06d62582ad719386e0f186f9384b21c918ea3511c355673d5396aa026d812",
+   "custom/mission_4/mission_4.py": "1ca2a64e1dc5173df2b9060f5f6cb1729ef8001661f66f01b9fd5d9000b5146c"
+  }
+ },
+ {
+  "run": "sim_rooms-2_0",
+  "record": "/home/aril/rai-worktrees/ys-m4-inference-20261202/experiments/ys/inference-20261202/sim_rooms-2_0/rooms-2/record.json",
+  "commit": "26f8443b94079ac13977c2384c2e1b5edb019fd5",
+  "case": {
+   "id": "rooms-2",
+   "split": "development",
+   "missions": [
+    4
+   ],
+   "room_order": [
+    "medical",
+    "classroom",
+    "cafeteria"
+   ]
+  },
+  "total": {
+   "missions": 1,
+   "passed": 1,
+   "failed": 0,
+   "not_judged": 0,
+   "mission_seconds": 101.28,
+   "respawns": 0,
+   "penalty_seconds": 0.0,
+   "total_seconds": 101.28,
+   "run_seconds": 103.39,
+   "by_mission": [
+    "4 PASS 101.3s"
+   ],
+   "complete": true,
+   "updated_at": "2026-12-02T11:53:48+09:00"
+  },
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 101.28,
+    "rooms": [
+     "medical",
+     "classroom",
+     "cafeteria"
+    ],
+    "early": false,
+    "phases": {
+     "begin": 1.483,
+     "travel_0": 15.392,
+     "face_0": 19.737,
+     "image_0": 21.125,
+     "travel_1": 37.409,
+     "face_1": 40.711,
+     "image_1": 41.167,
+     "travel_2": 59.186,
+     "face_2": 62.722,
+     "image_2": 63.931,
+     "vlm": 69.325,
+     "return_travel": 85.608,
+     "return_face": 89.304,
+     "entered": 101.199
+    },
+    "recoveries": [],
+    "error": null,
+    "checks": [
+     {
+      "name": "rooms",
+      "ok": true,
+      "summary": "3/3 rooms right"
+     },
+     {
+      "name": "delivery",
+      "ok": true,
+      "summary": "pelvis (19.98, 10.51) in classroom; target classroom x 18.25..23.00, y 7.10..13.90"
+     }
+    ],
+    "vlm": [
+     {
+      "scores": {
+       "classroom": -7.453351020812988,
+       "medical": 8.132193565368652,
+       "cafeteria": -11.509285926818848
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 6.936238256981596,
+      "threads": 4,
+      "load_seconds": 0.2801506519317627
+     },
+     {
+      "scores": {
+       "classroom": 7.514723777770996,
+       "medical": -7.014967918395996,
+       "cafeteria": -6.663020133972168
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 5.058083766954951,
+      "threads": 8,
+      "load_seconds": 0.0
+     },
+     {
+      "scores": {
+       "classroom": -3.4328365325927734,
+       "medical": -6.988794326782227,
+       "cafeteria": -2.454977035522461
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 5.370197507087141,
+      "threads": 8,
+      "load_seconds": 0.0
+     }
+    ]
+   }
+  ],
+  "hashes": {
+   "custom/navigation.py": "da3fc31fb3f61a47efcfba8819fb31c29a4a9250489fcaf1c7fc1a7e11293831",
+   "custom/vlm.py": "d705c9438fdfc6f10baaebedc70373f26482964c80eb9d9d1009e167295afcbe",
+   "custom/mission_6/mission_6.py": "5ca06d62582ad719386e0f186f9384b21c918ea3511c355673d5396aa026d812",
+   "custom/mission_4/mission_4.py": "1ca2a64e1dc5173df2b9060f5f6cb1729ef8001661f66f01b9fd5d9000b5146c"
+  }
+ },
+ {
+  "run": "sim_rooms-3_0",
+  "record": "/home/aril/rai-worktrees/ys-m4-inference-20261202/experiments/ys/inference-20261202/sim_rooms-3_0/rooms-3/record.json",
+  "commit": "26f8443b94079ac13977c2384c2e1b5edb019fd5",
+  "case": {
+   "id": "rooms-3",
+   "split": "held-out",
+   "missions": [
+    4
+   ],
+   "room_order": [
+    "medical",
+    "cafeteria",
+    "classroom"
+   ]
+  },
+  "total": {
+   "missions": 1,
+   "passed": 1,
+   "failed": 0,
+   "not_judged": 0,
+   "mission_seconds": 81.15,
+   "respawns": 0,
+   "penalty_seconds": 0.0,
+   "total_seconds": 81.15,
+   "run_seconds": 83.46,
+   "by_mission": [
+    "4 PASS 81.2s"
+   ],
+   "complete": true,
+   "updated_at": "2026-12-02T11:55:18+09:00"
+  },
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 81.15,
+    "rooms": [
+     "medical",
+     "cafeteria",
+     "classroom"
+    ],
+    "early": false,
+    "phases": {
+     "begin": 1.525,
+     "travel_0": 15.426,
+     "face_0": 19.849,
+     "image_0": 20.477,
+     "travel_1": 37.316,
+     "face_1": 40.532,
+     "image_1": 41.538,
+     "travel_2": 57.948,
+     "face_2": 61.163,
+     "image_2": 61.955,
+     "vlm": 67.34,
+     "return_travel": 68.519,
+     "return_face": 69.243,
+     "entered": 81.089
+    },
+    "recoveries": [],
+    "error": null,
+    "checks": [
+     {
+      "name": "rooms",
+      "ok": true,
+      "summary": "3/3 rooms right"
+     },
+     {
+      "name": "delivery",
+      "ok": true,
+      "summary": "pelvis (19.95, 3.58) in classroom; target classroom x 18.25..23.00, y 0.10..6.90"
+     }
+    ],
+    "vlm": [
+     {
+      "scores": {
+       "classroom": -5.724615097045898,
+       "medical": 6.175512313842773,
+       "cafeteria": -11.461385726928711
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 6.796160378027707,
+      "threads": 4,
+      "load_seconds": 0.28541773301549256
+     },
+     {
+      "scores": {
+       "classroom": -6.017309188842773,
+       "medical": -8.267518997192383,
+       "cafeteria": -4.567052841186523
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 5.255037104012445,
+      "threads": 8,
+      "load_seconds": 0.0
+     },
+     {
+      "scores": {
+       "classroom": 0.7351884841918945,
+       "medical": -5.831183433532715,
+       "cafeteria": -7.160365104675293
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 5.337064033956267,
+      "threads": 8,
+      "load_seconds": 0.0
+     }
+    ]
+   }
+  ],
+  "hashes": {
+   "custom/navigation.py": "da3fc31fb3f61a47efcfba8819fb31c29a4a9250489fcaf1c7fc1a7e11293831",
+   "custom/vlm.py": "d705c9438fdfc6f10baaebedc70373f26482964c80eb9d9d1009e167295afcbe",
+   "custom/mission_6/mission_6.py": "5ca06d62582ad719386e0f186f9384b21c918ea3511c355673d5396aa026d812",
+   "custom/mission_4/mission_4.py": "1ca2a64e1dc5173df2b9060f5f6cb1729ef8001661f66f01b9fd5d9000b5146c"
+  }
+ },
+ {
+  "run": "sim_rooms-4_0",
+  "record": "/home/aril/rai-worktrees/ys-m4-inference-20261202/experiments/ys/inference-20261202/sim_rooms-4_0/rooms-4/record.json",
+  "commit": "26f8443b94079ac13977c2384c2e1b5edb019fd5",
+  "case": {
+   "id": "rooms-4",
+   "split": "held-out",
+   "missions": [
+    4
+   ],
+   "room_order": [
+    "cafeteria",
+    "classroom",
+    "medical"
+   ]
+  },
+  "total": {
+   "missions": 1,
+   "passed": 1,
+   "failed": 0,
+   "not_judged": 0,
+   "mission_seconds": 63.09,
+   "respawns": 0,
+   "penalty_seconds": 0.0,
+   "total_seconds": 63.09,
+   "run_seconds": 65.28,
+   "by_mission": [
+    "4 PASS 63.1s"
+   ],
+   "complete": true,
+   "updated_at": "2026-12-02T11:51:58+09:00"
+  },
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 63.09,
+    "rooms": [
+     "cafeteria",
+     "classroom",
+     "medical"
+    ],
+    "early": true,
+    "phases": {
+     "begin": 1.241,
+     "travel_0": 14.886,
+     "face_0": 19.222,
+     "image_0": 19.887,
+     "travel_1": 36.1,
+     "face_1": 39.558,
+     "image_1": 44.572,
+     "early_decision": 49.883,
+     "vlm": 49.883,
+     "return_travel": 51.011,
+     "return_face": 52.057,
+     "entered": 62.986
+    },
+    "recoveries": [],
+    "error": null,
+    "checks": [
+     {
+      "name": "rooms",
+      "ok": true,
+      "summary": "3/3 rooms right"
+     },
+     {
+      "name": "delivery",
+      "ok": true,
+      "summary": "pelvis (19.97, 10.51) in classroom; target classroom x 18.25..23.00, y 7.10..13.90"
+     }
+    ],
+    "vlm": [
+     {
+      "scores": {
+       "classroom": -4.075614929199219,
+       "medical": -6.906179428100586,
+       "cafeteria": -3.882801055908203
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 6.846578559023328,
+      "threads": 4,
+      "load_seconds": 0.2706372729735449
+     },
+     {
+      "scores": {
+       "classroom": 6.252280235290527,
+       "medical": -6.7139482498168945,
+       "cafeteria": -7.7805070877075195
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 5.254073641030118,
+      "threads": 8,
+      "load_seconds": 0.0
+     }
+    ]
+   }
+  ],
+  "hashes": {
+   "custom/navigation.py": "da3fc31fb3f61a47efcfba8819fb31c29a4a9250489fcaf1c7fc1a7e11293831",
+   "custom/vlm.py": "d705c9438fdfc6f10baaebedc70373f26482964c80eb9d9d1009e167295afcbe",
+   "custom/mission_6/mission_6.py": "5ca06d62582ad719386e0f186f9384b21c918ea3511c355673d5396aa026d812",
+   "custom/mission_4/mission_4.py": "1ca2a64e1dc5173df2b9060f5f6cb1729ef8001661f66f01b9fd5d9000b5146c"
+  }
+ },
+ {
+  "run": "sim_rooms-5_0",
+  "record": "/home/aril/rai-worktrees/ys-m4-inference-20261202/experiments/ys/inference-20261202/sim_rooms-5_0/rooms-5/record.json",
+  "commit": "26f8443b94079ac13977c2384c2e1b5edb019fd5",
+  "case": {
+   "id": "rooms-5",
+   "split": "held-out",
+   "missions": [
+    4
+   ],
+   "room_order": [
+    "cafeteria",
+    "medical",
+    "classroom"
+   ]
+  },
+  "total": {
+   "missions": 1,
+   "passed": 1,
+   "failed": 0,
+   "not_judged": 0,
+   "mission_seconds": 87.8,
+   "respawns": 0,
+   "penalty_seconds": 0.0,
+   "total_seconds": 87.8,
+   "run_seconds": 89.92,
+   "by_mission": [
+    "4 PASS 87.8s"
+   ],
+   "complete": true,
+   "updated_at": "2026-12-02T11:49:21+09:00"
+  },
+  "missions": [
+   {
+    "mission": 4,
+    "success": true,
+    "seconds": 87.8,
+    "rooms": [
+     "cafeteria",
+     "medical",
+     "classroom"
+    ],
+    "early": false,
+    "phases": {
+     "begin": 0.942,
+     "travel_0": 14.84,
+     "face_0": 19.105,
+     "image_0": 19.71,
+     "travel_1": 35.682,
+     "face_1": 39.219,
+     "image_1": 40.035,
+     "travel_2": 62.866,
+     "face_2": 66.565,
+     "image_2": 67.223,
+     "vlm": 72.312,
+     "return_travel": 73.44,
+     "return_face": 73.44,
+     "entered": 87.697
+    },
+    "recoveries": [],
+    "error": null,
+    "checks": [
+     {
+      "name": "rooms",
+      "ok": true,
+      "summary": "3/3 rooms right"
+     },
+     {
+      "name": "delivery",
+      "ok": true,
+      "summary": "pelvis (20.00, 3.60) in classroom; target classroom x 18.25..23.00, y 0.10..6.90"
+     }
+    ],
+    "vlm": [
+     {
+      "scores": {
+       "classroom": -5.922763824462891,
+       "medical": -7.1128387451171875,
+       "cafeteria": -3.7015304565429688
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 7.199716481962241,
+      "threads": 4,
+      "load_seconds": 0.2731407239334658
+     },
+     {
+      "scores": {
+       "classroom": -12.236613273620605,
+       "medical": 5.777285575866699,
+       "cafeteria": -11.347189903259277
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 4.797388416016474,
+      "threads": 8,
+      "load_seconds": 0.0
+     },
+     {
+      "scores": {
+       "classroom": 5.85157585144043,
+       "medical": -5.50629997253418,
+       "cafeteria": -7.323312759399414
+      },
+      "precision": "torch.bfloat16",
+      "inference_seconds": 5.051501838024706,
+      "threads": 8,
+      "load_seconds": 0.0
+     }
+    ]
+   }
+  ],
+  "hashes": {
+   "custom/navigation.py": "da3fc31fb3f61a47efcfba8819fb31c29a4a9250489fcaf1c7fc1a7e11293831",
+   "custom/vlm.py": "d705c9438fdfc6f10baaebedc70373f26482964c80eb9d9d1009e167295afcbe",
+   "custom/mission_6/mission_6.py": "5ca06d62582ad719386e0f186f9384b21c918ea3511c355673d5396aa026d812",
+   "custom/mission_4/mission_4.py": "1ca2a64e1dc5173df2b9060f5f6cb1729ef8001661f66f01b9fd5d9000b5146c"
+  }
+ }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "dtype": "torch.float32",
+    "threads": 4,
+    "image": "view-0.png",
+    "seconds": 29.44211001705844,
+    "scores": {
+      "classroom": 11.854019165039062,
+      "medical": -6.580440521240234,
+      "cafeteria": -8.770284652709961
+    },
+    "label": "classroom"
+  },
+  {
+    "dtype": "torch.float32",
+    "threads": 4,
+    "image": "view-1.png",
+    "seconds": 14.541047136066481,
+    "scores": {
+      "classroom": -5.28140926361084,
+      "medical": 7.147950172424316,
+      "cafeteria": -11.449801445007324
+    },
+    "label": "medical"
+  },
+  {
+    "dtype": "torch.float32",
+    "threads": 4,
+    "image": "view-2.png",
+    "seconds": 14.38340602396056,
+    "scores": {
+      "classroom": -0.057529449462890625,
+      "medical": -5.908632278442383,
+      "cafeteria": -3.308124542236328
+    },
+    "label": "classroom"
+  },
+  {
+    "dtype": "torch.float32",
+    "threads": 8,
+    "image": "view-0.png",
+    "seconds": 13.033691112068482,
+    "scores": {
+      "classroom": 11.854000091552734,
+      "medical": -6.580442428588867,
+      "cafeteria": -8.770292282104492
+    },
+    "label": "classroom"
+  },
+  {
+    "dtype": "torch.float32",
+    "threads": 8,
+    "image": "view-1.png",
+    "seconds": 6.510316455969587,
+    "scores": {
+      "classroom": -5.281420707702637,
+      "medical": 7.147948265075684,
+      "cafeteria": -11.44980525970459
+    },
+    "label": "medical"
+  },
+  {
+    "dtype": "torch.float32",
+    "threads": 8,
+    "image": "view-2.png",
+    "seconds": 6.52545105596073,
+    "scores": {
+      "classroom": -0.057525634765625,
+      "medical": -5.908641815185547,
+      "cafeteria": -3.3081321716308594
+    },
+    "label": "classroom"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "threads": 4,
+    "image": "view-0.png",
+    "seconds": 13.19372588105034,
+    "scores": {
+      "classroom": 10.317928314208984,
+      "medical": -9.485496520996094,
+      "cafeteria": -8.517654418945312
+    },
+    "label": "classroom"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "threads": 4,
+    "image": "view-1.png",
+    "seconds": 6.582700876053423,
+    "scores": {
+      "classroom": -6.487526893615723,
+      "medical": 6.87624454498291,
+      "cafeteria": -12.055455207824707
+    },
+    "label": "medical"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "threads": 4,
+    "image": "view-2.png",
+    "seconds": 6.588168060989119,
+    "scores": {
+      "classroom": -3.1480789184570312,
+      "medical": -5.964040756225586,
+      "cafeteria": -4.339359283447266
+    },
+    "label": "classroom"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "threads": 8,
+    "image": "view-0.png",
+    "seconds": 7.198473208933137,
+    "scores": {
+      "classroom": 10.317928314208984,
+      "medical": -9.485496520996094,
+      "cafeteria": -8.517654418945312
+    },
+    "label": "classroom"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "threads": 8,
+    "image": "view-1.png",
+    "seconds": 3.612568437005393,
+    "scores": {
+      "classroom": -6.487526893615723,
+      "medical": 6.87624454498291,
+      "cafeteria": -12.055455207824707
+    },
+    "label": "medical"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "threads": 8,
+    "image": "view-2.png",
+    "seconds": 3.6118312359321862,
+    "scores": {
+      "classroom": -3.1480789184570312,
+      "medical": -5.964040756225586,
+      "cafeteria": -4.339359283447266
+    },
+    "label": "classroom"
+  }
+]

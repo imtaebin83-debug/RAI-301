@@ -1,0 +1,9 @@
+{
+  "surveys": 45,
+  "full_assignments_correct": 45,
+  "baseline_independent_correct": 95,
+  "candidate_independent_correct": 108,
+  "baseline_early": 34,
+  "candidate_early": 33,
+  "wrong_early": 0
+}
