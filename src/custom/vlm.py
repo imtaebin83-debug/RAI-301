@@ -294,6 +294,25 @@ class RoomWorker:
             self._temp.cleanup()
 
 
+def _cpu_inference_dtype(torch):
+    """Opt-in BF16 on CPUs with native BF16; default retains reference FP32.
+
+    HAIC_VLM_PRECISION is an explicit deployment choice. Unsupported machines
+    keep FP32 so loading the submission does not require new hardware.
+    """
+    precision = os.getenv('HAIC_VLM_PRECISION', 'float32').lower()
+    if precision not in ('float32', 'bfloat16'):
+        raise ValueError('HAIC_VLM_PRECISION must be float32 or bfloat16')
+    if precision == 'bfloat16':
+        try:
+            flags = Path('/proc/cpuinfo').read_text()
+        except OSError:
+            flags = ''
+        if 'avx512_bf16' in flags or 'amx_bf16' in flags:
+            return torch.bfloat16
+    return torch.float32
+
+
 def _load_local_model():
     import torch
     from transformers import AutoConfig, AutoModelForVision2Seq, AutoProcessor
@@ -310,7 +329,7 @@ def _load_local_model():
     # previous backend for other user-selected model architectures.
     config = AutoConfig.from_pretrained(model_name, local_files_only=True)
     attention = 'sdpa' if config.model_type == 'idefics3' else 'eager'
-    model = AutoModelForVision2Seq.from_pretrained(model_name, torch_dtype=torch.float32,
+    model = AutoModelForVision2Seq.from_pretrained(model_name, torch_dtype=_cpu_inference_dtype(torch),
         config=config, attn_implementation=attention, local_files_only=True).to('cpu').eval()
     load_seconds = time.monotonic() - started
     return model, processor, model_name, attention, load_seconds
@@ -387,6 +406,8 @@ def _score_image(image_path, model, processor, model_name, *, prompt_text=None, 
     prompt = processor.apply_chat_template(messages, add_generation_prompt=True)
     inputs = processor(text=prompt, images=[Image.open(image_path).convert("RGB")],
                        return_tensors="pt")
+    # Cast only floating image inputs; token IDs and masks remain integers.
+    inputs = inputs.to(dtype=model.dtype)
     scores = {}
     # Encode the image/prompt once. Candidate answers share this exact prefix.
     # This is teacher-forced conditional log likelihood; no ground truth is used.
@@ -416,7 +437,7 @@ def _score_image(image_path, model, processor, model_name, *, prompt_text=None, 
     label = max(scores, key=scores.get)
     return {"label": label, "text": label, "text_kind": "highest_likelihood_candidate", "scores": scores,
             "score_kind": "answer_sequence_log_likelihood",
-            "model": model_name, "backend": "local-cpu"}
+            "model": model_name, "backend": "local-cpu", "precision": str(model.dtype)}
 
 
 def _local(image_path: str) -> dict:
