@@ -64,3 +64,29 @@ No process was manually stopped. The wrapper exited after the bounded navigation
 Request: inspect the common pose/reanchor quality and hallway waypoint tracking using the captured
 public sensor/navigation log; provide a mission-safe, bounded recovery/status interface. M3 does not
 duplicate localization or resume from a stale/uncertain pose.
+
+
+Follow-up — 2026-12-04
+----------------------
+Remote `origin/main` was fetched successfully and remains 56f307d84934d3efc0076fa58a963ad9eb2204b2.
+
+Continuous M1->M2->M3 reproduction using the current M3 candidate:
+  run_20261204-040352.json: M1 PASS 22.5s, M2 PASS 23.9s, M3 FAIL 30.2s, 0 respawns.
+  M2 ended at (15.33,22.76); M3 followed the public hallway route to (13.92,20.12).
+  At the first course strip, RGB-D had 300377 valid points but 0 points within the estimated
+  floor-height band; the observed height range was [1.76,9.214]m. M3 stopped fail-closed at
+  referee pelvis (14.185,20.164). This points to a frame/pose/floor-plane discrepancy at the
+  transition from hallway walking to the course, rather than evidence that the gap is traversable.
+
+An experimental 0.6s settling wait before every floor profile did not provide a remedy:
+  run_20261204-043259.json was confounded by M1 and M2 failures and the localizer hard-stop
+  before M3 could move. The isolated entrance run_20261204-134259.json passed its first two floor
+  profiles but then hit the same two-reanchor/30s localizer limit (0.549m/22.7deg and
+  0.364m/29.0deg, each over 0.1s); official M3 FAIL 18.7s, 0 respawns.
+The delay was removed. No shared or referee code was changed.
+
+Please investigate both (a) why the RGB-D world-height plane is displaced by more than 1.7m at
+the continuous hallway-to-entrance transition while the isolated entrance candidate previously
+measured thousands of floor points, and (b) why small course movements trigger the localizer's
+two-reanchor hard stop. Useful common API needs: bounded pose validity/quality and recovery status;
+M3 will retain its stop-on-untrusted-sensor behavior.
