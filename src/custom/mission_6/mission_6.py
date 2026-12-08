@@ -63,6 +63,8 @@ STRAFE_MIN, STRAFE_MAX = .12, .2   # m/s: the gait barely responds to lateral co
 BACKUP_VX = -.16            # m/s backward walk (also the shared Navigator limit)
 ALIGN_TOLERANCE = .08       # lateral ball offset accepted before a kick (ball radius 0.11 m)
 TURN_ALIGN_MAX = .35        # m lateral offset absorbed by kicking along the line through the ball
+STRAFE_GAIN = .6            # s*m/s per m of offset; 1.2 moved 1.6-1.9x the offset (12/2 dev-centre)
+BACK_LOOK = 2.0             # m backed along the push line while looking for the ball
 STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error (11/27 chain run)
 
 # --- Public respawn (README 4장) --------------------------------------------
@@ -179,7 +181,8 @@ class Mission6(Mission):
                              timeout=min(timeout, self.deadline-time.monotonic()), speed=speed)
 
     # ------------------------------------------------------------------ vision
-    def _observe(self, seconds=3., prior=None, gate=None, min_frames=2, settle=.6, enough=4):
+    def _observe(self, seconds=3., prior=None, gate=None, min_frames=2, settle=.6, enough=4,
+                 creep_vx=CREEP_VX, max_back=None):
         """Median of consistent ball detections over a bounded window.
 
         Frames taken while the body is still turning are skipped: the image
@@ -192,7 +195,7 @@ class Mission6(Mission):
         stepping, the torso stays leaned forward.
         """
         heading = self._pose()[2]
-        creep_vx = CREEP_VX
+        origin = np.array(self._pose()[:2])
 
         def creep():
             herr = wrap(heading-self._pose()[2])
@@ -208,6 +211,8 @@ class Mission6(Mission):
         previous_yaw = self._pose()[2]
         frames = raw = 0
         while time.monotonic() < deadline:
+            if max_back is not None and np.linalg.norm(np.array(self._pose()[:2])-origin) >= max_back:
+                break
             creep()
             det = self.sensor.ball(prior=prior, gate=gate)
             pose = self._pose()
@@ -410,7 +415,13 @@ class Mission6(Mission):
         later_push = self.stats.get('pushes', 0) > 1
         observed_from_side = False
         if at_goal:
-            fresh = None
+            # Looking straight back into the goal from ~2 m sees a scored ball
+            # and a ball deflected in front of the mouth alike.
+            fresh = self._back_and_look(direction, GOAL_CENTRE, GOAL_GATE)
+            if fresh is not None and (not in_goal(fresh) or self._confirm_goal_observation(fresh)):
+                if in_goal(fresh):
+                    self.stats['goal_confirmed_after_push'] += 1
+                return fresh
             if later_push:
                 observed_from_side, fresh = self._look_from_goal_side(ball, direction)
             if not observed_from_side:
@@ -418,6 +429,8 @@ class Mission6(Mission):
             if fresh is not None:
                 return fresh
         fresh = self._observe(3., prior=guess, gate=4.5, settle=.6)
+        if fresh is None and not at_goal:
+            fresh = self._back_and_look(direction, guess, 3.)
         first_push = self.stats.get('pushes') == 1 and not at_goal
         if first_push and fresh is None:
             fresh = self._look_across_push(ball, direction)
@@ -450,6 +463,31 @@ class Mission6(Mission):
         if fresh is None:
             self.stats['reacquisitions'] += 1
             fresh = self._acquire()
+        return fresh
+
+    def _back_and_look(self, direction, prior, gate, distance=BACK_LOOK):
+        """Walk straight back along the push line while detecting.
+
+        After a push the ball mostly rests 0.25-0.6 m beside the robot's end
+        point, inside the camera blind zone (24 pushes, 12/1-12/2 dev runs).
+        Backing up ~2 m brings it into view straight ahead and leaves the
+        robot behind the ball for the next kick, instead of side-view walks
+        and full turns that took 23-150 s.
+        """
+        # Stay inside the pitch limits (an off-wall nudge backs towards a wall).
+        here = np.array(self._pose()[:2])
+        distance = next((d for d in np.arange(distance, 0., -.1)
+                         if np.allclose(clamp_robot(here-direction*d), here-direction*d, atol=1e-6)), 0.)
+        if distance < .5:
+            return None
+        self._face(math.atan2(direction[1], direction[0]), timeout=6.)
+        fresh = self._observe(distance/abs(BACKUP_VX)+3., prior=prior, gate=gate, settle=.2,
+                              min_frames=3, creep_vx=BACKUP_VX, max_back=distance)
+        self.stats['back_looks'] = self.stats.get('back_looks', 0) + 1
+        if fresh is not None:
+            self.stats['back_look_found'] = self.stats.get('back_look_found', 0) + 1
+        self.log(f'[mission 6] back-and-look {"found" if fresh is not None else "nothing"}'
+                 + ('' if fresh is None else f' ({fresh[0]:.2f},{fresh[1]:.2f})'))
         return fresh
 
     def _look_from_goal_side(self, ball, direction):
@@ -647,7 +685,7 @@ class Mission6(Mission):
                 return ball, math.hypot(ahead, lateral), through_dir
             # The walking policy barely responds below ~0.1 m/s.
             vy = math.copysign(min(STRAFE_MAX, max(STRAFE_MIN, abs(lateral))), lateral)
-            until = min(self.deadline, time.monotonic()+min(4., max(STRAFE_PULSE_MIN, 1.2*abs(lateral)/abs(vy))))
+            until = min(self.deadline, time.monotonic()+min(4., max(STRAFE_PULSE_MIN, STRAFE_GAIN*abs(lateral)/abs(vy))))
             try:
                 while time.monotonic() < until:
                     herr = wrap(heading-self._pose()[2])

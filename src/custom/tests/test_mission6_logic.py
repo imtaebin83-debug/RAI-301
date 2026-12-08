@@ -238,6 +238,50 @@ class AlignAndRecoveryTests(unittest.TestCase):
         self.assertEqual(mission.stats['reacquisitions'], 1)
 
 
+class BackAndLookTests(unittest.TestCase):
+    def mission(self, pose=(9.3, 4.2, -1.57)):
+        mission = bare_mission()
+        mission.stats = {'goal_confirmed_after_push': 0, 'unseen_after_goal_push': 0,
+                         'reacquisitions': 0, 'pushes': 2}
+        mission._face = lambda *a, **k: True
+        mission._pose = lambda: pose
+        mission._back_up = lambda *a, **k: self.fail('blind back-up not expected')
+        mission._scan = lambda *a, **k: self.fail('turning scan not expected')
+        return mission
+
+    def test_midfield_push_backs_up_along_the_line_before_side_views(self):
+        mission = self.mission()
+        found = np.array([9.6, 3.9])
+        calls = []
+
+        def observe(*a, **k):
+            calls.append(k)
+            return found if k.get('max_back') else None    # blind zone at the end point
+        mission._observe = observe
+        result = mission._after_push(np.array([9.3, 5.4]), np.array([0., -1.]), False)
+        np.testing.assert_array_equal(result, found)
+        self.assertEqual(calls[1]['max_back'], m6.BACK_LOOK)
+        self.assertEqual(calls[1]['creep_vx'], m6.BACKUP_VX)
+        self.assertEqual(mission.stats['back_look_found'], 1)
+
+    def test_back_up_is_shortened_near_a_wall(self):
+        # An off-wall nudge pointing south from the north wall backs north.
+        mission = self.mission(pose=(9.3, 9.0, -1.57))
+        calls = []
+        mission._observe = lambda *a, **k: calls.append(k) or None
+        mission._back_and_look(np.array([0., -1.]), np.array([9.3, 8.]), 3.)
+        self.assertLessEqual(9.0 + calls[0]["max_back"], m6.ROBOT_Y_MAX + 1e-9)
+        self.assertGreater(calls[0]["max_back"], .5)
+
+    def test_scored_ball_seen_while_backing_out_of_the_mouth(self):
+        mission = self.mission(pose=(9.2, 1.8, -1.57))
+        scored = np.array([9.0, 1.2])
+        mission._observe = lambda *a, **k: scored
+        result = mission._after_push(np.array([9.2, 3.]), np.array([0., -1.]), True)
+        np.testing.assert_array_equal(result, scored)
+        self.assertEqual(mission.stats['goal_confirmed_after_push'], 1)
+
+
 class FakeLocalizer:
     def __init__(self, poses):
         self.poses = list(poses)
