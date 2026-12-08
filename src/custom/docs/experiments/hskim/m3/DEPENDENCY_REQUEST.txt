@@ -90,3 +90,36 @@ the continuous hallway-to-entrance transition while the isolated entrance candid
 measured thousands of floor points, and (b) why small course movements trigger the localizer's
 two-reanchor hard stop. Useful common API needs: bounded pose validity/quality and recovery status;
 M3 will retain its stop-on-untrusted-sensor behavior.
+
+
+Official starter / Rulebook update — 2026-12-08
+-----------------------------------------------
+The official instructor repository now has main a12f99d437161706bddf406999c54fd1eb4229a3
+(commit: "update: 12/4 hidden rules"). This is newer than the team's origin/main
+56f307d84934d3efc0076fa58a963ad9eb2204b2. The updated README and
+src/ros2_bridge/tools/cliff_course.py specify that all five gap widths remain
+the same but their entrance-to-exit order is permuted. The room, entrance, exit,
+first/last walkways, and alternating west/east bypass sides remain fixed; the
+four middle walkway y positions shift with the cumulative widths. No runtime
+scenario/status/referee value was used to infer a gap order.
+
+Impact on this branch: Mission3.COURSE currently encodes the stock-order y
+centres (20.125, 18.9, 17.2, 15.4, 13.4, 11.375). Those intermediate targets
+are not valid for every permitted permutation and may lie on a gap or outside
+the intended walkway. The current RGB-D check only accepts/rejects the fixed
+target; it does not derive a new safe route from observed floor geometry. The
+mission therefore needs an order-agnostic, sensor-derived route before it can
+claim compatibility with the final evaluation.
+
+The new simulator helper and scenario changes are outside src/custom and are
+read-only for this task. This branch has not merged or copied those staff files;
+the local 56f307d simulator cannot validate randomized gap orders. A v3 test
+must use the official updated starter in an isolated evaluation setup and must
+record only sensor-derived control and original referee verdicts.
+
+The previously requested common localization work remains a separate blocker:
+the fresh/rejected LiDAR reanchors and RGB-D world-height discrepancy prevent
+safe closed-loop progress even on the stock course. Please provide the bounded
+mission-visible pose quality/recovery status API requested above. M3 will not
+read gap_order, scenario files, /odom, referee state, or infer pose from
+waypoint arrival.
