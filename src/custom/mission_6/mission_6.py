@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+"""Mission 6: find the soccer ball with RGB-D and dribble it into the goal.
+
+The head camera cannot see the floor within ~1.9 m of the pelvis, so the
+controller never relies on seeing the ball while touching it. Each cycle:
+observe the ball from a stand-off point behind it (on the goal line of
+action), re-centre, walk straight through the ball toward the goal, stop and
+re-observe. Only the published pitch/goal geometry and live sensor
+observations are used; the referee alone decides success.
+"""
 
 from __future__ import annotations
 
@@ -14,8 +23,87 @@ if str(SRC_ROOT) not in sys.path:
 
 from custom.sensor_mission import Mission
 from mission_api import MissionResult, run_standalone  # noqa: E402
-from custom.navigation import Navigator
-from custom.vision import RGBD
+from custom.navigation import Navigator, wrap  # noqa: E402
+from custom.vision import BALL_RADIUS  # noqa: E402
+from custom.mission_6.sync_rgbd import SoccerRGBD as RGBD, body_xy  # noqa: E402
+
+# Public pitch geometry (README coordinate table).
+GOAL_CENTRE = np.array([9.25, 1.4])
+GOAL_LINE_Y = 2.13
+SHOT_TARGET_Y = 1.55
+GOAL_GATE = 2.7            # m around the goal centre: covers the whole scoring box
+KICK_MARGIN = .5           # m inside each post for an accepted kick line
+POST_X = (6.82, 11.68)
+ENTRY = (12.0, 9.1)
+EAST_VIEW = (12.2, 4.2)
+ROBOT_X = (6.15, 12.35)     # pelvis >= 0.65 m from the side walls (contact tilts the head camera)
+ROBOT_Y_MAX = 9.8           # >= 0.7 m from the north wall
+NORTH_SIDE_STAND_Y = 10.16  # >= 0.34 m clearance, for a sideways escape only
+ROBOT_Y_FIELD = 2.55        # pelvis stays outside the goal unless between posts
+ROBOT_Y_MOUTH = 1.75
+# --- Camera geometry (head camera pitch 15 deg in robot.yaml) -------------
+VIEW_RANGE = 2.3            # preferred stand-off: whole ball in view
+MIN_VIEW = 1.6              # nearest stand-off (near walls)
+MIN_RUNUP = 1.2             # nearest goal-ward blind kick start (ball near the north wall)
+BLIND_STANDOFF = 2.0        # closer than this the ball is below the image even while stepping
+FINISH_RANGE = 3.0          # ball this close to the goal line: dribble all the way
+BUDGET = 540.  # 420 s timed out three dev runs with the ball 0.0-2.0 m short of the line (11/29)
+
+# --- GAIT-DEPENDENT: measured with the supplied walking policy -------------
+# Re-measure all of these when robot.yaml walking.policy changes (team policy).
+PUSH_THROUGH = 1.1          # walk this far past the observed ball centre
+DRIBBLE_SEGMENT = 1.2       # walk this far past the ball centre, then re-observe
+PUSH_SPEED = .5             # goal-ward kick: the ball rolls ~4 m, clear of the blind zone
+NUDGE_SPEED = .25           # off-wall push: a full kick rolled the ball into a side wall
+NUDGE_THROUGH = .6
+TURN_RATE = .25             # rad/s cap for in-place turns (faster turns caused localizer reanchors)
+TURN_MIN = .18              # rad/s: smaller in-place turn commands were ignored by the gait
+CREEP_VX = -.05             # backward creep keeps the torso leaned forward (standing tilts the camera up)
+STRAFE_MIN, STRAFE_MAX = .12, .2   # m/s: the gait barely responds to lateral commands below ~0.1
+BACKUP_VX = -.16            # m/s backward walk (also the shared Navigator limit)
+ALIGN_TOLERANCE = .08       # lateral ball offset accepted before a kick (ball radius 0.11 m)
+TURN_ALIGN_MAX = .35        # m lateral offset absorbed by kicking along the line through the ball
+STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error (11/27 chain run)
+
+# --- Public respawn (README 4장) --------------------------------------------
+RESPAWN_RESTARTS = 2        # README: the whole run allows two respawns; a third ends it anyway
+RESPAWN_EXTENSION = 150.    # walk back from (16, 11) and search again
+RESPAWN_RELOCALIZE = 20.    # wait for the localizer to re-anchor on a fresh scan
+RESPAWN_POSE = (16., 11.)   # README: public respawn point, 0 deg
+
+
+class RespawnRestart(RuntimeError):
+    """A public /g1/respawned notification: G1 is back at (16, 11) and the
+    ball has been placed again, so every ball observation is invalid."""
+
+
+def in_goal(xy) -> bool:
+    return (POST_X[0]+BALL_RADIUS < xy[0] < POST_X[1]-BALL_RADIUS
+            and .66 < xy[1] < GOAL_LINE_Y-BALL_RADIUS-.06)
+
+
+def kick_enters_goal(ball, direction, margin=KICK_MARGIN, target_y=GOAL_LINE_Y) -> bool:
+    """A kick line from the ball crosses the goal line inside the posts."""
+    if direction[1] > -.2:
+        return False
+    t = (target_y-ball[1])/direction[1]
+    x = ball[0]+t*direction[0]
+    return t >= 0 and POST_X[0]+margin < x < POST_X[1]-margin
+
+
+def later_shot_enters_goal(ball, direction):
+    at_entry = (POST_X[0] + KICK_MARGIN < ball[0] < POST_X[1] - KICK_MARGIN
+                if ball[1] < GOAL_LINE_Y else kick_enters_goal(ball, direction))
+    return at_entry and kick_enters_goal(ball, direction, target_y=SHOT_TARGET_Y)
+
+
+def unit(v):
+    n = float(np.linalg.norm(v))
+    return v/n if n > 1e-6 else np.array([0., -1.])
+
+
+def clamp_robot(p):
+    return np.array([float(np.clip(p[0], *ROBOT_X)), float(np.clip(p[1], ROBOT_Y_FIELD, ROBOT_Y_MAX))])
 
 
 class Mission6(Mission):
@@ -24,87 +112,817 @@ class Mission6(Mission):
     def __init__(self) -> None:
         super().__init__()
 
-    def run(self) -> MissionResult:
-        start = self.begin_mission(6)
-        deadline = time.monotonic()+235.
-        observations = 0
-        goal_stamp = None
-        goal_frames = 0
+    def _check_run(self):
+        if self.respawn_count != self._run_respawn_count:
+            self.stop()
+            raise RespawnRestart('Public respawn invalidated ball observations; restart required')
+        if time.monotonic() >= self.deadline:
+            self.stop()
+            raise TimeoutError('Soccer mission deadline reached')
+
+    def _on_public_respawn(self, message):
+        super()._on_public_respawn(message)
+        self.stop()
+
+    def cmd_vel(self, vx=0., vy=0., wz=0.):
+        with self._sensor_cv:
+            if vx or vy or wz:
+                self._check_run()
+            super().cmd_vel(vx, vy, wz)
+
+    # ------------------------------------------------------------ locomotion
+    def _pose(self, wait=4.):
+        """Pose that tolerates short localizer publishing gaps (0.4-1.2 s were
+        measured): stop and wait instead of aborting the manoeuvre."""
+        self._check_run()
         try:
-            nav = Navigator(self, start)
-            if not nav.route_to(12.,9.1,timeout=120.):
-                return self.result(error='Could not enter soccer field')
-            sensor = RGBD(self,nav)
-            ball = None
-            for yaw in (-math.pi*.8,-math.pi*.6,-math.pi,-math.pi/2):
-                nav.face(yaw,timeout=12.)
-                ball = sensor.observe('ball',seconds=1.5)
-                if ball is not None and ball.valid():
+            return self.nav.pose()
+        except RuntimeError as exc:
+            if 'Stale localization' not in str(exc):
+                raise
+            self.stats['localization_waits'] += 1
+            self.nav.stop()
+            until = min(self.deadline, time.monotonic()+wait)
+            while time.monotonic() < until:
+                self._check_run()
+                time.sleep(.1)
+                self.nav.localizer.update()
+                if not self.nav.localizer.stale:
+                    return self.nav.pose()
+            raise
+
+    def _face(self, yaw, timeout=12.):
+        """Slow in-place turn. Fast turns produced rejected LiDAR registrations
+        ("sensor reanchor") in the shared localizer, losing up to ~1 m."""
+        if not math.isfinite(yaw):
+            raise ValueError('Nonfinite heading rejected')
+        deadline = min(self.deadline, time.monotonic()+timeout)
+        try:
+            while time.monotonic() < deadline:
+                err = wrap(yaw-self._pose()[2])
+                if abs(err) < .04:
+                    return True
+                # The gait can ignore tiny in-place turns. A minimum command
+                # reaches the camera alignment gate instead of timing out
+                # with a persistent heading error before a blind contact.
+                turn = math.copysign(max(TURN_MIN, min(TURN_RATE, abs(err))), err)
+                self.cmd_vel(0., 0., turn)
+                time.sleep(.05)
+            return False
+        finally:
+            self.nav.stop()
+
+    def _goto(self, x, y, tolerance=.2, timeout=40., speed=.38):
+        """Use the tested shared vector controller, not the old clipping copy."""
+        self._check_run()
+        return self.nav.goto(x, y, tolerance=tolerance,
+                             timeout=min(timeout, self.deadline-time.monotonic()), speed=speed)
+
+    # ------------------------------------------------------------------ vision
+    def _observe(self, seconds=3., prior=None, gate=None, min_frames=2, settle=.6, enough=4):
+        """Median of consistent ball detections over a bounded window.
+
+        Frames taken while the body is still turning are skipped: the image
+        and the latest pose estimate are not time-matched, so heading motion
+        projects a distant ball to the wrong world position.
+
+        The robot creeps backwards meanwhile: a G1 standing still straightens
+        its torso and the camera's lowest image row moves from ~1.8 m to
+        3-4.5 m ahead, hiding a ball at the 2.3 m stand-off distance. While
+        stepping, the torso stays leaned forward.
+        """
+        heading = self._pose()[2]
+        creep_vx = CREEP_VX
+
+        def creep():
+            herr = wrap(heading-self._pose()[2])
+            self.cmd_vel(creep_vx, 0., float(np.clip(1.0*herr, -.15, .15)))
+
+        settle_until = min(self.deadline, time.monotonic()+settle)
+        while time.monotonic() < settle_until:
+            creep()
+            time.sleep(.05)
+        deadline = min(self.deadline, time.monotonic()+seconds)
+        points, rel, frame_yaws, last_stamp = [], [], [], None
+        self.last_observation_yaw = None
+        previous_yaw = self._pose()[2]
+        frames = raw = 0
+        while time.monotonic() < deadline:
+            creep()
+            det = self.sensor.ball(prior=prior, gate=gate)
+            pose = self._pose()
+            yaw = pose[2]
+            steady = abs(wrap(yaw-previous_yaw)) < .05
+            previous_yaw = yaw
+            if self.sensor._stamp != last_stamp:
+                frames += 1
+                raw += det is not None
+                ball_xy = (det.x, det.y) if det is not None else None
+                frame_pose = self.sensor.observation_pose(pose)
+                relative = body_xy(ball_xy, frame_pose) if ball_xy is not None else None
+                if det is not None and steady:
+                    points.append(ball_xy)
+                    rel.append(relative)
+                    frame_yaws.append(frame_pose[2])
+                self.sensor.frame_event(pose, ball_xy, relative, steady)
+                last_stamp = self.sensor._stamp
+                if len(points) >= enough:
                     break
-            if ball is None or not ball.valid():
-                return self.result(error='No stable elevated RGB-D soccer ball detection')
-            self.log(f'[mission 6] observed ball ({ball.x:.2f},{ball.y:.2f}), range={ball.distance:.2f}')
-            goal = np.array([9.25,1.4])  # published goal centre
-            for attempt in range(5):
-                if time.monotonic()>deadline:
+            time.sleep(.05)
+        self.nav.stop()
+        if raw:
+            self.log(f'[mission 6] observe: frames={frames} detections={raw} steady={len(points)}')
+        if len(points) < min_frames:
+            return None
+        pts = np.asarray(points)
+        centre = np.median(pts, axis=0)
+        keep = np.linalg.norm(pts-centre, axis=1) < .25
+        near = pts[keep]
+        self.last_rel = np.median(np.asarray(rel)[keep], axis=0) if keep.any() else None
+        if len(near) < min_frames:
+            self.log(f'[mission 6] inconsistent ball frames n={len(pts)} spread={np.ptp(pts, axis=0).round(2).tolist()}')
+            return None
+        # Preserve the heading reference for the capture-relative bearing.
+        yaws = np.asarray(frame_yaws)[keep]
+        self.last_observation_yaw = math.atan2(float(np.sin(yaws).mean()), float(np.cos(yaws).mean()))
+        self.stats['observed_frames'] += len(near)
+        return np.median(near, axis=0)
+
+    def _scan(self, headings, prior=None, gate=None):
+        for yaw in headings:
+            if self._expired():
+                return None
+            self._face(yaw, timeout=8.)
+            ball = self._observe(3., prior, gate)
+            if ball is not None:
+                return ball
+        return None
+
+    def _scan_vantage(self, viewpoint):
+        x, y = viewpoint
+        self.log(f'[mission 6] search vantage ({x},{y})')
+        if not self._goto(x, y, tolerance=.3, timeout=35.):
+            return None
+        centre = math.atan2(7.0-y, 9.25-x)
+        return self._scan([centre+o for o in (0., -.45, .45, -.9, .9, -1.35, 1.35)])
+
+    def _acquire(self, from_entry=False):
+        """Move to a second viewing angle early if the entry view is blind."""
+        x, y, _ = self._pose()
+        ball = self._observe(3.)           # look first without turning
+        if ball is not None:
+            return ball
+        # Centre on the public random-ball area, then sweep in half-FOV steps.
+        centre = math.atan2(7.0-y, 9.25-x)
+        near_offsets = (0., -.45, .45)
+        far_offsets = (-.9, .9, -1.35, 1.35, math.pi)
+        vantages = (EAST_VIEW, (9.25, 3.3), (6.5, 4.2), (6.5, 9.4), (12.1, 9.4))
+        if from_entry:
+            ball = self._scan([centre+o for o in near_offsets])
+            if ball is not None:
+                return ball
+            ball = self._scan_vantage(EAST_VIEW)
+            if ball is not None:
+                return ball
+            if self._goto(x, y, tolerance=.3, timeout=25.):
+                ball = self._scan([centre+o for o in far_offsets])
+                if ball is not None:
+                    return ball
+            vantages = vantages[1:]
+        else:
+            ball = self._scan([centre+o for o in near_offsets + far_offsets])
+            if ball is not None:
+                return ball
+        for viewpoint in vantages:
+            if self._expired():
+                return None
+            ball = self._scan_vantage(viewpoint)
+            if ball is not None:
+                return ball
+        return None
+
+    # ---------------------------------------------------------------- planning
+    def _plan(self, ball):
+        """Push direction and stand-off point behind the ball.
+
+        Every push rolls the ball ~4 m (low rolling friction), so the goal
+        direction is kept whenever possible: near a wall the stand-off
+        distance shrinks first (down to MIN_VIEW, where the top of the ball
+        is still visible while stepping). Only then is the direction rotated,
+        toward the pitch centre. Returns (direction, stand, toward_goal).
+        """
+        goal_dir = unit(GOAL_CENTRE-ball)
+        base = math.atan2(goal_dir[1], goal_dir[0])
+        toward_centre = 1 if np.cross(goal_dir, np.array([9.25, 5.25])-ball) > 0 else -1
+        for k in (0, toward_centre, -toward_centre, 2*toward_centre, -2*toward_centre,
+                  3*toward_centre, -3*toward_centre, 4*toward_centre, -4*toward_centre):
+            angle = base+math.radians(15*k)
+            direction = np.array([math.cos(angle), math.sin(angle)])
+            # Goal-ward kicks may start as close as MIN_RUNUP: a blind stand-off
+            # is observed from a diagonal view point anyway (_wall_kick), and
+            # rotated pushes rolled the ball ~4 m into a side wall.
+            for distance in (VIEW_RANGE, 2.0, 1.8, MIN_VIEW) + ((1.4, MIN_RUNUP) if k == 0 else ()):
+                stand = ball-direction*distance
+                if np.allclose(clamp_robot(stand), stand, atol=1e-6):
+                    return direction, stand, k == 0
+        return goal_dir, clamp_robot(ball-goal_dir*VIEW_RANGE), True
+
+    def _go_behind(self, ball, direction, stand, tolerance=.10, timeout=40.):
+        """Walk to the stand-off point without crossing the ball."""
+        x, y, _ = self._pose()
+        me = np.array([x, y])
+        ahead = float(np.dot(me-ball, direction))   # > 0: on the goal side of the ball
+        lateral = abs(float(np.cross(direction, me-ball)))
+        if ahead > 0 or (ahead > -.6 and lateral < 1.):
+            side = np.array([-direction[1], direction[0]])
+            options = [ball+s*side*1.1-direction*.4 for s in (1, -1)]
+            options = [p for p in options if np.allclose(clamp_robot(p), p, atol=1e-6)] or \
+                [clamp_robot(p) for p in options]
+            detour = min(options, key=lambda p: np.linalg.norm(p-me))
+            self.log(f'[mission 6] detour around ball via ({detour[0]:.2f},{detour[1]:.2f})')
+            self._goto(*detour, tolerance=.25, timeout=30.)
+        return self._goto(*stand, tolerance=tolerance, timeout=timeout)
+
+    # ----------------------------------------------------------------- control
+    def _push(self, direction, length, speed=None):
+        """Walk along the line through the observed ball centre (body-frame
+        cmd_vel) for ``length`` m from the current position.
+
+        The ball sits in the camera blind zone during contact, so this loop is
+        pure line following on the pose estimate. Returns True when stopped by
+        the goal-mouth limit (the ball, if still in front, is at the goal).
+        """
+        start = np.array(self._pose()[:2])
+        heading = math.atan2(direction[1], direction[0])
+        event = getattr(getattr(self, 'sensor', None), 'event', None)
+        if event is not None:
+            event('push', index=self.stats['pushes'] + 1, heading=heading, start=start.tolist(),
+                  relative=None if self.last_rel is None else list(self.last_rel),
+                  length=length, speed=speed or PUSH_SPEED)
+        deadline = min(self.deadline, time.monotonic()+length/.18+8.)
+        at_goal = False
+        try:
+            while time.monotonic() < deadline:
+                x, y, yaw = self._pose()
+                p = np.array([x, y])
+                if float(np.dot(p-start, direction)) >= length:
                     break
-                ball_xy = np.array([ball.x,ball.y])
-                if not np.isfinite(ball_xy).all():
-                    return self.result(error='Non-finite ball observation rejected')
-                direction = goal-ball_xy
-                direction /= max(np.linalg.norm(direction),1e-6)
-                behind = ball_xy-direction*.70
-                self.log(f'[mission 6] push attempt {attempt+1}, observed ball=({ball.x:.2f},{ball.y:.2f}), behind={behind.tolist()}')
-                x,y,_ = nav.pose()
-                # Walk around an observed ball before approaching from behind.
-                if np.dot(np.array([x,y])-ball_xy,direction)>-.25:
-                    side = np.array([-direction[1],direction[0]])
-                    sign = 1 if np.dot(np.array([x,y])-ball_xy,side)>=0 else -1
-                    detour = ball_xy+side*sign*.8-direction*.65
-                    nav.goto(*detour,tolerance=.18,timeout=25.)
-                if not nav.goto(*behind,tolerance=.15,timeout=35.):
+                mouth = POST_X[0]+.45 < x < POST_X[1]-.45
+                if y < (ROBOT_Y_MOUTH if mouth else ROBOT_Y_FIELD) or not (ROBOT_X[0] < x < ROBOT_X[1]):
+                    at_goal = mouth or y < ROBOT_Y_FIELD+.05
+                    self.log(f'[mission 6] push stopped at pitch/goal limit ({x:.2f},{y:.2f})')
                     break
-                yaw = math.atan2(direction[1],direction[0])
-                nav.face(yaw,timeout=10.)
-                fresh = sensor.observe('ball',seconds=.8)
-                if fresh is not None and np.hypot(fresh.x-ball.x,fresh.y-ball.y)<1.:
-                    ball = fresh
-                pushing_until = min(deadline,time.monotonic()+10.)
-                while time.monotonic()<pushing_until:
-                    detection = sensor.ball()
-                    # Reject a switch from the tracked nearby ball to a white
-                    # goal marking or another small elevated-looking patch.
-                    if detection is not None and np.hypot(detection.x-ball.x,detection.y-ball.y)>1.:
-                        detection = None
-                    if detection is not None:
-                        ball = detection
-                        observations += 1
-                        if detection.y<1.85 and 7.0<detection.x<11.5:
-                            if sensor._stamp != goal_stamp:
-                                goal_frames += 1
-                                goal_stamp = sensor._stamp
-                            if goal_frames>=3:
-                                return self.result(ball_xy=[detection.x,detection.y],observations=observations)
-                        else:
-                            goal_frames = 0
-                        x,y,heading = nav.pose()
-                        bearing = math.atan2(detection.y-y,detection.x-x)
-                        error = (bearing-heading+math.pi)%(2*math.pi)-math.pi
-                    else:
-                        heading = nav.pose()[2]
-                        error = (yaw-heading+math.pi)%(2*math.pi)-math.pi
-                    self.cmd_vel(.32 if abs(error)<.22 else .12,0.,float(np.clip(error,-.35,.35)))
-                    time.sleep(.07)
-                nav.stop()
-                fresh = sensor.observe('ball',seconds=1.)
-                if fresh is None or np.hypot(fresh.x-ball.x,fresh.y-ball.y)>1.:
+                cross = float(np.cross(direction, p-start))  # ball is on this line after alignment
+                herr = wrap(heading-yaw)
+                vx = (speed or PUSH_SPEED) if abs(herr) < .25 else .1
+                # cross > 0: pelvis left of the line; body +y is left while
+                # the heading follows the line, so steer right.
+                vy = float(np.clip(-1.5*cross, -.2, .2))
+                self.cmd_vel(vx, vy, float(np.clip(1.5*herr, -.4, .4)))
+                time.sleep(.05)
+        finally:
+            self.nav.stop()
+        self.stats['pushes'] += 1
+        return at_goal
+
+    def _back_up(self, distance, seconds=16.):
+        """Walk backwards holding the heading (open-loop backing drifted 60 deg)."""
+        x0, y0, heading = self._pose()
+        start = np.array([x0, y0])
+        until = min(self.deadline, time.monotonic()+seconds)
+        try:
+            while time.monotonic() < until:
+                x, y, yaw = self._pose()
+                if np.linalg.norm(np.array([x, y])-start) >= distance:
                     break
+                self.cmd_vel(BACKUP_VX, 0., float(np.clip(1.2*wrap(heading-yaw), -.25, .25)))
+                time.sleep(.05)
+        finally:
+            self.nav.stop()
+
+    def _after_push(self, ball, direction, at_goal):
+        """Find the ball again after a blind dribble.
+
+        After contact the ball usually rests 0.5-0.8 m in front of the pelvis,
+        i.e. inside the blind zone, so back away before looking.
+        """
+        guess = ball+direction*1.5
+        later_push = self.stats.get('pushes', 0) > 1
+        observed_from_side = False
+        if at_goal:
+            fresh = None
+            if later_push:
+                observed_from_side, fresh = self._look_from_goal_side(ball, direction)
+            if not observed_from_side:
+                fresh = self._look_back_at_goal(direction, later_push)
+            if fresh is not None:
+                return fresh
+        fresh = self._observe(3., prior=guess, gate=4.5, settle=.6)
+        first_push = self.stats.get('pushes') == 1 and not at_goal
+        if first_push and fresh is None:
+            fresh = self._look_across_push(ball, direction)
+        elif later_push and not at_goal and fresh is None:
+            fresh = self._look_across_push(ball, direction, first=False)
+        if first_push and fresh is None:
+            # A glancing first kick can throw the ball back towards the north
+            # wall. Check that sector before spending time on a full sweep.
+            back = math.atan2(-direction[1], -direction[0])
+            fresh = self._scan((back + .45, back - .15), prior=ball, gate=5.)
+        if fresh is None:
+            # The ball can deflect sideways or behind off a leg: look around
+            # here (it is >2 m away unless it rests at the feet) before backing.
+            yaw = self._pose()[2]
+            offsets = ((.9, 1.8, math.pi, -1.8, -.9) if first_push or later_push
+                       else (.9, -.9, 1.8, -1.8, math.pi))
+            fresh = self._scan([yaw+o for o in offsets], prior=guess, gate=5.)
+        if fresh is None and not observed_from_side:
+            self._face(math.atan2(direction[1], direction[0]), timeout=10.)
+            self._back_up(2.5, seconds=22.)
+            here = np.array(self._pose()[:2])
+            look = math.atan2(*(guess-here)[::-1])
+            fresh = self._scan([look, look-.45, look+.45, look-.9, look+.9, look-1.35, look+1.35],
+                               prior=guess, gate=5.)
+        if fresh is None and at_goal:
+            # A scored ball is confirmed by the goal-centred look above, so an
+            # unseen ball here has missed: in the 11/30 dev-default run it lay
+            # at (6.99, 4.12) and the mission ended with 220 s left.
+            self.stats['unseen_after_goal_push'] += 1
+        if fresh is None:
+            self.stats['reacquisitions'] += 1
+            fresh = self._acquire()
+        return fresh
+
+    def _look_from_goal_side(self, ball, direction):
+        """Clear the shot line before walking back towards a missed ball."""
+        here = np.array(self._pose()[:2])
+        if here[1] > 2.6 or direction[1] > -.5:
+            return False, None
+        # Make the first step beyond the goal line, with clearance on both
+        # sides of the posts. Keep the return path off the line of the kick.
+        stand_y = max(2.60, here[1])
+        shot_x = ball[0] + (3.35 - ball[1]) * direction[0] / direction[1]
+        available = (POST_X[0] + .85, POST_X[1] - .85)
+        side_x = max(available, key=lambda x: abs(x - shot_x))
+        if abs(side_x - here[0]) < .9:
+            return False, None
+        if not self._goto(side_x, stand_y, tolerance=.25, timeout=14., speed=.33):
+            return False, None
+        if not self._goto(side_x, 4.80, tolerance=.25, timeout=14., speed=.38):
+            return False, None
+        self.log(f'[mission 6] confirm from goal side ({side_x:.2f},4.80)')
+        here = np.array(self._pose()[:2])
+        heading = math.atan2(*(GOAL_CENTRE - here)[::-1])
+        fresh = self._scan((heading,), prior=GOAL_CENTRE, gate=GOAL_GATE)
+        if fresh is None:
+            miss = np.array([shot_x, 3.35])
+            heading = math.atan2(*(miss - np.array(self._pose()[:2]))[::-1])
+            fresh = self._scan((heading,), prior=miss, gate=3.)
+        if self._confirm_goal_observation(fresh):
+            self.stats['goal_confirmed_after_push'] += 1
+        return True, fresh
+
+    def _confirm_goal_observation(self, ball):
+        if ball is None:
+            return False
+        if in_goal(ball):
+            return True
+        # Pose projection can put a ball held by the back net slightly past
+        # its published boundary. A second RGB-D observation must agree,
+        # deep inside the posts and well beyond the scoring line.
+        if not (POST_X[0] + .55 < ball[0] < POST_X[1] - .55 and .46 <= ball[1] <= .66):
+            return False
+        confirmed = self._observe(2.5, prior=ball, gate=.4, min_frames=3, settle=.35)
+        if confirmed is None or float(np.linalg.norm(confirmed - ball)) > .24:
+            return False
+        self.stats['back_net_goal_confirmed'] = True
+        self.log(f'[mission 6] repeat RGB-D observation at back net ({confirmed[0]:.2f},{confirmed[1]:.2f})')
+        return True
+
+    def _look_back_at_goal(self, direction, allow_early):
+        heading = math.atan2(direction[1], direction[0])
+        self._face(heading, timeout=10.)
+        origin = np.array(self._pose()[:2])
+        retreat = 3.5
+        if allow_early:
+            retreat = float(np.clip((4.35 - origin[1]) / max(.2, -direction[1]), 2.2, 3.5))
+        self._back_up(retreat, seconds=30.)
+        here = np.array(self._pose()[:2])
+        self._face(math.atan2(*(GOAL_CENTRE-here)[::-1]), timeout=10.)
+        fresh = self._observe(3., prior=GOAL_CENTRE, gate=GOAL_GATE, settle=.6)
+        if allow_early and fresh is not None:
+            if self._confirm_goal_observation(fresh):
+                self.stats['goal_confirmed_after_push'] += 1
+            return fresh
+        if allow_early and retreat < 3.5:
+            backed = float(np.dot(origin - np.array(self._pose()[:2]), direction))
+            if backed < 3.4:
+                self._face(heading, timeout=10.)
+                self._back_up(3.5 - backed, seconds=22.)
+                here = np.array(self._pose()[:2])
+                self._face(math.atan2(*(GOAL_CENTRE-here)[::-1]), timeout=10.)
+                fresh = self._observe(3., prior=GOAL_CENTRE, gate=GOAL_GATE, settle=.6)
+        if fresh is not None and in_goal(fresh):
+            self.stats['goal_confirmed_after_push'] += 1
+            return fresh
+        return None
+
+    def _look_across_push(self, ball, direction, first=True):
+        """Use a single side view of a short roll before turning a full circle."""
+        here = np.array(self._pose()[:2])
+        side = np.array([-direction[1], direction[0]])
+        guess = ball + .9 * direction
+        viewpoints = []
+        for sign in (1., -1.):
+            viewpoint = clamp_robot(here + sign * VIEW_RANGE * side)
+            step = viewpoint - here
+            gap = float(np.linalg.norm(viewpoint - guess))
+            length_sq = float(np.dot(step, step))
+            if length_sq < 1.5**2 or not 2.05 <= gap <= 3.8:
+                continue
+            fraction = float(np.clip(np.dot(ball - here, step) / length_sq, 0., 1.))
+            if float(np.linalg.norm(here + fraction * step - ball)) >= .65:
+                viewpoints.append(viewpoint)
+        if not viewpoints:
+            return None
+        point = min(viewpoints, key=lambda p: float(np.linalg.norm(p - here)))
+        if first:
+            self.stats['first_side_view'] = 'move'
+        else:
+            self.stats['later_side_views'] = self.stats.get('later_side_views', 0) + 1
+        if not self._goto(*point, tolerance=.25, timeout=14.):
+            return None
+        here = np.array(self._pose()[:2])
+        look = math.atan2(*(guess - here)[::-1])
+        fresh = self._scan((look,), prior=guess, gate=3.)
+        if first:
+            self.stats['first_side_view'] = 'found' if fresh is not None else 'unseen'
+        elif fresh is not None:
+            self.stats['later_side_found'] = self.stats.get('later_side_found', 0) + 1
+        return fresh
+
+    def _observe_after_push(self, ball, direction, at_goal):
+        if self.stats['pushes'] != 1:
+            started = time.monotonic()
+            fresh = self._after_push(ball, direction, at_goal)
+            self.sensor.event('after_push', index=self.stats['pushes'], at_goal=at_goal,
+                              seconds=time.monotonic() - started, ball=ball.tolist(),
+                              fresh=None if fresh is None else fresh.tolist())
+            return fresh
+        started = time.monotonic()
+        try:
+            fresh = self._after_push(ball, direction, at_goal)
+            if fresh is not None:
+                displacement = fresh - ball
+                self.stats['first_push_advance_m'] = round(float(np.dot(displacement, direction)), 3)
+                self.stats['first_push_cross_m'] = round(float(np.cross(direction, displacement)), 3)
+            return fresh
+        finally:
+            used = round(time.monotonic() - started, 2)
+            self.stats['first_reobserve_seconds'] = used
+            self.log(f'[mission 6] first reobserve: {used:.2f} s')
+            self.sensor.event('first_reobserve', seconds=used, at_goal=at_goal, ball=ball.tolist(),
+                              advance=self.stats.get('first_push_advance_m'))
+
+    def _expired(self):
+        return time.monotonic() > self.deadline
+
+    def _measured_shot(self, ball):
+        if self.last_rel is None:
+            return None
+        ahead, lateral = (float(value) for value in self.last_rel)
+        if ahead < MIN_RUNUP or abs(lateral) > TURN_ALIGN_MAX:
+            return None
+        azimuth = self._observation_heading() + math.atan2(lateral, ahead)
+        through = np.array([math.cos(azimuth), math.sin(azimuth)])
+        if not later_shot_enters_goal(ball, through):
+            return None
+        return math.hypot(ahead, lateral), through
+
+    def _observation_heading(self):
+        yaw = getattr(self, 'last_observation_yaw', None)
+        return self._pose()[2] if yaw is None else yaw
+
+    def _align(self, ball, direction, use_measured_line=False):
+        """Put the ball straight ahead in the pelvis frame before a kick.
+
+        Uses only the camera's ball offset relative to the body, so the
+        (sometimes 0.3 m) absolute pose error does not matter. A small offset
+        is absorbed by kicking along the measured line through the ball when
+        that line still enters the goal mouth; only larger offsets strafe
+        (every strafe pulse moved ~0.3 m and oscillated, 11/29 dev runs).
+        Returns (refreshed world estimate, distance ahead, kick direction) or
+        (None, None, direction).
+        """
+        heading = math.atan2(direction[1], direction[0])
+        for attempt in range(6):
+            fresh = self._observe(3., prior=ball, gate=1.0, settle=.4)
+            if fresh is None or self.last_rel is None:
+                return None, None, direction
+            ball = fresh
+            ahead, lateral = (float(v) for v in self.last_rel)
+            self.log(f'[mission 6] align {attempt}: ball {ahead:.2f} m ahead, {lateral:+.2f} m left')
+            if use_measured_line:
+                if in_goal(ball):
+                    return ball, ahead, direction
+                shot = self._measured_shot(ball)
+                if shot is not None:
+                    self.stats['turn_aligns'] += 1
+                    return ball, *shot
+                if abs(lateral) < ALIGN_TOLERANCE:
+                    # The shot points outside the posts. Replan from this
+                    # observation rather than nudging sideways with no error.
+                    return None, None, direction
+            elif abs(lateral) < ALIGN_TOLERANCE:
+                return ball, ahead, direction
+            # Kick along the camera's body-frame line through the ball centre
+            # when that line still enters the goal mouth. No in-place turn:
+            # _face stops within 0.04 rad plus gait overshoot, i.e. +-0.15 m at
+            # 2.2 m, and in the 11/30 dev-default run six turn rounds flipped
+            # the offset sign every time; the off-centre contact then sent the
+            # ball 30 deg wide. _push holds this heading while walking.
+            through = self._observation_heading()+math.atan2(lateral, ahead)
+            through_dir = np.array([math.cos(through), math.sin(through)])
+            if not use_measured_line and abs(lateral) <= TURN_ALIGN_MAX and kick_enters_goal(ball, through_dir):
+                self.stats['turn_aligns'] += 1
+                return ball, math.hypot(ahead, lateral), through_dir
+            # The walking policy barely responds below ~0.1 m/s.
+            vy = math.copysign(min(STRAFE_MAX, max(STRAFE_MIN, abs(lateral))), lateral)
+            until = min(self.deadline, time.monotonic()+min(4., max(STRAFE_PULSE_MIN, 1.2*abs(lateral)/abs(vy))))
+            try:
+                while time.monotonic() < until:
+                    herr = wrap(heading-self._pose()[2])
+                    self.cmd_vel(0., vy, float(np.clip(1.0*herr, -.2, .2)))
+                    time.sleep(.05)
+            finally:
+                self.nav.stop()
+            self._face(heading, timeout=6.)
+        if use_measured_line:
+            return None, None, direction
+        ahead = max(float(self.last_rel[0]), 0.) if self.last_rel is not None else None
+        return ball, ahead, direction
+
+    def _viewpoint(self, ball, direction):
+        """A pitch point VIEW_RANGE from the ball, as close to 'behind' as walls allow."""
+        behind = math.atan2(-direction[1], -direction[0])
+        for k in (1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6):
+            angle = behind+math.radians(15*k)
+            p = ball+VIEW_RANGE*np.array([math.cos(angle), math.sin(angle)])
+            if np.allclose(clamp_robot(p), p, atol=1e-6):
+                return p
+        return None
+
+    def _camera_standoff(self, ball):
+        """Try a legal goal lane reachable at a visible distance."""
+        targets = np.linspace(POST_X[0] + .65, POST_X[1] - .65, 65)
+        for x in sorted(targets, key=lambda value: abs(value - GOAL_CENTRE[0])):
+            direction = unit(np.array([x, SHOT_TARGET_Y]) - ball)
+            if not later_shot_enters_goal(ball, direction):
+                continue
+            for distance in (VIEW_RANGE, 2.10):
+                stand = ball - direction * distance
+                if np.allclose(clamp_robot(stand), stand, atol=1e-6):
+                    return direction, stand
+        return None
+
+    def _cycle(self, ball):
+        """Stand off, align on the camera, dribble; returns the new estimate or None."""
+        direction, stand, toward_goal = self._plan(ball)
+        later = self.stats['pushes'] > 0
+        reuse = False
+        if later and toward_goal:
+            x, y, yaw = self._pose()
+            relative = ball - np.array([x, y])
+            distance = float(np.linalg.norm(relative))
+            heading = math.atan2(relative[1], relative[0])
+            if (2.05 <= distance <= 3.35 and abs(wrap(heading - yaw)) <= .35
+                    and later_shot_enters_goal(ball, relative / distance)):
+                direction = relative / distance
+                reuse = True
+                self.log('[mission 6] reuse current shooting lane')
+        if later and not reuse and (not toward_goal or np.linalg.norm(stand - ball) < BLIND_STANDOFF):
+            alternative = self._camera_standoff(ball)
+            if alternative is not None:
+                direction, stand = alternative
+                toward_goal = True
+                self.stats['recovered_camera_stances'] = self.stats.get('recovered_camera_stances', 0) + 1
+                self.log('[mission 6] reuse a visible approach at a different goal angle')
+        self.log(f'[mission 6] cycle {self.stats["cycles"]}: ball=({ball[0]:.2f},{ball[1]:.2f}) '
+                 f'stand=({stand[0]:.2f},{stand[1]:.2f}) aim={math.degrees(math.atan2(direction[1], direction[0])):.0f}deg '
+                 f'{"goal" if toward_goal else "off-wall"}')
+        stand_distance = float(np.linalg.norm(stand - ball))
+        if later and not reuse and ball[1] > ROBOT_Y_MAX - .35 and stand_distance < MIN_RUNUP - .05:
+            return self._escape_north_wall(ball)
+        if not reuse and stand_distance < BLIND_STANDOFF:
+            return self._wall_kick(ball, direction, stand)
+        if not reuse and not self._go_behind(ball, direction, stand):
+            self.log('[mission 6] stand-off point not reached')
+        if not reuse:
+            self._face(math.atan2(direction[1], direction[0]), timeout=10.)
+        fresh, ahead, direction = self._align(ball, direction, use_measured_line=later and toward_goal)
+        if fresh is None:
+            here = np.array(self._pose()[:2])
+            look = math.atan2(*(ball-here)[::-1])
+            fresh = self._scan([look, look-.45, look+.45], prior=ball, gate=2.)
+            if fresh is None:
+                self.stats['reacquisitions'] += 1
+                self.log('[mission 6] ball not visible from the stand-off point; full reacquisition')
+                return self._acquire()
+            shot = self._measured_shot(fresh) if later and toward_goal and not in_goal(fresh) else None
+            if shot is None:
+                return fresh
+            self.log('[mission 6] shoot from recovered camera line')
+            ahead, direction = shot
+        ball = fresh
+        if later and in_goal(ball):
+            return ball
+        to_line = float(ball[1]-GOAL_LINE_Y)
+        if toward_goal:
+            extra, speed = (12. if to_line < FINISH_RANGE else DRIBBLE_SEGMENT), PUSH_SPEED
+            if later and to_line < FINISH_RANGE:
+                extra = max(DRIBBLE_SEGMENT, (ball[1] - ROBOT_Y_MOUTH + .18) / -direction[1])
+        else:
+            extra, speed = NUDGE_THROUGH, NUDGE_SPEED      # free it from the wall gently
+        self.log(f'[mission 6] {"kick" if toward_goal else "nudge"} {ahead+extra:.1f} m at {speed:.2f} m/s, '
+                 f'ball ({ball[0]:.2f},{ball[1]:.2f}) {ahead:.2f} m ahead')
+        return self._observe_after_push(ball, direction, self._push(direction, ahead+extra, speed))
+
+    def _escape_north_wall(self, ball):
+        """Approach from the south, then free a ball beyond the normal run-up."""
+        sign = 1. if ball[0] < GOAL_CENTRE[0] else -1.
+        stand_x = float(np.clip(ball[0] - sign * 1.35, *ROBOT_X))
+        stand_y = min(NORTH_SIDE_STAND_Y, float(ball[1]) + .25)
+        self.log(f'[mission 6] north wall escape via ({stand_x:.2f},{stand_y:.2f})')
+        self.stats['north_wall_escapes'] = self.stats.get('north_wall_escapes', 0) + 1
+        if not self._goto(stand_x, ball[1] - 1.20, tolerance=.30, timeout=16.):
+            return ball
+        if not self._goto(stand_x, stand_y, tolerance=.16, timeout=12., speed=.28):
+            return ball
+        here = np.array(self._pose()[:2])
+        face = math.atan2(*(ball - here)[::-1])
+        self._face(face, timeout=8.)
+        displacement = ball - np.array(self._pose()[:2])
+        distance = float(np.linalg.norm(displacement))
+        # Stay lateral and away from the wall. A ball ahead of the foot is
+        # required; the original clipped goal stance could drive away empty.
+        if not (.48 <= distance <= 1.8 and sign * displacement[0] > .48
+                and displacement[1] < .3):
+            return ball
+        direction = displacement / distance
+        at_goal = self._push(direction, distance + NUDGE_THROUGH, .36)
+        return self._observe_after_push(ball, direction, at_goal)
+
+    def _wall_kick(self, ball, direction, stand):
+        """Ball near a wall: the stand-off point is inside the camera blind
+        zone. Observe from a diagonal view point, then walk the short way to
+        the stand-off point and kick on that fresh observation."""
+        self.stats['blind_pushes'] += 1
+        view = self._viewpoint(ball, direction)
+        if view is not None:
+            self.log(f'[mission 6] wall case: view from ({view[0]:.2f},{view[1]:.2f})')
+            self._go_behind(ball, direction, view)
+            here = np.array(self._pose()[:2])
+            self._face(math.atan2(*(ball-here)[::-1]), timeout=10.)
+            fresh = self._observe(3., prior=ball, gate=1.2)
+            if fresh is None:
+                self.stats['reacquisitions'] += 1
+                return self._acquire()
+            ball = fresh
+            direction, stand, _ = self._plan(ball)
+        # Near the north wall the shared Navigator stalled for ~40 s trying to
+        # reach the stand-off point within 0.10 m (11/29 dev runs). Arrive
+        # loosely, then aim the kick through the observed ball when that line
+        # still enters the goal mouth.
+        self._go_behind(ball, direction, stand, tolerance=.2, timeout=25.)
+        here = np.array(self._pose()[:2])
+        through = unit(ball-here)
+        if kick_enters_goal(ball, through):
+            direction = through
+        self._face(math.atan2(direction[1], direction[0]), timeout=10.)
+        here = np.array(self._pose()[:2])
+        cross = float(np.cross(direction, here-ball))
+        if abs(cross) > .06:      # put the pelvis back on the ball line
+            self._goto(*(ball-direction*float(np.dot(ball-here, direction))), tolerance=.1, timeout=8.)
+            self._face(math.atan2(direction[1], direction[0]), timeout=8.)
+        here = np.array(self._pose()[:2])
+        ahead = max(float(np.dot(ball-here, direction)), 0.)
+        self.log(f'[mission 6] wall kick {ahead+DRIBBLE_SEGMENT:.1f} m, ball ({ball[0]:.2f},{ball[1]:.2f}) {ahead:.2f} m ahead (blind)')
+        return self._observe_after_push(ball, direction, self._push(direction, ahead+DRIBBLE_SEGMENT))
+
+    def _wait_for_localization(self, seconds=8.):
+        self.nav.stop()
+        until = min(self.deadline, time.monotonic()+seconds)
+        while time.monotonic() < until:
+            self.nav.localizer.update()
+            if not self.nav.localizer.stale:
+                return True
+            time.sleep(.1)
+        return False
+
+    # --------------------------------------------------------------------- run
+    def _restart_after_respawn(self, exc):
+        """Forget the ball and re-enter the pitch after a public respawn.
+
+        Returns False when no restart is left (the runner ends the whole run
+        after the third respawn anyway) or the localizer does not recover."""
+        self.stats['respawn_restarts'] += 1
+        self._run_respawn_count = self.respawn_count
+        if self.stats['respawn_restarts'] > RESPAWN_RESTARTS:
+            return False
+        self.deadline += RESPAWN_EXTENSION
+        self.log(f'[mission 6] {exc}; restart {self.stats["respawn_restarts"]}/{RESPAWN_RESTARTS} '
+                 'from the public start pose')
+        # The last pre-respawn pose can still look fresh for ~1 s. Accept only a
+        # pose re-anchored near the published respawn point (16, 11).
+        self.nav.stop()
+        until = min(self.deadline, time.monotonic()+RESPAWN_RELOCALIZE)
+        while time.monotonic() < until:
+            x, y, _ = self.nav.localizer.update()
+            if not self.nav.localizer.stale:
+                if math.hypot(x-RESPAWN_POSE[0], y-RESPAWN_POSE[1]) < 1.5:
+                    return True
+            time.sleep(.1)
+        return False
+
+    def run(self) -> MissionResult:
+        self._run_respawn_count = self.respawn_count
+        self.deadline = time.monotonic()+BUDGET
+        self.last_rel = None
+        self.stats = {'observed_frames': 0, 'pushes': 0, 'blind_pushes': 0, 'reacquisitions': 0,
+                      'cycles': 0, 'localization_waits': 0, 'unseen_after_goal_push': 0,
+                      'respawn_restarts': 0, 'goal_confirmed_after_push': 0,
+                      'turn_aligns': 0}
+        ball = None
+        entered = False
+        try:
+            self.begin_mission(6, timeout=15.)
+            self._check_run()
+            self.nav = Navigator(self, None)
+            self.sensor = RGBD(self, self.nav)
+            while not self._expired():
+                if ball is not None and (in_goal(ball) or self.stats.get('back_net_goal_confirmed')):
+                    self.log(f'[mission 6] ball observed inside goal ({ball[0]:.2f},{ball[1]:.2f})')
+                    return self.result(ball_xy=np.round(ball, 3).tolist(), **self.stats)
+                try:
+                    if not entered:
+                        if not self.nav.route_to(*ENTRY, timeout=120.):
+                            return self.result(error='Could not enter soccer field', **self.stats)
+                        entered = True
+                    if ball is None:
+                        started = time.monotonic()
+                        try:
+                            fresh = self._acquire(from_entry=True)
+                        finally:
+                            used = round(time.monotonic() - started, 2)
+                            self.stats.setdefault('initial_search_seconds', []).append(used)
+                            self.log(f'[mission 6] initial search: {used:.2f} s')
+                        if fresh is None:
+                            return self.result(error='Ball not found from any vantage point', **self.stats)
+                        self.log(f'[mission 6] acquired ball ({fresh[0]:.2f},{fresh[1]:.2f})')
+                        ball = fresh
+                        continue
+                    self.stats['cycles'] += 1
+                    started = time.monotonic()
+                    cycle_result = {'cycle': self.stats['cycles'], 'ball_y': round(float(ball[1]), 3)}
+                    try:
+                        fresh = self._cycle(ball)
+                        if fresh is not None:
+                            cycle_result['next_ball_y'] = round(float(fresh[1]), 3)
+                    finally:
+                        cycle_result['seconds'] = round(time.monotonic() - started, 2)
+                        self.stats.setdefault('cycle_timings', []).append(cycle_result)
+                except RespawnRestart as exc:
+                    if not self._restart_after_respawn(exc):
+                        return self.result(error=str(exc), restart_required=True, **self.stats)
+                    ball, entered = None, False
+                    continue
+                except RuntimeError as exc:
+                    if 'Stale localization' not in str(exc):
+                        raise
+                    self.stats['localization_waits'] += 1
+                    self.log(f'[mission 6] {exc}; waiting for the localizer')
+                    if not self._wait_for_localization():
+                        return self.result(error=str(exc), **self.stats)
+                    continue
+                if fresh is None:
+                    if self.stats['unseen_after_goal_push']:
+                        self.log('[mission 6] ball not visible after a dribble into the goal mouth; ending')
+                        return self.result(note='ball not re-observed after goal-mouth dribble', **self.stats)
+                    return self.result(error='Ball lost', **self.stats)
                 ball = fresh
-            return self.result(observations=observations,error='Push budget exhausted or ball lost; referee decides success')
+            return self.result(error='Time budget exhausted; referee decides success',
+                               ball_xy=None if ball is None else np.round(ball, 3).tolist(), **self.stats)
         except Exception as exc:
-            return self.result(error=str(exc),observations=observations)
+            return self.result(error=f'{type(exc).__name__}: {exc}',
+                               restart_required=self.respawn_count != self._run_respawn_count,
+                               **getattr(self, 'stats', {}))
         finally:
             self.stop()
+            flush = getattr(getattr(self, 'sensor', None), 'flush', None)
+            if flush is not None:
+                try:
+                    flush()
+                except (OSError, ValueError) as error:
+                    self.log(f'[mission 6] could not save observation trace: {error}')
 
 
 if __name__ == "__main__":

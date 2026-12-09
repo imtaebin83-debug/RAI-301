@@ -1,0 +1,303 @@
+"""Mission 6 planning and respawn-restart logic without ROS or the simulator.
+
+These checks cover decision logic only; kicking physics and the official
+referee verdict still need simulator runs.
+"""
+import math
+import threading
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import numpy as np
+
+import custom.mission_6.mission_6 as m6
+
+# Public random ball area (main_config.yaml randomize.ball_region), sampled.
+BALL_REGION = [(x, y) for x in np.arange(7.25, 11.26, .25) for y in np.arange(5.5, 8.51, .25)]
+
+
+def bare_mission():
+    mission = m6.Mission6.__new__(m6.Mission6)
+    mission._sensor_cv = threading.Condition()
+    mission._respawn_count = 0
+    mission.stop = lambda: None
+    mission.log = lambda text: None
+    return mission
+
+
+class PlanTests(unittest.TestCase):
+    def test_every_public_ball_position_gets_a_goal_ward_plan(self):
+        mission = bare_mission()
+        for xy in BALL_REGION:
+            ball = np.array(xy)
+            direction, stand, toward_goal = mission._plan(ball)
+            self.assertTrue(toward_goal, xy)
+            np.testing.assert_allclose(direction, m6.unit(m6.GOAL_CENTRE-ball), atol=1e-9)
+            np.testing.assert_allclose(m6.clamp_robot(stand), stand, atol=1e-9)
+            distance = float(np.linalg.norm(stand-ball))
+            self.assertGreaterEqual(distance, m6.MIN_RUNUP-1e-9, xy)
+
+    def test_blind_stand_offs_have_a_diagonal_view_point(self):
+        mission = bare_mission()
+        for xy in BALL_REGION:
+            ball = np.array(xy)
+            direction, stand, _ = mission._plan(ball)
+            if np.linalg.norm(stand-ball) < m6.BLIND_STANDOFF:
+                view = mission._viewpoint(ball, direction)
+                self.assertIsNotNone(view, xy)
+                self.assertAlmostEqual(float(np.linalg.norm(view-ball)), m6.VIEW_RANGE, places=6)
+
+    def test_kick_line_must_cross_the_goal_line_inside_the_posts(self):
+        ball = np.array([9.25, 6.8])
+        self.assertTrue(m6.kick_enters_goal(ball, np.array([0., -1.])))
+        # 2.67 m sideways at the goal line: outside the 0.5 m post margin.
+        self.assertFalse(m6.kick_enters_goal(ball, m6.unit(np.array([.5, -1.]))))
+        self.assertFalse(m6.kick_enters_goal(ball, np.array([1., 0.])))   # parallel to the line
+        self.assertFalse(m6.kick_enters_goal(np.array([7., 8.]), np.array([0., -1.])))
+
+    def test_goal_box_check_matches_the_published_scoring_area(self):
+        self.assertTrue(m6.in_goal((9.25, 1.4)))
+        self.assertFalse(m6.in_goal((9.25, 2.2)))       # before the goal line
+        self.assertFalse(m6.in_goal((6.85, 1.4)))       # ball overlaps the left post
+        self.assertFalse(m6.in_goal((11.65, 1.4)))
+
+
+class AlignAndRecoveryTests(unittest.TestCase):
+    def test_later_shot_checks_the_scoring_depth_inside_the_posts(self):
+        mission = bare_mission()
+        mission.last_rel = (2.2, .04)
+        mission._pose = lambda: (9., 5., -math.pi / 2)
+        distance, direction = mission._measured_shot(np.array([9.0, 3.2]))
+        self.assertAlmostEqual(distance, math.hypot(2.2, .04))
+        self.assertTrue(m6.kick_enters_goal(np.array([9., 3.2]), direction, target_y=m6.SHOT_TARGET_Y))
+        mission._pose = lambda: (9., 5., math.radians(-44))
+        ball = np.array([9.7, 3.5])
+        azimuth = math.radians(-44) + math.atan2(.04, 2.2)
+        through = np.array([math.cos(azimuth), math.sin(azimuth)])
+        self.assertTrue(m6.kick_enters_goal(ball, through))
+        self.assertIsNone(mission._measured_shot(ball))
+
+    def test_goal_check_can_finish_from_a_shorter_retreat(self):
+        mission = bare_mission()
+        mission.stats = {'goal_confirmed_after_push': 0}
+        mission._pose = lambda: (9.25, 1.75, -math.pi / 2)
+        mission._face = lambda *a, **k: None
+        moves = []
+        mission._back_up = lambda distance, **k: moves.append(distance)
+        goal = np.array([9.25, 1.39])
+        mission._observe = lambda *a, **k: goal
+        np.testing.assert_array_equal(mission._look_back_at_goal(np.array([0., -1.]), True), goal)
+        self.assertEqual(len(moves), 1)
+        self.assertAlmostEqual(moves[0], 2.60)
+        self.assertEqual(mission.stats['goal_confirmed_after_push'], 1)
+
+    def test_goal_side_view_clears_shot_line_before_heading_upfield(self):
+        mission = bare_mission()
+        mission.stats = {'goal_confirmed_after_push': 0}
+        positions = [(9.35, 1.72, -math.pi / 2)]
+
+        def go(x, y, **options):
+            positions.append((x, y, 0.))
+            return True
+
+        mission._pose = lambda: positions[-1]
+        mission._goto = go
+        scored = np.array([9.3, 1.4])
+        mission._scan = lambda *a, **k: scored
+        moved, result = mission._look_from_goal_side(np.array([9.35, 4.6]), np.array([0., -1.]))
+        self.assertTrue(moved)
+        np.testing.assert_array_equal(result, scored)
+        self.assertGreater(abs(positions[1][0] - 9.35), 1.)
+        self.assertEqual(positions[1][0], positions[2][0])
+        self.assertLess(positions[1][1], positions[2][1])
+        self.assertEqual(mission.stats['goal_confirmed_after_push'], 1)
+
+    def test_north_wall_escape_approaches_from_the_field_and_pushes_inward(self):
+        mission = bare_mission()
+        mission.stats = {}
+        ball = np.array([7.37, 9.82])
+        poses = [(8.9, 8.7, 1.)]
+        pushes = []
+
+        def go(x, y, **options):
+            poses.append((x, y, 0.))
+            return True
+
+        mission._goto = go
+        mission._pose = lambda: poses[-1]
+        mission._face = lambda *a, **k: None
+        mission._push = lambda heading, distance, speed: pushes.append(heading) or False
+        mission._observe_after_push = lambda estimate, heading, at_goal: estimate
+        np.testing.assert_array_equal(mission._escape_north_wall(ball), ball)
+        self.assertLess(poses[1][1], ball[1])
+        self.assertGreater(poses[2][1], ball[1])
+        self.assertLess(poses[2][1], 10.5)
+        self.assertGreater(pushes[0][0], .9)
+        self.assertLess(pushes[0][1], 0.)
+
+    def test_back_net_correction_requires_corroboration_deep_inside_posts(self):
+        mission = bare_mission()
+        mission.stats = {}
+        near_net = np.array([9.23, .61])
+        mission._observe = lambda *a, **k: None
+        self.assertFalse(mission._confirm_goal_observation(near_net))
+        mission._observe = lambda *a, **k: np.array([9.19, .72])
+        self.assertFalse(mission._confirm_goal_observation(np.array([6.98, .61])))
+        self.assertFalse(mission._confirm_goal_observation(np.array([9.23, 2.01])))
+        self.assertTrue(mission._confirm_goal_observation(near_net))
+        self.assertTrue(mission.stats['back_net_goal_confirmed'])
+
+    def test_entry_detection_uses_direct_observation_first(self):
+        mission = bare_mission()
+        ball = np.array([9.25, 8.15])
+        mission._pose = lambda: (*m6.ENTRY, 0.)
+        mission._observe = lambda *a, **k: ball
+        mission._goto = lambda *a, **k: self.fail('an extra view is unnecessary')
+        np.testing.assert_array_equal(mission._acquire(from_entry=True), ball)
+
+    def test_entry_moves_to_east_view_after_three_missed_headings(self):
+        mission = bare_mission()
+        scans = []
+        moves = []
+        ball = np.array([11., 8.3])
+        mission._pose = lambda: (*m6.ENTRY, 0.)
+        mission._observe = lambda *a, **k: None
+        mission._goto = lambda x, y, **k: moves.append((x, y)) or True
+
+        def scan(headings, **options):
+            scans.append(list(headings))
+            return ball if moves else None
+
+        mission._scan = scan
+        np.testing.assert_array_equal(mission._acquire(from_entry=True), ball)
+        self.assertEqual(moves, [m6.EAST_VIEW])
+        self.assertEqual(len(scans[0]), 3)
+
+    def test_first_side_view_can_use_inward_side_near_east_wall(self):
+        mission = bare_mission()
+        mission.stats = {}
+        positions = [(11., 7., -math.pi/2)]
+        old_ball = np.array([11., 8.3])
+        detected = np.array([11.1, 7.35])
+        mission._pose = lambda: positions[-1]
+        mission._goto = lambda x, y, **k: positions.append((x, y, 0.)) or True
+        mission._scan = lambda headings, **k: detected
+        result = mission._look_across_push(old_ball, np.array([0., -1.]))
+        np.testing.assert_array_equal(result, detected)
+        self.assertLess(positions[-1][0], old_ball[0])
+        self.assertEqual(mission.stats['first_side_view'], 'found')
+
+    def test_near_post_recovery_finds_a_visible_stance_and_clear_lane(self):
+        mission = bare_mission()
+        ball = np.array([7.11, 2.58])
+        direction, stand = mission._camera_standoff(ball)
+        self.assertGreaterEqual(np.linalg.norm(stand - ball), 2.09)
+        np.testing.assert_allclose(m6.clamp_robot(stand), stand)
+        self.assertTrue(m6.later_shot_enters_goal(ball, direction))
+
+    def test_recovery_between_goal_line_and_full_ball_threshold(self):
+        ball = np.array([7.36, 1.98])
+        self.assertFalse(m6.in_goal(ball))
+        self.assertTrue(m6.later_shot_enters_goal(ball, np.array([0., -1.])))
+        self.assertFalse(m6.later_shot_enters_goal(np.array([6.9, 1.98]), np.array([0., -1.])))
+
+    def test_small_offset_kicks_through_the_ball_without_turning(self):
+        mission = bare_mission()
+        mission.stats = {'turn_aligns': 0}
+        yaw = math.radians(-72)
+        ball = np.array([8.16, 5.04])
+        rel = (2.17, .15)                      # ball 2.17 m ahead, 0.15 m left
+
+        def observe(*a, **k):
+            mission.last_rel = np.array(rel)
+            return ball
+        mission._observe = observe
+        mission._pose = lambda: (0., 0., yaw)
+        mission._face = lambda *a, **k: self.fail('no in-place turn expected')
+        mission.cmd_vel = lambda *a, **k: self.fail('no strafe expected')
+        fresh, ahead, direction = mission._align(ball, np.array([math.cos(yaw), math.sin(yaw)]))
+        np.testing.assert_array_equal(fresh, ball)
+        self.assertAlmostEqual(ahead, math.hypot(*rel))
+        expected = yaw+math.atan2(rel[1], rel[0])
+        np.testing.assert_allclose(direction, [math.cos(expected), math.sin(expected)])
+        self.assertEqual(mission.stats['turn_aligns'], 1)
+
+    def test_missed_goal_mouth_push_searches_again_instead_of_ending(self):
+        mission = bare_mission()
+        mission.stats = {'goal_confirmed_after_push': 0, 'unseen_after_goal_push': 0, 'reacquisitions': 0}
+        found = np.array([6.99, 4.12])
+        mission._face = mission._back_up = lambda *a, **k: None
+        mission._pose = lambda: (9.2, 5.5, -1.57)
+        mission._observe = lambda *a, **k: None
+        mission._scan = lambda *a, **k: None
+        mission._acquire = lambda: found
+        result = mission._after_push(np.array([8.2, 3.]), np.array([0., -1.]), True)
+        np.testing.assert_array_equal(result, found)
+        self.assertEqual(mission.stats['unseen_after_goal_push'], 1)
+        self.assertEqual(mission.stats['reacquisitions'], 1)
+
+
+class FakeLocalizer:
+    def __init__(self, poses):
+        self.poses = list(poses)
+        self.stale = False
+
+    def update(self):
+        if len(self.poses) > 1:
+            return self.poses.pop(0)
+        return self.poses[0]
+
+
+class RespawnRestartTests(unittest.TestCase):
+    def run_mission(self, respawns_during_acquire, localizer_poses=((16., 11., 0.),)):
+        mission = bare_mission()
+        mission.begin_mission = lambda *a, **k: None
+        mission.result = lambda **data: data
+        routes = []
+        localizer = FakeLocalizer(localizer_poses)
+        nav = SimpleNamespace(route_to=lambda x, y, timeout: routes.append((x, y)) or True,
+                              stop=lambda: None, localizer=localizer)
+        calls = {'n': 0}
+
+        def acquire(**options):
+            calls['n'] += 1
+            if calls['n'] <= respawns_during_acquire:
+                mission._respawn_count += 1      # a /g1/respawned notification
+                mission._check_run()
+            return np.array([9.25, 1.4])          # observed inside the goal
+
+        mission._acquire = acquire
+        with patch.object(m6, 'Navigator', return_value=nav), \
+                patch.object(m6, 'RGBD', return_value=SimpleNamespace()), \
+                patch.object(m6.time, 'sleep', lambda s: None):
+            result = mission.run()
+        mission.fake_localizer = localizer
+        return result, routes, mission
+
+    def test_respawn_restarts_from_the_entry_and_searches_again(self):
+        result, routes, mission = self.run_mission(1)
+        self.assertNotIn('error', result)
+        self.assertEqual(result['respawn_restarts'], 1)
+        self.assertEqual(routes, [m6.ENTRY, m6.ENTRY])
+        self.assertEqual(result['ball_xy'], [9.25, 1.4])
+
+    def test_stale_pre_respawn_pose_is_not_accepted(self):
+        # The localizer keeps reporting the old soccer-field pose for a while.
+        old = [(9.0, 8.0, 0.)]*5
+        result, routes, mission = self.run_mission(1, localizer_poses=old+[(16.02, 10.97, 0.)])
+        self.assertNotIn('error', result)
+        self.assertEqual(len(routes), 2)
+        # Every stale soccer-field pose was read and rejected before re-entry.
+        self.assertEqual(mission.fake_localizer.poses, [(16.02, 10.97, 0.)])
+
+    def test_restart_budget_follows_the_two_respawn_rule(self):
+        result, routes, _ = self.run_mission(3)
+        self.assertTrue(result.get('restart_required'))
+        self.assertIn('respawn', result['error'].lower())
+        self.assertEqual(result['respawn_restarts'], m6.RESPAWN_RESTARTS+1)
+        self.assertEqual(len(routes), m6.RESPAWN_RESTARTS+1)
+
+
+if __name__ == '__main__':
+    unittest.main()

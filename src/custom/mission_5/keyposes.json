@@ -302,5 +302,15 @@
     "target_source": "next-phase measured HDF5 robot state, never debug target_xyz",
     "phase_reference_selection": "minimum train endpoint variance",
     "inductive_bias": "object-relative SE(3) frames and generic finite-state pose servo"
+  },
+  "phase_execution": {
+    "lift": {
+      "minimum_seconds": 4.3,
+      "max_position_step_m": 0.0225
+    },
+    "carry": {
+      "minimum_seconds": 3.9,
+      "max_position_step_m": 0.0225
+    }
   }
 }
