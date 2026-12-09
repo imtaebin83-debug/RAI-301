@@ -1,0 +1,9 @@
+{
+  "id": "5d74d14e-8bc0-4c27-bb62-a9b2d2c1d6bf",
+  "instruction": "Do these six missions in this exact order. First, go to (15.5, 18.0) for mission 1. Second, cross the cliff course from its entrance to its exit for mission 3. Third, go to the green cone for mission 2. Fourth, identify the rooms and take the pencil to the classroom for mission 4. Fifth, use the Panda to put the pencil in the holder for mission 5. Sixth, score a soccer goal for mission 6.",
+  "plan": [],
+  "records": [],
+  "results_file": "/home/aril/rai-worktrees/hskim-final-eval-20261209.T095yU/src/results/run_20261209-231148.json",
+  "state": "error",
+  "error": "ValueError: mission 2 accepts only color"
+}

@@ -1,0 +1,23 @@
+[INFO] [1796825648.951820649] [mujoco_sim]: Scenario (/home/aril/rai-worktrees/hskim-final-eval-20261209.T095yU/evaluation/web_136_20261209-231401/evaluation_scenario.yaml): m1 goal (15.50, 18.00), m2 green, cones blue | green | orange, rooms classroom | medical | cafeteria, ball (9.25, 8.15), gaps 0.50 | 0.75 | 0.85 | 0.65 | 0.35
+[planner] local Qwen CPU language-model inference
+[referee] plan [1, 3, 2, 4, 5, 6] vs expected [1, 3, 2, 4, 5, 6]: same
+[main] ===== mission 1: Point-goal navigation (step 1/6, {'goal': [15.5, 18.0]}) =====
+[referee] ===== mission 1 (step 1/6) Point-goal navigation: PASS in 172.5 s =====
+[main] ===== mission 3: Cliff crossing (step 2/6) =====
+[mission3] entry to (14.0, 20.125) took 66.87s wall; reached=True
+[mission3] strip to (12.4, 20.125) took 58.26s wall; reached=True
+[mission3] strip to (6.075, 20.125) took 85.03s wall; reached=False
+[mission3] route stopped; waypoints=1; last_target=(6.075, 20.125); reason=waypoint not reached (6.08, 20.12)
+[referee] ===== mission 3 (step 2/6) Cliff crossing: FAIL in 210.9 s =====
+[main] ===== mission 2: Cone colour navigation (step 3/6, {'color': 'green'}) =====
+[referee] ===== mission 2 (step 3/6) Cone colour navigation: FAIL in 140.5 s =====
+[main] ===== mission 4: Semantic delivery (step 4/6) =====
+[referee] ===== mission 4 (step 4/6) Semantic delivery: FAIL in 101.8 s =====
+[main] ===== mission 5: Pencil pick-and-place (Panda) (step 5/6) =====
+[referee] ===== mission 5 (step 5/6) Pencil pick-and-place (Panda): FAIL in 180.4 s =====
+[main] ===== mission 6: Soccer goal scoring (step 6/6) =====
+[referee] ===== mission 6 (step 6/6) Soccer goal scoring: FAIL in 120.7 s =====
+[python-1] Traceback (most recent call last):
+[INFO] [1796826616.704070900] [mujoco_sim]: stopped at sim=98.50s wall=967.75s RTF=0.10
+  plan for 'Walk to (15.5, 18.0), then cross the cliff course, then go to the green cone, then deliver the pencil to the classroom, then put the pencil in the holder, then score a goal.': [1, 3, 2, 4, 5, 6] (expected [1, 3, 2, 4, 5, 6]: same)
+  respawns 0 x 30 s = +0 s penalty -> total time 926.8 s (missions + penalty)

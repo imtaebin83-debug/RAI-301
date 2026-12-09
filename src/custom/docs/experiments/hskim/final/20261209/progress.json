@@ -1,0 +1,170 @@
+{
+  "id": "60437b40-7b61-44e2-8d92-ffe704022116",
+  "instruction": "Walk to (15.5, 18.0), then cross the cliff course, then go to the green cone, then deliver the pencil to the classroom, then put the pencil in the holder, then score a goal.",
+  "plan": [
+    "mission 1 {'goal': [15.5, 18.0]}",
+    "mission 3",
+    "mission 2 {'color': 'green'}",
+    "mission 4",
+    "mission 5",
+    "mission 6"
+  ],
+  "records": [
+    {
+      "step": 1,
+      "mission": 1,
+      "label": "Point-goal navigation",
+      "verdict": "PASS",
+      "seconds": 172.49,
+      "checks": [
+        {
+          "name": "check",
+          "ok": true,
+          "summary": "0.11 m < 0.50 m from goal world (15.50, 18.00)"
+        }
+      ],
+      "rooms": null,
+      "reported": {
+        "status": "done",
+        "detail": ""
+      }
+    },
+    {
+      "step": 2,
+      "mission": 3,
+      "label": "Cliff crossing",
+      "verdict": "FAIL",
+      "seconds": 210.89,
+      "checks": [
+        {
+          "name": "check",
+          "ok": false,
+          "summary": "did not cross the course entrance -> exit; pelvis (9.61, 20.11) outside the exit zone x 13.00..14.20, y 10.78..11.97"
+        }
+      ],
+      "rooms": null,
+      "reported": {
+        "status": "done",
+        "detail": ""
+      }
+    },
+    {
+      "step": 3,
+      "mission": 2,
+      "label": "Cone colour navigation",
+      "verdict": "FAIL",
+      "seconds": 140.54,
+      "checks": [
+        {
+          "name": "check",
+          "ok": false,
+          "summary": "green cone box: |dx| 0.20 < 0.25, |dy| 3.91 > 0.25 m"
+        }
+      ],
+      "rooms": null,
+      "reported": {
+        "status": "done",
+        "detail": ""
+      }
+    },
+    {
+      "step": 4,
+      "mission": 4,
+      "label": "Semantic delivery",
+      "verdict": "FAIL",
+      "seconds": 101.78,
+      "checks": [
+        {
+          "name": "rooms",
+          "ok": false,
+          "summary": "0/3 rooms right"
+        },
+        {
+          "name": "delivery",
+          "ok": false,
+          "summary": "pelvis (15.59, 18.95) in no room; target classroom x 18.25..23.00, y 14.10..20.90"
+        }
+      ],
+      "rooms": {
+        "ok": false,
+        "correct": 0,
+        "total": 3,
+        "truth": "north classroom | middle medical | south cafeteria",
+        "answer": "no answer (self.result(rooms=[...]))",
+        "rows": [
+          {
+            "room": "classroom",
+            "slot": "north",
+            "answer_xy": null,
+            "answer_in": null,
+            "ok": false
+          },
+          {
+            "room": "medical",
+            "slot": "middle",
+            "answer_xy": null,
+            "answer_in": null,
+            "ok": false
+          },
+          {
+            "room": "cafeteria",
+            "slot": "south",
+            "answer_xy": null,
+            "answer_in": null,
+            "ok": false
+          }
+        ],
+        "given": {}
+      },
+      "reported": {
+        "status": "done",
+        "detail": ""
+      }
+    },
+    {
+      "step": 5,
+      "mission": 5,
+      "label": "Pencil pick-and-place (Panda)",
+      "verdict": "FAIL",
+      "seconds": 180.41,
+      "checks": [
+        {
+          "name": "check",
+          "ok": false,
+          "summary": "pencil tip -0.154 < 0.02 m below the rim, outside the opening, still held by the gripper"
+        }
+      ],
+      "rooms": null,
+      "reported": {
+        "status": "done",
+        "detail": ""
+      }
+    },
+    {
+      "step": 6,
+      "mission": 6,
+      "label": "Soccer goal scoring",
+      "verdict": "FAIL",
+      "seconds": 120.72,
+      "checks": [
+        {
+          "name": "check",
+          "ok": false,
+          "summary": "ball (9.25, 8.15) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)"
+        }
+      ],
+      "rooms": null,
+      "reported": {
+        "status": "done",
+        "detail": ""
+      }
+    }
+  ],
+  "results_file": "/home/aril/rai-worktrees/hskim-final-eval-20261209.T095yU/src/results/run_20261209-231408.json",
+  "state": "done",
+  "total": {
+    "passed": 1,
+    "missions": 6,
+    "seconds": 966.7
+  }
+}

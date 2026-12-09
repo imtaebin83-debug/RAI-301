@@ -1,0 +1,4 @@
+{
+  "instruction": "Walk to (15.5, 18.0), then cross the cliff course, then go to the green cone, then deliver the pencil to the classroom, then put the pencil in the holder, then score a goal.",
+  "llm": "{\"steps\":[{\"mission\":1,\"params\":{\"goal\":[15.5,18.0]}},{\"mission\":3,\"params\":{}},{\"mission\":2,\"params\":{\"color\":\"green\"}},{\"mission\":4,\"params\":{}},{\"mission\":5,\"params\":{}},{\"mission\":6,\"params\":{}}]}\""
+}

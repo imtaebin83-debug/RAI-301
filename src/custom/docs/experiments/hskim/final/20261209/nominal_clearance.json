@@ -1,0 +1,5 @@
+{
+  "permutations": 120,
+  "minimum_nominal_centerline_clearance_to_gap_m": 0.2,
+  "method": "Evaluator-only planar geometry; ignores feet and localization error."
+}

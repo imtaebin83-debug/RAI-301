@@ -1,0 +1,17 @@
+test_all_six_use_public_sensor_adapter (custom.tests.test_all_mission_integration.IntegrationTests) ... ok
+test_cliff_begin_error_still_stops (custom.tests.test_all_mission_integration.IntegrationTests) ... ok
+test_cliff_routes_to_entry_before_course_waypoints (custom.tests.test_all_mission_integration.IntegrationTests) ... ok
+test_goal_hint_excludes_back_wall_and_nonfinite_ball (custom.tests.test_all_mission_integration.IntegrationTests) ... ok
+test_goal_push_reobserves_after_retreat_before_wide_search (custom.tests.test_all_mission_integration.IntegrationTests) ... ok
+test_manifest_runs_all_six_without_intermediate_reset (custom.tests.test_all_mission_integration.IntegrationTests) ... ok
+test_scenario_moves_objects_with_classroom_without_mutating_default (custom.tests.test_all_mission_integration.IntegrationTests) ... ok
+test_soccer_begin_error_still_stops (custom.tests.test_all_mission_integration.IntegrationTests) ... ok
+test_soccer_guard_rejects_respawn_and_expired_budget (custom.tests.test_all_mission_integration.IntegrationTests) ... ok
+test_soccer_turn_corrects_small_error_before_accepting_heading (custom.tests.test_all_mission_integration.IntegrationTests) ... ok
+test_soccer_uses_shared_navigation_and_remaining_budget (custom.tests.test_all_mission_integration.IntegrationTests) ... ok
+test_public_empty_counter_resets_to_documented_start_and_skips_cached_scan (custom.tests.test_v2_localizer_respawn.RespawnTests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.033s
+
+OK
