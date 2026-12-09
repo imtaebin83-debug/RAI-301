@@ -175,3 +175,41 @@ checkout, then port an order-agnostic, sensor-derived route into this branch
 and verify it on the official updated starter. Revisit the learned actor only
 after its direction/restart/fall gates pass; test it as a separate candidate
 without replacing the supplied-policy baseline.
+
+22:15–22:27 host reproduction — 2026-12-09 KST
+------------------------------------------------
+SSH and ROS 2 Humble were verified on aril-13. The team headless wrapper
+started MuJoCo. Loaded NVIDIA module 580.178.04 and on-disk/NVML 580.196
+were mismatched; measured simulation speed was RTF 0.12. The matched
+user-space library was absent from the checked system and apt-cache paths.
+This calls for driver repair by the host owner in a coordinated window.
+
+Team v2 stock hallway M3: 182.39 s FAIL, zero respawns, entrance navigation
+hit its 180 s wall timeout with the referee pelvis at (15.564, 16.795).
+Official v3 with this branch's custom at 6ade66d:
+- Seed 309, placed at entrance: 115.43 s FAIL, zero respawns, two targets
+  reached. The last floor gate had 11,997 support points and was continuous.
+  Heading to the third target, the shared pose exceeded its 1.2 wall-second
+  freshness threshold at (11.210, 20.097) per the referee. No specific
+  reanchor rejection was established by this trial.
+- Seed 1309, same placement: 314.9 s FAIL, zero respawns, six targets
+  reached. Alignment timed out before the next RGB-D floor check near
+  the first turn, with the referee pelvis at (7.18, 20.04).
+
+Reproduce on a healthy GPU with timestamped /custom/estimated_pose and
+/clock capture. Compare the team localization baseline 56f307d and the
+published shared fix, with the same M3 custom and external scenario.
+Confirm whether multi-second real-time pose gaps persist after normal RTF
+returns. Return a bounded pose-health reason that distinguishes initial
+absence, stale timestamps, and rejected recovery. Preserve fail-closed
+motion until freshness returns.
+
+Separately, a route geometry check using the official simulator's public
+floor model finds 76/120 gap permutations where the existing fixed
+centerline crosses the gap. That is independent of the runtime failures.
+See the dated experiment report and its exact JSON/log bundle.
+
+Final stock comparison and continuous chain
+-------------------------------------------
+The stock entrance control also stopped after six targets before the first bypass, with RGB-D pre-alignment failure, 303.9 s and zero respawns.
+The official v3 chain reproduced M1 and M2 PASS and M3 FAIL at 147.20 s. M3 started from M2's actual end without a reset, at estimated (15.53, 23.91). It finished before the cliff entrance at referee pelvis (15.430, 22.250). The M3 recorded error was `Stale localization: bringup localizer has not published a pose`. The chain had 0 respawns and RTF 0.11. The localizer logged repeated blank waiting messages during the approach; those do not establish a specific rejected reanchor.

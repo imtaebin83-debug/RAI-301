@@ -1,0 +1,12 @@
+[main] starting the simulator: -m ros2_bridge.run_g1_ros --no-view --spawn 13.75 20.125 180 --m4-room classroom --judge-goal-radius 0.5 --judge-cone-box 0.5 --judge-cone-offset 0.75 --ball-friction 0.62 0.02 0.01 --goalkeeper-period 3.0 --m1-goal-region 14.0 17.0 1.0 20.0 --m1-goal-yaw 90 --ball-region 7.25 11.25 5.5 8.5 --scenario /home/aril/rai-worktrees/hskim-m3-v3-20261209.OGaBbM/evaluation/development_309.yaml --sensors /home/aril/rai-worktrees/hskim-m3-v3-20261209.OGaBbM/src/custom/robot.yaml --max-vel 0.6 0.4 0.7
+[INFO] [1796822340.652663452] [mujoco_sim]: Scenario (/home/aril/rai-worktrees/hskim-m3-v3-20261209.OGaBbM/evaluation/development_309.yaml): m1 goal (15.50, 18.00), m2 green, cones blue | green | orange, rooms classroom | medical | cafeteria, ball (9.25, 8.15), gaps 0.50 | 0.75 | 0.85 | 0.65 | 0.35
+[mission] simulator up (mission point 1: launch point)
+[python-1] [localizer] kiss-icp, IMU roll/pitch=0.0/1.4 deg, pelvis height=0.780m floor support=0.77
+[mission3] sensor-checked course segments=46
+[mission3] floor target=[12.4, 20.125] bins=[3790, 2843, 2164, 1694, 1385] near_bins=[0, 0, 0, 0, 0] near_extent=0.0 points=11876 continuous=True mode=sensor diagnostic=None
+[mission3] floor target=[11.35, 20.125] bins=[3840, 2866, 2198, 1719, 1376] near_bins=[0, 0, 0, 0, 6949] near_extent=0.0 points=11999 continuous=True mode=sensor diagnostic=None
+[mission3] floor target=[10.3, 20.125] bins=[3841, 2871, 2194, 1723, 1368] near_bins=[0, 0, 0, 0, 6396] near_extent=0.0 points=11997 continuous=True mode=sensor diagnostic=None
+[referee] ===== mission 3 Cliff crossing: FAIL in 115.4 s =====
+[INFO] [1796822458.091470525] [mujoco_sim]: stopped at sim=13.80s wall=117.44s RTF=0.12
+  respawns 0 x 30 s = +0 s penalty -> total time 115.4 s (missions + penalty)
+Finished shuffled_development at 2026-12-09T22:20:58+09:00 with wrapper exit 1

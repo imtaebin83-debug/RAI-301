@@ -1,0 +1,16 @@
+[main] starting the simulator: -m ros2_bridge.run_g1_ros --no-view --spawn 13.75 20.125 180 --m4-room classroom --judge-goal-radius 0.5 --judge-cone-box 0.5 --judge-cone-offset 0.75 --ball-friction 0.62 0.02 0.01 --goalkeeper-period 3.0 --m1-goal-region 14.0 17.0 1.0 20.0 --m1-goal-yaw 90 --ball-region 7.25 11.25 5.5 8.5 --scenario /home/aril/rai-worktrees/hskim-m3-v3-20261209.OGaBbM/src/scenarios/default.yaml --sensors /home/aril/rai-worktrees/hskim-m3-v3-20261209.OGaBbM/src/custom/robot.yaml --max-vel 0.6 0.4 0.7
+[INFO] [1796822809.719279957] [mujoco_sim]: Scenario (/home/aril/rai-worktrees/hskim-m3-v3-20261209.OGaBbM/src/scenarios/default.yaml): m1 goal (15.50, 18.00), m2 green, cones blue | green | orange, rooms classroom | medical | cafeteria, ball (9.25, 8.15), gaps 0.35 | 0.50 | 0.65 | 0.75 | 0.85
+[mission] simulator up (mission point 1: launch point)
+[python-1] [localizer] kiss-icp, IMU roll/pitch=0.0/-2.4 deg, pelvis height=0.794m floor support=0.70
+[mission3] sensor-checked course segments=46
+[mission3] floor target=[12.4, 20.125] bins=[3907, 2960, 2184, 1788, 1325] near_bins=[0, 0, 0, 0, 0] near_extent=0.0 points=12164 continuous=True mode=sensor diagnostic=None
+[mission3] floor target=[11.35, 20.125] bins=[4001, 2975, 2279, 1778, 1413] near_bins=[0, 0, 0, 0, 7298] near_extent=0.0 points=12446 continuous=True mode=sensor diagnostic=None
+[mission3] floor target=[10.3, 20.125] bins=[4007, 2984, 2279, 1780, 1420] near_bins=[0, 0, 0, 0, 7108] near_extent=0.0 points=12470 continuous=True mode=sensor diagnostic=None
+[mission3] floor target=[9.25, 20.125] bins=[3972, 2954, 2259, 1764, 1408] near_bins=[0, 0, 0, 0, 6289] near_extent=0.0 points=12357 continuous=True mode=sensor diagnostic=None
+[mission3] floor target=[8.192, 20.125] bins=[3977, 2958, 2261, 1765, 1769] near_bins=[0, 0, 0, 0, 6702] near_extent=0.0 points=12730 continuous=True mode=sensor diagnostic=None
+[mission3] floor target=[7.133, 20.125] bins=[4763, 0, 0, 0, 0] near_bins=[0, 0, 0, 0, 4580] near_extent=0.0 points=4763 continuous=False mode=sensor-confirmed corner approach diagnostic={'valid_points': 301381, 'floor_points': 76510, 'height_range_m': [-0.066, 1.611], 'world_z_range_of_plane_points_m': [0.192, 0.444], 'broad_floor_bins_0p5m': [0, 0, 0, 13898, 31350, 14937, 0, 0], 'broad_floor_forward_edges_m': [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0], 'broad_floor_lateral_edges_m': [-1.0, -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0], 'broad_floor_lateral_counts': [[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [269, 1604, 1732, 1852, 1962, 2045, 2155, 2279], [892, 4698, 4561, 4451, 4341, 4234, 4150, 4023], [720, 1711, 1825, 1934, 2039, 2142, 2248, 2318], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], 'route_heading_rad': 3.12}
+[mission3] route stopped; waypoints=6; last_target=(6.075000000000001, 20.125); reason=could not align before RGB-D floor check
+[referee] ===== mission 3 Cliff crossing: FAIL in 303.9 s =====
+[INFO] [1796823115.948538945] [mujoco_sim]: stopped at sim=36.10s wall=306.23s RTF=0.12
+  respawns 0 x 30 s = +0 s penalty -> total time 303.9 s (missions + penalty)
+Finished stock_entrance at 2026-12-09T22:31:56+09:00 with wrapper exit 1

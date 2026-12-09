@@ -1,0 +1,433 @@
+{
+  "run": {
+    "started_at": "2026-12-09T22:21:23+09:00",
+    "package": "hskim-m3-v3-20261209.OGaBbM",
+    "mode": "auto",
+    "config": "/home/aril/rai-worktrees/hskim-m3-v3-20261209.OGaBbM/evaluation/entrance.yaml",
+    "scenario": "/home/aril/rai-worktrees/hskim-m3-v3-20261209.OGaBbM/evaluation/evaluation_1309.yaml",
+    "referee": {
+      "goal_radius_m": 0.5,
+      "cone_box_m": 0.5,
+      "cone_box_offset_m": 0.75,
+      "m4_room": "classroom",
+      "m1_goal": [
+        15.5,
+        18.0,
+        90.0
+      ],
+      "m2_color": "green"
+    },
+    "plans": [],
+    "ended_at": "2026-12-09T22:26:40+09:00"
+  },
+  "missions": [
+    {
+      "mission": 3,
+      "label": "Cliff crossing",
+      "verdict": "FAIL",
+      "success": false,
+      "seconds": 314.85,
+      "started_at": "2026-12-09T22:21:23+09:00",
+      "ended_at": "2026-12-09T22:26:38+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": false,
+          "summary": "did not cross the course entrance -> exit; pelvis (7.18, 20.04) outside the exit zone x 13.00..14.20, y 10.78..11.97"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 3,
+        "pelvis": [
+          7.184,
+          20.042,
+          0.782
+        ],
+        "success": false,
+        "summary": "did not cross the course entrance -> exit; pelvis (7.18, 20.04) outside the exit zone x 13.00..14.20, y 10.78..11.97",
+        "crossed": false,
+        "in_exit_zone": false,
+        "exit_zone": [
+          13.0,
+          14.2,
+          10.775,
+          11.975
+        ]
+      },
+      "data": {
+        "controller_reached": false,
+        "route_waypoints_completed": 6,
+        "last_target": [
+          6.075000000000001,
+          20.125
+        ],
+        "failure_reason": "could not align before RGB-D floor check",
+        "floor_samples": [
+          {
+            "target": [
+              12.4,
+              20.125
+            ],
+            "segment_anchor": [
+              12.4,
+              20.125
+            ],
+            "pose": [
+              13.76,
+              20.104,
+              3.141
+            ],
+            "available": true,
+            "floor_bins": [
+              3790,
+              2843,
+              2164,
+              1694,
+              1385
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 11876,
+            "median_depth_m": 3.197,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              11.35,
+              20.125
+            ],
+            "segment_anchor": [
+              9.25,
+              20.125
+            ],
+            "pose": [
+              12.461,
+              20.124,
+              -3.059
+            ],
+            "available": true,
+            "floor_bins": [
+              3829,
+              2855,
+              2194,
+              1716,
+              1370
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6948
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 11964,
+            "median_depth_m": 3.194,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              10.3,
+              20.125
+            ],
+            "segment_anchor": [
+              9.25,
+              20.125
+            ],
+            "pose": [
+              11.425,
+              20.099,
+              -3.079
+            ],
+            "available": true,
+            "floor_bins": [
+              3827,
+              2856,
+              2186,
+              1715,
+              1370
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6591
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 11954,
+            "median_depth_m": 3.196,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              9.25,
+              20.125
+            ],
+            "segment_anchor": [
+              9.25,
+              20.125
+            ],
+            "pose": [
+              10.382,
+              20.099,
+              -3.074
+            ],
+            "available": true,
+            "floor_bins": [
+              3794,
+              2830,
+              2174,
+              1703,
+              1358
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              6715
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 11859,
+            "median_depth_m": 3.204,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              8.192,
+              20.125
+            ],
+            "segment_anchor": [
+              6.075,
+              20.125
+            ],
+            "pose": [
+              9.33,
+              20.145,
+              -3.054
+            ],
+            "available": true,
+            "floor_bins": [
+              3818,
+              2864,
+              2218,
+              1703,
+              1532
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              5538
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 12135,
+            "median_depth_m": 3.206,
+            "continuous": true,
+            "diagnostic": null,
+            "floor_mode": "sensor"
+          },
+          {
+            "target": [
+              7.133,
+              20.125
+            ],
+            "segment_anchor": [
+              6.075,
+              20.125
+            ],
+            "pose": [
+              8.259,
+              20.088,
+              -3.087
+            ],
+            "available": true,
+            "floor_bins": [
+              5954,
+              0,
+              0,
+              0,
+              0
+            ],
+            "near_floor_bins": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "near_floor_extent_m": 0.0,
+            "support_points": 5954,
+            "median_depth_m": 2.762,
+            "continuous": false,
+            "diagnostic": {
+              "valid_points": 301194,
+              "floor_points": 50961,
+              "height_range_m": [
+                -0.55,
+                1.427
+              ],
+              "world_z_range_of_plane_points_m": [
+                -0.167,
+                0.468
+              ],
+              "broad_floor_bins_0p5m": [
+                0,
+                0,
+                0,
+                8426,
+                6890,
+                20006,
+                0,
+                0
+              ],
+              "broad_floor_forward_edges_m": [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "broad_floor_lateral_edges_m": [
+                -1.0,
+                -0.75,
+                -0.5,
+                -0.25,
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              "broad_floor_lateral_counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  805,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1134,
+                  3092,
+                  3395
+                ],
+                [
+                  3205,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  836,
+                  2849
+                ],
+                [
+                  2855,
+                  2663,
+                  2594,
+                  2522,
+                  2430,
+                  2379,
+                  2313,
+                  2250
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "route_heading_rad": 3.136
+            },
+            "floor_mode": "sensor-confirmed corner approach"
+          }
+        ],
+        "gap_falls": 0
+      }
+    }
+  ],
+  "total": {
+    "missions": 1,
+    "passed": 0,
+    "failed": 1,
+    "not_judged": 0,
+    "mission_seconds": 314.85,
+    "respawns": 0,
+    "penalty_seconds": 0.0,
+    "total_seconds": 314.85,
+    "run_seconds": 317.23,
+    "by_mission": [
+      "3 FAIL 314.9s"
+    ],
+    "complete": true,
+    "updated_at": "2026-12-09T22:26:40+09:00"
+  }
+}

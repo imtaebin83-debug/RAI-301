@@ -1,0 +1,12 @@
+HAIC_ROOT /home/aril/rai-worktrees/hskim-m3-20261127 PYTHONPATH /home/aril/rai-worktrees/hskim-m3-20261127/src:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages
+python /home/aril/miniconda3/envs/haic_rai301_v2/bin/python ROS_DISTRO humble
+NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  580.178.04  Release Build  (dvs-builder@U22-I3-AE18-16-4)  Tue Jul  7 12:18:12 UTC 2026
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 580.196
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+[nav] timeout target=(13.75,20.125)
+[referee] ===== mission 3 Cliff crossing: FAIL in 182.4 s =====
+[INFO] [1796822315.617661129] [mujoco_sim]: stopped at sim=22.10s wall=184.12s RTF=0.12
+  respawns 0 x 30 s = +0 s penalty -> total time 182.4 s (missions + penalty)
+Finished hskim_m3_20261209-221522 at 2026-12-09T22:18:36+09:00 with wrapper exit 1
