@@ -123,3 +123,55 @@ safe closed-loop progress even on the stock course. Please provide the bounded
 mission-visible pose quality/recovery status API requested above. M3 will not
 read gap_order, scenario files, /odom, referee state, or infer pose from
 waypoint arrival.
+
+
+Cross-branch status and walking-policy review — 2026-12-09
+----------------------------------------------------------
+Read-only fetch completed for team `origin` and official `upstream`. Current
+team main is still `56f307d84934d3efc0076fa58a963ad9eb2204b2`; official upstream
+is `a12f99d437161706bddf406999c54fd1eb4229a3` and contains the 12/4 hidden
+rule update.
+
+The common localization issue has a demonstrated fix on other branches, but
+not in this hskim worktree. Published M1 branch
+`origin/opt/m1-CSH-20261127-02@c68108f` adds timestamped pose/TF and
+`/custom/localization_status`; its stock-course M3 trial is PASS 245.86 s,
+zero respawns. Integrated branch
+`origin/integrate/ys-all-missions-v2-20261127@58e43dd` records continuous
+M1→M6 PASS, with M3 PASS 247.88 s and zero respawns. These results show that
+the earlier localization/entrance blocker is resolved on those exact v2
+stacks. This hskim branch is still based on team main and does not include
+those shared changes, so the issue is not resolved in this worktree. Neither
+result exercises the official shuffled gap order; the current fixed middle
+waypoints remain incompatible with some allowed permutations.
+
+Policy search found the experimental branch
+`origin/train/ys-walking-handoff-20261128@9f558ea`. It has a competition-shape
+candidate export (98 observations to 29 joint actions) and training/evaluation
+code, but no checkpoint is included in Git. The local artifact inventory has
+iteration-500 `checkpoint.pt` and `small_policy.onnx` under
+`/home/aril/rai-training/ys-walk-progress-pilot-20261128/`; the handoff says
+the model is not ready for deployment. Its short mixed-motion check was 3/3
+without falls, but the 64-second check fell at 9.59 s during backward motion;
+rightward restart moved in the wrong direction and heading drift exceeded
+the gate. The recorded assessment has `ready_for_overnight_training=false`.
+This is a general walking candidate, not a jump policy, and must not replace
+the supplied gait in the cliff mission until it passes the owner's motion
+gates and full mission evaluation. No M3 jump checkpoint or jump-training
+pipeline was found. The currently selected supplied G1 policy remains the
+only safe, immediately usable walking policy (`walking.policy: null`).
+
+Environment preflight in the current Codex execution container found no
+`/opt/ros/humble/setup.bash` and no `rclpy` in `haic_rai301_v2`. The Tailscale
+client binary exists, but its daemon is not running here; SSH host-key lookup
+also has no stored key. Therefore this confirms ROS is absent from the
+current execution container only. The ROS status of the separate OMEN/Tailscale
+host is unknown; no remote simulator run was performed and host-key checking
+was not bypassed.
+
+Decision: do not connect the experimental actor to Mission 3 yet. First use
+the owner's updated shared localization/navigation stack in the M3 validation
+checkout, then port an order-agnostic, sensor-derived route into this branch
+and verify it on the official updated starter. Revisit the learned actor only
+after its direction/restart/fall gates pass; test it as a separate candidate
+without replacing the supplied-policy baseline.
