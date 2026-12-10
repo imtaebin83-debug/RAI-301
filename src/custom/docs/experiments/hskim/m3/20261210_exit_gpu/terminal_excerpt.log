@@ -1,0 +1,34 @@
+[INFO] [1796904756.341162010] [mujoco_sim]: Scenario (/home/aril/rai-worktrees/hskim-m3-exit-gpu-20261210.la8PqY/evaluation/web_m3_exit_gpu_20261210-211228/evaluation_scenario.yaml): m1 goal (15.50, 18.00), m2 green, cones blue | green | orange, rooms classroom | medical | cafeteria, ball (9.25, 8.15), gaps 0.50 | 0.75 | 0.85 | 0.65 | 0.35
+[INFO] [1796904756.341357128] [mujoco_sim]: scene=layout.json robot='g1/' spawn=(16.00, 11.00, floor 0.00); official Unitree 29-DoF ONNX READY; standing until /cmd_vel arrives
+[planner] local Qwen CPU language-model inference
+[referee] plan [1, 2, 3] vs expected [1, 2, 3]: same
+[main] ===== mission 1: Point-goal navigation (step 1/3, {'goal': [15.5, 18.0]}) =====
+[referee] ===== mission 1 (step 1/3) Point-goal navigation: PASS in 20.9 s =====
+[referee]   check     0.07 m < 0.50 m from goal world (15.50, 18.00)  [PASS]
+[main] ===== mission 2: Cone colour navigation (step 2/3, {'color': 'green'}) =====
+[referee] ===== mission 2 (step 2/3) Cone colour navigation: PASS in 18.5 s =====
+[referee]   check     green cone box: |dx| 0.01 < 0.25, |dy| 0.04 < 0.25 m  [PASS]
+[main] ===== mission 3: Cliff crossing (step 3/3) =====
+[mission3] available wall time 1729.86s
+[mission3] entry to (14.0, 20.125) took 24.66s wall; reached=True
+[mission3] strip to (12.4, 20.125) took 5.68s wall; reached=True
+[mission3] strip to (6.075, 20.125) took 19.01s wall; reached=True
+[mission3] connector to (6.075, 18.425) took 9.00s wall; reached=True
+[mission3] strip to (12.425, 18.425) took 21.14s wall; reached=True
+[mission3] connector to (12.425, 16.65) took 10.15s wall; reached=True
+[mission3] strip to (6.075, 16.65) took 22.22s wall; reached=True
+[mission3] connector to (6.075, 14.85) took 9.24s wall; reached=True
+[mission3] strip to (12.425, 14.85) took 21.48s wall; reached=True
+[mission3] connector to (12.425, 13.075) took 10.27s wall; reached=True
+[mission3] strip to (6.075, 13.075) took 22.28s wall; reached=True
+[mission3] connector to (6.075, 11.375) took 9.60s wall; reached=True
+[mission3] exit aligned with a newer valid pose in 4.02s
+[mission3] exit to (13.65, 11.375) took 26.81s wall; reached=True
+[mission3] route complete; waypoints=12; last_target=(13.65, 11.375); reason=none
+[referee] ===== mission 3 (step 3/3) Cliff crossing: PASS in 211.7 s =====
+[referee]   check     crossed entrance -> exit; pelvis (13.72, 11.37) inside the exit zone x 13.00..14.20, y 10.78..11.97  [PASS]
+[referee] instruction -> last verdict: 277.9 s (planning + missions + judging)
+[INFO] [1796905035.193992582] [mujoco_sim]: stopped at sim=278.80s wall=278.85s RTF=1.00
+  plan for 'Walk to (15.5, 18.0), then go to the green cone, then cross the cliff course.': [1, 2, 3] (expected [1, 2, 3]: same)
+  instruction -> last verdict: 277.9 s
+  respawns 0 x 30 s = +0 s penalty -> total time 251.2 s (missions + penalty)

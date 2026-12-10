@@ -1,0 +1,13 @@
+Loaded module: 580.178.04
+On-disk module: 580.196.07
+Installed NVML: libnvidia-ml.so.580.196.07
+Baseline EGL: Mesa llvmpipe (LLVM 15.0.7, 256 bits)
+Official archive: https://download.nvidia.com/XFree86/Linux-x86_64/580.178.04/NVIDIA-Linux-x86_64-580.178.04.run
+SHA256 5975a86ee45bffcb626f51ae33d1169b108186a2ea47ad651e72f13fa4b6d6f9 (makeself integrity check passed)
+Isolated EGL: NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2, OpenGL 4.6.0 NVIDIA 580.178.04
+NVIDIA GeForce RTX 5060 Laptop GPU, 580.178.04, 11 %, 2946 MiB
+/home/aril/rai-worktrees/hskim-nvidia-580.178.04.aAtsM4/payload/libEGL_nvidia.so.580.178.04
+/home/aril/rai-worktrees/hskim-nvidia-580.178.04.aAtsM4/payload/libnvidia-allocator.so.580.178.04
+/home/aril/rai-worktrees/hskim-nvidia-580.178.04.aAtsM4/payload/libnvidia-eglcore.so.580.178.04
+/home/aril/rai-worktrees/hskim-nvidia-580.178.04.aAtsM4/payload/libnvidia-glsi.so.580.178.04
+/home/aril/rai-worktrees/hskim-nvidia-580.178.04.aAtsM4/payload/libnvidia-gpucomp.so.580.178.04
