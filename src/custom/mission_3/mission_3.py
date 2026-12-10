@@ -49,6 +49,11 @@ class Mission3(Mission):
     ENTRY_SPEED = .38
     ENTRY_TIMEOUT_S = 300.0
     STRAIGHT_SPEED = .34
+    LONG_STRAIGHT_SPEED = 0.40
+    LONG_STRAIGHT_MIN_M = 6.0
+    CORNER_TURN_GAIN = 1.35
+    CORNER_TURN_LIMIT_RAD_S = .65
+    COMMAND_HOLD_S = .5
     CONNECTOR_SPEED = .28
     WAYPOINT_TIMEOUT_S = 300.0
     WAYPOINT_RETRIES = 2
@@ -177,15 +182,42 @@ class Mission3(Mission):
             return False
         return self._goto_with_recovery(nav, x, y, tolerance=tolerance, timeout=remaining, speed=speed)
 
+    def _stamp_command(self, phase, category, now):
+        previous, since = self._last_segment_command
+        if previous is not None:
+            phase[previous] += min(now - since, self.COMMAND_HOLD_S)
+        self._last_segment_command = (category, now)
+
+    def cmd_vel(self, vx=0., vy=0., wz=0.):
+        phase = getattr(self, "_motion_phase", None)
+        if phase is not None:
+            category = None
+            if vx or vy:
+                category = "translation_command_s"
+            elif wz:
+                category = "turn_command_s"
+                if phase["kind"] != "entry":
+                    wz = math.copysign(min(abs(wz) * self.CORNER_TURN_GAIN,
+                                           self.CORNER_TURN_LIMIT_RAD_S), wz)
+            self._stamp_command(phase, category, time.monotonic())
+        return super().cmd_vel(vx, vy, wz)
+
     def _drive_segment(self, timings, move, kind, target, speed, timeout):
         started = time.monotonic()
         sim_started = self._sim_seconds()
         phase = {"kind": kind, "target": target, "speed_limit_mps": speed, "reached": False}
         timings.append(phase)
+        phase.update(turn_command_s=0., translation_command_s=0.)
+        self._last_segment_command = (None, started)
+        self._motion_phase = phase
         try:
             phase["reached"] = move(*target, tolerance=.12, timeout=timeout, speed=speed)
             return phase["reached"]
         finally:
+            self._stamp_command(phase, None, time.monotonic())
+            self._motion_phase = None
+            for category in ("turn_command_s", "translation_command_s"):
+                phase[category] = round(phase[category], 3)
             sim_finished = self._sim_seconds()
             phase["wall_s"] = round(time.monotonic() - started, 3)
             if sim_started is not None and sim_finished is not None:
@@ -233,6 +265,8 @@ class Mission3(Mission):
                     break
                 kind = "strip" if previous[1] == last_target[1] else "connector"
                 speed = self.STRAIGHT_SPEED if kind == "strip" else self.CONNECTOR_SPEED
+                if kind == "strip" and abs(last_target[0] - previous[0]) >= self.LONG_STRAIGHT_MIN_M:
+                    speed = self.LONG_STRAIGHT_SPEED
                 move = goto
                 if last_target == self.EXIT:
                     kind = "exit"
