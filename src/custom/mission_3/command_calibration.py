@@ -51,11 +51,17 @@ class MotionCalibration:
         return vx, vy, wz
 
 
-def aligned_straight_vx(vx, vy, wz, *, along, length, lateral, yaw_error, base, cap):
+def aligned_straight_vx(vx, vy, wz, *, along, length, lateral, yaw_error, base, cap, adaptive=False):
     """Raise the aligned command immediately, then taper before the next stop."""
     if (not .38 <= vx <= base or abs(vy) > .06 or abs(wz) > .12
             or abs(lateral) > .12 or abs(yaw_error) > .11 or along < -.12):
         return vx
-    # Slow to the normal speed 1.1 m before the end, ahead of the existing waypoint stop.
-    fraction = min(1., max(0., (length - along - 1.1) / .55))
+    brake_end, ramp = 1.10, .55
+    if adaptive:
+        # Centered approaches brake closer to the turn. As lateral or heading
+        # error grows, return smoothly to the previously validated envelope.
+        risk = min(1., max(0., (abs(lateral) - .025) / .075, (abs(yaw_error) - .03) / .07))
+        brake_end = .78 + .32 * risk
+        ramp = .32 + .23 * risk
+    fraction = min(1., max(0., (length - along - brake_end) / ramp))
     return min(cap, vx + (cap - base) * fraction)

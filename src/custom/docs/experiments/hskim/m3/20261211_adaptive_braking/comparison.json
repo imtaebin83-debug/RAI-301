@@ -1,0 +1,312 @@
+{
+  "control": {
+    "label": "control",
+    "raw": "/home/aril/rai-worktrees/hskim-m3-adaptive-brake-20261211.Ey6E5t/control/evaluation/web_m3_calibrated_309_20261211-011937/run_20261211-011945.json",
+    "order": [
+      1,
+      2,
+      3
+    ],
+    "verdicts": [
+      [
+        1,
+        "PASS",
+        20.91
+      ],
+      [
+        2,
+        "PASS",
+        18.42
+      ],
+      [
+        3,
+        "PASS",
+        144.08
+      ]
+    ],
+    "m3_s": 144.08,
+    "historical_m3_s": 145.32,
+    "gain_s": 1.24,
+    "exit": {
+      "mission": 3,
+      "pelvis": [
+        13.695,
+        11.38,
+        0.778
+      ],
+      "success": true,
+      "summary": "crossed entrance -> exit; pelvis (13.69, 11.38) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+      "crossed": true,
+      "in_exit_zone": true,
+      "exit_zone": [
+        13.0,
+        14.2,
+        10.775,
+        11.975
+      ]
+    },
+    "respawns": 0,
+    "exit_alignment_s": 2.74,
+    "blended": 9,
+    "entry_s": 25.073,
+    "strip_s": 70.241,
+    "strip_near_cap_s": 39.542,
+    "strip_median_last_near_cap_m": 1.683,
+    "strips": [
+      {
+        "target": [
+          6.075,
+          20.125
+        ],
+        "wall_s": 17.177,
+        "near_cap_command_s": 10.04,
+        "last_near_cap_remaining_m": 1.653
+      },
+      {
+        "target": [
+          12.425,
+          18.425
+        ],
+        "wall_s": 13.301,
+        "near_cap_command_s": 7.559,
+        "last_near_cap_remaining_m": 1.679
+      },
+      {
+        "target": [
+          6.075,
+          16.65
+        ],
+        "wall_s": 13.236,
+        "near_cap_command_s": 7.316,
+        "last_near_cap_remaining_m": 1.723
+      },
+      {
+        "target": [
+          12.425,
+          14.85
+        ],
+        "wall_s": 13.416,
+        "near_cap_command_s": 7.617,
+        "last_near_cap_remaining_m": 1.726
+      },
+      {
+        "target": [
+          6.075,
+          13.075
+        ],
+        "wall_s": 13.111,
+        "near_cap_command_s": 7.01,
+        "last_near_cap_remaining_m": 1.683
+      }
+    ],
+    "rtf": 1.0,
+    "plan_s": 210.07
+  },
+  "standard": {
+    "label": "standard",
+    "raw": "/home/aril/rai-worktrees/hskim-m3-adaptive-brake-20261211.Ey6E5t/standard/evaluation/web_m3_calibrated_309_20261211-012319/run_20261211-012327.json",
+    "order": [
+      1,
+      2,
+      3
+    ],
+    "verdicts": [
+      [
+        1,
+        "PASS",
+        21.06
+      ],
+      [
+        2,
+        "PASS",
+        17.92
+      ],
+      [
+        3,
+        "PASS",
+        141.57
+      ]
+    ],
+    "m3_s": 141.57,
+    "historical_m3_s": 145.32,
+    "gain_s": 3.75,
+    "exit": {
+      "mission": 3,
+      "pelvis": [
+        13.756,
+        11.363,
+        0.779
+      ],
+      "success": true,
+      "summary": "crossed entrance -> exit; pelvis (13.76, 11.36) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+      "crossed": true,
+      "in_exit_zone": true,
+      "exit_zone": [
+        13.0,
+        14.2,
+        10.775,
+        11.975
+      ]
+    },
+    "respawns": 0,
+    "exit_alignment_s": 2.86,
+    "blended": 9,
+    "entry_s": 24.36,
+    "strip_s": 67.549,
+    "strip_near_cap_s": 44.692,
+    "strip_median_last_near_cap_m": 1.152,
+    "strips": [
+      {
+        "target": [
+          6.075,
+          20.125
+        ],
+        "wall_s": 16.638,
+        "near_cap_command_s": 11.252,
+        "last_near_cap_remaining_m": 1.139
+      },
+      {
+        "target": [
+          12.425,
+          18.425
+        ],
+        "wall_s": 12.882,
+        "near_cap_command_s": 8.467,
+        "last_near_cap_remaining_m": 1.152
+      },
+      {
+        "target": [
+          6.075,
+          16.65
+        ],
+        "wall_s": 12.574,
+        "near_cap_command_s": 8.223,
+        "last_near_cap_remaining_m": 1.215
+      },
+      {
+        "target": [
+          12.425,
+          14.85
+        ],
+        "wall_s": 12.877,
+        "near_cap_command_s": 8.284,
+        "last_near_cap_remaining_m": 1.204
+      },
+      {
+        "target": [
+          6.075,
+          13.075
+        ],
+        "wall_s": 12.578,
+        "near_cap_command_s": 8.466,
+        "last_near_cap_remaining_m": 1.13
+      }
+    ],
+    "rtf": 1.0,
+    "plan_s": 206.42
+  },
+  "alternate": {
+    "label": "alternate",
+    "raw": "/home/aril/rai-worktrees/hskim-m3-adaptive-brake-20261211.Ey6E5t/alternate/evaluation/web_m3_calibrated_309_20261211-012656/run_20261211-012704.json",
+    "order": [
+      2,
+      1,
+      3
+    ],
+    "verdicts": [
+      [
+        2,
+        "PASS",
+        31.92
+      ],
+      [
+        1,
+        "PASS",
+        35.07
+      ],
+      [
+        3,
+        "PASS",
+        144.02
+      ]
+    ],
+    "m3_s": 144.02,
+    "historical_m3_s": 146.61,
+    "gain_s": 2.59,
+    "exit": {
+      "mission": 3,
+      "pelvis": [
+        13.684,
+        11.375,
+        0.779
+      ],
+      "success": true,
+      "summary": "crossed entrance -> exit; pelvis (13.68, 11.37) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+      "crossed": true,
+      "in_exit_zone": true,
+      "exit_zone": [
+        13.0,
+        14.2,
+        10.775,
+        11.975
+      ]
+    },
+    "respawns": 0,
+    "exit_alignment_s": 2.78,
+    "blended": 9,
+    "entry_s": 24.601,
+    "strip_s": 69.229,
+    "strip_near_cap_s": 43.775,
+    "strip_median_last_near_cap_m": 1.156,
+    "strips": [
+      {
+        "target": [
+          6.075,
+          20.125
+        ],
+        "wall_s": 17.958,
+        "near_cap_command_s": 11.248,
+        "last_near_cap_remaining_m": 1.178
+      },
+      {
+        "target": [
+          12.425,
+          18.425
+        ],
+        "wall_s": 12.938,
+        "near_cap_command_s": 8.405,
+        "last_near_cap_remaining_m": 1.134
+      },
+      {
+        "target": [
+          6.075,
+          16.65
+        ],
+        "wall_s": 12.698,
+        "near_cap_command_s": 7.982,
+        "last_near_cap_remaining_m": 1.167
+      },
+      {
+        "target": [
+          12.425,
+          14.85
+        ],
+        "wall_s": 12.878,
+        "near_cap_command_s": 8.404,
+        "last_near_cap_remaining_m": 1.098
+      },
+      {
+        "target": [
+          6.075,
+          13.075
+        ],
+        "wall_s": 12.757,
+        "near_cap_command_s": 7.736,
+        "last_near_cap_remaining_m": 1.156
+      }
+    ],
+    "rtf": 1.0,
+    "plan_s": 237.37
+  },
+  "push_qualified": true
+}

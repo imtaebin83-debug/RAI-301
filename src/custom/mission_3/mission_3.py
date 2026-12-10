@@ -53,6 +53,7 @@ class Mission3(Mission):
     STRAIGHT_SPEED = .34
     LONG_STRAIGHT_SPEED = 0.40
     FAST_STRAIGHT_SPEED = .60
+    ADAPTIVE_STRAIGHT_BRAKING = True
     LONG_STRAIGHT_MIN_M = 6.0
     COMMAND_HOLD_S = .5
     CONNECTOR_SPEED = .28
@@ -229,11 +230,14 @@ class Mission3(Mission):
             return False
         return self._goto_with_recovery(nav, x, y, tolerance=tolerance, timeout=remaining, speed=speed)
 
-    def _stamp_command(self, phase, category, now):
-        previous, since = self._last_segment_command
+    def _stamp_command(self, phase, category, now, *, near_cap=False):
+        previous, was_near_cap, since = self._last_segment_command
+        held = min(now - since, self.COMMAND_HOLD_S)
         if previous is not None:
-            phase[previous] += min(now - since, self.COMMAND_HOLD_S)
-        self._last_segment_command = (category, now)
+            phase[previous] += held
+        if was_near_cap:
+            phase["near_cap_command_s"] += held
+        self._last_segment_command = (category, near_cap, now)
 
     def _straight_command(self, phase, vx, vy, wz):
         pose = self.latest("/custom/estimated_pose", PoseStamped, timeout=0.)
@@ -255,8 +259,10 @@ class Mission3(Mission):
         adjusted_vx = aligned_straight_vx(
             vx, vy, wz, along=along, length=abs(end_x - start_x),
             lateral=lateral, yaw_error=yaw_error, base=self.LONG_STRAIGHT_SPEED,
-            cap=self.FAST_STRAIGHT_SPEED,
+            cap=self.FAST_STRAIGHT_SPEED, adaptive=phase["adaptive_braking"],
         )
+        if adjusted_vx >= self.FAST_STRAIGHT_SPEED - .005:
+            phase["last_near_cap_remaining_m"] = round(abs(end_x - start_x) - along, 3)
         if adjusted_vx > vx:
             phase["fast_straight_commands"] += 1
             key = "alignment_peak_vx_mps" if along < 1. else "middle_peak_vx_mps"
@@ -281,7 +287,9 @@ class Mission3(Mission):
             )
             if straight:
                 vx = self._straight_command(phase, vx, vy, wz)
-            self._stamp_command(phase, category, now)
+            self._stamp_command(
+                phase, category, now, near_cap=straight and vx >= self.FAST_STRAIGHT_SPEED - .005,
+            )
         return super().cmd_vel(vx, vy, wz)
 
     def _drive_segment(self, timings, move, kind, target, speed, timeout, *,
@@ -295,10 +303,12 @@ class Mission3(Mission):
         if straight_start is not None:
             self._straight_segment = (straight_start, *target)
             phase.update(fast_straight_limit_mps=self.FAST_STRAIGHT_SPEED,
-                         fast_straight_commands=0, alignment_peak_vx_mps=0., middle_peak_vx_mps=0.)
+                         fast_straight_commands=0, alignment_peak_vx_mps=0., middle_peak_vx_mps=0.,
+                         near_cap_command_s=0., last_near_cap_remaining_m=None,
+                         adaptive_braking=self.ADAPTIVE_STRAIGHT_BRAKING and kind == "strip")
         if checkpoint is not None:
             phase.update(pass_through_x_m=checkpoint, pass_through=None, checkpoint_stop_commands=0)
-        self._last_segment_command = (None, started)
+        self._last_segment_command = (None, False, started)
         self._motion_calibration = MotionCalibration()
         self._motion_phase = phase
         try:
@@ -312,6 +322,8 @@ class Mission3(Mission):
             self._motion_phase = None
             for category in ("turn_command_s", "translation_command_s"):
                 phase[category] = round(phase[category], 3)
+            if straight_start is not None:
+                phase["near_cap_command_s"] = round(phase["near_cap_command_s"], 3)
             sim_finished = self._sim_seconds()
             phase["wall_s"] = round(time.monotonic() - started, 3)
             if sim_started is not None and sim_finished is not None:
