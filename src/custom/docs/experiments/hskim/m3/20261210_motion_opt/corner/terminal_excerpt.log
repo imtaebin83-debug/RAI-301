@@ -1,0 +1,27 @@
+[INFO] [1796906850.912114892] [mujoco_sim]: Scenario (/home/aril/rai-worktrees/hskim-m3-motion-opt-20261210.4ky3ok/corner/evaluation/web_m3_shuffle_20261210-214722/evaluation_scenario.yaml): m1 goal (15.50, 18.00), m2 green, cones blue | green | orange, rooms classroom | medical | cafeteria, ball (9.25, 8.15), gaps 0.75 | 0.35 | 0.85 | 0.65 | 0.50
+[INFO] [1796906850.912314747] [mujoco_sim]: scene=layout.json robot='g1/' spawn=(16.00, 11.00, floor 0.00); official Unitree 29-DoF ONNX READY; standing until /cmd_vel arrives
+[referee] plan [1, 2, 3] vs expected [1, 2, 3]: same
+[referee] ===== mission 1 (step 1/3) Point-goal navigation: PASS in 20.9 s =====
+[referee] ===== mission 2 (step 2/3) Cone colour navigation: PASS in 18.8 s =====
+[mission3] available wall time 1732.87s
+[mission3] entry to (14.0, 20.125) took 25.03s wall; reached=True
+[mission3] strip to (12.4, 20.125) took 5.74s wall; reached=True
+[mission3] strip to (6.075, 20.125) took 18.91s wall; reached=True
+[mission3] connector to (6.075, 18.425) took 9.00s wall; reached=True
+[mission3] strip to (12.425, 18.425) took 21.09s wall; reached=True
+[mission3] connector to (12.425, 16.65) took 9.67s wall; reached=True
+[mission3] strip to (6.075, 16.65) took 21.68s wall; reached=True
+[mission3] connector to (6.075, 14.85) took 9.24s wall; reached=True
+[mission3] strip to (12.425, 14.85) took 21.26s wall; reached=True
+[mission3] connector to (12.425, 13.075) took 9.95s wall; reached=True
+[mission3] strip to (6.075, 13.075) took 21.31s wall; reached=True
+[mission3] connector to (6.075, 11.375) took 8.51s wall; reached=True
+[mission3] exit aligned with a newer valid pose in 2.98s
+[mission3] exit to (13.65, 11.375) took 25.78s wall; reached=True
+[mission3] route complete; waypoints=12; last_target=(13.65, 11.375); reason=none
+[referee] ===== mission 3 (step 3/3) Cliff crossing: PASS in 207.3 s =====
+[referee] instruction -> last verdict: 270.5 s (planning + missions + judging)
+[INFO] [1796907122.086801794] [mujoco_sim]: stopped at sim=271.13s wall=271.17s RTF=1.00
+[python-1] Traceback (most recent call last):
+  plan for 'Walk to (15.5, 18.0), then go to the green cone, then cross the cliff course.': [1, 2, 3] (expected [1, 2, 3]: same)
+  instruction -> last verdict: 270.5 s

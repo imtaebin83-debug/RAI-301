@@ -1,0 +1,75 @@
+{
+  "id": "8d1e551a-5012-40dd-84aa-b6176b695f1a",
+  "instruction": "Walk to (15.5, 18.0), then go to the green cone, then cross the cliff course.",
+  "plan": [
+    "mission 1 {'goal': [15.5, 18.0]}",
+    "mission 2 {'color': 'green'}",
+    "mission 3"
+  ],
+  "records": [
+    {
+      "step": 1,
+      "mission": 1,
+      "label": "Point-goal navigation",
+      "verdict": "PASS",
+      "seconds": 21.02,
+      "checks": [
+        {
+          "name": "check",
+          "ok": true,
+          "summary": "0.08 m < 0.50 m from goal world (15.50, 18.00)"
+        }
+      ],
+      "rooms": null,
+      "reported": {
+        "status": "done",
+        "detail": ""
+      }
+    },
+    {
+      "step": 2,
+      "mission": 2,
+      "label": "Cone colour navigation",
+      "verdict": "PASS",
+      "seconds": 17.67,
+      "checks": [
+        {
+          "name": "check",
+          "ok": true,
+          "summary": "green cone box: |dx| 0.00 < 0.25, |dy| 0.05 < 0.25 m"
+        }
+      ],
+      "rooms": null,
+      "reported": {
+        "status": "done",
+        "detail": ""
+      }
+    },
+    {
+      "step": 3,
+      "mission": 3,
+      "label": "Cliff crossing",
+      "verdict": "PASS",
+      "seconds": 196.55,
+      "checks": [
+        {
+          "name": "check",
+          "ok": true,
+          "summary": "crossed entrance -> exit; pelvis (13.73, 11.36) inside the exit zone x 13.00..14.20, y 10.78..11.97"
+        }
+      ],
+      "rooms": null,
+      "reported": {
+        "status": "done",
+        "detail": ""
+      }
+    }
+  ],
+  "results_file": "/home/aril/rai-worktrees/hskim-m3-motion-opt-20261210.4ky3ok/straight/src/results/run_20261210-215213.json",
+  "state": "done",
+  "total": {
+    "passed": 3,
+    "missions": 3,
+    "seconds": 261.5
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "topic": "/camera/color/image_raw",
+  "frames": 1112,
+  "fps": 10,
+  "size": [
+    640,
+    480
+  ],
+  "sampled_wall_seconds": 277.704
+}

@@ -1,0 +1,373 @@
+{
+  "baseline": {
+    "official_missions": [
+      [
+        1,
+        "PASS",
+        20.98
+      ],
+      [
+        2,
+        "PASS",
+        19.57
+      ],
+      [
+        3,
+        "PASS",
+        209.87
+      ]
+    ],
+    "passed": true,
+    "m3_s": 209.87,
+    "course_s": 185.095,
+    "turn_s": 27.606,
+    "long_translation_s": 114.329,
+    "long_legs_s": 131.929,
+    "respawns": 0,
+    "folder": "/home/aril/rai-worktrees/hskim-m3-motion-opt-20261210.4ky3ok/baseline/evaluation/web_m3_shuffle_20261210-214235",
+    "judge": {
+      "mission": 3,
+      "pelvis": [
+        13.681,
+        11.362,
+        0.78
+      ],
+      "success": true,
+      "summary": "crossed entrance -> exit; pelvis (13.68, 11.36) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+      "crossed": true,
+      "in_exit_zone": true,
+      "exit_zone": [
+        13.0,
+        14.2,
+        10.775,
+        11.975
+      ]
+    },
+    "rtf": "1.00",
+    "rgb_frames": 1112,
+    "submission_to_verdict_s": 277.1,
+    "m2_pelvis": [
+      15.485,
+      23.998,
+      0.78
+    ],
+    "mount": {
+      "HSKIM": "85b65caeaaf828e764db29212126c91867ce8807",
+      "OFFICIAL": "a12f99d437161706bddf406999c54fd1eb4229a3",
+      "TEAM_MAIN": "6957e69ceba700f4cb1e34df0442504c96a816e0",
+      "TEAM_INTEGRATION": "58e43ddd00afe3aa8bb219c67488d7397272465b",
+      "TEAM_M1": "c68108fc5d00283305c977acc091613b9c289551",
+      "TEAM_M3": "fa86a2432de8bf73f2416f4cf7a9cab58b8f421b",
+      "TEAM_M6": "5451a536af04a1d69fa3228dd86873dba3e20d86",
+      "WALKING_HANDOFF": "9f558ea693a7a3fe249f8fed185498f1c0ecd757",
+      "GAP_SHUFFLE_SEED": "1210",
+      "M3_PROFILE": "baseline",
+      "M3_SOURCE_BLOB": "656e1fbf388e15e84d4c4bdffadbd1079e1f8239"
+    },
+    "gap_order_m": [
+      0.75,
+      0.35,
+      0.85,
+      0.65,
+      0.5
+    ],
+    "exit_alignment_s": 3.53
+  },
+  "corner": {
+    "official_missions": [
+      [
+        1,
+        "PASS",
+        20.92
+      ],
+      [
+        2,
+        "PASS",
+        18.81
+      ],
+      [
+        3,
+        "PASS",
+        207.29
+      ]
+    ],
+    "passed": true,
+    "m3_s": 207.29,
+    "course_s": 182.152,
+    "turn_s": 23.187,
+    "long_translation_s": 114.003,
+    "long_legs_s": 130.032,
+    "respawns": 0,
+    "folder": "/home/aril/rai-worktrees/hskim-m3-motion-opt-20261210.4ky3ok/corner/evaluation/web_m3_shuffle_20261210-214722",
+    "judge": {
+      "mission": 3,
+      "pelvis": [
+        13.706,
+        11.371,
+        0.779
+      ],
+      "success": true,
+      "summary": "crossed entrance -> exit; pelvis (13.71, 11.37) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+      "crossed": true,
+      "in_exit_zone": true,
+      "exit_zone": [
+        13.0,
+        14.2,
+        10.775,
+        11.975
+      ]
+    },
+    "rtf": "1.00",
+    "rgb_frames": 673,
+    "submission_to_verdict_s": 270.5,
+    "m2_pelvis": [
+      15.482,
+      24.0,
+      0.78
+    ],
+    "mount": {
+      "HSKIM": "85b65caeaaf828e764db29212126c91867ce8807",
+      "OFFICIAL": "a12f99d437161706bddf406999c54fd1eb4229a3",
+      "TEAM_MAIN": "6957e69ceba700f4cb1e34df0442504c96a816e0",
+      "TEAM_INTEGRATION": "58e43ddd00afe3aa8bb219c67488d7397272465b",
+      "TEAM_M1": "c68108fc5d00283305c977acc091613b9c289551",
+      "TEAM_M3": "fa86a2432de8bf73f2416f4cf7a9cab58b8f421b",
+      "TEAM_M6": "5451a536af04a1d69fa3228dd86873dba3e20d86",
+      "WALKING_HANDOFF": "9f558ea693a7a3fe249f8fed185498f1c0ecd757",
+      "GAP_SHUFFLE_SEED": "1210",
+      "M3_PROFILE": "corner",
+      "M3_SOURCE_BLOB": "a58acc3d8fa31056b5d8b41cf475a815bdaabb36"
+    },
+    "gap_order_m": [
+      0.75,
+      0.35,
+      0.85,
+      0.65,
+      0.5
+    ],
+    "exit_alignment_s": 2.98
+  },
+  "straight": {
+    "official_missions": [
+      [
+        1,
+        "PASS",
+        21.02
+      ],
+      [
+        2,
+        "PASS",
+        17.67
+      ],
+      [
+        3,
+        "PASS",
+        196.55
+      ]
+    ],
+    "passed": true,
+    "m3_s": 196.55,
+    "course_s": 171.833,
+    "turn_s": 28.143,
+    "long_translation_s": 99.17,
+    "long_legs_s": 117.712,
+    "respawns": 0,
+    "folder": "/home/aril/rai-worktrees/hskim-m3-motion-opt-20261210.4ky3ok/straight/evaluation/web_m3_shuffle_20261210-215203",
+    "judge": {
+      "mission": 3,
+      "pelvis": [
+        13.725,
+        11.357,
+        0.779
+      ],
+      "success": true,
+      "summary": "crossed entrance -> exit; pelvis (13.73, 11.36) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+      "crossed": true,
+      "in_exit_zone": true,
+      "exit_zone": [
+        13.0,
+        14.2,
+        10.775,
+        11.975
+      ]
+    },
+    "rtf": "1.00",
+    "rgb_frames": 1373,
+    "submission_to_verdict_s": 261.5,
+    "m2_pelvis": [
+      15.504,
+      23.998,
+      0.78
+    ],
+    "mount": {
+      "HSKIM": "85b65caeaaf828e764db29212126c91867ce8807",
+      "OFFICIAL": "a12f99d437161706bddf406999c54fd1eb4229a3",
+      "TEAM_MAIN": "6957e69ceba700f4cb1e34df0442504c96a816e0",
+      "TEAM_INTEGRATION": "58e43ddd00afe3aa8bb219c67488d7397272465b",
+      "TEAM_M1": "c68108fc5d00283305c977acc091613b9c289551",
+      "TEAM_M3": "fa86a2432de8bf73f2416f4cf7a9cab58b8f421b",
+      "TEAM_M6": "5451a536af04a1d69fa3228dd86873dba3e20d86",
+      "WALKING_HANDOFF": "9f558ea693a7a3fe249f8fed185498f1c0ecd757",
+      "GAP_SHUFFLE_SEED": "1210",
+      "M3_PROFILE": "straight",
+      "M3_SOURCE_BLOB": "85df644b9c2521eaf01cc90b80ea15b7cfe312b4"
+    },
+    "gap_order_m": [
+      0.75,
+      0.35,
+      0.85,
+      0.65,
+      0.5
+    ],
+    "exit_alignment_s": 3.68
+  },
+  "combined": {
+    "official_missions": [
+      [
+        1,
+        "PASS",
+        20.98
+      ],
+      [
+        2,
+        "PASS",
+        19.34
+      ],
+      [
+        3,
+        "PASS",
+        189.84
+      ]
+    ],
+    "passed": true,
+    "m3_s": 189.84,
+    "course_s": 164.794,
+    "turn_s": 22.344,
+    "long_translation_s": 99.184,
+    "long_legs_s": 114.185,
+    "respawns": 0,
+    "folder": "/home/aril/rai-worktrees/hskim-m3-motion-opt-20261210.4ky3ok/combined/evaluation/web_m3_shuffle_20261210-215637",
+    "judge": {
+      "mission": 3,
+      "pelvis": [
+        13.696,
+        11.361,
+        0.78
+      ],
+      "success": true,
+      "summary": "crossed entrance -> exit; pelvis (13.70, 11.36) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+      "crossed": true,
+      "in_exit_zone": true,
+      "exit_zone": [
+        13.0,
+        14.2,
+        10.775,
+        11.975
+      ]
+    },
+    "rtf": "1.00",
+    "rgb_frames": 684,
+    "submission_to_verdict_s": 256.7,
+    "m2_pelvis": [
+      15.494,
+      23.99,
+      0.78
+    ],
+    "mount": {
+      "HSKIM": "85b65caeaaf828e764db29212126c91867ce8807",
+      "OFFICIAL": "a12f99d437161706bddf406999c54fd1eb4229a3",
+      "TEAM_MAIN": "6957e69ceba700f4cb1e34df0442504c96a816e0",
+      "TEAM_INTEGRATION": "58e43ddd00afe3aa8bb219c67488d7397272465b",
+      "TEAM_M1": "c68108fc5d00283305c977acc091613b9c289551",
+      "TEAM_M3": "fa86a2432de8bf73f2416f4cf7a9cab58b8f421b",
+      "TEAM_M6": "5451a536af04a1d69fa3228dd86873dba3e20d86",
+      "WALKING_HANDOFF": "9f558ea693a7a3fe249f8fed185498f1c0ecd757",
+      "GAP_SHUFFLE_SEED": "1210",
+      "M3_PROFILE": "combined",
+      "M3_SOURCE_BLOB": "4da36c90a04317f20f4145d20eac5480416e04c1"
+    },
+    "gap_order_m": [
+      0.75,
+      0.35,
+      0.85,
+      0.65,
+      0.5
+    ],
+    "exit_alignment_s": 2.8
+  },
+  "check": {
+    "official_missions": [
+      [
+        1,
+        "PASS",
+        20.96
+      ],
+      [
+        2,
+        "PASS",
+        18.26
+      ],
+      [
+        3,
+        "PASS",
+        191.32
+      ]
+    ],
+    "passed": true,
+    "m3_s": 191.32,
+    "course_s": 166.061,
+    "turn_s": 23.003,
+    "long_translation_s": 99.126,
+    "long_legs_s": 114.54,
+    "respawns": 0,
+    "folder": "/home/aril/rai-worktrees/hskim-m3-motion-opt-20261210.4ky3ok/check/evaluation/web_m3_shuffle_20261210-220134",
+    "judge": {
+      "mission": 3,
+      "pelvis": [
+        13.694,
+        11.368,
+        0.78
+      ],
+      "success": true,
+      "summary": "crossed entrance -> exit; pelvis (13.69, 11.37) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+      "crossed": true,
+      "in_exit_zone": true,
+      "exit_zone": [
+        13.0,
+        14.2,
+        10.775,
+        11.975
+      ]
+    },
+    "rtf": "1.00",
+    "rgb_frames": 1361,
+    "submission_to_verdict_s": 257.0,
+    "m2_pelvis": [
+      15.51,
+      24.018,
+      0.78
+    ],
+    "mount": {
+      "HSKIM": "85b65caeaaf828e764db29212126c91867ce8807",
+      "OFFICIAL": "a12f99d437161706bddf406999c54fd1eb4229a3",
+      "TEAM_MAIN": "6957e69ceba700f4cb1e34df0442504c96a816e0",
+      "TEAM_INTEGRATION": "58e43ddd00afe3aa8bb219c67488d7397272465b",
+      "TEAM_M1": "c68108fc5d00283305c977acc091613b9c289551",
+      "TEAM_M3": "fa86a2432de8bf73f2416f4cf7a9cab58b8f421b",
+      "TEAM_M6": "5451a536af04a1d69fa3228dd86873dba3e20d86",
+      "WALKING_HANDOFF": "9f558ea693a7a3fe249f8fed185498f1c0ecd757",
+      "GAP_SHUFFLE_SEED": "309",
+      "M3_PROFILE": "combined",
+      "M3_SOURCE_BLOB": "4da36c90a04317f20f4145d20eac5480416e04c1",
+      "ADDITIONAL_LAYOUT": "309"
+    },
+    "gap_order_m": [
+      0.5,
+      0.75,
+      0.85,
+      0.65,
+      0.35
+    ],
+    "exit_alignment_s": 2.98
+  }
+}
