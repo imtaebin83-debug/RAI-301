@@ -43,6 +43,7 @@ class Mission3(Mission):
     ENTRY_SPEED = .38
     STRAIGHT_SPEED = .28
     CONNECTOR_SPEED = .28
+    WAYPOINT_TIMEOUT_S = 300.0
 
     def _sim_seconds(self):
         clock = self.latest("/clock", Clock, timeout=0.)
@@ -99,7 +100,7 @@ class Mission3(Mission):
                 kind = "strip" if previous[1] == last_target[1] else "connector"
                 speed = self.STRAIGHT_SPEED if kind == "strip" else self.CONNECTOR_SPEED
                 if not self._drive_segment(
-                    timings, nav.goto, kind, last_target, speed, min(85., remaining),
+                    timings, nav.goto, kind, last_target, speed, min(self.WAYPOINT_TIMEOUT_S, remaining),
                 ):
                     failure_reason = f"waypoint not reached ({last_target[0]:.2f}, {last_target[1]:.2f})"
                     break
