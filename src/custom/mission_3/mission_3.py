@@ -18,8 +18,8 @@ if str(SRC_ROOT) not in sys.path:
 
 from custom.sensor_mission import Mission
 from mission_api import MissionResult, run_standalone  # noqa: E402
-from custom.navigation import Navigator
-from custom.mission_3.command_calibration import MotionCalibration, mid_straight_vx
+from custom.navigation import Navigator, wrap
+from custom.mission_3.command_calibration import MotionCalibration, aligned_straight_vx
 
 
 class Mission3(Mission):
@@ -28,13 +28,13 @@ class Mission3(Mission):
     ENTRY = (14.0, 20.125)
     EXIT = (13.65, 11.375)
     EXIT_HEADING = 0.0
+    FIRST_STRIP_CHECKPOINT_X = 12.4
 
     # Public floor bounds: north edge y=20.75 m, each strip is 1.15 m wide.
     # The five published widths can appear in any order. Select the middle
     # of the overlap of each interior strip across every possible prefix.
     # These centers are fixed before a scenario is drawn.
     COURSE = (
-        (12.4, 20.125),
         (6.075, 20.125),
         (6.075, 18.425),
         (12.425, 18.425),
@@ -51,7 +51,7 @@ class Mission3(Mission):
     ENTRY_TIMEOUT_S = 300.0
     STRAIGHT_SPEED = .34
     LONG_STRAIGHT_SPEED = 0.40
-    MID_STRAIGHT_SPEED = .44
+    FAST_STRAIGHT_SPEED = .60
     LONG_STRAIGHT_MIN_M = 6.0
     COMMAND_HOLD_S = .5
     CONNECTOR_SPEED = .28
@@ -188,40 +188,57 @@ class Mission3(Mission):
             phase[previous] += min(now - since, self.COMMAND_HOLD_S)
         self._last_segment_command = (category, now)
 
+    def _straight_command(self, phase, vx, vy, wz):
+        pose = self.latest("/custom/estimated_pose", PoseStamped, timeout=0.)
+        clock_s = self._sim_seconds()
+        if pose is None or clock_s is None or pose.header.frame_id.lstrip("/") != "map":
+            return vx
+        stamp = pose.header.stamp
+        if not 0. <= clock_s - (stamp.sec + stamp.nanosec * 1e-9) <= .50:
+            return vx
+        p, q = pose.pose.position, pose.pose.orientation
+        if not all(math.isfinite(v) for v in (p.x, p.y, q.x, q.y, q.z, q.w)):
+            return vx
+        start_x, end_x, center_y = self._straight_segment
+        direction = 1. if end_x > start_x else -1.
+        along = direction * (p.x - start_x)
+        lateral = p.y - center_y
+        yaw = math.atan2(2. * (q.w * q.z + q.x * q.y), 1. - 2. * (q.y * q.y + q.z * q.z))
+        yaw_error = wrap(yaw - (0. if direction > 0. else math.pi))
+        adjusted_vx = aligned_straight_vx(
+            vx, vy, wz, along=along, length=abs(end_x - start_x),
+            lateral=lateral, yaw_error=yaw_error, base=self.LONG_STRAIGHT_SPEED,
+            cap=self.FAST_STRAIGHT_SPEED,
+        )
+        if adjusted_vx > vx:
+            phase["fast_straight_commands"] += 1
+            key = "alignment_peak_vx_mps" if along < 1. else "middle_peak_vx_mps"
+            phase[key] = round(max(phase[key], adjusted_vx), 4)
+        checkpoint = phase.get("pass_through_x_m")
+        if checkpoint is not None and abs(lateral) <= .20:
+            if abs(p.x - checkpoint) <= .25 and not (vx or vy or wz):
+                phase["checkpoint_stop_commands"] += 1
+            if phase["pass_through"] is None and direction * (p.x - checkpoint) >= 0. and vx > 0.:
+                phase["pass_through"] = {"estimated_xy": [round(p.x, 3), round(p.y, 3)],
+                                         "forward_command_mps": round(adjusted_vx, 4)}
+        return adjusted_vx
+
     def cmd_vel(self, vx=0., vy=0., wz=0.):
         phase = getattr(self, "_motion_phase", None)
         if phase is not None:
-            category = None
-            if vx or vy:
-                category = "translation_command_s"
-            elif wz:
-                category = "turn_command_s"
+            category = "translation_command_s" if vx or vy else "turn_command_s" if wz else None
             now = time.monotonic()
+            straight = self._straight_segment is not None
             vx, vy, wz = self._motion_calibration.apply(
-                phase["kind"], phase["speed_limit_mps"], now, vx, vy, wz,
+                phase["kind"], phase["speed_limit_mps"], now, vx, vy, wz, restart=not straight,
             )
-            if self._straight_segment is not None and .38 <= vx <= self.LONG_STRAIGHT_SPEED:
-                pose = self.latest("/custom/estimated_pose", PoseStamped, timeout=0.)
-                clock_s = self._sim_seconds()
-                if pose is not None and clock_s is not None and pose.header.frame_id.lstrip("/") == "map":
-                    stamp = pose.header.stamp
-                    position = pose.pose.position
-                    adjusted_vx = mid_straight_vx(
-                        vx, vy, wz, position=(position.x, position.y),
-                        age_s=clock_s - (stamp.sec + stamp.nanosec * 1e-9),
-                        segment=self._straight_segment, base=self.LONG_STRAIGHT_SPEED,
-                        cap=self.MID_STRAIGHT_SPEED,
-                    )
-                    if adjusted_vx > vx:
-                        phase["mid_straight_boost_commands"] += 1
-                        phase["mid_straight_max_vx_mps"] = round(
-                            max(phase["mid_straight_max_vx_mps"], adjusted_vx), 4,
-                        )
-                        vx = adjusted_vx
+            if straight:
+                vx = self._straight_command(phase, vx, vy, wz)
             self._stamp_command(phase, category, now)
         return super().cmd_vel(vx, vy, wz)
 
-    def _drive_segment(self, timings, move, kind, target, speed, timeout, *, straight_start=None):
+    def _drive_segment(self, timings, move, kind, target, speed, timeout, *,
+                       straight_start=None, checkpoint=None):
         started = time.monotonic()
         sim_started = self._sim_seconds()
         phase = {"kind": kind, "target": target, "speed_limit_mps": speed, "reached": False}
@@ -230,13 +247,18 @@ class Mission3(Mission):
         self._straight_segment = None
         if straight_start is not None:
             self._straight_segment = (straight_start, *target)
-            phase.update(mid_straight_limit_mps=self.MID_STRAIGHT_SPEED,
-                         mid_straight_boost_commands=0, mid_straight_max_vx_mps=0.)
+            phase.update(fast_straight_limit_mps=self.FAST_STRAIGHT_SPEED,
+                         fast_straight_commands=0, alignment_peak_vx_mps=0., middle_peak_vx_mps=0.)
+        if checkpoint is not None:
+            phase.update(pass_through_x_m=checkpoint, pass_through=None, checkpoint_stop_commands=0)
         self._last_segment_command = (None, started)
         self._motion_calibration = MotionCalibration()
         self._motion_phase = phase
         try:
             phase["reached"] = move(*target, tolerance=.12, timeout=timeout, speed=speed)
+            if checkpoint is not None and phase["pass_through"] is None:
+                self.log("[mission3] first strip checkpoint was not observed under a forward command")
+                phase["reached"] = False
             return phase["reached"]
         finally:
             self._stamp_command(phase, None, time.monotonic())
@@ -301,6 +323,7 @@ class Mission3(Mission):
                 if not self._drive_segment(
                     timings, move, kind, last_target, speed, min(self.WAYPOINT_TIMEOUT_S, remaining),
                     straight_start=straight_start,
+                    checkpoint=self.FIRST_STRIP_CHECKPOINT_X if previous == self.ENTRY else None,
                 ):
                     failure_reason = (
                         "run deadline reached" if time.monotonic() >= deadline

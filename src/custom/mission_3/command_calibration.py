@@ -34,14 +34,14 @@ class MotionCalibration:
     def reset_segment(self):
         self._restart_until = None
 
-    def apply(self, kind, speed, now, vx, vy, wz):
+    def apply(self, kind, speed, now, vx, vy, wz, *, restart=True):
         if kind == "entry":
             return vx, vy, wz
         if not vx and not vy and wz:
             key = "positive_turn" if wz > 0. else "negative_turn"
             gain, cap, floor = self.profile[key]
             return vx, vy, math.copysign(min(max(abs(wz) * gain, floor), cap), wz)
-        if (kind in ("strip", "exit") and speed >= .40 and vx >= .28
+        if (restart and kind in ("strip", "exit") and speed >= .40 and vx >= .28
                 and abs(vy) <= .09 and abs(wz) <= .18):
             gain, duration, cap = self.profile["restart"]
             if self._restart_until is None:
@@ -51,16 +51,11 @@ class MotionCalibration:
         return vx, vy, wz
 
 
-def mid_straight_vx(vx, vy, wz, *, position, age_s, segment, base, cap):
-    """Raise forward speed at the center of a long strip using fresh map pose."""
-    x, y = position
-    start_x, end_x, center_y = segment
-    if (not all(math.isfinite(v) for v in (x, y, age_s))
-            or not 0. <= age_s <= .50 or abs(y - center_y) > .12
-            or abs(vy) > .06 or abs(wz) > .12):
+def aligned_straight_vx(vx, vy, wz, *, along, length, lateral, yaw_error, base, cap):
+    """Raise the aligned command immediately, then taper before the next stop."""
+    if (not .38 <= vx <= base or abs(vy) > .06 or abs(wz) > .12
+            or abs(lateral) > .12 or abs(yaw_error) > .11 or along < -.12):
         return vx
-    # The first and last metre retain the normal alignment and braking commands.
-    direction = 1. if end_x > start_x else -1.
-    clearance = min(direction * (x - start_x), direction * (end_x - x))
-    fraction = min(1., max(0., (clearance - 1.) / .35))
+    # Slow to the normal speed 1.1 m before the end, ahead of the existing waypoint stop.
+    fraction = min(1., max(0., (length - along - 1.1) / .55))
     return min(cap, vx + (cap - base) * fraction)
