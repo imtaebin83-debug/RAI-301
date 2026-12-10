@@ -6,6 +6,7 @@ import math
 import os
 import sys
 import time
+from functools import partial
 from pathlib import Path
 
 from rosgraph_msgs.msg import Clock
@@ -46,6 +47,8 @@ class Mission3(Mission):
     STRAIGHT_SPEED = .34
     CONNECTOR_SPEED = .28
     WAYPOINT_TIMEOUT_S = 300.0
+    STALL_RETRIES = 2
+    MIN_RETRY_PROGRESS_M = .10
     RUN_BUDGET_S = 30 * 60
     JUDGE_RESERVE_S = 5.0
 
@@ -64,6 +67,38 @@ class Mission3(Mission):
         if clock is None:
             return None
         return clock.clock.sec + clock.clock.nanosec * 1e-9
+
+    @staticmethod
+    def _observed_distance(nav, target):
+        try:
+            return math.dist(nav.pose()[:2], target)
+        except RuntimeError:
+            # Navigator has already stopped on an invalid or stale estimate.
+            return None
+
+    def _goto_with_stall_recovery(self, nav, x, y, *, tolerance, timeout, speed):
+        """Allow a bounded repeat when fresh sensor poses show real progress."""
+        target = (x, y)
+        deadline = time.monotonic() + timeout
+        respawns = self.respawn_count
+        distance = self._observed_distance(nav, target)
+        for attempt in range(self.STALL_RETRIES + 1):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or self.respawn_count != respawns:
+                return False
+            reached = nav.goto(x, y, tolerance=tolerance, timeout=remaining, speed=speed)
+            if reached:
+                return self.respawn_count == respawns
+            if (nav.last_failure != "stalled" or attempt == self.STALL_RETRIES
+                    or self.respawn_count != respawns or distance is None):
+                return False
+            observed = self._observed_distance(nav, target)
+            if observed is None or distance - observed < self.MIN_RETRY_PROGRESS_M:
+                return False
+            self.log(f"[mission3] stall retry {attempt + 1}/{self.STALL_RETRIES} to {target}; "
+                     f"sensor goal distance {distance:.2f}m -> {observed:.2f}m")
+            distance = observed
+        return False
 
     def _drive_segment(self, timings, move, kind, target, speed, timeout):
         started = time.monotonic()
@@ -109,6 +144,7 @@ class Mission3(Mission):
             ):
                 raise RuntimeError("Could not reach cliff entry through public doors")
 
+            goto = partial(self._goto_with_stall_recovery, nav)
             previous = self.ENTRY
             for last_target in self.COURSE:
                 if self.gap_falls != falls:
@@ -121,7 +157,7 @@ class Mission3(Mission):
                 kind = "strip" if previous[1] == last_target[1] else "connector"
                 speed = self.STRAIGHT_SPEED if kind == "strip" else self.CONNECTOR_SPEED
                 if not self._drive_segment(
-                    timings, nav.goto, kind, last_target, speed, min(self.WAYPOINT_TIMEOUT_S, remaining),
+                    timings, goto, kind, last_target, speed, min(self.WAYPOINT_TIMEOUT_S, remaining),
                 ):
                     failure_reason = (
                         "run deadline reached" if time.monotonic() >= deadline
