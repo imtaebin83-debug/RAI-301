@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -41,9 +43,21 @@ class Mission3(Mission):
         (13.65, 11.375),
     )
     ENTRY_SPEED = .38
-    STRAIGHT_SPEED = .28
+    STRAIGHT_SPEED = .34
     CONNECTOR_SPEED = .28
     WAYPOINT_TIMEOUT_S = 300.0
+    RUN_BUDGET_S = 30 * 60
+    JUDGE_RESERVE_S = 5.0
+
+    def _course_deadline(self, started):
+        deadline_file = os.environ.get("HAIC_RUN_DEADLINE_FILE")
+        deadline = started + self.RUN_BUDGET_S
+        if deadline_file:
+            run_deadline = float(Path(deadline_file).read_text().strip())
+            if not math.isfinite(run_deadline):
+                raise ValueError("Run deadline must be a finite monotonic time")
+            deadline = min(deadline, run_deadline - self.JUDGE_RESERVE_S)
+        return deadline
 
     def _sim_seconds(self):
         clock = self.latest("/clock", Clock, timeout=0.)
@@ -70,10 +84,15 @@ class Mission3(Mission):
             )
 
     def run(self) -> MissionResult:
-        deadline = time.monotonic() + 600
+        started = time.monotonic()
         timings = []
         try:
-            self.begin_mission(3, timeout=15.)
+            deadline = self._course_deadline(started)
+            budget = deadline - started
+            if budget <= 0:
+                raise TimeoutError("No run time remains for cliff crossing")
+            self.log(f"[mission3] available wall time {budget:.2f}s")
+            self.begin_mission(3, timeout=min(15., budget))
             nav = Navigator(self, None)
             falls = self.gap_falls
             completed = 0
@@ -82,9 +101,11 @@ class Mission3(Mission):
 
             # Other missions may end in the cone or classroom: first traverse
             # public doors instead of drawing a straight line through a wall.
+            entry_budget = min(140., deadline - time.monotonic())
+            if entry_budget <= 0:
+                raise TimeoutError("Run deadline reached before cliff entry")
             if not self._drive_segment(
-                timings, nav.route_to, "entry", self.ENTRY, self.ENTRY_SPEED,
-                min(140., deadline - time.monotonic()),
+                timings, nav.route_to, "entry", self.ENTRY, self.ENTRY_SPEED, entry_budget,
             ):
                 raise RuntimeError("Could not reach cliff entry through public doors")
 
@@ -102,7 +123,10 @@ class Mission3(Mission):
                 if not self._drive_segment(
                     timings, nav.goto, kind, last_target, speed, min(self.WAYPOINT_TIMEOUT_S, remaining),
                 ):
-                    failure_reason = f"waypoint not reached ({last_target[0]:.2f}, {last_target[1]:.2f})"
+                    failure_reason = (
+                        "run deadline reached" if time.monotonic() >= deadline
+                        else f"waypoint not reached ({last_target[0]:.2f}, {last_target[1]:.2f})"
+                    )
                     break
                 completed += 1
                 previous = last_target
@@ -118,6 +142,7 @@ class Mission3(Mission):
                 last_target=last_target,
                 failure_reason=failure_reason,
                 gap_falls=self.gap_falls,
+                available_wall_seconds=round(budget, 3),
                 segment_timings=timings,
             )
         except Exception as exc:
