@@ -48,7 +48,8 @@ class Mission3(Mission):
     STRAIGHT_SPEED = .34
     CONNECTOR_SPEED = .28
     WAYPOINT_TIMEOUT_S = 300.0
-    STALL_RETRIES = 2
+    WAYPOINT_RETRIES = 2
+    POSE_RECOVERY_S = 4.0
     MIN_RETRY_PROGRESS_M = .10
     RUN_BUDGET_S = 30 * 60
     JUDGE_RESERVE_S = 5.0
@@ -77,26 +78,51 @@ class Mission3(Mission):
             # Navigator has already stopped on an invalid or stale estimate.
             return None
 
-    def _goto_with_stall_recovery(self, nav, x, y, *, tolerance, timeout, speed):
-        """Allow a bounded repeat when fresh sensor poses show real progress."""
+    def _wait_for_observed_distance(self, nav, target, deadline, respawns):
+        nav.stop()
+        while self.respawn_count == respawns:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            observed = self._observed_distance(nav, target)
+            if observed is not None:
+                return observed
+            time.sleep(min(.1, remaining))
+        return None
+
+    def _goto_with_recovery(self, nav, x, y, *, tolerance, timeout, speed):
+        """Bound retries on a healthy advancing pose or a recovered sensor pose."""
         target = (x, y)
         deadline = time.monotonic() + timeout
         respawns = self.respawn_count
         distance = self._observed_distance(nav, target)
-        for attempt in range(self.STALL_RETRIES + 1):
+        for attempt in range(self.WAYPOINT_RETRIES + 1):
             remaining = deadline - time.monotonic()
             if remaining <= 0 or self.respawn_count != respawns:
                 return False
-            reached = nav.goto(x, y, tolerance=tolerance, timeout=remaining, speed=speed)
+            try:
+                reached = nav.goto(x, y, tolerance=tolerance, timeout=remaining, speed=speed)
+            except RuntimeError as exc:
+                if (not str(exc).startswith("Stale localization:")
+                        or attempt == self.WAYPOINT_RETRIES
+                        or self.respawn_count != respawns):
+                    raise
+                self.log(f"[mission3] waiting stopped for sensor pose at target {target}")
+                until = min(deadline, time.monotonic() + self.POSE_RECOVERY_S)
+                distance = self._wait_for_observed_distance(nav, target, until, respawns)
+                if distance is None:
+                    raise
+                self.log(f"[mission3] localization retry {attempt + 1}/{self.WAYPOINT_RETRIES} to {target}")
+                continue
             if reached:
                 return self.respawn_count == respawns
-            if (nav.last_failure != "stalled" or attempt == self.STALL_RETRIES
+            if (nav.last_failure != "stalled" or attempt == self.WAYPOINT_RETRIES
                     or self.respawn_count != respawns or distance is None):
                 return False
             observed = self._observed_distance(nav, target)
             if observed is None or distance - observed < self.MIN_RETRY_PROGRESS_M:
                 return False
-            self.log(f"[mission3] stall retry {attempt + 1}/{self.STALL_RETRIES} to {target}; "
+            self.log(f"[mission3] stall retry {attempt + 1}/{self.WAYPOINT_RETRIES} to {target}; "
                      f"sensor goal distance {distance:.2f}m -> {observed:.2f}m")
             distance = observed
         return False
@@ -145,7 +171,7 @@ class Mission3(Mission):
             ):
                 raise RuntimeError("Could not reach cliff entry through public doors")
 
-            goto = partial(self._goto_with_stall_recovery, nav)
+            goto = partial(self._goto_with_recovery, nav)
             previous = self.ENTRY
             for last_target in self.COURSE:
                 if self.gap_falls != falls:
