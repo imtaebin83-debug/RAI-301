@@ -20,6 +20,7 @@ from custom.sensor_mission import Mission
 from mission_api import MissionResult, run_standalone  # noqa: E402
 from custom.navigation import Navigator, wrap
 from custom.mission_3.command_calibration import MotionCalibration, aligned_straight_vx
+from custom.mission_3.rolling_corner import RollingCorner
 
 
 class Mission3(Mission):
@@ -143,6 +144,52 @@ class Mission3(Mission):
                      f"sensor goal distance {distance:.2f}m -> {observed:.2f}m")
             distance = observed
         return False
+
+    def _roll_corner(self, nav, corner, x, y, *, tolerance, timeout, speed):
+        deadline = time.monotonic() + timeout
+        respawns = self.respawn_count
+        phase = self._motion_phase
+        phase.update(rolling_status="attempted", moving_turn_commands=0, corner_stop_commands=0)
+        best = -math.inf
+        progress_at = time.monotonic()
+        while time.monotonic() < deadline and self.respawn_count == respawns:
+            try:
+                pose = nav.pose()
+            except RuntimeError:
+                reason = "localization interrupted"
+                break
+            along, reason, command = corner.command(*pose, speed)
+            now = time.monotonic()
+            if reason == "complete":
+                phase["rolling_status"] = "blended"
+                return True
+            if command is None:
+                break
+            if along > best + .05:
+                best, progress_at = along, now
+            if now - progress_at > 3.5:
+                reason = "insufficient corner progress"
+                break
+            vx, vy, wz = command
+            if reason == "arc":
+                if vx > .02 and abs(wz) > .10:
+                    phase["moving_turn_commands"] += 1
+                if not (vx or vy or wz):
+                    phase["corner_stop_commands"] += 1
+            self.cmd_vel(vx, vy, wz)
+            time.sleep(.06)
+        else:
+            nav.stop()
+            return False
+
+        nav.stop()
+        phase["rolling_status"] = "fallback"
+        phase["rolling_reason"] = reason
+        self.log(f"[mission3] rolling corner fallback at {(x, y)}: {reason}")
+        remaining = deadline - time.monotonic()
+        if remaining <= 0. or self.respawn_count != respawns:
+            return False
+        return self._goto_with_recovery(nav, x, y, tolerance=tolerance, timeout=remaining, speed=speed)
 
     def _goto_exit(self, nav, x, y, *, tolerance, timeout, speed):
         """Finish the corner before following the last floor strip east."""
@@ -302,7 +349,7 @@ class Mission3(Mission):
 
             goto = partial(self._goto_with_recovery, nav)
             previous = self.ENTRY
-            for last_target in self.COURSE:
+            for index, last_target in enumerate(self.COURSE):
                 if self.gap_falls != falls:
                     failure_reason = "public respawn observed"
                     break
@@ -320,6 +367,9 @@ class Mission3(Mission):
                 if last_target == self.EXIT:
                     kind = "exit"
                     move = partial(self._goto_exit, nav)
+                elif index < len(self.COURSE) - 2:
+                    move = partial(self._roll_corner, nav,
+                                   RollingCorner(previous, last_target, self.COURSE[index + 1]))
                 if not self._drive_segment(
                     timings, move, kind, last_target, speed, min(self.WAYPOINT_TIMEOUT_S, remaining),
                     straight_start=straight_start,

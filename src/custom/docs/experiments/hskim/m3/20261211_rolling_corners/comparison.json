@@ -1,0 +1,139 @@
+{
+  "standard": {
+    "original_file": "/home/aril/rai-worktrees/hskim-m3-rolling-20261211.mFv1FN/standard/evaluation/web_m3_calibrated_309_20261211-010015/run_20261211-010024.json",
+    "order": [
+      1,
+      2,
+      3
+    ],
+    "plan_wall_s": 206.47,
+    "verdicts": [
+      [
+        "PASS",
+        21.23
+      ],
+      [
+        "PASS",
+        17.37
+      ],
+      [
+        "PASS",
+        145.32
+      ]
+    ],
+    "previous_pelvis": [
+      15.505,
+      24.054,
+      0.779
+    ],
+    "old_m3": 161.11,
+    "m3": 145.32,
+    "gain": 15.79,
+    "official_exit": {
+      "mission": 3,
+      "pelvis": [
+        13.737,
+        11.367,
+        0.78
+      ],
+      "success": true,
+      "summary": "crossed entrance -> exit; pelvis (13.74, 11.37) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+      "crossed": true,
+      "in_exit_zone": true,
+      "exit_zone": [
+        13.0,
+        14.2,
+        10.775,
+        11.975
+      ]
+    },
+    "respawns": 0,
+    "corners_blended": 9,
+    "fallback": [],
+    "moving_turn_commands": 364,
+    "blended_without_zero": 9,
+    "entry_s": 25.026,
+    "straights_s": 88.701,
+    "connectors_s": 31.426,
+    "turn_only_s": 10.92,
+    "old_turn_only_s": 29.839,
+    "exit_alignment_s": 2.86,
+    "checkpoint": {
+      "estimated_xy": [
+        12.371,
+        20.16
+      ],
+      "forward_command_mps": 0.5999
+    },
+    "rtf": 1.0
+  },
+  "alternate": {
+    "original_file": "/home/aril/rai-worktrees/hskim-m3-rolling-20261211.mFv1FN/alternate/evaluation/web_m3_calibrated_309_20261211-010354/run_20261211-010403.json",
+    "order": [
+      2,
+      1,
+      3
+    ],
+    "plan_wall_s": 247.82,
+    "verdicts": [
+      [
+        "PASS",
+        39.2
+      ],
+      [
+        "PASS",
+        34.89
+      ],
+      [
+        "PASS",
+        146.61
+      ]
+    ],
+    "previous_pelvis": [
+      15.494,
+      13.543,
+      0.78
+    ],
+    "old_m3": 166.79,
+    "m3": 146.61,
+    "gain": 20.18,
+    "official_exit": {
+      "mission": 3,
+      "pelvis": [
+        13.673,
+        11.376,
+        0.78
+      ],
+      "success": true,
+      "summary": "crossed entrance -> exit; pelvis (13.67, 11.38) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+      "crossed": true,
+      "in_exit_zone": true,
+      "exit_zone": [
+        13.0,
+        14.2,
+        10.775,
+        11.975
+      ]
+    },
+    "respawns": 0,
+    "corners_blended": 9,
+    "fallback": [],
+    "moving_turn_commands": 354,
+    "blended_without_zero": 9,
+    "entry_s": 24.471,
+    "straights_s": 90.591,
+    "connectors_s": 31.479,
+    "turn_only_s": 10.451,
+    "old_turn_only_s": 30.512,
+    "exit_alignment_s": 2.9,
+    "checkpoint": {
+      "estimated_xy": [
+        12.338,
+        20.044
+      ],
+      "forward_command_mps": 0.5998
+    },
+    "rtf": 1.0
+  },
+  "push_qualified": true
+}
