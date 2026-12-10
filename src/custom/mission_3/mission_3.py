@@ -9,6 +9,7 @@ import time
 from functools import partial
 from pathlib import Path
 
+from geometry_msgs.msg import PoseStamped
 from rosgraph_msgs.msg import Clock
 
 SRC_ROOT = Path(__file__).resolve().parents[2]
@@ -24,6 +25,8 @@ class Mission3(Mission):
     MISSION = 3
 
     ENTRY = (14.0, 20.125)
+    EXIT = (13.65, 11.375)
+    EXIT_HEADING = 0.0
 
     # Public floor bounds: north edge y=20.75 m, each strip is 1.15 m wide.
     # The five published widths can appear in any order. Select the middle
@@ -41,7 +44,7 @@ class Mission3(Mission):
         (12.425, 13.075),
         (6.075, 13.075),
         (6.075, 11.375),
-        (13.65, 11.375),
+        EXIT,
     )
     ENTRY_SPEED = .38
     ENTRY_TIMEOUT_S = 300.0
@@ -50,6 +53,7 @@ class Mission3(Mission):
     WAYPOINT_TIMEOUT_S = 300.0
     WAYPOINT_RETRIES = 2
     POSE_RECOVERY_S = 4.0
+    EXIT_ALIGN_TIMEOUT_S = 60.0
     MIN_RETRY_PROGRESS_M = .10
     RUN_BUDGET_S = 30 * 60
     JUDGE_RESERVE_S = 5.0
@@ -78,15 +82,23 @@ class Mission3(Mission):
             # Navigator has already stopped on an invalid or stale estimate.
             return None
 
-    def _wait_for_observed_distance(self, nav, target, deadline, respawns):
+    def _pose_stamp(self):
+        msg = self.latest("/custom/estimated_pose", PoseStamped, timeout=0.)
+        if msg is None:
+            return (-1, -1)
+        stamp = msg.header.stamp
+        return stamp.sec, stamp.nanosec
+
+    def _wait_for_observed_distance(self, nav, target, deadline, respawns, *, after_stamp=None):
         nav.stop()
         while self.respawn_count == respawns:
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 break
-            observed = self._observed_distance(nav, target)
-            if observed is not None:
-                return observed
+            if after_stamp is None or self._pose_stamp() > after_stamp:
+                observed = self._observed_distance(nav, target)
+                if observed is not None:
+                    return observed
             time.sleep(min(.1, remaining))
         return None
 
@@ -126,6 +138,44 @@ class Mission3(Mission):
                      f"sensor goal distance {distance:.2f}m -> {observed:.2f}m")
             distance = observed
         return False
+
+    def _goto_exit(self, nav, x, y, *, tolerance, timeout, speed):
+        """Finish the corner before following the last floor strip east."""
+        target = (x, y)
+        started = time.monotonic()
+        deadline = started + timeout
+        turn_deadline = min(deadline, started + self.EXIT_ALIGN_TIMEOUT_S)
+        respawns = self.respawn_count
+        for attempt in range(self.WAYPOINT_RETRIES + 1):
+            remaining = turn_deadline - time.monotonic()
+            if remaining <= 0 or self.respawn_count != respawns:
+                return False
+            try:
+                if not nav.face(self.EXIT_HEADING, timeout=remaining):
+                    return False
+            except RuntimeError as exc:
+                if not str(exc).startswith("Stale localization:") or attempt == self.WAYPOINT_RETRIES:
+                    raise
+                self.log("[mission3] waiting stopped for fresh pose during exit alignment")
+                until = min(turn_deadline, time.monotonic() + self.POSE_RECOVERY_S)
+                if self._wait_for_observed_distance(
+                    nav, target, until, respawns, after_stamp=self._pose_stamp(),
+                ) is None:
+                    raise
+            else:
+                break
+
+        until = min(deadline, time.monotonic() + self.POSE_RECOVERY_S)
+        if self._wait_for_observed_distance(
+            nav, target, until, respawns, after_stamp=self._pose_stamp(),
+        ) is None:
+            self.log("[mission3] exit alignment did not receive a newer valid pose")
+            return False
+        self.log(f"[mission3] exit aligned with a newer valid pose in {time.monotonic() - started:.2f}s")
+        remaining = deadline - time.monotonic()
+        if remaining <= 0 or self.respawn_count != respawns:
+            return False
+        return self._goto_with_recovery(nav, x, y, tolerance=tolerance, timeout=remaining, speed=speed)
 
     def _drive_segment(self, timings, move, kind, target, speed, timeout):
         started = time.monotonic()
@@ -183,8 +233,12 @@ class Mission3(Mission):
                     break
                 kind = "strip" if previous[1] == last_target[1] else "connector"
                 speed = self.STRAIGHT_SPEED if kind == "strip" else self.CONNECTOR_SPEED
+                move = goto
+                if last_target == self.EXIT:
+                    kind = "exit"
+                    move = partial(self._goto_exit, nav)
                 if not self._drive_segment(
-                    timings, goto, kind, last_target, speed, min(self.WAYPOINT_TIMEOUT_S, remaining),
+                    timings, move, kind, last_target, speed, min(self.WAYPOINT_TIMEOUT_S, remaining),
                 ):
                     failure_reason = (
                         "run deadline reached" if time.monotonic() >= deadline
