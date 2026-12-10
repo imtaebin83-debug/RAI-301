@@ -1,0 +1,126 @@
+{
+  "condition_met": true,
+  "baseline": {
+    "missions": [
+      [
+        1,
+        "PASS",
+        20.96
+      ],
+      [
+        2,
+        "PASS",
+        18.26
+      ],
+      [
+        3,
+        "PASS",
+        191.32
+      ]
+    ],
+    "respawns": 0,
+    "judge": {
+      "mission": 3,
+      "pelvis": [
+        13.694,
+        11.368,
+        0.78
+      ],
+      "success": true,
+      "summary": "crossed entrance -> exit; pelvis (13.69, 11.37) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+      "crossed": true,
+      "in_exit_zone": true,
+      "exit_zone": [
+        13.0,
+        14.2,
+        10.775,
+        11.975
+      ]
+    },
+    "m2_pelvis": [
+      15.51,
+      24.018,
+      0.78
+    ],
+    "command_to_verdict_s": 257.0,
+    "rtf": 1.0,
+    "entry_s": 25.198,
+    "course_s": 166.061,
+    "turn_command_s": 23.003,
+    "waypoints": 12,
+    "connectors": 5,
+    "capture": {
+      "topic": "/camera/color/image_raw",
+      "frames": 1361,
+      "fps": 10,
+      "size": [
+        640,
+        480
+      ],
+      "sampled_wall_seconds": 257.036
+    }
+  },
+  "candidate": {
+    "missions": [
+      [
+        1,
+        "PASS",
+        21.38
+      ],
+      [
+        2,
+        "PASS",
+        24.18
+      ],
+      [
+        3,
+        "PASS",
+        189.35
+      ]
+    ],
+    "respawns": 0,
+    "judge": {
+      "mission": 3,
+      "pelvis": [
+        13.747,
+        11.363,
+        0.78
+      ],
+      "success": true,
+      "summary": "crossed entrance -> exit; pelvis (13.75, 11.36) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+      "crossed": true,
+      "in_exit_zone": true,
+      "exit_zone": [
+        13.0,
+        14.2,
+        10.775,
+        11.975
+      ]
+    },
+    "m2_pelvis": [
+      15.443,
+      23.985,
+      0.78
+    ],
+    "command_to_verdict_s": 261.4,
+    "rtf": 1.0,
+    "entry_s": 24.767,
+    "course_s": 164.419,
+    "turn_command_s": 21.514,
+    "waypoints": 12,
+    "connectors": 5,
+    "capture": {
+      "topic": "/camera/color/image_raw",
+      "frames": 906,
+      "fps": 10,
+      "size": [
+        640,
+        480
+      ],
+      "sampled_wall_seconds": 261.671
+    }
+  },
+  "seconds_saved": 1.97,
+  "scenario_and_instruction_byte_equal": true,
+  "configuration_equal_except_web_port": true
+}
