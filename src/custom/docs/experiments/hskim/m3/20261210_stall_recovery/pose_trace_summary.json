@@ -1,0 +1,419 @@
+{
+  "trace": "/home/aril/rai-worktrees/hskim-m3-pose-recovery-20261210.VTh7ti/evaluation/pose_trace_20261210-202926.jsonl",
+  "valid_records": 1997,
+  "invalid_records": 158,
+  "last_valid_records": [
+    {
+      "version": 1,
+      "valid": true,
+      "measurement_stamp": [
+        198,
+        900000000
+      ],
+      "terminal": false,
+      "backend": "guarded-kiss-icp",
+      "quality": 1.0,
+      "reason": "",
+      "measurement_age": 1.3736076653003693e-05,
+      "rejected_scans": 0,
+      "recovery_count": 0,
+      "metrics": {
+        "dt": 0.1,
+        "translation": 0.028538443224071054,
+        "rotation": 0.024794027207034535,
+        "gyro_error": 0.0013891701958772778,
+        "source_points": 2258,
+        "seconds": 0.2034213577862829,
+        "support": 1.0,
+        "rmse": 0.016923633533721758,
+        "map_points": 500809
+      },
+      "update_seconds": 0.21160249691456556,
+      "wall_monotonic": 1362521.959472443,
+      "transform": [
+        [
+          0.965771181445284,
+          0.2571431713968417,
+          0.0341088623931601,
+          6.201772173553645
+        ],
+        [
+          -0.2567610987004851,
+          0.9663550550634976,
+          -0.015219912855987878,
+          11.416954370577914
+        ],
+        [
+          -0.03687496825626779,
+          0.005941124236930225,
+          0.9993022264354765,
+          1.0600741967470282
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "version": 1,
+      "valid": true,
+      "measurement_stamp": [
+        199,
+        0
+      ],
+      "terminal": false,
+      "backend": "guarded-kiss-icp",
+      "quality": 1.0,
+      "reason": "",
+      "measurement_age": 5.441019311547279e-06,
+      "rejected_scans": 0,
+      "recovery_count": 0,
+      "metrics": {
+        "dt": 0.09999999999999998,
+        "translation": 0.04787098065755006,
+        "rotation": 0.03231166007727366,
+        "gyro_error": 0.0008987230221923643,
+        "source_points": 2284,
+        "seconds": 0.13705798401497304,
+        "support": 1.0,
+        "rmse": 0.01726874775116999,
+        "map_points": 500824
+      },
+      "update_seconds": 0.1401832748670131,
+      "wall_monotonic": 1362523.294898501,
+      "transform": [
+        [
+          0.9695057771738349,
+          0.24371497561507915,
+          0.0257207831820963,
+          6.238623286287407
+        ],
+        [
+          -0.24367588253691083,
+          0.969845376867272,
+          -0.004691400541050678,
+          11.423446354684614
+        ],
+        [
+          -0.026088547227024333,
+          -0.0017191946138527658,
+          0.9996581576086213,
+          1.0500616336155624
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "version": 1,
+      "valid": true,
+      "measurement_stamp": [
+        199,
+        100000000
+      ],
+      "terminal": false,
+      "backend": "guarded-kiss-icp",
+      "quality": 1.0,
+      "reason": "",
+      "measurement_age": 6.2820035964250565e-06,
+      "rejected_scans": 0,
+      "recovery_count": 0,
+      "metrics": {
+        "dt": 0.1,
+        "translation": 0.0411705631672194,
+        "rotation": 0.03879594248370702,
+        "gyro_error": 0.001211326050266756,
+        "source_points": 2312,
+        "seconds": 0.18600759305991232,
+        "support": 1.0,
+        "rmse": 0.01721081694422607,
+        "map_points": 500863
+      },
+      "update_seconds": 0.2106660669669509,
+      "wall_monotonic": 1362524.672977297,
+      "transform": [
+        [
+          0.9759185880935628,
+          0.21743058521312877,
+          0.01751713524933571,
+          6.270686799102646
+        ],
+        [
+          -0.21755235683801652,
+          0.9760339796633809,
+          0.005351875996935514,
+          11.427849194330705
+        ],
+        [
+          -0.015933657699709062,
+          -0.009033889325124406,
+          0.9998322396262134,
+          1.04284954995779
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "version": 1,
+      "valid": true,
+      "measurement_stamp": [
+        199,
+        200000000
+      ],
+      "terminal": false,
+      "backend": "guarded-kiss-icp",
+      "quality": 1.0,
+      "reason": "",
+      "measurement_age": 6.27199187874794e-06,
+      "rejected_scans": 0,
+      "recovery_count": 0,
+      "metrics": {
+        "dt": 0.1,
+        "translation": 0.029766004709575546,
+        "rotation": 0.007379863594464375,
+        "gyro_error": 0.001008664792896932,
+        "source_points": 2338,
+        "seconds": 0.22990581206977367,
+        "support": 1.0,
+        "rmse": 0.01689306949378352,
+        "map_points": 500895
+      },
+      "update_seconds": 0.23785300203599036,
+      "wall_monotonic": 1362525.981367982,
+      "transform": [
+        [
+          0.9780190625039075,
+          0.20718767719464776,
+          0.02349425031075588,
+          6.296353134844725
+        ],
+        [
+          -0.20734606468073152,
+          0.9782573439970528,
+          0.0044920348669534645,
+          11.426443364967987
+        ],
+        [
+          -0.022052728638240527,
+          -0.009264736073871984,
+          0.9997138799802121,
+          1.044294763641815
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "version": 1,
+      "valid": true,
+      "measurement_stamp": [
+        199,
+        300000000
+      ],
+      "terminal": false,
+      "backend": "guarded-kiss-icp",
+      "quality": 1.0,
+      "reason": "",
+      "measurement_age": 7.484108209609985e-06,
+      "rejected_scans": 0,
+      "recovery_count": 0,
+      "metrics": {
+        "dt": 0.1,
+        "translation": 0.03686315522116659,
+        "rotation": 0.0544812191134041,
+        "gyro_error": 0.0010602806270328107,
+        "source_points": 2308,
+        "seconds": 0.20242465403862298,
+        "support": 1.0,
+        "rmse": 0.016802687280509574,
+        "map_points": 500931
+      },
+      "update_seconds": 0.20745202898979187,
+      "wall_monotonic": 1362527.230838997,
+      "transform": [
+        [
+          0.9809798864905372,
+          0.19199877241076088,
+          0.028547043520721262,
+          6.322862270963476
+        ],
+        [
+          -0.19220422500242756,
+          0.981344119215056,
+          0.004610376691980571,
+          11.418066697642416
+        ],
+        [
+          -0.027129286614824628,
+          -0.010009549179988518,
+          0.9995818179283695,
+          1.0427706527961647
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "last_invalid_records": [
+    {
+      "version": 1,
+      "valid": false,
+      "measurement_stamp": [
+        198,
+        800000000
+      ],
+      "terminal": false,
+      "backend": "guarded-kiss-icp",
+      "quality": 1.0,
+      "reason": "no accepted LiDAR measurement for 1.02s",
+      "measurement_age": 1.0150233849417418,
+      "rejected_scans": 0,
+      "recovery_count": 0,
+      "metrics": {
+        "dt": 0.1,
+        "translation": 0.02078632829053105,
+        "rotation": 0.05560874342432906,
+        "gyro_error": 0.0006074559611148559,
+        "source_points": 2234,
+        "seconds": 0.21559866494499147,
+        "support": 1.0,
+        "rmse": 0.016660318557059173,
+        "map_points": 500792
+      },
+      "update_seconds": 5.132588557898998e-05,
+      "wall_monotonic": 1362521.645753365
+    },
+    {
+      "version": 1,
+      "valid": false,
+      "measurement_stamp": [
+        198,
+        900000000
+      ],
+      "terminal": false,
+      "backend": "guarded-kiss-icp",
+      "quality": 1.0,
+      "reason": "no accepted LiDAR measurement for 1.02s",
+      "measurement_age": 1.0174678161274642,
+      "rejected_scans": 0,
+      "recovery_count": 0,
+      "metrics": {
+        "dt": 0.1,
+        "translation": 0.028538443224071054,
+        "rotation": 0.024794027207034535,
+        "gyro_error": 0.0013891701958772778,
+        "source_points": 2258,
+        "seconds": 0.2034213577862829,
+        "support": 1.0,
+        "rmse": 0.016923633533721758,
+        "map_points": 500809
+      },
+      "update_seconds": 4.766997881233692e-05,
+      "wall_monotonic": 1362522.976927064
+    },
+    {
+      "version": 1,
+      "valid": false,
+      "measurement_stamp": [
+        199,
+        0
+      ],
+      "terminal": false,
+      "backend": "guarded-kiss-icp",
+      "quality": 1.0,
+      "reason": "no accepted LiDAR measurement for 1.02s",
+      "measurement_age": 1.015702318167314,
+      "rejected_scans": 0,
+      "recovery_count": 0,
+      "metrics": {
+        "dt": 0.09999999999999998,
+        "translation": 0.04787098065755006,
+        "rotation": 0.03231166007727366,
+        "gyro_error": 0.0008987230221923643,
+        "source_points": 2284,
+        "seconds": 0.13705798401497304,
+        "support": 1.0,
+        "rmse": 0.01726874775116999,
+        "map_points": 500824
+      },
+      "update_seconds": 9.818491525948048e-05,
+      "wall_monotonic": 1362524.310614184
+    },
+    {
+      "version": 1,
+      "valid": false,
+      "measurement_stamp": [
+        199,
+        100000000
+      ],
+      "terminal": false,
+      "backend": "guarded-kiss-icp",
+      "quality": 1.0,
+      "reason": "no accepted LiDAR measurement for 1.02s",
+      "measurement_age": 1.0186519178096205,
+      "rejected_scans": 0,
+      "recovery_count": 0,
+      "metrics": {
+        "dt": 0.1,
+        "translation": 0.0411705631672194,
+        "rotation": 0.03879594248370702,
+        "gyro_error": 0.001211326050266756,
+        "source_points": 2312,
+        "seconds": 0.18600759305991232,
+        "support": 1.0,
+        "rmse": 0.01721081694422607,
+        "map_points": 500863
+      },
+      "update_seconds": 6.032316014170647e-05,
+      "wall_monotonic": 1362525.691634335
+    },
+    {
+      "version": 1,
+      "valid": false,
+      "measurement_stamp": [
+        199,
+        200000000
+      ],
+      "terminal": false,
+      "backend": "guarded-kiss-icp",
+      "quality": 1.0,
+      "reason": "no accepted LiDAR measurement for 1.02s",
+      "measurement_age": 1.0167057409416884,
+      "rejected_scans": 0,
+      "recovery_count": 0,
+      "metrics": {
+        "dt": 0.1,
+        "translation": 0.029766004709575546,
+        "rotation": 0.007379863594464375,
+        "gyro_error": 0.001008664792896932,
+        "source_points": 2338,
+        "seconds": 0.22990581206977367,
+        "support": 1.0,
+        "rmse": 0.01689306949378352,
+        "map_points": 500895
+      },
+      "update_seconds": 5.689682438969612e-05,
+      "wall_monotonic": 1362526.998077901
+    }
+  ]
+}
