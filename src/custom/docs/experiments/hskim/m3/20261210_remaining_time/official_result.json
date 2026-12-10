@@ -1,0 +1,286 @@
+{
+  "run": {
+    "started_at": "2026-12-10T19:41:15+09:00",
+    "package": "hskim-m3-budget-20261210.3UH2gt",
+    "mode": "instruction (web page)",
+    "config": "/home/aril/rai-worktrees/hskim-m3-budget-20261210.3UH2gt/evaluation/web_elapsed_budget_20261210-194105/config.yaml",
+    "scenario": "/home/aril/rai-worktrees/hskim-m3-budget-20261210.3UH2gt/evaluation/web_elapsed_budget_20261210-194105/evaluation_scenario.yaml",
+    "referee": {
+      "goal_radius_m": 0.5,
+      "cone_box_m": 0.5,
+      "cone_box_offset_m": 0.75,
+      "m4_room": "classroom",
+      "m1_goal": null,
+      "m2_color": null
+    },
+    "plans": [
+      {
+        "instruction": "Walk to (15.5, 18.0), then go to the green cone, then cross the cliff course.",
+        "steps": [
+          "mission 1 {'goal': [15.5, 18.0]}",
+          "mission 2 {'color': 'green'}",
+          "mission 3"
+        ],
+        "missions": [
+          1,
+          2,
+          3
+        ],
+        "planned_at": "2026-12-10T19:41:41+09:00",
+        "expected": [
+          1,
+          2,
+          3
+        ],
+        "matches_expected": true,
+        "seconds": 906.0
+      }
+    ],
+    "ended_at": "2026-12-10T19:56:22+09:00"
+  },
+  "missions": [
+    {
+      "mission": 1,
+      "label": "Point-goal navigation",
+      "verdict": "PASS",
+      "success": true,
+      "seconds": 169.13,
+      "started_at": "2026-12-10T19:41:41+09:00",
+      "ended_at": "2026-12-10T19:44:30+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": true,
+          "summary": "0.11 m < 0.50 m from goal world (15.50, 18.00)"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 1,
+        "pelvis": [
+          15.495,
+          17.886,
+          0.778
+        ],
+        "success": true,
+        "summary": "0.11 m < 0.50 m from goal world (15.50, 18.00)",
+        "goal": [
+          15.5,
+          18.0
+        ],
+        "goal_world": [
+          15.5,
+          18.0
+        ],
+        "distance_m": 0.115,
+        "threshold_m": 0.5
+      },
+      "data": {
+        "controller_reached": true,
+        "estimated_pose": [
+          15.494258125126423,
+          17.88822912054775,
+          1.6812723660136841
+        ]
+      },
+      "plan": 0,
+      "step": 1,
+      "of": 3
+    },
+    {
+      "mission": 2,
+      "label": "Cone colour navigation",
+      "verdict": "FAIL",
+      "success": false,
+      "seconds": 69.03,
+      "started_at": "2026-12-10T19:44:32+09:00",
+      "ended_at": "2026-12-10T19:45:41+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": false,
+          "summary": "green cone box: |dx| 0.01 < 0.25, |dy| 3.99 > 0.25 m"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 2,
+        "pelvis": [
+          15.507,
+          20.058,
+          0.78
+        ],
+        "success": false,
+        "summary": "green cone box: |dx| 0.01 < 0.25, |dy| 3.99 > 0.25 m",
+        "color": "green",
+        "box_center": [
+          15.5,
+          24.05
+        ],
+        "box_m": 0.5,
+        "dx_m": 0.007,
+        "dy_m": -3.992
+      },
+      "data": {
+        "error": "Could not face cone survey heading",
+        "reached": false,
+        "phase_seconds": {
+          "begin": 0.67,
+          "observation_point": 39.376,
+          "survey_0": 56.956
+        },
+        "measurements": [],
+        "final_stop": null,
+        "observations_invalidated": false,
+        "restart_required": false,
+        "respawns_during_run": 0
+      },
+      "plan": 0,
+      "step": 2,
+      "of": 3
+    },
+    {
+      "mission": 3,
+      "label": "Cliff crossing",
+      "verdict": "FAIL",
+      "success": false,
+      "seconds": 638.0,
+      "started_at": "2026-12-10T19:45:42+09:00",
+      "ended_at": "2026-12-10T19:56:20+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": false,
+          "summary": "did not cross the course entrance -> exit; pelvis (12.38, 17.66) outside the exit zone x 13.00..14.20, y 10.78..11.97"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 3,
+        "pelvis": [
+          12.383,
+          17.656,
+          0.781
+        ],
+        "success": false,
+        "summary": "did not cross the course entrance -> exit; pelvis (12.38, 17.66) outside the exit zone x 13.00..14.20, y 10.78..11.97",
+        "crossed": false,
+        "in_exit_zone": false,
+        "exit_zone": [
+          13.0,
+          14.2,
+          10.775,
+          11.975
+        ]
+      },
+      "data": {
+        "controller_reached": false,
+        "route_waypoints_completed": 4,
+        "last_target": [
+          12.425,
+          16.65
+        ],
+        "failure_reason": "waypoint not reached (12.43, 16.65)",
+        "gap_falls": 0,
+        "available_wall_seconds": 1528.232,
+        "segment_timings": [
+          {
+            "kind": "entry",
+            "target": [
+              14.0,
+              20.125
+            ],
+            "speed_limit_mps": 0.38,
+            "reached": true,
+            "wall_s": 61.586
+          },
+          {
+            "kind": "strip",
+            "target": [
+              12.4,
+              20.125
+            ],
+            "speed_limit_mps": 0.34,
+            "reached": true,
+            "wall_s": 44.758,
+            "sim_s": 5.4
+          },
+          {
+            "kind": "strip",
+            "target": [
+              6.075,
+              20.125
+            ],
+            "speed_limit_mps": 0.34,
+            "reached": true,
+            "wall_s": 157.171,
+            "sim_s": 18.75
+          },
+          {
+            "kind": "connector",
+            "target": [
+              6.075,
+              18.425
+            ],
+            "speed_limit_mps": 0.28,
+            "reached": true,
+            "wall_s": 68.352,
+            "sim_s": 8.2
+          },
+          {
+            "kind": "strip",
+            "target": [
+              12.425,
+              18.425
+            ],
+            "speed_limit_mps": 0.34,
+            "reached": true,
+            "wall_s": 204.454,
+            "sim_s": 21.502
+          },
+          {
+            "kind": "connector",
+            "target": [
+              12.425,
+              16.65
+            ],
+            "speed_limit_mps": 0.28,
+            "reached": false,
+            "wall_s": 101.0,
+            "sim_s": 8.1
+          }
+        ]
+      },
+      "plan": 0,
+      "step": 3,
+      "of": 3
+    }
+  ],
+  "total": {
+    "missions": 3,
+    "passed": 1,
+    "failed": 2,
+    "not_judged": 0,
+    "mission_seconds": 876.16,
+    "respawns": 0,
+    "penalty_seconds": 0.0,
+    "total_seconds": 876.16,
+    "run_seconds": 907.3,
+    "by_mission": [
+      "1 PASS 169.1s",
+      "2 FAIL 69.0s",
+      "3 FAIL 638.0s"
+    ],
+    "complete": false,
+    "updated_at": "2026-12-10T19:56:22+09:00"
+  }
+}
