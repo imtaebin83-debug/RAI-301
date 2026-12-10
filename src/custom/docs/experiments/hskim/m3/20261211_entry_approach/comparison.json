@@ -1,0 +1,409 @@
+{
+  "standard": {
+    "label": "standard",
+    "raw": "/home/aril/rai-worktrees/hskim-m3-entry-20261211.vfon8N/final/standard/evaluation/web_m3_calibrated_309_20261211-023439/run_20261211-023448.json",
+    "old_m3": 141.57,
+    "m3": 136.89,
+    "m3_gain": 4.68,
+    "official_exit": {
+      "mission": 3,
+      "pelvis": [
+        13.746,
+        11.381,
+        0.78
+      ],
+      "success": true,
+      "summary": "crossed entrance -> exit; pelvis (13.75, 11.38) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+      "crossed": true,
+      "in_exit_zone": true,
+      "exit_zone": [
+        13.0,
+        14.2,
+        10.775,
+        11.975
+      ]
+    },
+    "verdicts": [
+      [
+        1,
+        "PASS",
+        20.94
+      ],
+      [
+        2,
+        "PASS",
+        20.96
+      ],
+      [
+        3,
+        "PASS",
+        136.89
+      ]
+    ],
+    "predecessor_pelvis": [
+      15.498,
+      24.004,
+      0.78
+    ],
+    "old_entry_s": 24.36,
+    "entry_s": 18.513,
+    "old_entry_turn_s": 8.098,
+    "entry_turn_s": 5.207,
+    "entry_route": "cone_door",
+    "entry_rolling_corner": "blended",
+    "entry_rolling_reason": null,
+    "entry_peak_forward_mps": 0.6,
+    "entry_no_internal_stop": true,
+    "entry_zero_commands": 0,
+    "door_crossing": {
+      "estimated_xy": [
+        15.506,
+        20.988
+      ],
+      "forward_command_mps": 0.4295
+    },
+    "entry_pose_reobservations": 0,
+    "course_rolling_corners": 9,
+    "respawns": 0,
+    "connector_nominal_mps": 0.28,
+    "exit_alignment_s": 2.8,
+    "rtf": 1.0
+  },
+  "alternate": {
+    "label": "alternate",
+    "raw": "/home/aril/rai-worktrees/hskim-m3-entry-20261211.vfon8N/final/alternate/evaluation/web_m3_calibrated_309_20261211-023816/run_20261211-023824.json",
+    "old_m3": 144.02,
+    "m3": 138.25,
+    "m3_gain": 5.77,
+    "official_exit": {
+      "mission": 3,
+      "pelvis": [
+        13.745,
+        11.357,
+        0.779
+      ],
+      "success": true,
+      "summary": "crossed entrance -> exit; pelvis (13.74, 11.36) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+      "crossed": true,
+      "in_exit_zone": true,
+      "exit_zone": [
+        13.0,
+        14.2,
+        10.775,
+        11.975
+      ]
+    },
+    "verdicts": [
+      [
+        2,
+        "PASS",
+        31.29
+      ],
+      [
+        1,
+        "PASS",
+        35.32
+      ],
+      [
+        3,
+        "PASS",
+        138.25
+      ]
+    ],
+    "predecessor_pelvis": [
+      15.504,
+      13.54,
+      0.778
+    ],
+    "old_entry_s": 24.601,
+    "entry_s": 19.024,
+    "old_entry_turn_s": 6.285,
+    "entry_turn_s": 6.223,
+    "entry_route": "direct_corridor",
+    "entry_rolling_corner": null,
+    "entry_rolling_reason": null,
+    "entry_peak_forward_mps": 0.6,
+    "entry_no_internal_stop": true,
+    "entry_zero_commands": 0,
+    "door_crossing": null,
+    "entry_pose_reobservations": 0,
+    "course_rolling_corners": 9,
+    "respawns": 0,
+    "connector_nominal_mps": 0.28,
+    "exit_alignment_s": 2.8,
+    "rtf": 1.0
+  },
+  "initial": {
+    "standard": {
+      "label": "standard",
+      "raw": "/home/aril/rai-worktrees/hskim-m3-entry-20261211.vfon8N/standard/evaluation/web_m3_calibrated_309_20261211-021908/run_20261211-021917.json",
+      "old_m3": 141.57,
+      "m3": 138.07,
+      "m3_gain": 3.5,
+      "official_exit": {
+        "mission": 3,
+        "pelvis": [
+          13.664,
+          11.36,
+          0.78
+        ],
+        "success": true,
+        "summary": "crossed entrance -> exit; pelvis (13.66, 11.36) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+        "crossed": true,
+        "in_exit_zone": true,
+        "exit_zone": [
+          13.0,
+          14.2,
+          10.775,
+          11.975
+        ]
+      },
+      "verdicts": [
+        [
+          1,
+          "PASS",
+          20.94
+        ],
+        [
+          2,
+          "PASS",
+          18.13
+        ],
+        [
+          3,
+          "PASS",
+          138.07
+        ]
+      ],
+      "predecessor_pelvis": [
+        15.492,
+        24.02,
+        0.78
+      ],
+      "old_entry_s": 24.36,
+      "entry_s": 21.023,
+      "old_entry_turn_s": 8.098,
+      "entry_turn_s": 8.404,
+      "entry_route": "cone_door",
+      "entry_rolling_corner": "fallback",
+      "entry_rolling_reason": "localization interrupted",
+      "entry_peak_forward_mps": 0.6,
+      "entry_no_internal_stop": false,
+      "entry_zero_commands": 24,
+      "door_crossing": {
+        "estimated_xy": [
+          15.513,
+          20.962
+        ],
+        "forward_command_mps": 0.4295
+      },
+      "entry_pose_reobservations": 0,
+      "course_rolling_corners": 9,
+      "respawns": 0,
+      "connector_nominal_mps": 0.28,
+      "exit_alignment_s": 2.92,
+      "rtf": 1.0
+    },
+    "alternate": {
+      "label": "alternate",
+      "raw": "/home/aril/rai-worktrees/hskim-m3-entry-20261211.vfon8N/alternate/evaluation/web_m3_calibrated_309_20261211-022244/run_20261211-022254.json",
+      "old_m3": 144.02,
+      "m3": 141.06,
+      "m3_gain": 2.96,
+      "official_exit": {
+        "mission": 3,
+        "pelvis": [
+          13.713,
+          11.379,
+          0.78
+        ],
+        "success": true,
+        "summary": "crossed entrance -> exit; pelvis (13.71, 11.38) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+        "crossed": true,
+        "in_exit_zone": true,
+        "exit_zone": [
+          13.0,
+          14.2,
+          10.775,
+          11.975
+        ]
+      },
+      "verdicts": [
+        [
+          2,
+          "PASS",
+          31.52
+        ],
+        [
+          1,
+          "PASS",
+          34.59
+        ],
+        [
+          3,
+          "PASS",
+          141.06
+        ]
+      ],
+      "predecessor_pelvis": [
+        15.48,
+        13.547,
+        0.78
+      ],
+      "old_entry_s": 24.601,
+      "entry_s": 19.288,
+      "old_entry_turn_s": 6.285,
+      "entry_turn_s": 6.468,
+      "entry_route": "direct_corridor",
+      "entry_rolling_corner": null,
+      "entry_rolling_reason": null,
+      "entry_peak_forward_mps": 0.6,
+      "entry_no_internal_stop": true,
+      "entry_zero_commands": 0,
+      "door_crossing": null,
+      "entry_pose_reobservations": 0,
+      "course_rolling_corners": 9,
+      "respawns": 0,
+      "connector_nominal_mps": 0.28,
+      "exit_alignment_s": 4.26,
+      "rtf": 1.0
+    }
+  },
+  "intermediate": {
+    "standard": {
+      "label": "standard",
+      "raw": "/home/aril/rai-worktrees/hskim-m3-entry-20261211.vfon8N/refined/standard/evaluation/web_m3_calibrated_309_20261211-022655/run_20261211-022705.json",
+      "old_m3": 141.57,
+      "m3": 139.35,
+      "m3_gain": 2.22,
+      "official_exit": {
+        "mission": 3,
+        "pelvis": [
+          13.685,
+          11.371,
+          0.779
+        ],
+        "success": true,
+        "summary": "crossed entrance -> exit; pelvis (13.69, 11.37) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+        "crossed": true,
+        "in_exit_zone": true,
+        "exit_zone": [
+          13.0,
+          14.2,
+          10.775,
+          11.975
+        ]
+      },
+      "verdicts": [
+        [
+          1,
+          "PASS",
+          20.79
+        ],
+        [
+          2,
+          "PASS",
+          18.25
+        ],
+        [
+          3,
+          "PASS",
+          139.35
+        ]
+      ],
+      "predecessor_pelvis": [
+        15.49,
+        24.001,
+        0.78
+      ],
+      "old_entry_s": 24.36,
+      "entry_s": 21.046,
+      "old_entry_turn_s": 8.098,
+      "entry_turn_s": 8.343,
+      "entry_route": "cone_door",
+      "entry_rolling_corner": "fallback",
+      "entry_rolling_reason": "insufficient corner progress",
+      "entry_peak_forward_mps": 0.6,
+      "entry_no_internal_stop": false,
+      "entry_zero_commands": 9,
+      "door_crossing": {
+        "estimated_xy": [
+          15.499,
+          20.933
+        ],
+        "forward_command_mps": 0.4296
+      },
+      "entry_pose_reobservations": 0,
+      "course_rolling_corners": 9,
+      "respawns": 0,
+      "connector_nominal_mps": 0.28,
+      "exit_alignment_s": 4.23,
+      "rtf": 1.0
+    },
+    "alternate": {
+      "label": "alternate",
+      "raw": "/home/aril/rai-worktrees/hskim-m3-entry-20261211.vfon8N/refined/alternate/evaluation/web_m3_calibrated_309_20261211-023032/run_20261211-023040.json",
+      "old_m3": 144.02,
+      "m3": 140.58,
+      "m3_gain": 3.44,
+      "official_exit": {
+        "mission": 3,
+        "pelvis": [
+          13.735,
+          11.383,
+          0.779
+        ],
+        "success": true,
+        "summary": "crossed entrance -> exit; pelvis (13.74, 11.38) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+        "crossed": true,
+        "in_exit_zone": true,
+        "exit_zone": [
+          13.0,
+          14.2,
+          10.775,
+          11.975
+        ]
+      },
+      "verdicts": [
+        [
+          2,
+          "PASS",
+          32.67
+        ],
+        [
+          1,
+          "PASS",
+          34.71
+        ],
+        [
+          3,
+          "PASS",
+          140.58
+        ]
+      ],
+      "predecessor_pelvis": [
+        15.492,
+        13.552,
+        0.78
+      ],
+      "old_entry_s": 24.601,
+      "entry_s": 19.144,
+      "old_entry_turn_s": 6.285,
+      "entry_turn_s": 6.345,
+      "entry_route": "direct_corridor",
+      "entry_rolling_corner": null,
+      "entry_rolling_reason": null,
+      "entry_peak_forward_mps": 0.6,
+      "entry_no_internal_stop": false,
+      "entry_zero_commands": 8,
+      "door_crossing": null,
+      "entry_pose_reobservations": 0,
+      "course_rolling_corners": 9,
+      "respawns": 0,
+      "connector_nominal_mps": 0.28,
+      "exit_alignment_s": 2.68,
+      "rtf": 1.0
+    }
+  },
+  "push_qualified": true
+}

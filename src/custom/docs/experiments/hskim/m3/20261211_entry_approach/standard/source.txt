@@ -1,0 +1,4 @@
+BASE=a34b15efd1608c4d5eba2c23f81f3c380ef5388a
+OFFICIAL=a12f99d437161706bddf406999c54fd1eb4229a3
+WALKING_POLICY=provided_default
+TRIAL=final-standard

@@ -1,0 +1,491 @@
+{
+  "run": {
+    "started_at": "2026-12-11T02:38:24+09:00",
+    "package": "alternate",
+    "mode": "instruction (web page)",
+    "config": "/home/aril/rai-worktrees/hskim-m3-entry-20261211.vfon8N/final/alternate/evaluation/web_m3_calibrated_309_20261211-023816/config.yaml",
+    "scenario": "/home/aril/rai-worktrees/hskim-m3-entry-20261211.vfon8N/final/alternate/evaluation/web_m3_calibrated_309_20261211-023816/evaluation_scenario.yaml",
+    "referee": {
+      "goal_radius_m": 0.5,
+      "cone_box_m": 0.5,
+      "cone_box_offset_m": 0.75,
+      "m4_room": "classroom",
+      "m1_goal": null,
+      "m2_color": null
+    },
+    "plans": [
+      {
+        "instruction": "Go to the green cone first. Then walk to (15.5, 13.5). Finally cross the cliff course.",
+        "steps": [
+          "mission 2 {'color': 'green'}",
+          "mission 1 {'goal': [15.5, 13.5]}",
+          "mission 3"
+        ],
+        "missions": [
+          2,
+          1,
+          3
+        ],
+        "planned_at": "2026-12-11T02:38:45+09:00",
+        "expected": [
+          2,
+          1,
+          3
+        ],
+        "matches_expected": true,
+        "seconds": 229.64
+      }
+    ],
+    "ended_at": "2026-12-11T02:42:15+09:00"
+  },
+  "missions": [
+    {
+      "mission": 2,
+      "label": "Cone colour navigation",
+      "verdict": "PASS",
+      "success": true,
+      "seconds": 31.29,
+      "started_at": "2026-12-11T02:38:45+09:00",
+      "ended_at": "2026-12-11T02:39:17+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": true,
+          "summary": "green cone box: |dx| 0.02 < 0.25, |dy| 0.06 < 0.25 m"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 2,
+        "pelvis": [
+          15.516,
+          23.994,
+          0.78
+        ],
+        "success": true,
+        "summary": "green cone box: |dx| 0.02 < 0.25, |dy| 0.06 < 0.25 m",
+        "color": "green",
+        "box_center": [
+          15.5,
+          24.05
+        ],
+        "box_m": 0.5,
+        "dx_m": 0.016,
+        "dy_m": -0.056
+      },
+      "data": {
+        "color": "green",
+        "reached": true,
+        "phase_seconds": {
+          "begin": 0.097,
+          "observation_point": 18.415,
+          "survey_0": 21.204,
+          "approach": 30.707,
+          "verified": 31.21
+        },
+        "cone_xy": [
+          15.532807848352551,
+          24.679449501422297
+        ],
+        "measurements": [
+          {
+            "surface_xy": [
+              15.532807848352551,
+              24.679449501422297
+            ],
+            "target_xy": [
+              15.532807848352551,
+              24.009449501422296
+            ],
+            "error_m": 3.839982916588522
+          }
+        ],
+        "surface_correction_m": 0.08,
+        "final_leg_m": 3.839982916588522,
+        "final_pose_error_m": 0.011038657907261003,
+        "final_stop": {
+          "estimated_pose": [
+            15.531051967949008,
+            23.998551389090245,
+            1.6295486565005413
+          ],
+          "target_xy": [
+            15.532807848352551,
+            24.009449501422296
+          ],
+          "error_m": 0.011038657907261003,
+          "settle_seconds": 0.5
+        },
+        "final_verification": "settled_sensor_pose_against_fresh_cone_target"
+      },
+      "plan": 0,
+      "step": 1,
+      "of": 3
+    },
+    {
+      "mission": 1,
+      "label": "Point-goal navigation",
+      "verdict": "PASS",
+      "success": true,
+      "seconds": 35.32,
+      "started_at": "2026-12-11T02:39:18+09:00",
+      "ended_at": "2026-12-11T02:39:53+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": true,
+          "summary": "0.04 m < 0.50 m from goal world (15.50, 13.50)"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 1,
+        "pelvis": [
+          15.504,
+          13.54,
+          0.778
+        ],
+        "success": true,
+        "summary": "0.04 m < 0.50 m from goal world (15.50, 13.50)",
+        "goal": [
+          15.5,
+          13.5
+        ],
+        "goal_world": [
+          15.5,
+          13.5
+        ],
+        "distance_m": 0.04,
+        "threshold_m": 0.5
+      },
+      "data": {
+        "controller_reached": true,
+        "estimated_pose": [
+          15.517032454582141,
+          13.541164793672005,
+          -1.513562719950487
+        ]
+      },
+      "plan": 0,
+      "step": 2,
+      "of": 3
+    },
+    {
+      "mission": 3,
+      "label": "Cliff crossing",
+      "verdict": "PASS",
+      "success": true,
+      "seconds": 138.25,
+      "started_at": "2026-12-11T02:39:55+09:00",
+      "ended_at": "2026-12-11T02:42:13+09:00",
+      "checks": [
+        {
+          "name": "check",
+          "ok": true,
+          "summary": "crossed entrance -> exit; pelvis (13.74, 11.36) inside the exit zone x 13.00..14.20, y 10.78..11.97"
+        }
+      ],
+      "reported": {
+        "status": "done",
+        "detail": ""
+      },
+      "referee": {
+        "mission": 3,
+        "pelvis": [
+          13.745,
+          11.357,
+          0.779
+        ],
+        "success": true,
+        "summary": "crossed entrance -> exit; pelvis (13.74, 11.36) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+        "crossed": true,
+        "in_exit_zone": true,
+        "exit_zone": [
+          13.0,
+          14.2,
+          10.775,
+          11.975
+        ]
+      },
+      "data": {
+        "controller_reached": true,
+        "route_waypoints_completed": 11,
+        "last_target": [
+          13.65,
+          11.375
+        ],
+        "failure_reason": "",
+        "gap_falls": 0,
+        "available_wall_seconds": 1704.536,
+        "segment_timings": [
+          {
+            "kind": "entry",
+            "target": [
+              14.0,
+              20.125
+            ],
+            "speed_limit_mps": 0.6,
+            "reached": true,
+            "turn_command_s": 6.223,
+            "translation_command_s": 12.197,
+            "entry_peak_forward_mps": 0.6,
+            "entry_internal_stop_commands": 0,
+            "entry_door_crossing": null,
+            "entry_pose_reobservations": 0,
+            "entry_route": "direct_corridor",
+            "entry_stage": "direct_corridor",
+            "wall_s": 19.024
+          },
+          {
+            "kind": "strip",
+            "target": [
+              6.075,
+              20.125
+            ],
+            "speed_limit_mps": 0.4,
+            "reached": true,
+            "turn_command_s": 1.568,
+            "translation_command_s": 16.608,
+            "fast_straight_limit_mps": 0.6,
+            "fast_straight_commands": 194,
+            "alignment_peak_vx_mps": 0.6,
+            "middle_peak_vx_mps": 0.6,
+            "near_cap_command_s": 11.355,
+            "last_near_cap_remaining_m": 1.187,
+            "adaptive_braking": true,
+            "pass_through_x_m": 12.4,
+            "pass_through": {
+              "estimated_xy": [
+                12.379,
+                20.101
+              ],
+              "forward_command_mps": 0.6
+            },
+            "checkpoint_stop_commands": 0,
+            "rolling_status": "blended",
+            "moving_turn_commands": 31,
+            "corner_stop_commands": 0,
+            "wall_s": 18.176,
+            "sim_s": 18.19
+          },
+          {
+            "kind": "connector",
+            "target": [
+              6.075,
+              18.425
+            ],
+            "speed_limit_mps": 0.28,
+            "reached": true,
+            "turn_command_s": 0.0,
+            "translation_command_s": 6.337,
+            "rolling_status": "blended",
+            "moving_turn_commands": 39,
+            "corner_stop_commands": 0,
+            "wall_s": 6.337,
+            "sim_s": 6.31
+          },
+          {
+            "kind": "strip",
+            "target": [
+              12.425,
+              18.425
+            ],
+            "speed_limit_mps": 0.4,
+            "reached": true,
+            "turn_command_s": 0.0,
+            "translation_command_s": 13.046,
+            "fast_straight_limit_mps": 0.6,
+            "fast_straight_commands": 140,
+            "alignment_peak_vx_mps": 0.6,
+            "middle_peak_vx_mps": 0.6,
+            "near_cap_command_s": 7.972,
+            "last_near_cap_remaining_m": 1.124,
+            "adaptive_braking": true,
+            "rolling_status": "blended",
+            "moving_turn_commands": 43,
+            "corner_stop_commands": 0,
+            "wall_s": 13.046,
+            "sim_s": 13.07
+          },
+          {
+            "kind": "connector",
+            "target": [
+              12.425,
+              16.65
+            ],
+            "speed_limit_mps": 0.28,
+            "reached": true,
+            "turn_command_s": 0.0,
+            "translation_command_s": 6.818,
+            "rolling_status": "blended",
+            "moving_turn_commands": 37,
+            "corner_stop_commands": 0,
+            "wall_s": 6.818,
+            "sim_s": 6.818
+          },
+          {
+            "kind": "strip",
+            "target": [
+              6.075,
+              16.65
+            ],
+            "speed_limit_mps": 0.4,
+            "reached": true,
+            "turn_command_s": 0.0,
+            "translation_command_s": 12.866,
+            "fast_straight_limit_mps": 0.6,
+            "fast_straight_commands": 142,
+            "alignment_peak_vx_mps": 0.5999,
+            "middle_peak_vx_mps": 0.6,
+            "near_cap_command_s": 8.392,
+            "last_near_cap_remaining_m": 1.101,
+            "adaptive_braking": true,
+            "rolling_status": "blended",
+            "moving_turn_commands": 37,
+            "corner_stop_commands": 0,
+            "wall_s": 12.866,
+            "sim_s": 12.86
+          },
+          {
+            "kind": "connector",
+            "target": [
+              6.075,
+              14.85
+            ],
+            "speed_limit_mps": 0.28,
+            "reached": true,
+            "turn_command_s": 0.0,
+            "translation_command_s": 6.645,
+            "rolling_status": "blended",
+            "moving_turn_commands": 38,
+            "corner_stop_commands": 0,
+            "wall_s": 6.646,
+            "sim_s": 6.65
+          },
+          {
+            "kind": "strip",
+            "target": [
+              12.425,
+              14.85
+            ],
+            "speed_limit_mps": 0.4,
+            "reached": true,
+            "turn_command_s": 0.0,
+            "translation_command_s": 13.181,
+            "fast_straight_limit_mps": 0.6,
+            "fast_straight_commands": 143,
+            "alignment_peak_vx_mps": 0.6,
+            "middle_peak_vx_mps": 0.6,
+            "near_cap_command_s": 8.041,
+            "last_near_cap_remaining_m": 1.24,
+            "adaptive_braking": true,
+            "rolling_status": "blended",
+            "moving_turn_commands": 45,
+            "corner_stop_commands": 0,
+            "wall_s": 13.181,
+            "sim_s": 13.18
+          },
+          {
+            "kind": "connector",
+            "target": [
+              12.425,
+              13.075
+            ],
+            "speed_limit_mps": 0.28,
+            "reached": true,
+            "turn_command_s": 0.0,
+            "translation_command_s": 6.469,
+            "rolling_status": "blended",
+            "moving_turn_commands": 33,
+            "corner_stop_commands": 0,
+            "wall_s": 6.469,
+            "sim_s": 6.43
+          },
+          {
+            "kind": "strip",
+            "target": [
+              6.075,
+              13.075
+            ],
+            "speed_limit_mps": 0.4,
+            "reached": true,
+            "turn_command_s": 0.0,
+            "translation_command_s": 13.007,
+            "fast_straight_limit_mps": 0.6,
+            "fast_straight_commands": 135,
+            "alignment_peak_vx_mps": 0.6,
+            "middle_peak_vx_mps": 0.6,
+            "near_cap_command_s": 7.682,
+            "last_near_cap_remaining_m": 1.163,
+            "adaptive_braking": true,
+            "rolling_status": "blended",
+            "moving_turn_commands": 40,
+            "corner_stop_commands": 0,
+            "wall_s": 13.007,
+            "sim_s": 13.04
+          },
+          {
+            "kind": "connector",
+            "target": [
+              6.075,
+              11.375
+            ],
+            "speed_limit_mps": 0.28,
+            "reached": true,
+            "turn_command_s": 0.0,
+            "translation_command_s": 4.232,
+            "wall_s": 4.715,
+            "sim_s": 4.72
+          },
+          {
+            "kind": "exit",
+            "target": [
+              13.65,
+              11.375
+            ],
+            "speed_limit_mps": 0.4,
+            "reached": true,
+            "turn_command_s": 2.598,
+            "translation_command_s": 14.206,
+            "fast_straight_limit_mps": 0.6,
+            "fast_straight_commands": 170,
+            "alignment_peak_vx_mps": 0.5999,
+            "middle_peak_vx_mps": 0.6,
+            "near_cap_command_s": 9.675,
+            "last_near_cap_remaining_m": 1.677,
+            "adaptive_braking": false,
+            "wall_s": 17.851,
+            "sim_s": 17.83
+          }
+        ]
+      },
+      "plan": 0,
+      "step": 3,
+      "of": 3
+    }
+  ],
+  "total": {
+    "missions": 3,
+    "passed": 3,
+    "failed": 0,
+    "not_judged": 0,
+    "mission_seconds": 204.86,
+    "respawns": 0,
+    "penalty_seconds": 0.0,
+    "total_seconds": 204.86,
+    "run_seconds": 231.29,
+    "by_mission": [
+      "2 PASS 31.3s",
+      "1 PASS 35.3s",
+      "3 PASS 138.2s"
+    ],
+    "complete": false,
+    "updated_at": "2026-12-11T02:42:15+09:00"
+  }
+}

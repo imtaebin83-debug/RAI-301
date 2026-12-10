@@ -21,6 +21,7 @@ from mission_api import MissionResult, run_standalone  # noqa: E402
 from custom.navigation import Navigator, wrap
 from custom.mission_3.command_calibration import MotionCalibration, aligned_straight_vx
 from custom.mission_3.rolling_corner import RollingCorner
+from custom.mission_3.entry_approach import CONE_DOOR_X, CONE_DOOR_Y, entry_mode, limit_entry_velocity
 
 
 class Mission3(Mission):
@@ -146,16 +147,19 @@ class Mission3(Mission):
             distance = observed
         return False
 
-    def _roll_corner(self, nav, corner, x, y, *, tolerance, timeout, speed):
+    def _roll_corner(self, nav, corner, x, y, *, tolerance, timeout, speed,
+                     pose_reader=None, entry_alignment=False):
         deadline = time.monotonic() + timeout
+        observe = nav.pose if pose_reader is None else pose_reader
         respawns = self.respawn_count
         phase = self._motion_phase
         phase.update(rolling_status="attempted", moving_turn_commands=0, corner_stop_commands=0)
         best = -math.inf
+        best_entry_heading_error = math.inf
         progress_at = time.monotonic()
         while time.monotonic() < deadline and self.respawn_count == respawns:
             try:
-                pose = nav.pose()
+                pose = observe()
             except RuntimeError:
                 reason = "localization interrupted"
                 break
@@ -166,12 +170,18 @@ class Mission3(Mission):
                 return True
             if command is None:
                 break
+            vx, vy, wz = command
             if along > best + .05:
                 best, progress_at = along, now
+            if entry_alignment and not (vx or vy) and wz:
+                # The cone-room approach starts facing away from the entrance.
+                # A reducing yaw error is progress even while XY is stationary.
+                heading_error = abs(wrap(pose[2] - corner.in_heading))
+                if heading_error < best_entry_heading_error - .05:
+                    best_entry_heading_error, progress_at = heading_error, now
             if now - progress_at > 3.5:
                 reason = "insufficient corner progress"
                 break
-            vx, vy, wz = command
             if reason == "arc":
                 if vx > .02 and abs(wz) > .10:
                     phase["moving_turn_commands"] += 1
@@ -191,6 +201,90 @@ class Mission3(Mission):
         if remaining <= 0. or self.respawn_count != respawns:
             return False
         return self._goto_with_recovery(nav, x, y, tolerance=tolerance, timeout=remaining, speed=speed)
+
+    def _entry_corner_pose(self, nav, target, deadline, respawns):
+        try:
+            return nav.pose()
+        except RuntimeError:
+            phase = self._motion_phase
+            if phase["entry_pose_reobservations"] >= 2:
+                raise
+            phase["entry_pose_reobservations"] += 1
+            until = min(deadline, time.monotonic() + .85)
+            if self._wait_for_observed_distance(
+                nav, target, until, respawns, after_stamp=self._pose_stamp(),
+            ) is None:
+                raise
+            return nav.pose()
+
+    def _approach_entry(self, nav, x, y, *, tolerance, timeout, speed):
+        deadline = time.monotonic() + timeout
+        goal = (x, y)
+        respawns = self.respawn_count
+        phase = self._motion_phase
+        phase.update(entry_peak_forward_mps=0., entry_internal_stop_commands=0,
+                     entry_door_crossing=None, entry_pose_reobservations=0)
+        try:
+            pose = nav.pose()
+        except RuntimeError:
+            pose = None
+        mode = entry_mode(*pose[:2]) if pose is not None else "public_door_fallback"
+        phase["entry_route"] = mode
+        phase["entry_stage"] = mode
+
+        if mode == "cone_door":
+            # One continuous southbound leg through the published opening, then west.
+            corner_xy = (CONE_DOOR_X, y)
+            corner = RollingCorner((CONE_DOOR_X, pose[1]), corner_xy, goal)
+            reached_corner = self._roll_corner(
+                nav, corner, *corner_xy, tolerance=tolerance,
+                timeout=min(30., max(0., deadline-time.monotonic())), speed=speed,
+                pose_reader=partial(self._entry_corner_pose, nav, corner_xy, deadline, respawns),
+                entry_alignment=True,
+            )
+            phase["entry_corner_status"] = phase.pop("rolling_status")
+            phase["entry_stage"] = "direct_corridor" if reached_corner else "public_door_fallback"
+
+        remaining = deadline - time.monotonic()
+        if remaining <= 0. or self.respawn_count != respawns:
+            self.stop()
+            return False
+        if phase["entry_stage"] == "direct_corridor":
+            if self._goto_with_recovery(nav, *goal, tolerance=tolerance, timeout=remaining, speed=speed):
+                return True
+
+        phase["entry_stage"] = "public_door_fallback"
+        remaining = deadline - time.monotonic()
+        if remaining <= 0. or self.respawn_count != respawns:
+            self.stop()
+            return False
+        if mode != "public_door_fallback":
+            phase["entry_route_fallback"] = True
+        return nav.route_to(*goal, tolerance=tolerance, timeout=remaining, speed=self.ENTRY_SPEED)
+
+    def _entry_command(self, phase, vx, vy, wz):
+        pose = self.latest("/custom/estimated_pose", PoseStamped, timeout=0.)
+        clock_s = self._sim_seconds()
+        xy = None
+        if pose is not None and clock_s is not None and pose.header.frame_id.lstrip("/") == "map":
+            stamp = pose.header.stamp
+            age = clock_s - (stamp.sec + stamp.nanosec * 1e-9)
+            position = pose.pose.position
+            if 0. <= age <= .50 and math.isfinite(position.x) and math.isfinite(position.y):
+                xy = (position.x, position.y)
+        through_door = phase["entry_stage"] == "cone_door"
+        vx, vy = limit_entry_velocity(
+            vx, vy, wz, xy=xy, goal=phase["target"], crossing_cone_door=through_door,
+            base=self.ENTRY_SPEED, cap=self.FAST_STRAIGHT_SPEED,
+        )
+        phase["entry_peak_forward_mps"] = round(max(phase["entry_peak_forward_mps"], vx), 4)
+        if xy is not None:
+            if through_door and phase["entry_door_crossing"] is None and xy[1] <= CONE_DOOR_Y and vx > 0.:
+                phase["entry_door_crossing"] = {"estimated_xy": [round(v, 3) for v in xy],
+                                                "forward_command_mps": round(vx, 4)}
+            if not (vx or vy or wz) and math.dist(xy, phase["target"]) > .24:
+                phase["entry_internal_stop_commands"] += 1
+        return vx, vy
 
     def _goto_exit(self, nav, x, y, *, tolerance, timeout, speed):
         """Finish the corner before following the last floor strip east."""
@@ -287,6 +381,8 @@ class Mission3(Mission):
             )
             if straight:
                 vx = self._straight_command(phase, vx, vy, wz)
+            elif phase.get("entry_stage") in ("cone_door", "direct_corridor"):
+                vx, vy = self._entry_command(phase, vx, vy, wz)
             self._stamp_command(
                 phase, category, now, near_cap=straight and vx >= self.FAST_STRAIGHT_SPEED - .005,
             )
@@ -355,7 +451,8 @@ class Mission3(Mission):
             if entry_budget <= 0:
                 raise TimeoutError("Run deadline reached before cliff entry")
             if not self._drive_segment(
-                timings, nav.route_to, "entry", self.ENTRY, self.ENTRY_SPEED, entry_budget,
+                timings, partial(self._approach_entry, nav), "entry", self.ENTRY,
+                self.FAST_STRAIGHT_SPEED, entry_budget,
             ):
                 raise RuntimeError("Could not reach cliff entry through public doors")
 
