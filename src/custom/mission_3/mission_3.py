@@ -44,6 +44,7 @@ class Mission3(Mission):
         (13.65, 11.375),
     )
     ENTRY_SPEED = .38
+    ENTRY_TIMEOUT_S = 300.0
     STRAIGHT_SPEED = .34
     CONNECTOR_SPEED = .28
     WAYPOINT_TIMEOUT_S = 300.0
@@ -136,7 +137,7 @@ class Mission3(Mission):
 
             # Other missions may end in the cone or classroom: first traverse
             # public doors instead of drawing a straight line through a wall.
-            entry_budget = min(140., deadline - time.monotonic())
+            entry_budget = min(self.ENTRY_TIMEOUT_S, deadline - time.monotonic())
             if entry_budget <= 0:
                 raise TimeoutError("Run deadline reached before cliff entry")
             if not self._drive_segment(
