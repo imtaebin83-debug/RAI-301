@@ -19,6 +19,7 @@ if str(SRC_ROOT) not in sys.path:
 from custom.sensor_mission import Mission
 from mission_api import MissionResult, run_standalone  # noqa: E402
 from custom.navigation import Navigator
+from custom.mission_3.command_calibration import MotionCalibration
 
 
 class Mission3(Mission):
@@ -51,8 +52,6 @@ class Mission3(Mission):
     STRAIGHT_SPEED = .34
     LONG_STRAIGHT_SPEED = 0.40
     LONG_STRAIGHT_MIN_M = 6.0
-    CORNER_TURN_GAIN = 1.35
-    CORNER_TURN_LIMIT_RAD_S = .65
     COMMAND_HOLD_S = .5
     CONNECTOR_SPEED = .28
     WAYPOINT_TIMEOUT_S = 300.0
@@ -196,10 +195,11 @@ class Mission3(Mission):
                 category = "translation_command_s"
             elif wz:
                 category = "turn_command_s"
-                if phase["kind"] != "entry":
-                    wz = math.copysign(min(abs(wz) * self.CORNER_TURN_GAIN,
-                                           self.CORNER_TURN_LIMIT_RAD_S), wz)
-            self._stamp_command(phase, category, time.monotonic())
+            now = time.monotonic()
+            vx, vy, wz = self._motion_calibration.apply(
+                phase["kind"], phase["speed_limit_mps"], now, vx, vy, wz,
+            )
+            self._stamp_command(phase, category, now)
         return super().cmd_vel(vx, vy, wz)
 
     def _drive_segment(self, timings, move, kind, target, speed, timeout):
@@ -209,6 +209,7 @@ class Mission3(Mission):
         timings.append(phase)
         phase.update(turn_command_s=0., translation_command_s=0.)
         self._last_segment_command = (None, started)
+        self._motion_calibration = MotionCalibration()
         self._motion_phase = phase
         try:
             phase["reached"] = move(*target, tolerance=.12, timeout=timeout, speed=speed)
