@@ -49,3 +49,18 @@ class MotionCalibration:
             if now < self._restart_until:
                 vx = min(vx * gain, cap)
         return vx, vy, wz
+
+
+def mid_straight_vx(vx, vy, wz, *, position, age_s, segment, base, cap):
+    """Raise forward speed at the center of a long strip using fresh map pose."""
+    x, y = position
+    start_x, end_x, center_y = segment
+    if (not all(math.isfinite(v) for v in (x, y, age_s))
+            or not 0. <= age_s <= .50 or abs(y - center_y) > .12
+            or abs(vy) > .06 or abs(wz) > .12):
+        return vx
+    # The first and last metre retain the normal alignment and braking commands.
+    direction = 1. if end_x > start_x else -1.
+    clearance = min(direction * (x - start_x), direction * (end_x - x))
+    fraction = min(1., max(0., (clearance - 1.) / .35))
+    return min(cap, vx + (cap - base) * fraction)

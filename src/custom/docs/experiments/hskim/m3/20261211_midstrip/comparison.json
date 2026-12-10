@@ -1,0 +1,173 @@
+{
+  "winner": "straight044",
+  "rows": [
+    {
+      "label": "baseline",
+      "mid_limit_mps": 0.4,
+      "official_file": "/home/aril/rai-worktrees/hskim-m3-midstrip-20261211.hKGxIx/baseline/evaluation/web_m3_calibrated_309_20261211-000947/run_20261211-000956.json",
+      "missions": [
+        {
+          "mission": 1,
+          "verdict": "PASS",
+          "seconds": 21.02
+        },
+        {
+          "mission": 2,
+          "verdict": "PASS",
+          "seconds": 17.65
+        },
+        {
+          "mission": 3,
+          "verdict": "PASS",
+          "seconds": 188.98
+        }
+      ],
+      "crossed": true,
+      "exit_zone": true,
+      "pelvis": [
+        13.703,
+        11.374,
+        0.78
+      ],
+      "respawns": 0,
+      "entry_s": 24.956,
+      "long_straights_wall_s": 113.947,
+      "turns_s": 29.173,
+      "reached_waypoints": 12,
+      "boost_commands": 0,
+      "boosted_segments": 0,
+      "observed_middle_peak_mps": 0.0,
+      "rtf": 1.0,
+      "plan_seconds": 253.85,
+      "m2_pelvis": [
+        15.482,
+        24.005,
+        0.777
+      ],
+      "failure": "",
+      "capture": {
+        "topic": "/camera/color/image_raw",
+        "frames": 633,
+        "fps": 10,
+        "size": [
+          640,
+          480
+        ],
+        "sampled_wall_seconds": 253.122
+      },
+      "gain_s": 0.0
+    },
+    {
+      "label": "straight042",
+      "mid_limit_mps": 0.42,
+      "official_file": "/home/aril/rai-worktrees/hskim-m3-midstrip-20261211.hKGxIx/straight042/evaluation/web_m3_calibrated_309_20261211-001415/run_20261211-001423.json",
+      "missions": [
+        {
+          "mission": 1,
+          "verdict": "PASS",
+          "seconds": 20.9
+        },
+        {
+          "mission": 2,
+          "verdict": "PASS",
+          "seconds": 18.7
+        },
+        {
+          "mission": 3,
+          "verdict": "PASS",
+          "seconds": 186.57
+        }
+      ],
+      "crossed": true,
+      "exit_zone": true,
+      "pelvis": [
+        13.7,
+        11.357,
+        0.779
+      ],
+      "respawns": 0,
+      "entry_s": 24.576,
+      "long_straights_wall_s": 110.645,
+      "turns_s": 30.254,
+      "reached_waypoints": 12,
+      "boost_commands": 983,
+      "boosted_segments": 6,
+      "observed_middle_peak_mps": 0.42,
+      "rtf": 1.0,
+      "plan_seconds": 252.73,
+      "m2_pelvis": [
+        15.499,
+        23.997,
+        0.78
+      ],
+      "failure": "",
+      "capture": {
+        "topic": "/camera/color/image_raw",
+        "frames": 628,
+        "fps": 10,
+        "size": [
+          640,
+          480
+        ],
+        "sampled_wall_seconds": 252.253
+      },
+      "gain_s": 2.41
+    },
+    {
+      "label": "straight044",
+      "mid_limit_mps": 0.44,
+      "official_file": "/home/aril/rai-worktrees/hskim-m3-midstrip-20261211.hKGxIx/straight044/evaluation/web_m3_calibrated_309_20261211-001838/run_20261211-001848.json",
+      "missions": [
+        {
+          "mission": 1,
+          "verdict": "PASS",
+          "seconds": 22.43
+        },
+        {
+          "mission": 2,
+          "verdict": "PASS",
+          "seconds": 18.46
+        },
+        {
+          "mission": 3,
+          "verdict": "PASS",
+          "seconds": 180.5
+        }
+      ],
+      "crossed": true,
+      "exit_zone": true,
+      "pelvis": [
+        13.695,
+        11.369,
+        0.78
+      ],
+      "respawns": 0,
+      "entry_s": 24.24,
+      "long_straights_wall_s": 106.706,
+      "turns_s": 28.585,
+      "reached_waypoints": 12,
+      "boost_commands": 989,
+      "boosted_segments": 6,
+      "observed_middle_peak_mps": 0.44,
+      "rtf": 1.0,
+      "plan_seconds": 247.95,
+      "m2_pelvis": [
+        15.486,
+        24.015,
+        0.78
+      ],
+      "failure": "",
+      "capture": {
+        "topic": "/camera/color/image_raw",
+        "frames": 622,
+        "fps": 10,
+        "size": [
+          640,
+          480
+        ],
+        "sampled_wall_seconds": 248.297
+      },
+      "gain_s": 8.48
+    }
+  ]
+}

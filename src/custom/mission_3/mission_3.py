@@ -19,7 +19,7 @@ if str(SRC_ROOT) not in sys.path:
 from custom.sensor_mission import Mission
 from mission_api import MissionResult, run_standalone  # noqa: E402
 from custom.navigation import Navigator
-from custom.mission_3.command_calibration import MotionCalibration
+from custom.mission_3.command_calibration import MotionCalibration, mid_straight_vx
 
 
 class Mission3(Mission):
@@ -51,6 +51,7 @@ class Mission3(Mission):
     ENTRY_TIMEOUT_S = 300.0
     STRAIGHT_SPEED = .34
     LONG_STRAIGHT_SPEED = 0.40
+    MID_STRAIGHT_SPEED = .44
     LONG_STRAIGHT_MIN_M = 6.0
     COMMAND_HOLD_S = .5
     CONNECTOR_SPEED = .28
@@ -199,15 +200,38 @@ class Mission3(Mission):
             vx, vy, wz = self._motion_calibration.apply(
                 phase["kind"], phase["speed_limit_mps"], now, vx, vy, wz,
             )
+            if self._straight_segment is not None and .38 <= vx <= self.LONG_STRAIGHT_SPEED:
+                pose = self.latest("/custom/estimated_pose", PoseStamped, timeout=0.)
+                clock_s = self._sim_seconds()
+                if pose is not None and clock_s is not None and pose.header.frame_id.lstrip("/") == "map":
+                    stamp = pose.header.stamp
+                    position = pose.pose.position
+                    adjusted_vx = mid_straight_vx(
+                        vx, vy, wz, position=(position.x, position.y),
+                        age_s=clock_s - (stamp.sec + stamp.nanosec * 1e-9),
+                        segment=self._straight_segment, base=self.LONG_STRAIGHT_SPEED,
+                        cap=self.MID_STRAIGHT_SPEED,
+                    )
+                    if adjusted_vx > vx:
+                        phase["mid_straight_boost_commands"] += 1
+                        phase["mid_straight_max_vx_mps"] = round(
+                            max(phase["mid_straight_max_vx_mps"], adjusted_vx), 4,
+                        )
+                        vx = adjusted_vx
             self._stamp_command(phase, category, now)
         return super().cmd_vel(vx, vy, wz)
 
-    def _drive_segment(self, timings, move, kind, target, speed, timeout):
+    def _drive_segment(self, timings, move, kind, target, speed, timeout, *, straight_start=None):
         started = time.monotonic()
         sim_started = self._sim_seconds()
         phase = {"kind": kind, "target": target, "speed_limit_mps": speed, "reached": False}
         timings.append(phase)
         phase.update(turn_command_s=0., translation_command_s=0.)
+        self._straight_segment = None
+        if straight_start is not None:
+            self._straight_segment = (straight_start, *target)
+            phase.update(mid_straight_limit_mps=self.MID_STRAIGHT_SPEED,
+                         mid_straight_boost_commands=0, mid_straight_max_vx_mps=0.)
         self._last_segment_command = (None, started)
         self._motion_calibration = MotionCalibration()
         self._motion_phase = phase
@@ -266,14 +290,17 @@ class Mission3(Mission):
                     break
                 kind = "strip" if previous[1] == last_target[1] else "connector"
                 speed = self.STRAIGHT_SPEED if kind == "strip" else self.CONNECTOR_SPEED
+                straight_start = None
                 if kind == "strip" and abs(last_target[0] - previous[0]) >= self.LONG_STRAIGHT_MIN_M:
                     speed = self.LONG_STRAIGHT_SPEED
+                    straight_start = previous[0]
                 move = goto
                 if last_target == self.EXIT:
                     kind = "exit"
                     move = partial(self._goto_exit, nav)
                 if not self._drive_segment(
                     timings, move, kind, last_target, speed, min(self.WAYPOINT_TIMEOUT_S, remaining),
+                    straight_start=straight_start,
                 ):
                     failure_reason = (
                         "run deadline reached" if time.monotonic() >= deadline
