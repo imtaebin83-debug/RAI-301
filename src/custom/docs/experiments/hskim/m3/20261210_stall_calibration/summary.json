@@ -1,0 +1,41 @@
+{
+  "passes_speed_gate": true,
+  "M3_seconds": 187.0,
+  "M3_judge": {
+    "mission": 3,
+    "pelvis": [
+      13.672,
+      11.381,
+      0.778
+    ],
+    "success": true,
+    "summary": "crossed entrance -> exit; pelvis (13.67, 11.38) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+    "crossed": true,
+    "in_exit_zone": true,
+    "exit_zone": [
+      13.0,
+      14.2,
+      10.775,
+      11.975
+    ]
+  },
+  "missions": [
+    [
+      1,
+      "PASS",
+      21.35
+    ],
+    [
+      2,
+      "PASS",
+      18.11
+    ],
+    [
+      3,
+      "PASS",
+      187.0
+    ]
+  ],
+  "respawns": 0,
+  "qualification": true
+}

@@ -1,0 +1,1196 @@
+{
+  "official_noslip": 4,
+  "dt": 0.002,
+  "cases": [
+    {
+      "policy": "stock",
+      "noslip": 4,
+      "sign": -1,
+      "time_to_nav_threshold_s": 2.7619999999996963,
+      "yaw_rad_at_stop": -1.0926,
+      "drift_m": 0.0599,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": -0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": -0.5,
+          "yaw": -0.1477,
+          "action_norm": 2.094
+        },
+        {
+          "s": 1.0,
+          "wz": -0.5,
+          "yaw": -0.3506,
+          "action_norm": 2.0895
+        },
+        {
+          "s": 1.5,
+          "wz": -0.5,
+          "yaw": -0.5574,
+          "action_norm": 1.5346
+        },
+        {
+          "s": 2.0,
+          "wz": -0.5,
+          "yaw": -0.7855,
+          "action_norm": 1.7552
+        },
+        {
+          "s": 2.5,
+          "wz": -0.5,
+          "yaw": -0.9954,
+          "action_norm": 2.4958
+        }
+      ]
+    },
+    {
+      "policy": "stock",
+      "noslip": 4,
+      "sign": 1,
+      "time_to_nav_threshold_s": 2.1799999999997604,
+      "yaw_rad_at_stop": 1.0922,
+      "drift_m": 0.0574,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": 0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": 0.5,
+          "yaw": 0.2054,
+          "action_norm": 2.0094
+        },
+        {
+          "s": 1.0,
+          "wz": 0.5,
+          "yaw": 0.4612,
+          "action_norm": 2.1603
+        },
+        {
+          "s": 1.5,
+          "wz": 0.5,
+          "yaw": 0.7335,
+          "action_norm": 1.4496
+        },
+        {
+          "s": 2.0,
+          "wz": 0.5,
+          "yaw": 0.9948,
+          "action_norm": 1.7577
+        }
+      ]
+    },
+    {
+      "policy": "stock",
+      "noslip": 0,
+      "sign": -1,
+      "time_to_nav_threshold_s": 2.7619999999996963,
+      "yaw_rad_at_stop": -1.093,
+      "drift_m": 0.0602,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": -0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": -0.5,
+          "yaw": -0.1478,
+          "action_norm": 2.0956
+        },
+        {
+          "s": 1.0,
+          "wz": -0.5,
+          "yaw": -0.3508,
+          "action_norm": 2.0908
+        },
+        {
+          "s": 1.5,
+          "wz": -0.5,
+          "yaw": -0.5578,
+          "action_norm": 1.5342
+        },
+        {
+          "s": 2.0,
+          "wz": -0.5,
+          "yaw": -0.7857,
+          "action_norm": 1.756
+        },
+        {
+          "s": 2.5,
+          "wz": -0.5,
+          "yaw": -0.9957,
+          "action_norm": 2.4963
+        }
+      ]
+    },
+    {
+      "policy": "stock",
+      "noslip": 0,
+      "sign": 1,
+      "time_to_nav_threshold_s": 2.18199999999976,
+      "yaw_rad_at_stop": 1.0924,
+      "drift_m": 0.0577,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": 0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": 0.5,
+          "yaw": 0.2053,
+          "action_norm": 2.0114
+        },
+        {
+          "s": 1.0,
+          "wz": 0.5,
+          "yaw": 0.4609,
+          "action_norm": 2.1566
+        },
+        {
+          "s": 1.5,
+          "wz": 0.5,
+          "yaw": 0.733,
+          "action_norm": 1.4429
+        },
+        {
+          "s": 2.0,
+          "wz": 0.5,
+          "yaw": 0.994,
+          "action_norm": 1.7578
+        }
+      ]
+    },
+    {
+      "policy": "ppo60",
+      "noslip": 4,
+      "sign": -1,
+      "time_to_nav_threshold_s": null,
+      "yaw_rad_at_stop": -0.29,
+      "drift_m": 0.0327,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": -0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": -0.5,
+          "yaw": -0.2216,
+          "action_norm": 3.2937
+        },
+        {
+          "s": 1.0,
+          "wz": -0.5,
+          "yaw": -0.4008,
+          "action_norm": 5.5612
+        },
+        {
+          "s": 1.5,
+          "wz": -0.5,
+          "yaw": -0.4806,
+          "action_norm": 5.997
+        },
+        {
+          "s": 2.0,
+          "wz": -0.5,
+          "yaw": -0.3845,
+          "action_norm": 6.5175
+        },
+        {
+          "s": 2.5,
+          "wz": -0.5,
+          "yaw": -0.3452,
+          "action_norm": 6.8442
+        },
+        {
+          "s": 3.0,
+          "wz": -0.5,
+          "yaw": -0.3858,
+          "action_norm": 6.6344
+        },
+        {
+          "s": 3.5,
+          "wz": -0.5,
+          "yaw": -0.3586,
+          "action_norm": 6.8161
+        },
+        {
+          "s": 4.0,
+          "wz": -0.5,
+          "yaw": -0.3523,
+          "action_norm": 6.8136
+        },
+        {
+          "s": 4.5,
+          "wz": -0.5,
+          "yaw": -0.3707,
+          "action_norm": 6.6122
+        },
+        {
+          "s": 5.0,
+          "wz": -0.5,
+          "yaw": -0.3242,
+          "action_norm": 6.8589
+        },
+        {
+          "s": 5.5,
+          "wz": -0.5,
+          "yaw": -0.2886,
+          "action_norm": 7.1336
+        },
+        {
+          "s": 6.0,
+          "wz": -0.5,
+          "yaw": -0.2946,
+          "action_norm": 7.0548
+        },
+        {
+          "s": 6.5,
+          "wz": -0.5,
+          "yaw": -0.2813,
+          "action_norm": 7.1743
+        },
+        {
+          "s": 7.0,
+          "wz": -0.5,
+          "yaw": -0.3233,
+          "action_norm": 6.9616
+        },
+        {
+          "s": 7.5,
+          "wz": -0.5,
+          "yaw": -0.3179,
+          "action_norm": 6.8777
+        }
+      ]
+    },
+    {
+      "policy": "ppo60",
+      "noslip": 4,
+      "sign": 1,
+      "time_to_nav_threshold_s": null,
+      "yaw_rad_at_stop": 0.2142,
+      "drift_m": 0.0384,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": 0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": 0.5,
+          "yaw": 0.0905,
+          "action_norm": 6.1783
+        },
+        {
+          "s": 1.0,
+          "wz": 0.5,
+          "yaw": 0.1375,
+          "action_norm": 8.84
+        },
+        {
+          "s": 1.5,
+          "wz": 0.5,
+          "yaw": 0.2066,
+          "action_norm": 9.241
+        },
+        {
+          "s": 2.0,
+          "wz": 0.5,
+          "yaw": 0.202,
+          "action_norm": 8.8074
+        },
+        {
+          "s": 2.5,
+          "wz": 0.5,
+          "yaw": 0.2143,
+          "action_norm": 9.0407
+        },
+        {
+          "s": 3.0,
+          "wz": 0.5,
+          "yaw": 0.2219,
+          "action_norm": 9.2021
+        },
+        {
+          "s": 3.5,
+          "wz": 0.5,
+          "yaw": 0.2128,
+          "action_norm": 9.2333
+        },
+        {
+          "s": 4.0,
+          "wz": 0.5,
+          "yaw": 0.2125,
+          "action_norm": 9.2904
+        },
+        {
+          "s": 4.5,
+          "wz": 0.5,
+          "yaw": 0.2088,
+          "action_norm": 9.0998
+        },
+        {
+          "s": 5.0,
+          "wz": 0.5,
+          "yaw": 0.2123,
+          "action_norm": 8.9998
+        },
+        {
+          "s": 5.5,
+          "wz": 0.5,
+          "yaw": 0.2188,
+          "action_norm": 9.0518
+        },
+        {
+          "s": 6.0,
+          "wz": 0.5,
+          "yaw": 0.2199,
+          "action_norm": 9.1706
+        },
+        {
+          "s": 6.5,
+          "wz": 0.5,
+          "yaw": 0.2177,
+          "action_norm": 9.2931
+        },
+        {
+          "s": 7.0,
+          "wz": 0.5,
+          "yaw": 0.2126,
+          "action_norm": 9.2734
+        },
+        {
+          "s": 7.5,
+          "wz": 0.5,
+          "yaw": 0.2108,
+          "action_norm": 9.1284
+        }
+      ]
+    },
+    {
+      "policy": "ppo60",
+      "noslip": 0,
+      "sign": -1,
+      "time_to_nav_threshold_s": null,
+      "yaw_rad_at_stop": -0.2659,
+      "drift_m": 0.0332,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": -0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": -0.5,
+          "yaw": -0.2218,
+          "action_norm": 3.3063
+        },
+        {
+          "s": 1.0,
+          "wz": -0.5,
+          "yaw": -0.4026,
+          "action_norm": 5.5604
+        },
+        {
+          "s": 1.5,
+          "wz": -0.5,
+          "yaw": -0.4804,
+          "action_norm": 5.9888
+        },
+        {
+          "s": 2.0,
+          "wz": -0.5,
+          "yaw": -0.385,
+          "action_norm": 6.5129
+        },
+        {
+          "s": 2.5,
+          "wz": -0.5,
+          "yaw": -0.3426,
+          "action_norm": 6.8607
+        },
+        {
+          "s": 3.0,
+          "wz": -0.5,
+          "yaw": -0.3839,
+          "action_norm": 6.6532
+        },
+        {
+          "s": 3.5,
+          "wz": -0.5,
+          "yaw": -0.3503,
+          "action_norm": 6.8752
+        },
+        {
+          "s": 4.0,
+          "wz": -0.5,
+          "yaw": -0.3388,
+          "action_norm": 6.9159
+        },
+        {
+          "s": 4.5,
+          "wz": -0.5,
+          "yaw": -0.3576,
+          "action_norm": 6.7114
+        },
+        {
+          "s": 5.0,
+          "wz": -0.5,
+          "yaw": -0.3031,
+          "action_norm": 7.0073
+        },
+        {
+          "s": 5.5,
+          "wz": -0.5,
+          "yaw": -0.2675,
+          "action_norm": 7.2812
+        },
+        {
+          "s": 6.0,
+          "wz": -0.5,
+          "yaw": -0.2687,
+          "action_norm": 7.2431
+        },
+        {
+          "s": 6.5,
+          "wz": -0.5,
+          "yaw": -0.2509,
+          "action_norm": 7.4123
+        },
+        {
+          "s": 7.0,
+          "wz": -0.5,
+          "yaw": -0.299,
+          "action_norm": 7.1991
+        },
+        {
+          "s": 7.5,
+          "wz": -0.5,
+          "yaw": -0.2889,
+          "action_norm": 7.1451
+        }
+      ]
+    },
+    {
+      "policy": "ppo60",
+      "noslip": 0,
+      "sign": 1,
+      "time_to_nav_threshold_s": null,
+      "yaw_rad_at_stop": 0.2142,
+      "drift_m": 0.0408,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": 0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": 0.5,
+          "yaw": 0.0906,
+          "action_norm": 6.1685
+        },
+        {
+          "s": 1.0,
+          "wz": 0.5,
+          "yaw": 0.1376,
+          "action_norm": 8.8516
+        },
+        {
+          "s": 1.5,
+          "wz": 0.5,
+          "yaw": 0.2058,
+          "action_norm": 9.2583
+        },
+        {
+          "s": 2.0,
+          "wz": 0.5,
+          "yaw": 0.2007,
+          "action_norm": 8.8354
+        },
+        {
+          "s": 2.5,
+          "wz": 0.5,
+          "yaw": 0.2133,
+          "action_norm": 9.0857
+        },
+        {
+          "s": 3.0,
+          "wz": 0.5,
+          "yaw": 0.2205,
+          "action_norm": 9.2565
+        },
+        {
+          "s": 3.5,
+          "wz": 0.5,
+          "yaw": 0.2119,
+          "action_norm": 9.303
+        },
+        {
+          "s": 4.0,
+          "wz": 0.5,
+          "yaw": 0.2115,
+          "action_norm": 9.3714
+        },
+        {
+          "s": 4.5,
+          "wz": 0.5,
+          "yaw": 0.2082,
+          "action_norm": 9.2004
+        },
+        {
+          "s": 5.0,
+          "wz": 0.5,
+          "yaw": 0.2115,
+          "action_norm": 9.1072
+        },
+        {
+          "s": 5.5,
+          "wz": 0.5,
+          "yaw": 0.2179,
+          "action_norm": 9.1693
+        },
+        {
+          "s": 6.0,
+          "wz": 0.5,
+          "yaw": 0.2191,
+          "action_norm": 9.2968
+        },
+        {
+          "s": 6.5,
+          "wz": 0.5,
+          "yaw": 0.217,
+          "action_norm": 9.43
+        },
+        {
+          "s": 7.0,
+          "wz": 0.5,
+          "yaw": 0.2124,
+          "action_norm": 9.4279
+        },
+        {
+          "s": 7.5,
+          "wz": 0.5,
+          "yaw": 0.2108,
+          "action_norm": 9.2961
+        }
+      ]
+    },
+    {
+      "policy": "ppo140",
+      "noslip": 4,
+      "sign": -1,
+      "time_to_nav_threshold_s": 2.5059999999997244,
+      "yaw_rad_at_stop": -1.0931,
+      "drift_m": 0.1761,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": -0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": -0.5,
+          "yaw": -0.2898,
+          "action_norm": 3.0972
+        },
+        {
+          "s": 1.0,
+          "wz": -0.5,
+          "yaw": -0.5544,
+          "action_norm": 4.8395
+        },
+        {
+          "s": 1.5,
+          "wz": -0.5,
+          "yaw": -0.8006,
+          "action_norm": 5.4346
+        },
+        {
+          "s": 2.0,
+          "wz": -0.5,
+          "yaw": -0.9448,
+          "action_norm": 5.5114
+        },
+        {
+          "s": 2.5,
+          "wz": -0.5,
+          "yaw": -1.0856,
+          "action_norm": 5.939
+        }
+      ]
+    },
+    {
+      "policy": "ppo140",
+      "noslip": 4,
+      "sign": 1,
+      "time_to_nav_threshold_s": null,
+      "yaw_rad_at_stop": 0.1983,
+      "drift_m": 0.0308,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": 0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": 0.5,
+          "yaw": 0.1151,
+          "action_norm": 5.7317
+        },
+        {
+          "s": 1.0,
+          "wz": 0.5,
+          "yaw": 0.1548,
+          "action_norm": 8.2339
+        },
+        {
+          "s": 1.5,
+          "wz": 0.5,
+          "yaw": 0.2084,
+          "action_norm": 8.7767
+        },
+        {
+          "s": 2.0,
+          "wz": 0.5,
+          "yaw": 0.2019,
+          "action_norm": 8.2891
+        },
+        {
+          "s": 2.5,
+          "wz": 0.5,
+          "yaw": 0.2027,
+          "action_norm": 8.4794
+        },
+        {
+          "s": 3.0,
+          "wz": 0.5,
+          "yaw": 0.207,
+          "action_norm": 8.7464
+        },
+        {
+          "s": 3.5,
+          "wz": 0.5,
+          "yaw": 0.2001,
+          "action_norm": 8.8006
+        },
+        {
+          "s": 4.0,
+          "wz": 0.5,
+          "yaw": 0.1968,
+          "action_norm": 8.7761
+        },
+        {
+          "s": 4.5,
+          "wz": 0.5,
+          "yaw": 0.1943,
+          "action_norm": 8.5867
+        },
+        {
+          "s": 5.0,
+          "wz": 0.5,
+          "yaw": 0.1986,
+          "action_norm": 8.4969
+        },
+        {
+          "s": 5.5,
+          "wz": 0.5,
+          "yaw": 0.2027,
+          "action_norm": 8.5622
+        },
+        {
+          "s": 6.0,
+          "wz": 0.5,
+          "yaw": 0.204,
+          "action_norm": 8.7086
+        },
+        {
+          "s": 6.5,
+          "wz": 0.5,
+          "yaw": 0.2005,
+          "action_norm": 8.8073
+        },
+        {
+          "s": 7.0,
+          "wz": 0.5,
+          "yaw": 0.196,
+          "action_norm": 8.7756
+        },
+        {
+          "s": 7.5,
+          "wz": 0.5,
+          "yaw": 0.1951,
+          "action_norm": 8.6023
+        }
+      ]
+    },
+    {
+      "policy": "ppo140",
+      "noslip": 0,
+      "sign": -1,
+      "time_to_nav_threshold_s": 2.465999999999729,
+      "yaw_rad_at_stop": -1.0926,
+      "drift_m": 0.1652,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": -0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": -0.5,
+          "yaw": -0.2945,
+          "action_norm": 3.0976
+        },
+        {
+          "s": 1.0,
+          "wz": -0.5,
+          "yaw": -0.5594,
+          "action_norm": 4.8293
+        },
+        {
+          "s": 1.5,
+          "wz": -0.5,
+          "yaw": -0.8121,
+          "action_norm": 5.443
+        },
+        {
+          "s": 2.0,
+          "wz": -0.5,
+          "yaw": -0.972,
+          "action_norm": 5.4915
+        }
+      ]
+    },
+    {
+      "policy": "ppo140",
+      "noslip": 0,
+      "sign": 1,
+      "time_to_nav_threshold_s": null,
+      "yaw_rad_at_stop": 0.201,
+      "drift_m": 0.0318,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": 0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": 0.5,
+          "yaw": 0.1123,
+          "action_norm": 5.6364
+        },
+        {
+          "s": 1.0,
+          "wz": 0.5,
+          "yaw": 0.1483,
+          "action_norm": 8.1817
+        },
+        {
+          "s": 1.5,
+          "wz": 0.5,
+          "yaw": 0.1971,
+          "action_norm": 8.8176
+        },
+        {
+          "s": 2.0,
+          "wz": 0.5,
+          "yaw": 0.1905,
+          "action_norm": 8.3294
+        },
+        {
+          "s": 2.5,
+          "wz": 0.5,
+          "yaw": 0.1945,
+          "action_norm": 8.516
+        },
+        {
+          "s": 3.0,
+          "wz": 0.5,
+          "yaw": 0.1999,
+          "action_norm": 8.7899
+        },
+        {
+          "s": 3.5,
+          "wz": 0.5,
+          "yaw": 0.195,
+          "action_norm": 8.8797
+        },
+        {
+          "s": 4.0,
+          "wz": 0.5,
+          "yaw": 0.1926,
+          "action_norm": 8.864
+        },
+        {
+          "s": 4.5,
+          "wz": 0.5,
+          "yaw": 0.1908,
+          "action_norm": 8.6969
+        },
+        {
+          "s": 5.0,
+          "wz": 0.5,
+          "yaw": 0.1963,
+          "action_norm": 8.6251
+        },
+        {
+          "s": 5.5,
+          "wz": 0.5,
+          "yaw": 0.2008,
+          "action_norm": 8.7019
+        },
+        {
+          "s": 6.0,
+          "wz": 0.5,
+          "yaw": 0.2032,
+          "action_norm": 8.8661
+        },
+        {
+          "s": 6.5,
+          "wz": 0.5,
+          "yaw": 0.2006,
+          "action_norm": 8.9808
+        },
+        {
+          "s": 7.0,
+          "wz": 0.5,
+          "yaw": 0.1973,
+          "action_norm": 8.972
+        },
+        {
+          "s": 7.5,
+          "wz": 0.5,
+          "yaw": 0.1971,
+          "action_norm": 8.8169
+        }
+      ]
+    },
+    {
+      "policy": "ppo260",
+      "noslip": 4,
+      "sign": -1,
+      "time_to_nav_threshold_s": 1.747999999999808,
+      "yaw_rad_at_stop": -1.0938,
+      "drift_m": 0.0854,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": -0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": -0.5,
+          "yaw": -0.3122,
+          "action_norm": 4.2742
+        },
+        {
+          "s": 1.0,
+          "wz": -0.5,
+          "yaw": -0.6287,
+          "action_norm": 4.9261
+        },
+        {
+          "s": 1.5,
+          "wz": -0.5,
+          "yaw": -0.9379,
+          "action_norm": 5.6301
+        }
+      ]
+    },
+    {
+      "policy": "ppo260",
+      "noslip": 4,
+      "sign": 1,
+      "time_to_nav_threshold_s": null,
+      "yaw_rad_at_stop": 0.2721,
+      "drift_m": 0.0321,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": 0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": 0.5,
+          "yaw": 0.1898,
+          "action_norm": 5.9769
+        },
+        {
+          "s": 1.0,
+          "wz": 0.5,
+          "yaw": 0.2176,
+          "action_norm": 7.8466
+        },
+        {
+          "s": 1.5,
+          "wz": 0.5,
+          "yaw": 0.2562,
+          "action_norm": 8.6763
+        },
+        {
+          "s": 2.0,
+          "wz": 0.5,
+          "yaw": 0.2551,
+          "action_norm": 8.3281
+        },
+        {
+          "s": 2.5,
+          "wz": 0.5,
+          "yaw": 0.2622,
+          "action_norm": 8.3295
+        },
+        {
+          "s": 3.0,
+          "wz": 0.5,
+          "yaw": 0.2689,
+          "action_norm": 8.5718
+        },
+        {
+          "s": 3.5,
+          "wz": 0.5,
+          "yaw": 0.2673,
+          "action_norm": 8.7193
+        },
+        {
+          "s": 4.0,
+          "wz": 0.5,
+          "yaw": 0.2663,
+          "action_norm": 8.7538
+        },
+        {
+          "s": 4.5,
+          "wz": 0.5,
+          "yaw": 0.2636,
+          "action_norm": 8.5837
+        },
+        {
+          "s": 5.0,
+          "wz": 0.5,
+          "yaw": 0.2669,
+          "action_norm": 8.446
+        },
+        {
+          "s": 5.5,
+          "wz": 0.5,
+          "yaw": 0.2715,
+          "action_norm": 8.465
+        },
+        {
+          "s": 6.0,
+          "wz": 0.5,
+          "yaw": 0.2751,
+          "action_norm": 8.6131
+        },
+        {
+          "s": 6.5,
+          "wz": 0.5,
+          "yaw": 0.2747,
+          "action_norm": 8.7679
+        },
+        {
+          "s": 7.0,
+          "wz": 0.5,
+          "yaw": 0.2718,
+          "action_norm": 8.798
+        },
+        {
+          "s": 7.5,
+          "wz": 0.5,
+          "yaw": 0.2701,
+          "action_norm": 8.6462
+        }
+      ]
+    },
+    {
+      "policy": "ppo260",
+      "noslip": 0,
+      "sign": -1,
+      "time_to_nav_threshold_s": 1.7519999999998075,
+      "yaw_rad_at_stop": -1.0925,
+      "drift_m": 0.0858,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": -0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": -0.5,
+          "yaw": -0.3098,
+          "action_norm": 4.3132
+        },
+        {
+          "s": 1.0,
+          "wz": -0.5,
+          "yaw": -0.6231,
+          "action_norm": 4.9527
+        },
+        {
+          "s": 1.5,
+          "wz": -0.5,
+          "yaw": -0.9366,
+          "action_norm": 5.6461
+        }
+      ]
+    },
+    {
+      "policy": "ppo260",
+      "noslip": 0,
+      "sign": 1,
+      "time_to_nav_threshold_s": null,
+      "yaw_rad_at_stop": 0.2744,
+      "drift_m": 0.0334,
+      "failure": null,
+      "command_trace": [
+        {
+          "s": 0.0,
+          "wz": 0.5,
+          "yaw": 0.0,
+          "action_norm": 0.0
+        },
+        {
+          "s": 0.5,
+          "wz": 0.5,
+          "yaw": 0.1903,
+          "action_norm": 5.9765
+        },
+        {
+          "s": 1.0,
+          "wz": 0.5,
+          "yaw": 0.2207,
+          "action_norm": 7.8867
+        },
+        {
+          "s": 1.5,
+          "wz": 0.5,
+          "yaw": 0.2596,
+          "action_norm": 8.6997
+        },
+        {
+          "s": 2.0,
+          "wz": 0.5,
+          "yaw": 0.2568,
+          "action_norm": 8.3488
+        },
+        {
+          "s": 2.5,
+          "wz": 0.5,
+          "yaw": 0.2636,
+          "action_norm": 8.3624
+        },
+        {
+          "s": 3.0,
+          "wz": 0.5,
+          "yaw": 0.2701,
+          "action_norm": 8.6149
+        },
+        {
+          "s": 3.5,
+          "wz": 0.5,
+          "yaw": 0.2691,
+          "action_norm": 8.7777
+        },
+        {
+          "s": 4.0,
+          "wz": 0.5,
+          "yaw": 0.2679,
+          "action_norm": 8.8187
+        },
+        {
+          "s": 4.5,
+          "wz": 0.5,
+          "yaw": 0.2656,
+          "action_norm": 8.6646
+        },
+        {
+          "s": 5.0,
+          "wz": 0.5,
+          "yaw": 0.2687,
+          "action_norm": 8.5361
+        },
+        {
+          "s": 5.5,
+          "wz": 0.5,
+          "yaw": 0.2732,
+          "action_norm": 8.5621
+        },
+        {
+          "s": 6.0,
+          "wz": 0.5,
+          "yaw": 0.2767,
+          "action_norm": 8.7165
+        },
+        {
+          "s": 6.5,
+          "wz": 0.5,
+          "yaw": 0.2763,
+          "action_norm": 8.8767
+        },
+        {
+          "s": 7.0,
+          "wz": 0.5,
+          "yaw": 0.2737,
+          "action_norm": 8.9171
+        },
+        {
+          "s": 7.5,
+          "wz": 0.5,
+          "yaw": 0.2723,
+          "action_norm": 8.7813
+        }
+      ]
+    }
+  ]
+}

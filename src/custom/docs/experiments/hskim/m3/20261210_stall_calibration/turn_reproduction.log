@@ -1,0 +1,16 @@
+{'policy': 'stock', 'noslip': 4, 'sign': -1, 'time_to_nav_threshold_s': 2.7619999999996963, 'yaw_rad_at_stop': -1.0926, 'drift_m': 0.0599, 'failure': None}
+{'policy': 'stock', 'noslip': 4, 'sign': 1, 'time_to_nav_threshold_s': 2.1799999999997604, 'yaw_rad_at_stop': 1.0922, 'drift_m': 0.0574, 'failure': None}
+{'policy': 'stock', 'noslip': 0, 'sign': -1, 'time_to_nav_threshold_s': 2.7619999999996963, 'yaw_rad_at_stop': -1.093, 'drift_m': 0.0602, 'failure': None}
+{'policy': 'stock', 'noslip': 0, 'sign': 1, 'time_to_nav_threshold_s': 2.18199999999976, 'yaw_rad_at_stop': 1.0924, 'drift_m': 0.0577, 'failure': None}
+{'policy': 'ppo60', 'noslip': 4, 'sign': -1, 'time_to_nav_threshold_s': None, 'yaw_rad_at_stop': -0.29, 'drift_m': 0.0327, 'failure': None}
+{'policy': 'ppo60', 'noslip': 4, 'sign': 1, 'time_to_nav_threshold_s': None, 'yaw_rad_at_stop': 0.2142, 'drift_m': 0.0384, 'failure': None}
+{'policy': 'ppo60', 'noslip': 0, 'sign': -1, 'time_to_nav_threshold_s': None, 'yaw_rad_at_stop': -0.2659, 'drift_m': 0.0332, 'failure': None}
+{'policy': 'ppo60', 'noslip': 0, 'sign': 1, 'time_to_nav_threshold_s': None, 'yaw_rad_at_stop': 0.2142, 'drift_m': 0.0408, 'failure': None}
+{'policy': 'ppo140', 'noslip': 4, 'sign': -1, 'time_to_nav_threshold_s': 2.5059999999997244, 'yaw_rad_at_stop': -1.0931, 'drift_m': 0.1761, 'failure': None}
+{'policy': 'ppo140', 'noslip': 4, 'sign': 1, 'time_to_nav_threshold_s': None, 'yaw_rad_at_stop': 0.1983, 'drift_m': 0.0308, 'failure': None}
+{'policy': 'ppo140', 'noslip': 0, 'sign': -1, 'time_to_nav_threshold_s': 2.465999999999729, 'yaw_rad_at_stop': -1.0926, 'drift_m': 0.1652, 'failure': None}
+{'policy': 'ppo140', 'noslip': 0, 'sign': 1, 'time_to_nav_threshold_s': None, 'yaw_rad_at_stop': 0.201, 'drift_m': 0.0318, 'failure': None}
+{'policy': 'ppo260', 'noslip': 4, 'sign': -1, 'time_to_nav_threshold_s': 1.747999999999808, 'yaw_rad_at_stop': -1.0938, 'drift_m': 0.0854, 'failure': None}
+{'policy': 'ppo260', 'noslip': 4, 'sign': 1, 'time_to_nav_threshold_s': None, 'yaw_rad_at_stop': 0.2721, 'drift_m': 0.0321, 'failure': None}
+{'policy': 'ppo260', 'noslip': 0, 'sign': -1, 'time_to_nav_threshold_s': 1.7519999999998075, 'yaw_rad_at_stop': -1.0925, 'drift_m': 0.0858, 'failure': None}
+{'policy': 'ppo260', 'noslip': 0, 'sign': 1, 'time_to_nav_threshold_s': None, 'yaw_rad_at_stop': 0.2744, 'drift_m': 0.0334, 'failure': None}
