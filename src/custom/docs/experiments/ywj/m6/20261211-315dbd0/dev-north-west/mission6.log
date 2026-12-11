@@ -1,0 +1,418 @@
+[nav] pose=(16.00,11.00,0.00) target=(14.00,9.10) error=2.76
+[nav] pose=(16.04,10.96,-1.92) target=(14.00,9.10) error=2.76
+[nav] pose=(14.76,9.80,-2.37) target=(14.00,9.10) error=1.03
+[nav] pose=(13.75,9.13,-2.94) target=(12.00,9.10) error=1.75
+[mission 6] observe: frames=4 detections=4 steady=4
+[mission 6] initial search: 1.93 s
+[mission 6] acquired ball (7.48,8.29)
+[mission 6] cycle 1: ball=(7.48,8.29) stand=(7.14,9.64) aim=-76deg goal
+[mission 6] wall case: view from (9.49,9.42)
+[mission 6] detour around ball via (8.45,8.95)
+[nav] pose=(12.05,9.08,-3.09) target=(8.45,8.95) error=3.60
+[nav] pose=(10.42,9.00,-3.09) target=(8.45,8.95) error=1.97
+[nav] pose=(8.53,8.94,-3.09) target=(9.49,9.42) error=1.07
+[nav] pose=(8.43,9.05,1.13) target=(9.49,9.42) error=1.12
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] cycle 2: ball=(7.49,8.29) stand=(7.14,9.65) aim=-76deg goal
+[mission 6] wall case: view from (9.49,9.42)
+[nav] pose=(9.66,9.22,-2.20) target=(9.49,9.42) error=0.26
+[mission 6] observe: frames=5 detections=4 steady=4
+[nav] pose=(9.49,9.30,-2.67) target=(7.14,9.65) error=2.38
+[nav] pose=(8.14,9.51,3.02) target=(7.14,9.65) error=1.01
+[nav] pose=(7.09,9.56,-1.37) target=(7.19,9.58) error=0.11
+[mission 6] wall kick 2.5 m, ball (7.48,8.29) 1.32 m ahead (blind)
+[mission 6] back-and-look nothing
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] first reobserve: 117.68 s
+[mission 6] cycle 3: ball=(7.79,7.82) stand=(7.35,9.77) aim=-77deg goal
+[nav] pose=(5.79,9.91,-0.99) target=(7.35,9.77) error=1.57
+[nav] pose=(7.01,9.81,-0.09) target=(7.35,9.77) error=0.34
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 1.90 m ahead, -0.15 m left
+[mission 6] kick 3.1 m at 0.50 m/s, ball (7.79,7.81) 1.90 m ahead
+[mission 6] observe: frames=60 detections=4 steady=4
+[mission 6] back-and-look found (8.29,6.17)
+[mission 6] cycle 4: ball=(8.29,6.17) stand=(7.84,8.42) aim=-79deg goal
+[nav] pose=(7.79,7.69,-1.34) target=(7.84,8.42) error=0.74
+[nav] pose=(7.95,7.72,1.15) target=(7.84,8.42) error=0.71
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] shoot from recovered camera line
+[mission 6] kick 3.6 m at 0.50 m/s, ball (8.29,6.17) 2.39 m ahead
+[mission 6] back-and-look nothing
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 5: ball=(7.03,3.32) stand=(6.20,5.25) aim=-67deg goal
+[nav] pose=(8.49,6.64,-2.30) target=(6.20,5.25) error=2.68
+[nav] pose=(7.15,5.85,-2.56) target=(6.20,5.25) error=1.13
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.06 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.14,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 6: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.13,5.14,-1.13) target=(6.15,5.23) error=0.09
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.06 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 7: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.08 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 8: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.13,5.14,-1.15) target=(6.15,5.23) error=0.09
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.08 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 9: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.09 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 10: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.13,5.14,-1.15) target=(6.15,5.23) error=0.09
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.08 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 11: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.08 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 12: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.13,5.14,-1.15) target=(6.15,5.23) error=0.09
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.09 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.03,3.32) 2.04 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 13: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.08 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.03,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 14: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.13,5.14,-1.15) target=(6.15,5.23) error=0.09
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.08 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.04 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 15: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.08 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.04 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 16: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.13,5.14,-1.15) target=(6.15,5.23) error=0.09
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.08 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.04 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 17: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.09 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 18: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.13,5.14,-1.15) target=(6.15,5.23) error=0.09
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.08 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.04 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 19: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.04 m ahead, +0.08 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.04 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 20: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.13,5.14,-1.15) target=(6.15,5.23) error=0.09
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.08 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 21: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.08 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 22: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.13,5.14,-1.15) target=(6.15,5.23) error=0.09
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.09 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.15)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 23: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.09 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 24: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.13,5.14,-1.15) target=(6.15,5.23) error=0.09
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.09 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 25: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.09 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 26: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.13,5.14,-1.15) target=(6.15,5.23) error=0.09
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.09 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 27: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.03 m ahead, +0.09 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.03 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.14)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 28: ball=(7.03,3.32) stand=(6.20,5.25) aim=-67deg goal
+[nav] pose=(6.13,5.14,-1.15) target=(6.20,5.25) error=0.13
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.07 m ahead, +0.15 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.07 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.18)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 29: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.12,5.18,-1.19) target=(6.15,5.23) error=0.06
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.07 m ahead, -0.01 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.07 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.18)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 30: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, -0.01 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.18)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 31: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.12,5.19,-1.11) target=(6.15,5.23) error=0.05
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.00 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.18)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 32: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.01 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.18)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 33: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.12,5.19,-1.12) target=(6.15,5.23) error=0.06
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.01 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.18)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 34: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.02 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.19)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 35: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.12,5.19,-1.12) target=(6.15,5.23) error=0.05
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.02 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.03,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.19)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 36: ball=(7.03,3.32) stand=(6.20,5.25) aim=-67deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.19)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 37: ball=(7.03,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.12,5.19,-1.12) target=(6.15,5.23) error=0.05
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.11,5.19)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 38: ball=(7.03,3.32) stand=(6.20,5.25) aim=-67deg goal
+[nav] pose=(6.13,5.19,-1.13) target=(6.20,5.25) error=0.09
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.02 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.11,5.19)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 39: ball=(7.03,3.32) stand=(6.20,5.25) aim=-67deg goal
+[nav] pose=(6.13,5.19,-1.13) target=(6.20,5.25) error=0.10
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.11,5.19)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 40: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.18)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 41: ball=(7.03,3.32) stand=(6.20,5.25) aim=-67deg goal
+[nav] pose=(6.12,5.19,-1.13) target=(6.20,5.25) error=0.11
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.07 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.11,5.19)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 42: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.12,5.19,-1.12) target=(6.15,5.23) error=0.05
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.07 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.07 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.18)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 43: ball=(7.03,3.32) stand=(6.20,5.25) aim=-67deg goal
+[nav] pose=(6.12,5.19,-1.13) target=(6.20,5.25) error=0.10
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.07 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.07 m ahead
+[mission 6] push stopped at pitch/goal limit (6.11,5.19)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 44: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.18)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 45: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.11,5.19,-1.13) target=(6.15,5.23) error=0.05
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.07 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.07 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.18)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 46: ball=(7.03,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.11,5.19)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 47: ball=(7.03,3.32) stand=(6.20,5.25) aim=-67deg goal
+[nav] pose=(6.12,5.19,-1.13) target=(6.20,5.25) error=0.11
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.09 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.09 m ahead
+[mission 6] push stopped at pitch/goal limit (6.13,5.18)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 48: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.12,5.19,-1.12) target=(6.15,5.23) error=0.05
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.07 m ahead, +0.02 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.07 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.18)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 49: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.19)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 50: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.12,5.19,-1.13) target=(6.15,5.23) error=0.05
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.19)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 51: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.11,5.19)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 52: ball=(7.03,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.12,5.19,-1.13) target=(6.15,5.23) error=0.05
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.07 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.04,3.32) 2.07 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.18)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 53: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.08 m ahead, +0.03 m left
+[mission 6] kick 4.0 m at 0.50 m/s, ball (7.03,3.32) 2.08 m ahead
+[mission 6] push stopped at pitch/goal limit (6.12,5.19)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse a visible approach at a different goal angle
+[mission 6] cycle 54: ball=(7.04,3.32) stand=(6.15,5.23) aim=-65deg goal
+[nav] pose=(6.12,5.19,-1.13) target=(6.15,5.23) error=0.05
+[INFO] [1797001095.617547132] [mujoco_sim]: referee: mission 6 FAIL -- ball (7.04, 3.33) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)
