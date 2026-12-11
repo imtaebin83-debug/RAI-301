@@ -46,14 +46,9 @@ class IntegrationTests(unittest.TestCase):
         node.stats = {'goal_confirmed_after_push': 0}
         result = node._after_push(np.array([9.2, 3.]), np.array([0., -1.]), True)
         np.testing.assert_array_equal(result,fresh)
-        # The retreat is the observation itself: back 2 m along the push
-        # line while detecting, instead of a blind 3.5 m back-up first.
-        node._back_up.assert_not_called()
-        kwargs = node._observe.call_args_list[0].kwargs
-        self.assertEqual(kwargs['max_back'], 2.0)
-        self.assertLess(kwargs['creep_vx'], -.1)
+        node._back_up.assert_called_once_with(3.5,seconds=30.)
         node._scan.assert_not_called()
-        # The first look is goal-centred and confirms the score.
+        # The first look after the retreat is goal-centred and confirms the score.
         self.assertEqual(node.stats['goal_confirmed_after_push'],1)
         np.testing.assert_array_equal(node._observe.call_args_list[0].kwargs['prior'],[9.25,1.4])
 

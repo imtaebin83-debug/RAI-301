@@ -273,13 +273,32 @@ class BackAndLookTests(unittest.TestCase):
         self.assertLessEqual(9.0 + calls[0]["max_back"], m6.ROBOT_Y_MAX + 1e-9)
         self.assertGreater(calls[0]["max_back"], .5)
 
-    def test_scored_ball_seen_while_backing_out_of_the_mouth(self):
+    def test_goal_mouth_push_does_not_back_straight_up(self):
+        # A ball 1-2 m behind the robot would be heeled north (12/11 run).
         mission = self.mission(pose=(9.2, 1.8, -1.57))
+        mission._back_and_look = lambda *a, **k: self.fail('no straight back-up at the mouth')
         scored = np.array([9.0, 1.2])
-        mission._observe = lambda *a, **k: scored
+        mission._look_from_goal_side = lambda *a, **k: (True, scored)
         result = mission._after_push(np.array([9.2, 3.]), np.array([0., -1.]), True)
         np.testing.assert_array_equal(result, scored)
-        self.assertEqual(mission.stats['goal_confirmed_after_push'], 1)
+
+
+class StuckEstimateTests(unittest.TestCase):
+    def test_estimate_cycling_without_pushes_is_rejected_and_searched_again(self):
+        mission = bare_mission()
+        mission.begin_mission = lambda *a, **k: None
+        mission.result = lambda **data: data
+        phantom, real = np.array([5.86, 10.2]), np.array([8.1, 0.8])
+        nav = SimpleNamespace(route_to=lambda *a, **k: True, stop=lambda: None)
+        acquired = iter([phantom, real])
+        mission._acquire = lambda **k: next(acquired)
+        mission._cycle = lambda ball: ball          # e.g. a failed wall escape: no push
+        with patch.object(m6, 'Navigator', return_value=nav), \
+                patch.object(m6, 'RGBD', return_value=SimpleNamespace()):
+            result = mission.run()
+        self.assertEqual(result['ball_xy'], [8.1, 0.8])
+        self.assertEqual(mission._rejected, [(5.86, 10.2)])
+        self.assertEqual(result['rejected_estimates'], 1)
 
 
 class FakeLocalizer:

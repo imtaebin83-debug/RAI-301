@@ -64,6 +64,8 @@ BACKUP_VX = -.16            # m/s backward walk (also the shared Navigator limit
 ALIGN_TOLERANCE = .08       # lateral ball offset accepted before a kick (ball radius 0.11 m)
 TURN_ALIGN_MAX = .35        # m lateral offset absorbed by kicking along the line through the ball
 STRAFE_GAIN = .6            # s*m/s per m of offset; 1.2 moved 1.6-1.9x the offset (12/2 dev-centre)
+GOAL_VIEW_Y = 3.4           # stand here to look into the net from ~2 m
+STUCK_CYCLES = 2            # cycles on the same estimate without a push before rejecting it
 BACK_LOOK = 2.0             # m backed along the push line while looking for the ball
 STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error (11/27 chain run)
 
@@ -207,6 +209,7 @@ class Mission6(Mission):
             time.sleep(.05)
         deadline = min(self.deadline, time.monotonic()+seconds)
         points, rel, frame_yaws, last_stamp = [], [], [], None
+        rejected = getattr(self, '_rejected', ())
         self.last_observation_yaw = None
         previous_yaw = self._pose()[2]
         frames = raw = 0
@@ -225,6 +228,8 @@ class Mission6(Mission):
                 ball_xy = (det.x, det.y) if det is not None else None
                 frame_pose = self.sensor.observation_pose(pose)
                 relative = body_xy(ball_xy, frame_pose) if ball_xy is not None else None
+                if det is not None and any(np.hypot(det.x-r[0], det.y-r[1]) < .5 for r in rejected):
+                    det = None
                 if det is not None and steady:
                     points.append(ball_xy)
                     rel.append(relative)
@@ -415,13 +420,9 @@ class Mission6(Mission):
         later_push = self.stats.get('pushes', 0) > 1
         observed_from_side = False
         if at_goal:
-            # Looking straight back into the goal from ~2 m sees a scored ball
-            # and a ball deflected in front of the mouth alike.
-            fresh = self._back_and_look(direction, GOAL_CENTRE, GOAL_GATE)
-            if fresh is not None and (not in_goal(fresh) or self._confirm_goal_observation(fresh)):
-                if in_goal(fresh):
-                    self.stats['goal_confirmed_after_push'] += 1
-                return fresh
+            # No straight back-up here: after a goal-mouth push the ball often
+            # rests 1-2 m behind the robot, and backing along the line heeled
+            # it north (12/11 dev-north-west ended at (8.54, 9.02), FAIL).
             if later_push:
                 observed_from_side, fresh = self._look_from_goal_side(ball, direction)
             if not observed_from_side:
@@ -488,6 +489,25 @@ class Mission6(Mission):
             self.stats['back_look_found'] = self.stats.get('back_look_found', 0) + 1
         self.log(f'[mission 6] back-and-look {"found" if fresh is not None else "nothing"}'
                  + ('' if fresh is None else f' ({fresh[0]:.2f},{fresh[1]:.2f})'))
+        return fresh
+
+    def _look_into_goal(self, ball):
+        """A ball last seen rolling at the mouth may already be in the net.
+
+        In the 12/11 dev-south-east run the first kick scored (ball last seen
+        at (9.15, 2.36)); the stand-off view missed it and the full sweep
+        locked onto a corner-flag detection until the budget ran out. The
+        in-goal ball is reliably detected from ~2 m, not from 4 m.
+        """
+        x = float(np.clip(ball[0], POST_X[0] + .9, POST_X[1] - .9))
+        if not self._goto(x, GOAL_VIEW_Y, tolerance=.3, timeout=20.):
+            return None
+        here = np.array(self._pose()[:2])
+        self._face(math.atan2(*(GOAL_CENTRE - here)[::-1]), timeout=8.)
+        fresh = self._observe(3., prior=GOAL_CENTRE, gate=GOAL_GATE, settle=.6)
+        self.log('[mission 6] look into goal: ' + ('nothing' if fresh is None else f'({fresh[0]:.2f},{fresh[1]:.2f})'))
+        if fresh is not None and in_goal(fresh):
+            self.stats['goal_confirmed_after_push'] += 1
         return fresh
 
     def _look_from_goal_side(self, ball, direction):
@@ -761,6 +781,10 @@ class Mission6(Mission):
             here = np.array(self._pose()[:2])
             look = math.atan2(*(ball-here)[::-1])
             fresh = self._scan([look, look-.45, look+.45], prior=ball, gate=2.)
+            if fresh is None and ball[1] < GOAL_LINE_Y + 1.5:
+                fresh = self._look_into_goal(ball)
+                if fresh is not None:
+                    return fresh
             if fresh is None:
                 self.stats['reacquisitions'] += 1
                 self.log('[mission 6] ball not visible from the stand-off point; full reacquisition')
@@ -891,6 +915,8 @@ class Mission6(Mission):
                       'turn_aligns': 0}
         ball = None
         entered = False
+        self._rejected = []
+        stuck = 0
         try:
             self.begin_mission(6, timeout=15.)
             self._check_run()
@@ -919,6 +945,7 @@ class Mission6(Mission):
                         ball = fresh
                         continue
                     self.stats['cycles'] += 1
+                    pushes_before = self.stats['pushes']
                     started = time.monotonic()
                     cycle_result = {'cycle': self.stats['cycles'], 'ball_y': round(float(ball[1]), 3)}
                     try:
@@ -946,6 +973,19 @@ class Mission6(Mission):
                         self.log('[mission 6] ball not visible after a dribble into the goal mouth; ending')
                         return self.result(note='ball not re-observed after goal-mouth dribble', **self.stats)
                     return self.result(error='Ball lost', **self.stats)
+                # The same estimate cycling without any push is not a ball the
+                # robot can reach (12/11 dev-south-east: a corner-flag
+                # detection at (5.86, 10.20) for 17 cycles). Reject it and search.
+                same = float(np.linalg.norm(fresh - ball)) < .2
+                stuck = stuck + 1 if same and self.stats['pushes'] == pushes_before else 0
+                if stuck >= STUCK_CYCLES:
+                    self.log(f'[mission 6] rejecting unreachable estimate ({ball[0]:.2f},{ball[1]:.2f})')
+                    self._rejected.append((float(ball[0]), float(ball[1])))
+                    self.stats['rejected_estimates'] = len(self._rejected)
+                    stuck = 0
+                    fresh = self._acquire()
+                    if fresh is None:
+                        return self.result(error='Ball lost', **self.stats)
                 ball = fresh
             return self.result(error='Time budget exhausted; referee decides success',
                                ball_xy=None if ball is None else np.round(ball, 3).tolist(), **self.stats)
