@@ -28,9 +28,9 @@ ROOM_HEADING_TIMEOUT = 30.
 IMAGE_WAIT_SECONDS = 12.
 # ys-m24-opt-20261201 (custom/docs/experiments/ys_m24_opt_20261201.md):
 # corridor legs use the 0.6 m/s simulator cap (Navigator default 0.38), room
-# entry 0.35 m/s (was 0.20), and room-facing turns up to 0.6 rad/s (cap 0.7).
+# entry now uses 0.60 m/s; room-facing turns retain 0.6 rad/s (cap 0.7).
 TRAVEL_SPEED = .60
-ENTRY_SPEED = .35
+ENTRY_SPEED = .60
 FACE_MAX_TURN = .6
 # The robot is stopped while the last view is scored: use more CPU threads.
 FINAL_VLM_THREADS = max(1, min(8, os.cpu_count() or 1))
@@ -64,7 +64,7 @@ def _score_views(mission, views, tickets, timeout):
     return classify_views(views, timeout=timeout)
 
 
-def two_room_decision(first, second, min_gap=EARLY_MIN_GAP):
+def original_two_room_decision(first, second, min_gap=EARLY_MIN_GAP):
     """(door_index, observation) for the first two visited rooms -> (answer, details) or None.
 
     Requires calibrated per-label scores. Returns None (survey the third room) when
@@ -93,20 +93,41 @@ def two_room_decision(first, second, min_gap=EARLY_MIN_GAP):
                     'inferred_medical_door': 3-a-b, 'min_gap': min_gap}
 
 
+def two_room_decision(first, second, min_gap=EARLY_MIN_GAP):
+    """Retain the non-medical rule, then allow a unique two-view assignment.
+
+    A score gap of at least 8 is required for the additional rule. Otherwise
+    the controller captures the third room; scores are not probabilities.
+    """
+    original = original_two_room_decision(first, second, min_gap)
+    if original is not None:
+        return original
+    import itertools
+    observed = dict((first, second))
+    labels = ('classroom', 'medical', 'cafeteria')
+    for observation in observed.values():
+        scores = observation.get('scores', {})
+        if set(scores) != set(labels) or any(not isinstance(v, (int, float)) or not math.isfinite(v) for v in scores.values()):
+            return None
+    ranked = sorted((sum(observed[i]['scores'][answer[i]] for i in observed), answer)
+                    for answer in itertools.permutations(labels))
+    gap = ranked[-1][0] - ranked[-2][0]
+    if gap < 8.0:
+        return None
+    return list(ranked[-1][1]), {'method': 'two_view_gap8_experimental', 'gap': gap, 'visited_doors': list(observed)}
+
+
 def _try_two_room_decision(mission, survey_order, by_door, remaining):
     """After two views: (answer, assignment, observations) or None to survey the third room.
 
-    The first view was normally scored during the walk. If it is medical the
-    rule cannot apply, so the robot continues without waiting for the second
-    score. Any worker problem here also continues the normal three-room survey.
+    The first view is normally scored during the walk. Both scores are needed
+    for the medical-capable rule. Worker problems continue the full survey.
     """
     first, second = survey_order[:2]
     try:
         observation = mission._vlm_worker.collect([by_door[first][1]], timeout=remaining(30))[0]
         mission._check_respawn()
         scores = observation.get('scores') or {}
-        if scores and max(scores, key=scores.get) == 'medical':
-            return None
         other = mission._vlm_worker.collect([by_door[second][1]], timeout=remaining(30))[0]
         mission._check_respawn()
     except (TimeoutError, RuntimeError, ValueError, KeyError, TypeError) as exc:
@@ -319,13 +340,11 @@ class Mission4(Mission):
                 else:
                     import threading
                     threading.Thread(target=warm, args=(5.,), daemon=True).start()
-            # Sweep from the nearer end of the corridor: both end rooms must be
-            # seen, so this only removes the walk back past the start point
-            # (e.g. after a mission ending in the south). Answers stay north->south.
-            survey_order = [0, 1, 2]
+            # Observe the middle first, then the end nearer the initial pose.
+            # Ambiguous evidence still requires the third view. Answers remain
+            # north-to-south regardless of visit order.
             y_now = nav.pose()[1]
-            if abs(y_now-DOOR_Y[2]) < abs(y_now-DOOR_Y[0]):
-                survey_order.reverse()
+            survey_order = [1, 0, 2] if y_now >= DOOR_Y[1] else [1, 2, 0]
             by_door, early = {}, None
             for visit, index in enumerate(survey_order):
                 door_y = DOOR_Y[index]
@@ -425,7 +444,7 @@ class Mission4(Mission):
             # Aim well inside the published room, rather than stopping only
             # 0.4m beyond a doorway using a drifting global pose estimate.
             reached = self._navigate(nav, lambda timeout: nav.goto(
-                20.0, classroom_y, tolerance=.15, timeout=timeout, speed=ENTRY_SPEED), remaining(40))
+                19.0, classroom_y, tolerance=.15, timeout=timeout, speed=ENTRY_SPEED), remaining(40))
             if not reached:
                 raise RuntimeError("could not enter the classroom")
             self._check_respawn()

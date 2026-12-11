@@ -1,0 +1,337 @@
+{
+  "evaluation": [
+    {
+      "case": 0,
+      "rooms": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 104.67
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 1,
+      "rooms": [
+        "classroom",
+        "cafeteria",
+        "medical"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 70.19
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 2,
+      "rooms": [
+        "medical",
+        "classroom",
+        "cafeteria"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "FAIL",
+          "seconds": 72.5
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 3,
+      "rooms": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 73.31
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 4,
+      "rooms": [
+        "cafeteria",
+        "classroom",
+        "medical"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 51.72
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 5,
+      "rooms": [
+        "cafeteria",
+        "medical",
+        "classroom"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 75.2
+        }
+      ],
+      "respawns": 0
+    }
+  ],
+  "evaluation-second": [
+    {
+      "case": 0,
+      "rooms": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 39.87
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 1,
+      "rooms": [
+        "classroom",
+        "cafeteria",
+        "medical"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 110.59
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 2,
+      "rooms": [
+        "medical",
+        "classroom",
+        "cafeteria"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 59.7
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 3,
+      "rooms": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 78.37
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 4,
+      "rooms": [
+        "cafeteria",
+        "classroom",
+        "medical"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 94.12
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 5,
+      "rooms": [
+        "cafeteria",
+        "medical",
+        "classroom"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 77.54
+        }
+      ],
+      "respawns": 0
+    }
+  ],
+  "evaluation-third": [
+    {
+      "case": 0,
+      "rooms": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 39.3
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 1,
+      "rooms": [
+        "classroom",
+        "cafeteria",
+        "medical"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 40.57
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 2,
+      "rooms": [
+        "medical",
+        "classroom",
+        "cafeteria"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 61.65
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 3,
+      "rooms": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 75.79
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 4,
+      "rooms": [
+        "cafeteria",
+        "classroom",
+        "medical"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 59.53
+        }
+      ],
+      "respawns": 0
+    },
+    {
+      "case": 5,
+      "rooms": [
+        "cafeteria",
+        "medical",
+        "classroom"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 77.14
+        }
+      ],
+      "respawns": 0
+    }
+  ],
+  "evaluation-chain": [
+    {
+      "case": 0,
+      "rooms": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "missions": [
+        {
+          "mission": 3,
+          "verdict": "PASS",
+          "seconds": 139.31
+        },
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 41.35
+        }
+      ],
+      "respawns": 0
+    }
+  ],
+  "evaluation-baseline": [
+    {
+      "case": 2,
+      "rooms": [
+        "medical",
+        "classroom",
+        "cafeteria"
+      ],
+      "missions": [
+        {
+          "mission": 4,
+          "verdict": "PASS",
+          "seconds": 97.82
+        }
+      ],
+      "respawns": 0
+    }
+  ]
+}

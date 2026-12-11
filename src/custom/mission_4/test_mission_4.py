@@ -207,7 +207,7 @@ class CameraTests(unittest.TestCase):
         self.assertEqual(result['rooms'], list(labels))
         self.assertEqual(result['failed_stage'], 'classroom entry')
         self.assertIn('could not enter', result['error'])
-        nav.goto.assert_called_once_with(20.0, 3.59, tolerance=.15,
+        nav.goto.assert_called_once_with(19.0, 3.59, tolerance=.15,
                                         timeout=40, speed=m4.ENTRY_SPEED)
         mission.stop.assert_called()
 
@@ -438,6 +438,7 @@ class SurveyHarness:
 
 
 class StreamingWorkerTests(SurveyHarness, unittest.TestCase):
+    @patch.object(m4, "EARLY_DECISION", False)
     def test_views_are_scored_while_walking_and_collected_once(self):
         result, order, worker, classify = self.run_with(lambda log: FakeWorker(self.labels, log))
         self.assertEqual(result['rooms'], list(self.labels))
@@ -447,16 +448,13 @@ class StreamingWorkerTests(SurveyHarness, unittest.TestCase):
         self.assertEqual(order[0], ('warm', (640, 480)))
         self.assertEqual(self.mission.latest.call_count, 3)  # subscribe, check, read size
         final = m4.FINAL_VLM_THREADS
-        # North is medical: the two-room rule cannot apply, so the robot moves on
-        # after reading only the first score (no wait for the second).
-        self.assertEqual(order[1:9], [('travel', 17.5), ('submit', 17.5, None), ('travel', 10.5),
-                                      ('submit', 10.5, final), ('collect', (0,)),
-                                      ('travel', 3.59), ('submit', 3.59, final),
-                                      ('collect', (0, 1, 2))])
+        self.assertEqual(order[1:8], [('travel', 10.5), ('submit', 10.5, None),
+            ('travel', 17.5), ('submit', 17.5, final), ('travel', 3.59),
+            ('submit', 3.59, final), ('collect', (1, 0, 2))])
         self.assertTrue(worker.closed)
-        self.assertEqual(order[9], ('travel', 3.59))  # classroom return after scoring
+        self.assertEqual(order[8], ('travel', 3.59))
         self.assertFalse(result['early_decision'])
-        self.assertEqual(result['survey_order'], [0, 1, 2])
+        self.assertEqual(result['survey_order'], [1, 0, 2])
         from custom.mission_4.mission_4 import IMAGE_WAIT_SECONDS
         self.assertEqual([c.kwargs['timeout'] for c in self.mission._image.call_args_list],
                          [IMAGE_WAIT_SECONDS] * 3)
@@ -467,7 +465,8 @@ class StreamingWorkerTests(SurveyHarness, unittest.TestCase):
         self.assertEqual(result['rooms'], list(self.labels))
         self.assertNotIn('error', result)
         classify.assert_called_once()
-        self.assertEqual(classify.call_args.args[0], worker.submitted)
+        self.assertEqual(classify.call_args.args[0],
+                         sorted(worker.submitted, key=lambda image: -image.info["door"]))
         self.assertTrue(worker.closed)
 
     def test_worker_timeout_is_not_retried_as_a_batch(self):
@@ -573,21 +572,16 @@ class SurveyOrderTests(SurveyHarness, unittest.TestCase):
         result, order, worker, classify = self.run_with(
             lambda log: FakeWorker(labels, log), start_y=2.0)
         final = m4.FINAL_VLM_THREADS
-        # South (cafeteria) is not medical, so the second score is read; middle is
-        # medical, so the third room is still surveyed.
-        self.assertEqual(order[1:10], [('travel', 3.59), ('submit', 3.59, None), ('travel', 10.5),
-                                       ('submit', 10.5, final), ('collect', (0,)), ('collect', (1,)),
-                                       ('travel', 17.5), ('submit', 17.5, final),
-                                       ('collect', (2, 1, 0))])  # tickets reordered north->south
-        self.assertEqual(result['survey_order'], [2, 1, 0])
+        self.assertEqual(result['survey_order'], [1, 2, 0])
         self.assertEqual(result['rooms'], list(labels))
-        self.assertEqual([v['door_y'] for v in result['views']], list(m4.DOOR_Y))
-        self.assertEqual(order[10], ('travel', 17.5))  # classroom (north) return
+        self.assertTrue(result['early_decision'])
+        self.assertEqual([e[1] for e in order if e[0] == 'travel'], [10.5, 3.59, 17.5])
+        self.assertEqual([v['door_y'] for v in result['views']], [10.5, 3.59])
 
-    def test_midpoint_start_keeps_north_first(self):
+    def test_midpoint_start_observes_middle_then_north(self):
         result, order, worker, classify = self.run_with(
             lambda log: FakeWorker(self.labels, log), start_y=10.6)
-        self.assertEqual(result['survey_order'], [0, 1, 2])
+        self.assertEqual(result['survey_order'], [1, 0, 2])
 
     def test_fallback_batch_keeps_north_to_south_images(self):
         labels = ('classroom', 'medical', 'cafeteria')
@@ -635,14 +629,24 @@ class TwoRoomDecisionTests(SurveyHarness, unittest.TestCase):
         answer, _ = m4.two_room_decision((2, realistic('classroom')), (1, realistic('cafeteria')))
         self.assertEqual(answer, ['medical', 'cafeteria', 'classroom'])
 
-    def test_rule_declines_medical_close_or_invalid_scores(self):
-        self.assertIsNone(m4.two_room_decision((0, realistic('medical')), (1, realistic('classroom'))))
+    def test_rule_accepts_clear_medical_and_rejects_close_or_invalid_scores(self):
+        self.assertEqual(m4.two_room_decision((0, realistic('medical')), (1, realistic('classroom')))[0],
+                         ['medical', 'classroom', 'cafeteria'])
         self.assertIsNone(m4.two_room_decision((0, realistic('classroom')), (1, realistic('classroom'))))
         close = {'scores': {'classroom': 7.5, 'medical': -6., 'cafeteria': 3.}}
         self.assertIsNone(m4.two_room_decision((0, close), (1, realistic('cafeteria'))))  # gap 0.5
         self.assertIsNone(m4.two_room_decision((0, {'label': 'classroom'}), (1, realistic('cafeteria'))))
         bad = {'scores': {'classroom': float('nan'), 'medical': 0., 'cafeteria': 0.}}
         self.assertIsNone(m4.two_room_decision((0, bad), (1, realistic('cafeteria'))))
+
+    def test_medical_assignment_requires_gap_of_at_least_eight(self):
+        medical = {'scores': {'medical': 20., 'classroom': -20., 'cafeteria': -20.}}
+        for gap, accepted in [(7.99, False), (8., True)]:
+            other = {'scores': {'medical': -20., 'classroom': gap, 'cafeteria': 0.}}
+            decision = m4.two_room_decision((1, medical), (2, other))
+            self.assertEqual(decision is not None, accepted)
+            if accepted:
+                self.assertEqual(decision[0], ['cafeteria', 'medical', 'classroom'])
 
     def test_early_decision_skips_third_room_and_returns_to_classroom(self):
         labels = ('classroom', 'cafeteria', 'medical')   # north, middle, south
@@ -651,10 +655,10 @@ class TwoRoomDecisionTests(SurveyHarness, unittest.TestCase):
         self.assertTrue(result['early_decision'])
         self.assertNotIn('error', result)
         travels = [e[1] for e in order if e[0] == 'travel']
-        self.assertEqual(travels, [17.5, 10.5, 17.5])     # never walks to the south door
+        self.assertEqual(travels, [10.5, 17.5, 17.5])     # never walks to the south door
         self.assertEqual(len(worker.submitted), 2)
         self.assertEqual([e for e in order if e[0] == 'collect'], [('collect', (0,)), ('collect', (1,))])
-        self.assertEqual([v['door_y'] for v in result['views']], [17.5, 10.5])
+        self.assertEqual([v['door_y'] for v in result['views']], [10.5, 17.5])
         self.assertEqual(result['room_assignment']['method'], 'two_room_medical_gated')
         self.assertTrue(worker.closed)
         classify.assert_not_called()
@@ -663,7 +667,7 @@ class TwoRoomDecisionTests(SurveyHarness, unittest.TestCase):
         labels = ('medical', 'classroom', 'cafeteria')
         result, order, worker, classify = self.run_with(lambda log: RealisticWorker(labels, log), start_y=2.)
         self.assertEqual(result['rooms'], list(labels))
-        self.assertEqual([e[1] for e in order if e[0] == 'travel'], [3.59, 10.5, 10.5])
+        self.assertEqual([e[1] for e in order if e[0] == 'travel'], [10.5, 3.59, 10.5])
 
     def test_early_check_failure_continues_the_three_room_survey(self):
         class FlakyFirst(RealisticWorker):
