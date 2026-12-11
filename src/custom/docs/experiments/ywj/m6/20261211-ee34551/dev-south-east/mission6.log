@@ -1,0 +1,123 @@
+[nav] pose=(16.00,11.00,-0.00) target=(14.00,9.10) error=2.76
+[nav] pose=(16.04,10.96,-1.92) target=(14.00,9.10) error=2.76
+[nav] pose=(14.78,9.81,-2.37) target=(14.00,9.10) error=1.05
+[nav] pose=(13.92,9.13,-2.93) target=(12.00,9.10) error=1.92
+[nav] pose=(12.03,9.10,-3.04) target=(12.00,9.10) error=0.03
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] initial search: 21.45 s
+[mission 6] acquired ball (10.99,5.69)
+[mission 6] cycle 1: ball=(10.99,5.69) stand=(11.85,7.82) aim=-112deg goal
+[nav] pose=(11.81,8.94,-2.03) target=(11.85,7.82) error=1.11
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.25 m ahead, -0.02 m left
+[mission 6] kick 3.4 m at 0.50 m/s, ball (10.99,5.69) 2.25 m ahead
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] first reobserve: 1.56 s
+[mission 6] reuse current shooting lane
+[mission 6] cycle 2: ball=(9.15,2.36) stand=(8.92,4.65) aim=-123deg goal
+[mission 6] ball not visible from the stand-off point; full reacquisition
+[mission 6] search vantage (12.2,4.2)
+[nav] pose=(9.62,4.30,-1.17) target=(12.20,4.20) error=2.59
+[nav] pose=(10.50,4.31,-0.01) target=(12.20,4.20) error=1.70
+[mission 6] observe: frames=16 detections=2 steady=2
+[mission 6] cycle 3: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(12.11,4.32,1.92) target=(6.15,9.00) error=7.58
+[nav] pose=(10.87,5.21,2.50) target=(6.15,9.00) error=6.05
+[nav] pose=(8.77,6.92,2.51) target=(6.15,9.00) error=3.35
+[nav] pose=(6.96,8.36,2.51) target=(6.15,9.00) error=1.03
+[nav] timeout target=(6.15,9.000179517199948)
+[mission 6] cycle 4: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.23,9.21,1.81) target=(6.15,10.16) error=0.96
+[mission 6] cycle 5: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.10,10.15,2.81) target=(6.15,9.00) error=1.15
+[nav] pose=(6.12,9.74,-1.50) target=(6.15,9.00) error=0.74
+[nav] pose=(6.20,9.03,0.22) target=(6.15,10.16) error=1.13
+[nav] pose=(6.18,9.77,1.72) target=(6.15,10.16) error=0.39
+[mission 6] cycle 6: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.06,10.19,2.88) target=(6.15,9.00) error=1.19
+[nav] pose=(6.26,9.99,-1.56) target=(6.15,9.00) error=0.99
+[nav] pose=(6.14,9.03,-2.64) target=(6.15,10.16) error=1.13
+[nav] pose=(6.04,9.14,1.70) target=(6.15,10.16) error=1.02
+[mission 6] cycle 7: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.07,10.14,2.81) target=(6.15,9.00) error=1.14
+[nav] pose=(6.27,9.82,-1.55) target=(6.15,9.00) error=0.83
+[nav] pose=(6.18,9.07,-2.80) target=(6.15,10.16) error=1.09
+[nav] pose=(6.11,9.27,1.64) target=(6.15,10.16) error=0.89
+[mission 6] cycle 8: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.08,10.20,2.91) target=(6.15,9.00) error=1.20
+[nav] pose=(6.13,9.76,-1.50) target=(6.15,9.00) error=0.76
+[nav] pose=(6.23,9.03,0.01) target=(6.15,10.16) error=1.14
+[nav] pose=(6.19,9.63,1.73) target=(6.15,10.16) error=0.53
+[mission 6] cycle 9: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.09,10.16,2.84) target=(6.15,9.00) error=1.16
+[nav] pose=(6.12,9.71,-1.50) target=(6.15,9.00) error=0.71
+[nav] pose=(6.18,9.09,0.10) target=(6.15,10.16) error=1.07
+[nav] pose=(6.16,9.88,1.69) target=(6.15,10.16) error=0.28
+[mission 6] cycle 10: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.10,10.19,2.85) target=(6.15,9.00) error=1.19
+[nav] pose=(6.15,9.71,-1.50) target=(6.15,9.00) error=0.71
+[nav] pose=(6.23,9.04,0.01) target=(6.15,10.16) error=1.13
+[nav] pose=(6.18,9.71,1.75) target=(6.15,10.16) error=0.45
+[mission 6] cycle 11: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.11,10.19,2.93) target=(6.15,9.00) error=1.19
+[nav] pose=(6.13,9.62,-1.50) target=(6.15,9.00) error=0.62
+[nav] pose=(6.18,9.10,0.09) target=(6.15,10.16) error=1.06
+[nav] pose=(6.17,9.81,1.70) target=(6.15,10.16) error=0.35
+[mission 6] cycle 12: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.07,10.17,2.90) target=(6.15,9.00) error=1.17
+[nav] pose=(6.18,9.97,-1.56) target=(6.15,9.00) error=0.97
+[nav] pose=(6.13,9.05,-2.42) target=(6.15,10.16) error=1.11
+[nav] pose=(6.02,9.05,1.76) target=(6.15,10.16) error=1.12
+[mission 6] cycle 13: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.10,10.21,2.88) target=(6.15,9.00) error=1.21
+[nav] pose=(6.16,9.70,-1.52) target=(6.15,9.00) error=0.70
+[nav] pose=(6.23,9.00,-0.04) target=(6.15,10.16) error=1.16
+[nav] pose=(6.19,9.63,1.74) target=(6.15,10.16) error=0.54
+[mission 6] cycle 14: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.10,10.20,2.91) target=(6.15,9.00) error=1.21
+[nav] pose=(6.12,9.66,-1.49) target=(6.15,9.00) error=0.66
+[nav] pose=(6.21,9.01,0.25) target=(6.15,10.16) error=1.16
+[nav] pose=(6.17,9.83,1.70) target=(6.15,10.16) error=0.33
+[mission 6] cycle 15: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.08,10.15,2.85) target=(6.15,9.00) error=1.15
+[nav] pose=(6.14,9.77,-1.52) target=(6.15,9.00) error=0.77
+[nav] pose=(6.22,9.01,-0.02) target=(6.15,10.16) error=1.15
+[nav] pose=(6.22,9.63,1.72) target=(6.15,10.16) error=0.53
+[mission 6] cycle 16: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.10,10.13,2.79) target=(6.15,9.00) error=1.13
+[nav] pose=(6.14,9.72,-1.51) target=(6.15,9.00) error=0.72
+[nav] pose=(6.23,9.06,0.13) target=(6.15,10.16) error=1.10
+[nav] pose=(6.19,9.81,1.75) target=(6.15,10.16) error=0.35
+[mission 6] cycle 17: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.10,10.15,2.78) target=(6.15,9.00) error=1.15
+[nav] pose=(6.16,9.75,-1.52) target=(6.15,9.00) error=0.75
+[nav] pose=(6.24,9.06,0.01) target=(6.15,10.16) error=1.11
+[nav] pose=(6.20,9.71,1.76) target=(6.15,10.16) error=0.45
+[mission 6] cycle 18: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.07,10.16,2.85) target=(6.15,9.00) error=1.17
+[nav] pose=(6.18,10.05,-1.60) target=(6.15,9.00) error=1.05
+[nav] pose=(6.20,9.02,-2.43) target=(6.15,10.16) error=1.14
+[nav] pose=(6.08,9.02,1.80) target=(6.15,10.16) error=1.14
+[mission 6] cycle 19: ball=(5.86,10.20) stand=(6.15,9.80) aim=-69deg goal
+[mission 6] north wall escape via (6.15,10.16)
+[nav] pose=(6.12,10.16,2.81) target=(6.15,9.00) error=1.16
+[nav] pose=(6.17,9.71,-1.50) target=(6.15,9.00) error=0.71
+[nav] pose=(6.19,8.96,-0.05) target=(6.15,10.16) error=1.20
+[nav] pose=(6.17,9.63,1.71) target=(6.15,10.16) error=0.53
+[INFO] [1796996864.043995358] [mujoco_sim]: referee: mission 6 PASS -- ball (8.12, 0.79) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)

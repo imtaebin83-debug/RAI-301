@@ -1,0 +1,59 @@
+[nav] pose=(16.00,11.00,-0.00) target=(14.00,9.10) error=2.76
+[nav] pose=(16.04,10.96,-1.92) target=(14.00,9.10) error=2.76
+[nav] pose=(14.76,9.79,-2.37) target=(14.00,9.10) error=1.03
+[nav] pose=(13.71,9.16,-2.98) target=(12.00,9.10) error=1.72
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] initial search: 7.52 s
+[mission 6] acquired ball (7.49,5.69)
+[mission 6] cycle 1: ball=(7.49,5.69) stand=(6.62,7.82) aim=-68deg goal
+[nav] pose=(11.96,9.11,-2.47) target=(6.62,7.82) error=5.50
+[nav] pose=(10.37,8.75,-2.86) target=(6.62,7.82) error=3.86
+[nav] pose=(8.46,8.29,-2.86) target=(6.62,7.82) error=1.90
+[nav] pose=(6.64,7.81,-2.84) target=(6.62,7.82) error=0.02
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.21 m ahead, -0.01 m left
+[mission 6] kick 3.4 m at 0.50 m/s, ball (7.49,5.69) 2.21 m ahead
+[mission 6] back-and-look nothing
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] first reobserve: 118.56 s
+[mission 6] cycle 2: ball=(8.23,4.93) stand=(7.60,7.14) aim=-74deg goal
+[nav] pose=(5.85,6.85,-0.83) target=(7.60,7.14) error=1.78
+[nav] pose=(6.87,7.06,0.16) target=(7.60,7.14) error=0.73
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.14 m ahead, -0.15 m left
+[mission 6] kick 5.6 m at 0.50 m/s, ball (8.17,4.93) 2.14 m ahead
+[mission 6] push stopped at pitch/goal limit (8.74,1.69)
+[nav] pose=(8.74,1.69,-1.39) target=(10.83,2.60) error=2.28
+[nav] pose=(9.15,1.46,0.63) target=(10.83,2.60) error=2.03
+[nav] pose=(10.53,2.41,0.62) target=(10.83,2.60) error=0.36
+[nav] pose=(10.72,3.48,1.54) target=(10.83,4.80) error=1.32
+[mission 6] confirm from goal side (10.83,4.80)
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] reuse current shooting lane
+[mission 6] cycle 3: ball=(8.32,2.52) stand=(6.84,4.28) aim=-136deg goal
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 3.31 m ahead, +0.10 m left
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 1: ball 3.31 m ahead, -0.06 m left
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] cycle 4: ball=(8.32,2.52) stand=(6.84,4.28) aim=-50deg goal
+[nav] pose=(10.73,4.78,-2.37) target=(6.84,4.28) error=3.92
+[nav] pose=(9.39,4.64,-2.97) target=(6.84,4.28) error=2.57
+[nav] pose=(7.45,4.38,-2.96) target=(6.84,4.28) error=0.61
+[mission 6] observe: frames=5 detections=4 steady=4
+[mission 6] align 0: ball 2.19 m ahead, +0.08 m left
+[mission 6] kick 3.5 m at 0.50 m/s, ball (8.32,2.52) 2.19 m ahead
+[mission 6] push stopped at pitch/goal limit (9.08,1.72)
+[nav] pose=(9.08,1.72,-0.79) target=(10.83,2.60) error=1.96
+[nav] pose=(9.46,1.53,0.52) target=(10.83,2.60) error=1.74
+[nav] pose=(10.29,2.21,0.68) target=(10.83,2.60) error=0.66
+[nav] pose=(10.78,2.56,1.28) target=(10.83,4.80) error=2.24
+[nav] pose=(10.82,4.05,1.53) target=(10.83,4.80) error=0.75
+[mission 6] confirm from goal side (10.83,4.80)
+[mission 6] search vantage (12.2,4.2)
+[nav] pose=(10.00,5.27,-0.89) target=(12.20,4.20) error=2.44
+[nav] pose=(11.22,4.77,-0.48) target=(12.20,4.20) error=1.14
+[mission 6] search vantage (9.25,3.3)
+[nav] pose=(11.60,4.65,-2.52) target=(9.25,3.30) error=2.71
+[nav] pose=(10.25,3.92,-2.57) target=(9.25,3.30) error=1.18
+[INFO] [1796998369.083920640] [mujoco_sim]: referee: mission 6 PASS -- ball (9.38, 1.11) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)

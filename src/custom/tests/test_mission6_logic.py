@@ -228,6 +228,7 @@ class AlignAndRecoveryTests(unittest.TestCase):
         mission.stats = {'goal_confirmed_after_push': 0, 'unseen_after_goal_push': 0, 'reacquisitions': 0}
         found = np.array([6.99, 4.12])
         mission._face = mission._back_up = lambda *a, **k: None
+        mission._goto = lambda *a, **k: True
         mission._pose = lambda: (9.2, 5.5, -1.57)
         mission._observe = lambda *a, **k: None
         mission._scan = lambda *a, **k: None
@@ -281,6 +282,19 @@ class BackAndLookTests(unittest.TestCase):
         mission._look_from_goal_side = lambda *a, **k: (True, scored)
         result = mission._after_push(np.array([9.2, 3.]), np.array([0., -1.]), True)
         np.testing.assert_array_equal(result, scored)
+
+
+    def test_unseen_after_goal_side_look_checks_the_net_from_close(self):
+        mission = self.mission(pose=(9.2, 1.8, -1.57))
+        mission._look_from_goal_side = lambda *a, **k: (True, None)
+        scored = np.array([9.38, 1.11])
+        goto = []
+        mission._goto = lambda x, y, **k: goto.append((x, y)) or True
+        mission._observe = lambda *a, **k: scored if k.get('prior') is m6.GOAL_CENTRE else None
+        result = mission._after_push(np.array([8.3, 2.5]), np.array([0., -1.]), True)
+        np.testing.assert_array_equal(result, scored)
+        self.assertEqual(goto[-1][1], m6.GOAL_VIEW_Y)
+        self.assertEqual(mission.stats['goal_confirmed_after_push'], 1)
 
 
 class StuckEstimateTests(unittest.TestCase):

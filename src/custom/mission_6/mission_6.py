@@ -427,6 +427,11 @@ class Mission6(Mission):
                 observed_from_side, fresh = self._look_from_goal_side(ball, direction)
             if not observed_from_side:
                 fresh = self._look_back_at_goal(direction, later_push)
+            if fresh is None:
+                # From the goal-side point (y 4.8, ~4 m) a ball deep in the
+                # net was missed in two runs that had already scored (12/2
+                # dev-centre, 12/11 dev-south-west: both ran on to 540 s).
+                fresh = self._look_into_goal(ball)
             if fresh is not None:
                 return fresh
         fresh = self._observe(3., prior=guess, gate=4.5, settle=.6)
