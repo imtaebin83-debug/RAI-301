@@ -248,7 +248,25 @@ class AfterKickTests(unittest.TestCase):
         mission._face_goal = lambda here: True
         mission._observe = lambda *a, **k: None if seen is None else np.array(seen)
         mission._scan = lambda *a, **k: None
+        mission._back_and_look = lambda *a, **k: None
         return mission
+
+    def test_weak_kick_below_the_image_is_found_by_backing_up(self):
+        mission = self.mission(None)                    # p1 dev-default: stopped 1.3 m ahead
+        mission._pose = lambda: (9.34, 7.35, -1.47)
+        lines = []
+        mission._back_and_look = lambda d, *a, **k: lines.append(d) or np.array([10.15, 6.15])
+        found = mission._after_kick(np.array([9.03, 7.11]), math.radians(-84.))
+        np.testing.assert_array_equal(found, [10.15, 6.15])
+        self.assertAlmostEqual(math.degrees(math.atan2(lines[0][1], lines[0][0])), -84., places=6)
+        self.assertNotIn('kick_goal_assumed', mission.stats)
+
+    def test_detection_inside_a_goal_post_is_impossible(self):
+        self.assertTrue(m6.on_post((6.73, 2.14)))       # p1 dev-centre false detection
+        self.assertTrue(m6.on_post((11.75, 2.10)))
+        self.assertFalse(m6.on_post((6.95, 2.13)))      # a real ball touching the post inside
+        self.assertFalse(m6.on_post((6.73, 2.40)))      # in front of the post
+        self.assertFalse(m6.on_post((9.25, 1.40)))
 
     def test_unseen_ball_is_taken_as_scored(self):
         mission = self.mission(None)
@@ -295,6 +313,36 @@ class AfterKickTests(unittest.TestCase):
         mission = self.mission([9.0, 4.5])
         np.testing.assert_array_equal(mission._after_kick(), [9.0, 4.5])
         self.assertNotIn('kick_goal_assumed', mission.stats)
+
+    def test_kick_landing_follows_the_predicted_line(self):
+        point, into_goal = m6.kick_landing([9.25, 6.8], -math.pi/2)
+        self.assertTrue(into_goal)
+        self.assertTrue(m6.in_goal(point))
+        point, into_goal = m6.kick_landing([7.5, 5.7], math.radians(-25.))   # r2 dev-south-west
+        self.assertFalse(into_goal)
+        self.assertLess(point[0], m6.PITCH_XY[1])
+        point, into_goal = m6.kick_landing([7.5, 8.3], math.radians(-150.))  # into the west wall
+        self.assertFalse(into_goal)
+        self.assertGreater(point[0], m6.PITCH_XY[0])
+
+    def test_side_looks_follow_the_predicted_line(self):
+        mission = self.mission(None)                    # r2 dev-south-west: (11.6, 3.7)
+        mission._pose = lambda: (7.3, 5.9, .5)
+        headings = []
+        mission._scan = lambda h, *a, **k: headings.append(h) or np.array([11.6, 3.7])
+        found = mission._after_kick(np.array([7.5, 5.7]), math.radians(-58.))
+        np.testing.assert_array_equal(found, [11.6, 3.7])
+        actual = math.atan2(3.7 - 5.9, 11.6 - 7.3)
+        self.assertLess(min(abs(m6.wrap(h - actual)) for h in headings[0]), math.radians(15.))
+
+    def test_predicted_wide_kick_unseen_is_searched_not_scored(self):
+        mission = self.mission(None)
+        mission._face = lambda *a, **k: True
+        mission._acquire = lambda *a, **k: np.array([6.4, 4.0])
+        found = mission._after_kick(np.array([7.5, 8.3]), math.radians(-150.))
+        np.testing.assert_array_equal(found, [6.4, 4.0])
+        self.assertNotIn('kick_goal_assumed', mission.stats)
+        self.assertEqual(mission.stats['reacquisitions'], 1)
 
 
 class BackAndLookTests(unittest.TestCase):
