@@ -86,6 +86,8 @@ KICK_ALIGN = .05            # m lateral camera offset accepted before the blind 
 KICK_ALIGN_LAST = .15       # accepted on the last attempt (trained box is +-0.22 m; the
                             # blind approach also corrects lateral offset)
 NO_KICK = object()          # _kick_cycle: conditions not met, dribble instead
+KICK_SIDE_LOOK = .7         # rad: after a kick, also look this far either side of the goal
+KICK_DEEP_Y = GOAL_LINE_Y - .35   # an estimate this far past the line counts as scored
 
 RESPAWN_RESTARTS = 2        # README: the whole run allows two respawns; a third ends it anyway
 RESPAWN_EXTENSION = 150.    # walk back from (16, 11) and search again
@@ -938,14 +940,23 @@ class Mission6(Mission):
                 self._face_goal(np.array(self._pose()[:2]))
                 fresh = self._observe(3., settle=.6)
         if fresh is None:
+            # r2/r3 dev-south-west: the kick went ~30 deg right of the
+            # prediction to (11.6, 3.7), 40 deg off the goal heading -- out of
+            # view -- and "nothing in view" ended both runs (FAIL).
+            here = np.array(self._pose()[:2])
+            goal = math.atan2(*(GOAL_CENTRE - here)[::-1])
+            fresh = self._scan([goal + KICK_SIDE_LOOK, goal - KICK_SIDE_LOOK])
+        if fresh is None:
             self.log('[mission 6] after kick: no ball in view towards the goal; taking the kick as scored')
             self.stats['kick_goal_assumed'] = True
             return None
         if in_goal(fresh):
             return fresh
-        if fresh[1] < GOAL_LINE_Y:
+        if fresh[1] < KICK_DEEP_Y and POST_X[0] - .3 < fresh[0] < POST_X[1] + .3:
+            # Not just past the line: r2 dev-default estimated (9.16, 2.01)
+            # for a ball resting on the line at (9.14, 2.02) -- FAIL.
             self.log(f'[mission 6] after kick: ball ({fresh[0]:.2f},{fresh[1]:.2f}) behind the goal line '
-                     '(near a post); taking the kick as scored')
+                     '(near a post?); taking the kick as scored')
             self.stats['kick_goal_assumed'] = True
             return fresh
         self.log(f'[mission 6] after kick: ball still in the field ({fresh[0]:.2f},{fresh[1]:.2f})')

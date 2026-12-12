@@ -247,6 +247,7 @@ class AfterKickTests(unittest.TestCase):
         mission._pose = lambda: (9.6, 6.9, .5)
         mission._face_goal = lambda here: True
         mission._observe = lambda *a, **k: None if seen is None else np.array(seen)
+        mission._scan = lambda *a, **k: None
         return mission
 
     def test_unseen_ball_is_taken_as_scored(self):
@@ -276,6 +277,19 @@ class AfterKickTests(unittest.TestCase):
         np.testing.assert_allclose(direction, [0., -1.], atol=1e-12)
         self.assertTrue(toward_goal)
         np.testing.assert_allclose(m6.clamp_robot(stand), stand)
+
+    def test_wide_kick_found_by_the_side_look_keeps_playing(self):
+        mission = self.mission(None)                    # r2 dev-south-west: (11.6, 3.7)
+        headings = []
+        mission._scan = lambda h, *a, **k: headings.append(h) or np.array([11.6, 3.7])
+        np.testing.assert_array_equal(mission._after_kick(), [11.6, 3.7])
+        self.assertEqual(len(headings[0]), 2)
+        self.assertNotIn('kick_goal_assumed', mission.stats)
+
+    def test_ball_on_the_line_is_not_taken_as_scored(self):
+        mission = self.mission([9.16, 2.01])            # r2 dev-default: really (9.14, 2.02)
+        np.testing.assert_array_equal(mission._after_kick(), [9.16, 2.01])
+        self.assertNotIn('kick_goal_assumed', mission.stats)
 
     def test_ball_in_the_field_keeps_playing(self):
         mission = self.mission([9.0, 4.5])
