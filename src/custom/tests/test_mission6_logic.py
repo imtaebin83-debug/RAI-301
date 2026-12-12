@@ -239,6 +239,50 @@ class AlignAndRecoveryTests(unittest.TestCase):
         self.assertEqual(mission.stats['reacquisitions'], 1)
 
 
+class AfterKickTests(unittest.TestCase):
+    def mission(self, seen):
+        mission = bare_mission()
+        mission.stats = {'goal_confirmed_after_push': 0, 'unseen_after_goal_push': 0,
+                         'reacquisitions': 0, 'pushes': 1}
+        mission._pose = lambda: (9.6, 6.9, .5)
+        mission._face_goal = lambda here: True
+        mission._observe = lambda *a, **k: None if seen is None else np.array(seen)
+        return mission
+
+    def test_unseen_ball_is_taken_as_scored(self):
+        mission = self.mission(None)
+        self.assertIsNone(mission._after_kick())
+        self.assertTrue(mission.stats['kick_goal_assumed'])
+
+    def test_ball_in_goal_or_behind_the_line_ends(self):
+        for seen in ([9.3, .9], [11.62, .95]):          # inside; just past a post estimate
+            mission = self.mission(seen)
+            mission._after_kick()
+            self.assertTrue(m6.in_goal(seen) or mission.stats['kick_goal_assumed'], seen)
+
+    def test_close_to_the_goal_steps_back_before_assuming_a_goal(self):
+        mission = self.mission(None)
+        mission._pose = lambda: (8.9, 4.0, 1.)
+        looks = iter([None, np.array([10.7, 2.6])])      # e1 dev-default: ball short of the line
+        mission._observe = lambda *a, **k: next(looks)
+        goto = []
+        mission._goto = lambda x, y, **k: goto.append((x, y)) or True
+        np.testing.assert_array_equal(mission._after_kick(), [10.7, 2.6])
+        self.assertEqual(goto[0][1], m6.GOAL_FAR_VIEW_Y)
+        self.assertNotIn('kick_goal_assumed', mission.stats)
+
+    def test_ball_on_the_goal_line_is_pushed_straight_in(self):
+        direction, stand, toward_goal = m6.Mission6._plan(None, np.array([10.44, 1.98]))
+        np.testing.assert_allclose(direction, [0., -1.], atol=1e-12)
+        self.assertTrue(toward_goal)
+        np.testing.assert_allclose(m6.clamp_robot(stand), stand)
+
+    def test_ball_in_the_field_keeps_playing(self):
+        mission = self.mission([9.0, 4.5])
+        np.testing.assert_array_equal(mission._after_kick(), [9.0, 4.5])
+        self.assertNotIn('kick_goal_assumed', mission.stats)
+
+
 class BackAndLookTests(unittest.TestCase):
     def mission(self, pose=(9.3, 4.2, -1.57)):
         mission = bare_mission()

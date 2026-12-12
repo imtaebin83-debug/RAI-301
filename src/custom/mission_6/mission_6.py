@@ -69,7 +69,6 @@ STRAFE_GAIN = .6            # s*m/s per m of offset; 1.2 moved 1.6-1.9x the offs
 GOAL_VIEW_Y = 3.4           # stand here to look into the net from ~2 m
 GOAL_FAR_VIEW_Y = 6.8       # first look from ~5-6 m: 12/12 in-goal ball seen 3/3 at 5.7-8.8 m,
                             # ~1/8 at 2.6-4.4 m (standing camera misses the near floor)
-GOAL_SEE_MIN = 4.8          # m from GOAL_CENTRE: closer looks at the net are unreliable
 STUCK_CYCLES = 2            # cycles on the same estimate without a push before rejecting it
 BACK_LOOK = 2.0             # m backed along the push line while looking for the ball
 STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error (11/27 chain run)
@@ -340,6 +339,12 @@ class Mission6(Mission):
         toward the pitch centre. Returns (direction, stand, toward_goal).
         """
         goal_dir = unit(GOAL_CENTRE-ball)
+        if POST_X[0] + KICK_MARGIN < ball[0] < POST_X[1] - KICK_MARGIN and ball[1] < GOAL_LINE_Y + 1.:
+            # On the goal line between the posts: push straight in. Aiming at
+            # GOAL_CENTRE from (10.44, 1.98) gave a diagonal stand-off the
+            # robot never reached, and 53 identical pushes until the budget
+            # ran out 2 cm short of the scoring line (12/12 e1 dev-north-west).
+            goal_dir = np.array([0., -1.])
         base = math.atan2(goal_dir[1], goal_dir[0])
         toward_centre = 1 if np.cross(goal_dir, np.array([9.25, 5.25])-ball) > 0 else -1
         for k in (0, toward_centre, -toward_centre, 2*toward_centre, -2*toward_centre,
@@ -521,25 +526,6 @@ class Mission6(Mission):
         yaw = math.atan2(*(GOAL_CENTRE - here)[::-1])
         need = abs(wrap(yaw - self._pose()[2]))/TURN_RATE
         return self._face(yaw, timeout=need + 4.)
-
-    def _look_at_goal_from_here(self):
-        """First look after a kick, from where the robot stands (4-8 m out).
-
-        12/12 dev-centre: the kick scored, but the in-goal ball was not
-        detected from GOAL_VIEW_Y (2.5 m) and the search took 6 more minutes;
-        the same ball was detected 8.8 m away. Cheap: turn and observe, no
-        walking; skipped closer than GOAL_SEE_MIN.
-        """
-        here = np.array(self._pose()[:2])
-        if float(np.linalg.norm(here - GOAL_CENTRE)) < GOAL_SEE_MIN:
-            return None
-        self._face_goal(here)
-        fresh = self._observe(3., prior=GOAL_CENTRE, gate=GOAL_GATE, settle=.6)
-        self.log('[mission 6] look at goal after kick: '
-                 + ('nothing' if fresh is None else f'({fresh[0]:.2f},{fresh[1]:.2f})'))
-        if fresh is not None and in_goal(fresh):
-            self.stats['goal_confirmed_after_push'] += 1
-        return fresh
 
     def _look_into_goal(self, ball, far=True):
         """A ball last seen rolling at the mouth may already be in the net.
@@ -926,14 +912,43 @@ class Mission6(Mission):
         self.stats['pushes'] += 1
         time.sleep(1.5)                     # walking resumes 0.2 s after the last joint command
         self._check_run()
-        guess = ball + 4.*np.array([math.cos(shot), math.sin(shot)])
-        fresh = self._look_at_goal_from_here()
-        if fresh is not None and in_goal(fresh):
-            return fresh
-        fresh = self._look_into_goal(guess)
+        return self._after_kick()
+
+    def _after_kick(self):
+        """One look towards the goal after a kick, then decide.
+
+        The referee judges the ball only when the mission returns, and every
+        kick in the 12/12 official-sim runs scored (24/24), while confirming
+        an in-goal ball (often near a post) took from 10 s to the whole
+        budget. So: a ball seen in the goal or behind the goal line ends the
+        mission; a ball seen in the field (a weak or wide kick, on the shot
+        line from ~1.8 m out) keeps play going; nothing in view is taken as
+        a goal (stats['kick_goal_assumed']).
+        """
+        here = np.array(self._pose()[:2])
+        self._face_goal(here)
+        fresh = self._observe(3., settle=.6)
+        if fresh is None and here[1] < GOAL_FAR_VIEW_Y - 1.:
+            # 12/12 e1 dev-default: kicked 1.8 m from the goal line, the ball
+            # stopped 2.4 m from the robot in front of the goal -- below the
+            # standing camera -- and "nothing in view" ended the run (FAIL).
+            self.log('[mission 6] after kick: nothing in view close to the goal; stepping back to look again')
+            if self._goto(float(np.clip(here[0], POST_X[0] + .9, POST_X[1] - .9)), GOAL_FAR_VIEW_Y,
+                          tolerance=.3, timeout=25.):
+                self._face_goal(np.array(self._pose()[:2]))
+                fresh = self._observe(3., settle=.6)
         if fresh is None:
-            self.stats['reacquisitions'] += 1
-            fresh = self._acquire()
+            self.log('[mission 6] after kick: no ball in view towards the goal; taking the kick as scored')
+            self.stats['kick_goal_assumed'] = True
+            return None
+        if in_goal(fresh):
+            return fresh
+        if fresh[1] < GOAL_LINE_Y:
+            self.log(f'[mission 6] after kick: ball ({fresh[0]:.2f},{fresh[1]:.2f}) behind the goal line '
+                     '(near a post); taking the kick as scored')
+            self.stats['kick_goal_assumed'] = True
+            return fresh
+        self.log(f'[mission 6] after kick: ball still in the field ({fresh[0]:.2f},{fresh[1]:.2f})')
         return fresh
 
     def _approach_blind(self, yaw, ahead, lateral):
@@ -1098,6 +1113,10 @@ class Mission6(Mission):
             self.nav = Navigator(self, None)
             self.sensor = RGBD(self, self.nav)
             while not self._expired():
+                if self.stats.get('kick_goal_assumed'):
+                    return self.result(note='kick taken as scored after one look',
+                                       ball_xy=None if ball is None else np.round(ball, 3).tolist(),
+                                       **self.stats)
                 if ball is not None and (in_goal(ball) or self.stats.get('back_net_goal_confirmed')):
                     self.log(f'[mission 6] ball observed inside goal ({ball[0]:.2f},{ball[1]:.2f})')
                     return self.result(ball_xy=np.round(ball, 3).tolist(), **self.stats)
@@ -1142,6 +1161,8 @@ class Mission6(Mission):
                     self.log(f'[mission 6] {exc}; waiting for the localizer')
                     if not self._wait_for_localization():
                         return self.result(error=str(exc), **self.stats)
+                    continue
+                if fresh is None and self.stats.get('kick_goal_assumed'):
                     continue
                 if fresh is None:
                     if self.stats['unseen_after_goal_push']:
