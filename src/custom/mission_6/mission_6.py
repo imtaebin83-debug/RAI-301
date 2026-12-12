@@ -514,6 +514,14 @@ class Mission6(Mission):
                  + ('' if fresh is None else f' ({fresh[0]:.2f},{fresh[1]:.2f})'))
         return fresh
 
+    def _face_goal(self, here):
+        """Turn to GOAL_CENTRE. The timeout covers the whole turn at TURN_RATE:
+        after a kick the robot often faces away (150-180 deg = 10-13 s), and
+        an 8 s limit left it observing mid-turn (12/12 h7 runs)."""
+        yaw = math.atan2(*(GOAL_CENTRE - here)[::-1])
+        need = abs(wrap(yaw - self._pose()[2]))/TURN_RATE
+        return self._face(yaw, timeout=need + 4.)
+
     def _look_at_goal_from_here(self):
         """First look after a kick, from where the robot stands (4-8 m out).
 
@@ -525,7 +533,7 @@ class Mission6(Mission):
         here = np.array(self._pose()[:2])
         if float(np.linalg.norm(here - GOAL_CENTRE)) < GOAL_SEE_MIN:
             return None
-        self._face(math.atan2(*(GOAL_CENTRE - here)[::-1]), timeout=8.)
+        self._face_goal(here)
         fresh = self._observe(3., prior=GOAL_CENTRE, gate=GOAL_GATE, settle=.6)
         self.log('[mission 6] look at goal after kick: '
                  + ('nothing' if fresh is None else f'({fresh[0]:.2f},{fresh[1]:.2f})'))
@@ -550,7 +558,7 @@ class Mission6(Mission):
             if not self._goto(x, view_y, tolerance=.3, timeout=20.):
                 return None
             here = np.array(self._pose()[:2])
-            self._face(math.atan2(*(GOAL_CENTRE - here)[::-1]), timeout=8.)
+            self._face_goal(here)
             fresh = self._observe(3., prior=GOAL_CENTRE, gate=GOAL_GATE, settle=.6)
             self.log(f'[mission 6] look into goal from y={view_y:.1f}: '
                      + ('nothing' if fresh is None else f'({fresh[0]:.2f},{fresh[1]:.2f})'))
