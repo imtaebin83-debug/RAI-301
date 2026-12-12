@@ -11,6 +11,7 @@ observations are used; the referee alone decides success.
 
 from __future__ import annotations
 
+import os
 import sys
 import math
 import time
@@ -26,6 +27,7 @@ from mission_api import MissionResult, run_standalone  # noqa: E402
 from custom.navigation import Navigator, wrap  # noqa: E402
 from custom.vision import BALL_RADIUS  # noqa: E402
 from custom.mission_6.sync_rgbd import SoccerRGBD as RGBD, body_xy  # noqa: E402
+from custom.mission_6 import kick as kick_policy  # noqa: E402
 
 # Public pitch geometry (README coordinate table).
 GOAL_CENTRE = np.array([9.25, 1.4])
@@ -70,6 +72,17 @@ BACK_LOOK = 2.0             # m backed along the push line while looking for the
 STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error (11/27 chain run)
 
 # --- Public respawn (README 4장) --------------------------------------------
+# Learned kick (kick.py). The ball rolls 8-30 m, so one kick from up to
+# KICK_RANGE replaces several dribble cycles; it heads ~60 deg left of the
+# pelvis heading, so the robot lines up rotated by that much.
+KICK_X = .33                # m: stop with the ball this far ahead of the pelvis
+KICK_RANGE = 6.5            # m from the shot target: farther, +-10 deg misses the mouth
+KICK_MAX = 2                # kicks per run; then dribble only
+KICK_BOX = ((.22, .45), (-.22, .22))   # accepted pelvis-frame ball offset at the kick
+KICK_STOP_LEAD = .05        # m: the gait keeps moving this much after a stop command
+KICK_ALIGN = .05            # m lateral camera offset accepted before the blind approach
+NO_KICK = object()          # _kick_cycle: conditions not met, dribble instead
+
 RESPAWN_RESTARTS = 2        # README: the whole run allows two respawns; a third ends it anyway
 RESPAWN_EXTENSION = 150.    # walk back from (16, 11) and search again
 RESPAWN_RELOCALIZE = 20.    # wait for the localizer to re-anchor on a fresh scan
@@ -496,6 +509,25 @@ class Mission6(Mission):
                  + ('' if fresh is None else f' ({fresh[0]:.2f},{fresh[1]:.2f})'))
         return fresh
 
+    def _look_at_goal_from_here(self):
+        """First look after a kick, from where the robot stands (4-8 m out).
+
+        12/12 dev-centre: the kick scored, but the in-goal ball was not
+        detected from GOAL_VIEW_Y (2.5 m, below the standing camera's
+        ~3 m near limit) and the search took 6 more minutes; the same ball
+        was detected 8.8 m away. Cheap: turn and observe, no walking.
+        """
+        here = np.array(self._pose()[:2])
+        if here[1] < GOAL_VIEW_Y + .5:
+            return None
+        self._face(math.atan2(*(GOAL_CENTRE - here)[::-1]), timeout=8.)
+        fresh = self._observe(3., prior=GOAL_CENTRE, gate=GOAL_GATE, settle=.6)
+        self.log('[mission 6] look at goal after kick: '
+                 + ('nothing' if fresh is None else f'({fresh[0]:.2f},{fresh[1]:.2f})'))
+        if fresh is not None and in_goal(fresh):
+            self.stats['goal_confirmed_after_push'] += 1
+        return fresh
+
     def _look_into_goal(self, ball):
         """A ball last seen rolling at the mouth may already be in the net.
 
@@ -749,6 +781,10 @@ class Mission6(Mission):
 
     def _cycle(self, ball):
         """Stand off, align on the camera, dribble; returns the new estimate or None."""
+        if getattr(self, 'kick', None) is not None and self.stats.get('kicks', 0) < KICK_MAX:
+            fresh = self._kick_cycle(ball)
+            if fresh is not NO_KICK:
+                return fresh
         direction, stand, toward_goal = self._plan(ball)
         later = self.stats['pushes'] > 0
         reuse = False
@@ -812,6 +848,115 @@ class Mission6(Mission):
         self.log(f'[mission 6] {"kick" if toward_goal else "nudge"} {ahead+extra:.1f} m at {speed:.2f} m/s, '
                  f'ball ({ball[0]:.2f},{ball[1]:.2f}) {ahead:.2f} m ahead')
         return self._observe_after_push(ball, direction, self._push(direction, ahead+extra, speed))
+
+    # -------------------------------------------------------------------- kick
+    def _kick_cycle(self, ball):
+        """Line up rotated, align on the camera, walk blind to KICK_X, kick.
+
+        Returns the new ball estimate (or None), or NO_KICK when the shot is
+        out of range or the stand-off point is off the pitch.
+        """
+        target = np.array([GOAL_CENTRE[0], SHOT_TARGET_Y])
+        if in_goal(ball) or float(np.linalg.norm(target - ball)) > KICK_RANGE:
+            return NO_KICK
+        aim = unit(target - ball)
+        yaw = math.atan2(aim[1], aim[0]) - kick_policy.heading_offset(KICK_X, 0.)
+        facing = np.array([math.cos(yaw), math.sin(yaw)])
+        stand = ball - facing*VIEW_RANGE
+        if not np.allclose(clamp_robot(stand), stand, atol=1e-6):
+            return NO_KICK
+        self.stats['kicks'] = self.stats.get('kicks', 0) + 1
+        self.log(f'[mission 6] kick cycle: ball=({ball[0]:.2f},{ball[1]:.2f}) stand=({stand[0]:.2f},'
+                 f'{stand[1]:.2f}) pelvis heading {math.degrees(yaw):.0f}deg, aim {math.degrees(math.atan2(aim[1], aim[0])):.0f}deg')
+        self._go_behind(ball, facing, stand)
+        self._face(yaw, timeout=10.)
+        ahead = lateral = None
+        for attempt in range(5):
+            fresh = self._observe(3., prior=ball, gate=1.0, settle=.4)
+            if fresh is None or self.last_rel is None:
+                self.log('[mission 6] kick: ball not visible from the stand-off point')
+                return NO_KICK
+            ball = fresh
+            ahead, lateral = (float(v) for v in self.last_rel)
+            self.log(f'[mission 6] kick align {attempt}: ball {ahead:.2f} m ahead, {lateral:+.2f} m left')
+            if abs(lateral) < KICK_ALIGN:
+                break
+            vy = math.copysign(min(STRAFE_MAX, max(STRAFE_MIN, abs(lateral))), lateral)
+            until = min(self.deadline, time.monotonic()+min(4., max(STRAFE_PULSE_MIN, STRAFE_GAIN*abs(lateral)/abs(vy))))
+            try:
+                while time.monotonic() < until:
+                    self.cmd_vel(0., vy, float(np.clip(wrap(yaw-self._pose()[2]), -.2, .2)))
+                    time.sleep(.05)
+            finally:
+                self.nav.stop()
+            self._face(yaw, timeout=6.)
+        else:
+            return NO_KICK
+        rel = self._approach_blind(yaw, ahead, lateral)
+        if rel is None:
+            return NO_KICK
+        x, y, now_yaw = self._pose()
+        shot = now_yaw + kick_policy.heading_offset(*rel)
+        self.log(f'[mission 6] kick from ({x:.2f},{y:.2f}): ball at {rel[0]:.2f} m ahead, {rel[1]:+.2f} m left, '
+                 f'expected heading {math.degrees(shot):.0f}deg')
+        self.stop()
+        time.sleep(.3)
+        report = self.kick.run(rel, log=self.log)
+        self.stats.setdefault('kick_reports', []).append(report)
+        self.stats['pushes'] += 1
+        time.sleep(1.5)                     # walking resumes 0.2 s after the last joint command
+        self._check_run()
+        guess = ball + 4.*np.array([math.cos(shot), math.sin(shot)])
+        fresh = self._look_at_goal_from_here()
+        if fresh is not None and in_goal(fresh):
+            return fresh
+        fresh = self._look_into_goal(guess)
+        if fresh is None:
+            self.stats['reacquisitions'] += 1
+            fresh = self._acquire()
+        return fresh
+
+    def _approach_blind(self, yaw, ahead, lateral):
+        """Walk along ``yaw`` until the ball is KICK_X ahead; returns its
+        pelvis-frame offset from odometry, or None if it cannot be placed in
+        the trained box."""
+        start = np.array(self._pose()[:2])
+        facing = np.array([math.cos(yaw), math.sin(yaw)])
+        goal = ahead - KICK_X - KICK_STOP_LEAD
+        deadline = min(self.deadline, time.monotonic() + goal/.1 + 6.)
+        try:
+            while time.monotonic() < deadline:
+                x, y, now = self._pose()
+                d = np.array([x, y]) - start
+                remaining = goal - float(np.dot(d, facing))
+                if remaining <= 0.:
+                    break
+                vx = .3 if remaining > .5 else .12
+                cross = float(np.cross(facing, d))
+                self.cmd_vel(vx, float(np.clip(-1.5*cross, -.15, .15)), float(np.clip(1.5*wrap(yaw-now), -.3, .3)))
+                time.sleep(.05)
+        finally:
+            self.nav.stop()
+        for _ in range(2):
+            time.sleep(1.)                  # standing still before the kick
+            x, y, now = self._pose()
+            d = np.array([x, y]) - start
+            bx, by = ahead - float(np.dot(d, facing)), lateral - float(np.cross(facing, d))
+            turn = wrap(now - yaw)          # express in the current pelvis frame
+            rel = (math.cos(turn)*bx + math.sin(turn)*by, -math.sin(turn)*bx + math.cos(turn)*by)
+            if KICK_BOX[0][0] <= rel[0] <= KICK_BOX[0][1] and KICK_BOX[1][0] <= rel[1] <= KICK_BOX[1][1]:
+                return rel
+            self.log(f'[mission 6] kick: ball at {rel[0]:.2f} m ahead, {rel[1]:+.2f} m left after the approach')
+            if rel[0] < KICK_BOX[0][0] or abs(rel[1]) > KICK_BOX[1][1]:
+                return None
+            until = time.monotonic() + min(2., (rel[0] - KICK_X)/.1)
+            try:
+                while time.monotonic() < until:
+                    self.cmd_vel(.1, 0., float(np.clip(1.5*wrap(yaw-self._pose()[2]), -.3, .3)))
+                    time.sleep(.05)
+            finally:
+                self.nav.stop()
+        return None
 
     def _escape_north_wall(self, ball):
         """Approach from the south, then free a ball beyond the normal run-up."""
@@ -925,6 +1070,11 @@ class Mission6(Mission):
         try:
             self.begin_mission(6, timeout=15.)
             self._check_run()
+            self.kick = None
+            policies = getattr(self, 'policies', None) or {}
+            if 'kick' in policies and os.environ.get('RAI_M6_KICK', '1') != '0':
+                self.kick = kick_policy.KickPolicy(self, policies['kick'])
+                self.log(f'[mission 6] kick policy {policies["kick"].name} loaded')
             self.nav = Navigator(self, None)
             self.sensor = RGBD(self, self.nav)
             while not self._expired():

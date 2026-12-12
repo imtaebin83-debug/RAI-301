@@ -17,6 +17,9 @@ from sensor_msgs.msg import Imu, PointCloud2
 from custom.inertial import GyroBuffer, ImuPending, stamp_seconds
 from custom.icp_registration import GuardedKissICP, RegistrationRejected
 
+# Longest registration pause a mission may request (Localizer.hold).
+HOLD_MAX_S = 5.0
+
 
 def cloud_xyz(message) -> np.ndarray:
     """Decode XYZ with PointCloud2 offsets/stride/endian and row padding."""
@@ -200,6 +203,64 @@ class Localizer:
     def measurement_stamp(self):
         return self._stamp
 
+    def hold(self, seconds):
+        """Pause registration for ``seconds`` (re-sent requests replace it).
+
+        For a deliberate fast whole-body motion such as the Mission 6 kick,
+        which turns the pelvis up to ~120 deg at 400+ deg/s: far beyond the
+        per-scan motion gates, so every scan would be rejected and the 1 s gap
+        rule would stop the localizer until respawn. Instead no scan is
+        registered during the hold. The first scan after it is registered
+        against the retained map with the gyro rotation over the whole gap;
+        if that is rejected, the map restarts at the last trusted position
+        turned by the gyro rotation (:meth:`_reanchor_after_hold`).
+        """
+        seconds = float(seconds)
+        if not math.isfinite(seconds) or seconds < 0.0:
+            return
+        self._hold_until = time.monotonic() + min(seconds, HOLD_MAX_S)
+        if self._stamp is not None:
+            self._post_hold = True
+        self.mission.log(f"[localizer] registration hold {min(seconds, HOLD_MAX_S):.1f}s requested")
+
+    def _reanchor_after_hold(self, points, pelvis_lidar, stamp, rotation, reason):
+        """Restart the scan map at the last trusted LiDAR pose turned by the
+        gyro rotation since that scan. Position keeps only the motion lost
+        during the hold (stance drift of a standing kick, ~0.1-0.2 m)."""
+        trusted = getattr(self, "_last_world_lidar", None)
+        if trusted is None:
+            trusted = self._last_transform @ pelvis_lidar
+        if (rotation is None or points is None or pelvis_lidar is None
+                or not np.isfinite(rotation).all() or not np.isfinite(trusted).all()):
+            return False
+        world_lidar = trusted.copy()
+        world_lidar[:3, :3] = trusted[:3, :3] @ rotation
+        odometry = self._new_odometry()
+        try:
+            odometry.register_frame(points, np.empty(0, dtype=np.float64))
+        except RegistrationRejected:
+            return False
+        if not np.isfinite(odometry.last_pose).all():
+            return False
+        self._odom = odometry
+        self._world_lidar0 = world_lidar @ np.linalg.inv(odometry.last_pose)
+        self._map_offset = np.eye(4)
+        pose = world_lidar @ np.linalg.inv(pelvis_lidar)
+        self._pose = (float(pose[0, 3]), float(pose[1, 3]), math.atan2(pose[1, 0], pose[0, 0]))
+        self._last_transform = pose
+        self._last_world_lidar = world_lidar
+        self._stamp = stamp
+        self._attempt_stamp = stamp
+        self._last_received = time.monotonic()
+        self.quality = 0.5
+        self.recovery_count += 1
+        self._post_hold = False
+        self._recovery_blocked = False      # the rejected map is discarded
+        self.last_error = ""
+        self.mission.log(f"[localizer] gyro reanchor after hold ({reason}); "
+                         f"yaw now {math.degrees(self._pose[2]):.1f}deg, position kept")
+        return True
+
     def _on_gyro(self, message):
         w = message.angular_velocity
         self._gyro.add(stamp_seconds(message.header.stamp), [w.x, w.y, w.z], message.header.frame_id)
@@ -334,6 +395,7 @@ class Localizer:
         # The new local map starts at this scan. Preserve exactly the last
         # trusted pelvis transform instead of accepting the rejected jump.
         self._world_lidar0 = trusted @ pelvis_lidar @ np.linalg.inv(odometry.last_pose)
+        self._last_world_lidar = trusted @ pelvis_lidar
         self._map_offset = np.eye(4)
         self._stamp = stamp
         self._last_received = now
@@ -360,6 +422,9 @@ class Localizer:
             self._recovery_times = []
             self._recovery_blocked = False
             self._gyro_rotation = None
+            self._last_world_lidar = None
+            self._hold_until = 0.0
+            self._post_hold = False
             # The last accepted stamp must stay empty until a new scan is
             # accepted. A cached pre-respawn cloud is only an attempted stamp.
             cached = self.mission.latest('/lidar/points', PointCloud2, timeout=0.)
@@ -373,6 +438,12 @@ class Localizer:
         if self._recovery_blocked:
             self.quality = 0.0
             return self._pose
+        if time.monotonic() < getattr(self, "_hold_until", 0.0):
+            self.quality = 0.0
+            self.last_error = "registration held for a fast whole-body motion"
+            return self._pose
+        post_hold = getattr(self, "_post_hold", False)
+        points = pelvis_lidar = rotation = None
         message = self.mission.latest("/lidar/points", PointCloud2, timeout=0.0)
         if message is None:
             return self._pose
@@ -405,7 +476,8 @@ class Localizer:
                     self._validate_motion(self._map_offset @ self._world_lidar0 @ candidate
                                           @ np.linalg.inv(pelvis_lidar), stamp)
                 self._odom.register_frame(points, np.empty(0, dtype=np.float64), dt=dt,
-                                          rotation=rotation, validator=validate_pose)
+                                          rotation=rotation, validator=validate_pose,
+                                          max_dt=HOLD_MAX_S + 2.0 if post_hold else 1.0)
                 self.metrics = dict(self._odom.metrics)
             else:
                 self._odom.register_frame(points, np.empty(0, dtype=np.float64))
@@ -432,6 +504,8 @@ class Localizer:
                         f"rejected translation={translation:.3f}m turn={math.degrees(turn):.1f}deg dt={dt:.3f}s")
             self._pose = (float(pose[0, 3]), float(pose[1, 3]), yaw)
             self._last_transform = pose
+            self._last_world_lidar = pose @ pelvis_lidar
+            self._post_hold = False
             self.quality = float(getattr(self._odom, "quality", 1.0))
             self._last_received = time.monotonic()
             self._stamp = stamp
@@ -446,6 +520,8 @@ class Localizer:
             self.metrics = {'state': 'waiting_imu', 'pending_stamp': stamp,
                             'last_registration': dict(self._odom.metrics)}
         except RegistrationRejected as error:
+            if post_hold and self._reanchor_after_hold(points, pelvis_lidar, stamp, rotation, str(error)):
+                return self._pose
             self.rejected_scans += 1
             self._attempt_stamp = stamp
             self.last_error = str(error)

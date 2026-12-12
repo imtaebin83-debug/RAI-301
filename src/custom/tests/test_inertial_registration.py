@@ -133,6 +133,18 @@ class RegistrationTests(unittest.TestCase):
             self.odom.register_frame(self.points, [], dt=1.1)
         np.testing.assert_array_equal(before, self._map())
 
+    def test_held_gap_registers_large_gyro_turn(self):
+        """After a localizer hold (Mission 6 kick) the first scan may follow a
+        3 s gap and a 120 deg turn; the gyro rotation seeds the ICP."""
+        pose = np.eye(4)
+        pose[:3, :3] = Rotation.from_euler('z', np.radians(120.)).as_matrix()
+        pose[:3, 3] = [.15, -.05, 0.]
+        current = (self.points - pose[:3, 3]) @ pose[:3, :3]
+        with self.assertRaisesRegex(RegistrationRejected, 'interval'):
+            self.odom.register_frame(current, [], dt=3., rotation=pose[:3, :3])
+        self.odom.register_frame(current, [], dt=3., rotation=pose[:3, :3], max_dt=7.)
+        np.testing.assert_allclose(self.odom.last_pose, pose, atol=.01)
+
 
 class FakeMission:
     gap_falls = 0
