@@ -67,6 +67,9 @@ ALIGN_TOLERANCE = .08       # lateral ball offset accepted before a kick (ball r
 TURN_ALIGN_MAX = .35        # m lateral offset absorbed by kicking along the line through the ball
 STRAFE_GAIN = .6            # s*m/s per m of offset; 1.2 moved 1.6-1.9x the offset (12/2 dev-centre)
 GOAL_VIEW_Y = 3.4           # stand here to look into the net from ~2 m
+GOAL_FAR_VIEW_Y = 6.8       # first look from ~5-6 m: 12/12 in-goal ball seen 3/3 at 5.7-8.8 m,
+                            # ~1/8 at 2.6-4.4 m (standing camera misses the near floor)
+GOAL_SEE_MIN = 4.8          # m from GOAL_CENTRE: closer looks at the net are unreliable
 STUCK_CYCLES = 2            # cycles on the same estimate without a push before rejecting it
 BACK_LOOK = 2.0             # m backed along the push line while looking for the ball
 STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error (11/27 chain run)
@@ -81,6 +84,8 @@ KICK_MAX = 2                # kicks per run; then dribble only
 KICK_BOX = ((.22, .45), (-.22, .22))   # accepted pelvis-frame ball offset at the kick
 KICK_STOP_LEAD = .05        # m: the gait keeps moving this much after a stop command
 KICK_ALIGN = .05            # m lateral camera offset accepted before the blind approach
+KICK_ALIGN_LAST = .15       # accepted on the last attempt (trained box is +-0.22 m; the
+                            # blind approach also corrects lateral offset)
 NO_KICK = object()          # _kick_cycle: conditions not met, dribble instead
 
 RESPAWN_RESTARTS = 2        # README: the whole run allows two respawns; a third ends it anyway
@@ -444,7 +449,7 @@ class Mission6(Mission):
                 # From the goal-side point (y 4.8, ~4 m) a ball deep in the
                 # net was missed in two runs that had already scored (12/2
                 # dev-centre, 12/11 dev-south-west: both ran on to 540 s).
-                fresh = self._look_into_goal(ball)
+                fresh = self._look_into_goal(ball, far=not observed_from_side)
             if fresh is not None:
                 return fresh
         fresh = self._observe(3., prior=guess, gate=4.5, settle=.6)
@@ -513,12 +518,12 @@ class Mission6(Mission):
         """First look after a kick, from where the robot stands (4-8 m out).
 
         12/12 dev-centre: the kick scored, but the in-goal ball was not
-        detected from GOAL_VIEW_Y (2.5 m, below the standing camera's
-        ~3 m near limit) and the search took 6 more minutes; the same ball
-        was detected 8.8 m away. Cheap: turn and observe, no walking.
+        detected from GOAL_VIEW_Y (2.5 m) and the search took 6 more minutes;
+        the same ball was detected 8.8 m away. Cheap: turn and observe, no
+        walking; skipped closer than GOAL_SEE_MIN.
         """
         here = np.array(self._pose()[:2])
-        if here[1] < GOAL_VIEW_Y + .5:
+        if float(np.linalg.norm(here - GOAL_CENTRE)) < GOAL_SEE_MIN:
             return None
         self._face(math.atan2(*(GOAL_CENTRE - here)[::-1]), timeout=8.)
         fresh = self._observe(3., prior=GOAL_CENTRE, gate=GOAL_GATE, settle=.6)
@@ -528,23 +533,30 @@ class Mission6(Mission):
             self.stats['goal_confirmed_after_push'] += 1
         return fresh
 
-    def _look_into_goal(self, ball):
+    def _look_into_goal(self, ball, far=True):
         """A ball last seen rolling at the mouth may already be in the net.
 
         In the 12/11 dev-south-east run the first kick scored (ball last seen
         at (9.15, 2.36)); the stand-off view missed it and the full sweep
         locked onto a corner-flag detection until the budget ran out. The
         in-goal ball is reliably detected from ~2 m, not from 4 m.
+        12/12 kick runs: from 2.6-4.4 m the in-goal ball was missed in ~7 of
+        8 looks, but seen in 3 of 3 from 5.7-8.8 m, so a look from
+        GOAL_FAR_VIEW_Y comes first.
         """
         x = float(np.clip(ball[0], POST_X[0] + .9, POST_X[1] - .9))
-        if not self._goto(x, GOAL_VIEW_Y, tolerance=.3, timeout=20.):
-            return None
-        here = np.array(self._pose()[:2])
-        self._face(math.atan2(*(GOAL_CENTRE - here)[::-1]), timeout=8.)
-        fresh = self._observe(3., prior=GOAL_CENTRE, gate=GOAL_GATE, settle=.6)
-        self.log('[mission 6] look into goal: ' + ('nothing' if fresh is None else f'({fresh[0]:.2f},{fresh[1]:.2f})'))
-        if fresh is not None and in_goal(fresh):
-            self.stats['goal_confirmed_after_push'] += 1
+        fresh = None
+        for view_y in ((GOAL_FAR_VIEW_Y, GOAL_VIEW_Y) if far else (GOAL_VIEW_Y,)):
+            if not self._goto(x, view_y, tolerance=.3, timeout=20.):
+                return None
+            here = np.array(self._pose()[:2])
+            self._face(math.atan2(*(GOAL_CENTRE - here)[::-1]), timeout=8.)
+            fresh = self._observe(3., prior=GOAL_CENTRE, gate=GOAL_GATE, settle=.6)
+            self.log(f'[mission 6] look into goal from y={view_y:.1f}: '
+                     + ('nothing' if fresh is None else f'({fresh[0]:.2f},{fresh[1]:.2f})'))
+            if fresh is not None and in_goal(fresh):
+                self.stats['goal_confirmed_after_push'] += 1
+                return fresh
         return fresh
 
     def _look_from_goal_side(self, ball, direction):
@@ -879,7 +891,7 @@ class Mission6(Mission):
             ball = fresh
             ahead, lateral = (float(v) for v in self.last_rel)
             self.log(f'[mission 6] kick align {attempt}: ball {ahead:.2f} m ahead, {lateral:+.2f} m left')
-            if abs(lateral) < KICK_ALIGN:
+            if abs(lateral) < KICK_ALIGN or (attempt == 4 and abs(lateral) < KICK_ALIGN_LAST):
                 break
             vy = math.copysign(min(STRAFE_MAX, max(STRAFE_MIN, abs(lateral))), lateral)
             until = min(self.deadline, time.monotonic()+min(4., max(STRAFE_PULSE_MIN, STRAFE_GAIN*abs(lateral)/abs(vy))))

@@ -227,14 +227,28 @@ class Localizer:
         """Restart the scan map at the last trusted LiDAR pose turned by the
         gyro rotation since that scan. Position keeps only the motion lost
         during the hold (stance drift of a standing kick, ~0.1-0.2 m)."""
+        if pelvis_lidar is None or rotation is None:
+            return False
         trusted = getattr(self, "_last_world_lidar", None)
         if trusted is None:
             trusted = self._last_transform @ pelvis_lidar
-        if (rotation is None or points is None or pelvis_lidar is None
-                or not np.isfinite(rotation).all() or not np.isfinite(trusted).all()):
+        if not np.isfinite(rotation).all() or not np.isfinite(trusted).all():
             return False
         world_lidar = trusted.copy()
         world_lidar[:3, :3] = trusted[:3, :3] @ rotation
+        return self._restart_map(points, pelvis_lidar, stamp, world_lidar,
+                                 f"gyro reanchor after hold ({reason}); position kept")
+
+    def _restart_map(self, points, pelvis_lidar, stamp, world_lidar, message):
+        """Start a new scan map at ``world_lidar`` with this scan.
+
+        Used after a hold: in the 12/12 dev-south-east run the first scan after
+        a 120 deg kick turn registered, but every following scan was rejected
+        for 1 s and the localizer stopped. A map started at the post-hold pose
+        cannot carry a slightly misregistered post-turn scan into later ones.
+        """
+        if points is None or not np.isfinite(world_lidar).all():
+            return False
         odometry = self._new_odometry()
         try:
             odometry.register_frame(points, np.empty(0, dtype=np.float64))
@@ -257,8 +271,8 @@ class Localizer:
         self._post_hold = False
         self._recovery_blocked = False      # the rejected map is discarded
         self.last_error = ""
-        self.mission.log(f"[localizer] gyro reanchor after hold ({reason}); "
-                         f"yaw now {math.degrees(self._pose[2]):.1f}deg, position kept")
+        self.mission.log(f"[localizer] {message}; map restarted at "
+                         f"({self._pose[0]:.2f},{self._pose[1]:.2f}) yaw {math.degrees(self._pose[2]):.1f}deg")
         return True
 
     def _on_gyro(self, message):
@@ -490,6 +504,10 @@ class Localizer:
                 self._map_offset = correction @ self._map_offset
                 pose = correction @ pose
             yaw = math.atan2(pose[1, 0], pose[0, 0])
+            if post_hold and isinstance(self._odom, GuardedKissICP) and np.isfinite(pose).all():
+                if self._restart_map(points, pelvis_lidar, stamp, pose @ pelvis_lidar,
+                                     "scan after hold registered (gyro-seeded ICP)"):
+                    return self._pose
             if self._stamp is not None:
                 dt=max(.01,stamp[0]-self._stamp[0]+(stamp[1]-self._stamp[1])*1e-9)
                 translation=np.linalg.norm(pose[:2,3]-self._last_transform[:2,3])

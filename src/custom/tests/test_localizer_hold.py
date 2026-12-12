@@ -25,6 +25,18 @@ class RejectingICP(GuardedKissICP):
         raise RegistrationRejected('ICP support=0.10 rmse=0.300m')
 
 
+class TurnedICP(GuardedKissICP):
+    """Registers the scan at a 120 deg turn from the map origin."""
+    def __init__(self):
+        self.last_pose = np.eye(4)
+        self.metrics = {}
+        self.quality = .9
+
+    def register_frame(self, points, timestamps, **kw):
+        self.last_pose = np.eye(4)
+        self.last_pose[:3, :3] = Rotation.from_euler('z', 120., degrees=True).as_matrix()
+
+
 class FreshMap:
     def __init__(self):
         self.last_pose = np.eye(4)
@@ -86,6 +98,19 @@ class HoldTests(unittest.TestCase):
         self.assertEqual(loc.measurement_stamp, (13, 0))
         self.assertGreaterEqual(loc.quality, .2)
         self.assertFalse(loc._post_hold)
+
+    def test_registered_scan_after_hold_restarts_the_map(self):
+        loc = make_localizer(13)
+        loc._world_lidar0 = loc._last_transform.copy()
+        loc._odom = TurnedICP()
+        loc.hold(0.)
+        x, y, yaw = loc.update()
+        self.assertIsInstance(loc._odom, FreshMap)
+        self.assertAlmostEqual(math.degrees(yaw), 150.)
+        self.assertAlmostEqual(x, 3.)
+        self.assertEqual(loc.measurement_stamp, (13, 0))
+        self.assertFalse(loc._post_hold)
+        np.testing.assert_allclose(loc._world_lidar0 @ loc._odom.last_pose, loc._last_transform)
 
     def test_first_scan_after_hold_may_span_the_gap(self):
         loc = make_localizer(13)
