@@ -37,3 +37,14 @@ class StampTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GoalNetMaskTests(unittest.TestCase):
+    def test_back_net_points_are_removed_but_balls_are_kept(self):
+        from custom.mission_6.sync_rgbd import goal_net_mask
+        world = np.array([[[9.8, .60, .1],     # back net floor behind a ball in the goal
+                           [9.8, .78, .1],     # near face of a ball resting against the net
+                           [12.8, .60, .1],    # beside the goal: the corner ball is kept
+                           [9.25, 4.0, .1],    # pitch
+                           [np.nan, np.nan, np.nan]]])
+        np.testing.assert_array_equal(goal_net_mask(world)[0], [True, False, False, False, False])

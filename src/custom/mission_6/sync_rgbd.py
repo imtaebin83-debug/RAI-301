@@ -17,6 +17,18 @@ from custom.vision import RGBD
 PAIR_NS = 80_000_000
 FRAME_LAG_NS = 500_000_000
 FRAME_WALL_AGE = .65
+# Goal net back (README: y 0.66) inside the goal width. A ball resting in the
+# net merged with the net's floor points into one 0.40-0.42 m blob and failed
+# the 3d-size test (12/13 dev-centre capture: 1/67 in-goal frames detected;
+# with the net points removed 66/67, field frames unchanged).
+NET_BACK_CUT_Y = .70
+NET_X = (6.6, 11.9)
+
+
+def goal_net_mask(world):
+    """Pixels whose world point lies on or behind the goal's back net."""
+    x, y = world[..., 0], world[..., 1]
+    return (x > NET_X[0]) & (x < NET_X[1]) & (y < NET_BACK_CUT_Y)
 
 
 def stamp_ns(stamp):
@@ -68,6 +80,14 @@ class SoccerRGBD(RGBD):
         self.reset_ns = -1
         self.tf = mission._tf()
         self.last_missing_stamp = None
+
+    def frame(self, timeout=4.):
+        data = super().frame(timeout)
+        if data is None:
+            return None
+        image, depth, world, height, valid = data
+        with np.errstate(invalid='ignore'):
+            return image, depth, world, height, valid & ~goal_net_mask(world)
 
     def _read_images(self, timeout):
         rgb, depth, info = super()._read_images(timeout)
