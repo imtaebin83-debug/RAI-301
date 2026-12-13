@@ -1,0 +1,795 @@
+{
+  "training_features": 197,
+  "heldout_features": 53,
+  "heldout_individual_correct": 50,
+  "training_case_cross_validation": [
+    {
+      "penalty": 0.01,
+      "correct": 61,
+      "total": 87
+    },
+    {
+      "penalty": 0.03,
+      "correct": 60,
+      "total": 87
+    },
+    {
+      "penalty": 0.1,
+      "correct": 61,
+      "total": 87
+    },
+    {
+      "penalty": 0.3,
+      "correct": 60,
+      "total": 87
+    }
+  ],
+  "chosen_penalty": 0.1,
+  "assignments": [
+    {
+      "group": "evaluation-fast-body-20261213",
+      "case": 0,
+      "heldout": true,
+      "answer": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "truth": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.5341566683545418
+    },
+    {
+      "group": "evaluation-fast-short-20261213",
+      "case": 0,
+      "heldout": false,
+      "answer": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "truth": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.8525624935373117
+    },
+    {
+      "group": "evaluation-fast-short-20261213",
+      "case": 1,
+      "heldout": true,
+      "answer": [
+        "classroom",
+        "cafeteria",
+        "medical"
+      ],
+      "truth": [
+        "classroom",
+        "cafeteria",
+        "medical"
+      ],
+      "correct": true,
+      "margin": 0.43832888860617003
+    },
+    {
+      "group": "evaluation-fast-short-20261213",
+      "case": 2,
+      "heldout": true,
+      "answer": [
+        "medical",
+        "classroom",
+        "cafeteria"
+      ],
+      "truth": [
+        null,
+        "classroom",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.5241234153967664
+    },
+    {
+      "group": "evaluation-fast-short-20261213",
+      "case": 3,
+      "heldout": false,
+      "answer": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "truth": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.9149956035498241
+    },
+    {
+      "group": "evaluation-fast-short-20261213",
+      "case": 4,
+      "heldout": false,
+      "answer": [
+        "cafeteria",
+        "classroom",
+        "medical"
+      ],
+      "truth": [
+        "cafeteria",
+        "classroom",
+        "medical"
+      ],
+      "correct": true,
+      "margin": 0.8436847071606794
+    },
+    {
+      "group": "evaluation-fast-short-20261213",
+      "case": 5,
+      "heldout": true,
+      "answer": [
+        "cafeteria",
+        "medical",
+        "classroom"
+      ],
+      "truth": [
+        "cafeteria",
+        "medical",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.6308677314341591
+    },
+    {
+      "group": "evaluation-head-20261213",
+      "case": 0,
+      "heldout": false,
+      "answer": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "truth": [
+        null,
+        "medical",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.626357787138031
+    },
+    {
+      "group": "evaluation-head-20261213",
+      "case": 2,
+      "heldout": true,
+      "answer": [
+        "medical",
+        "classroom",
+        "cafeteria"
+      ],
+      "truth": [
+        null,
+        "classroom",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.5022156972415639
+    },
+    {
+      "group": "evaluation-head-20261213",
+      "case": 3,
+      "heldout": false,
+      "answer": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "truth": [
+        null,
+        "cafeteria",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.656561934778298
+    },
+    {
+      "group": "evaluation-head-20261213",
+      "case": 4,
+      "heldout": false,
+      "answer": [
+        "cafeteria",
+        "classroom",
+        "medical"
+      ],
+      "truth": [
+        null,
+        "classroom",
+        "medical"
+      ],
+      "correct": true,
+      "margin": 0.7172687015009498
+    },
+    {
+      "group": "evaluation-head-20261213",
+      "case": 5,
+      "heldout": true,
+      "answer": [
+        "cafeteria",
+        "medical",
+        "classroom"
+      ],
+      "truth": [
+        null,
+        "medical",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.445312150280996
+    },
+    {
+      "group": "evaluation-head-curve-v2-20261213",
+      "case": 0,
+      "heldout": false,
+      "answer": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "truth": [
+        null,
+        "medical",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.8150133173202794
+    },
+    {
+      "group": "evaluation-head-curve-v2-20261213",
+      "case": 3,
+      "heldout": false,
+      "answer": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "truth": [
+        null,
+        "cafeteria",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.7533712051049868
+    },
+    {
+      "group": "evaluation-head-curve-v2-20261213",
+      "case": 4,
+      "heldout": false,
+      "answer": [
+        "cafeteria",
+        "classroom",
+        "medical"
+      ],
+      "truth": [
+        null,
+        "classroom",
+        "medical"
+      ],
+      "correct": true,
+      "margin": 1.0449469185383577
+    },
+    {
+      "group": "evaluation-head-path-20261213",
+      "case": 0,
+      "heldout": false,
+      "answer": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "truth": [
+        null,
+        "medical",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.9074339754475051
+    },
+    {
+      "group": "evaluation-head-path-20261213",
+      "case": 1,
+      "heldout": true,
+      "answer": [
+        "classroom",
+        "cafeteria",
+        "medical"
+      ],
+      "truth": [
+        null,
+        "cafeteria",
+        "medical"
+      ],
+      "correct": true,
+      "margin": 0.7001838009434977
+    },
+    {
+      "group": "evaluation-head-path-20261213",
+      "case": 2,
+      "heldout": true,
+      "answer": [
+        "medical",
+        "classroom",
+        "cafeteria"
+      ],
+      "truth": [
+        null,
+        "classroom",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.6721010167064652
+    },
+    {
+      "group": "evaluation-head-path-20261213",
+      "case": 3,
+      "heldout": false,
+      "answer": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "truth": [
+        null,
+        "cafeteria",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.7848731731140928
+    },
+    {
+      "group": "evaluation-head-path-20261213",
+      "case": 4,
+      "heldout": false,
+      "answer": [
+        "cafeteria",
+        "classroom",
+        "medical"
+      ],
+      "truth": [
+        null,
+        "classroom",
+        "medical"
+      ],
+      "correct": true,
+      "margin": 0.9004732335212509
+    },
+    {
+      "group": "evaluation-head-path-20261213",
+      "case": 5,
+      "heldout": true,
+      "answer": [
+        "cafeteria",
+        "medical",
+        "classroom"
+      ],
+      "truth": [
+        null,
+        "medical",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.2550601675709234
+    },
+    {
+      "group": "evaluation-head-stable-20261213",
+      "case": 0,
+      "heldout": false,
+      "answer": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "truth": [
+        null,
+        "medical",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.39071326006979823
+    },
+    {
+      "group": "evaluation-head-stable-20261213",
+      "case": 1,
+      "heldout": true,
+      "answer": [
+        "classroom",
+        "cafeteria",
+        "medical"
+      ],
+      "truth": [
+        null,
+        "cafeteria",
+        "medical"
+      ],
+      "correct": true,
+      "margin": 0.8303019340008606
+    },
+    {
+      "group": "evaluation-head-stable-20261213",
+      "case": 2,
+      "heldout": true,
+      "answer": [
+        "medical",
+        "classroom",
+        "cafeteria"
+      ],
+      "truth": [
+        null,
+        "classroom",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.19700697138635115
+    },
+    {
+      "group": "evaluation-head-stable-20261213",
+      "case": 3,
+      "heldout": false,
+      "answer": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "truth": [
+        null,
+        "cafeteria",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.9258272023376857
+    },
+    {
+      "group": "evaluation-head-stable-20261213",
+      "case": 4,
+      "heldout": false,
+      "answer": [
+        "cafeteria",
+        "classroom",
+        "medical"
+      ],
+      "truth": [
+        null,
+        "classroom",
+        "medical"
+      ],
+      "correct": true,
+      "margin": 0.9769412229387684
+    },
+    {
+      "group": "evaluation-head-stable-20261213",
+      "case": 5,
+      "heldout": true,
+      "answer": [
+        "cafeteria",
+        "medical",
+        "classroom"
+      ],
+      "truth": [
+        null,
+        "medical",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.7694918748595772
+    },
+    {
+      "group": "evaluation-single-location-20261212",
+      "case": 0,
+      "heldout": false,
+      "answer": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "truth": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 1.0183684776425344
+    },
+    {
+      "group": "evaluation-single-location-20261212",
+      "case": 1,
+      "heldout": true,
+      "answer": [
+        "classroom",
+        "cafeteria",
+        "medical"
+      ],
+      "truth": [
+        "classroom",
+        "cafeteria",
+        "medical"
+      ],
+      "correct": true,
+      "margin": 1.0078351289650405
+    },
+    {
+      "group": "evaluation-single-location-20261212",
+      "case": 2,
+      "heldout": true,
+      "answer": [
+        "medical",
+        "classroom",
+        "cafeteria"
+      ],
+      "truth": [
+        "medical",
+        "classroom",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.712872455276073
+    },
+    {
+      "group": "evaluation-single-location-20261212",
+      "case": 3,
+      "heldout": false,
+      "answer": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "truth": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.7488677524099661
+    },
+    {
+      "group": "evaluation-single-location-20261212",
+      "case": 4,
+      "heldout": false,
+      "answer": [
+        "cafeteria",
+        "classroom",
+        "medical"
+      ],
+      "truth": [
+        "cafeteria",
+        "classroom",
+        "medical"
+      ],
+      "correct": true,
+      "margin": 0.9703235011446816
+    },
+    {
+      "group": "evaluation-single-location-20261212",
+      "case": 5,
+      "heldout": true,
+      "answer": [
+        "cafeteria",
+        "medical",
+        "classroom"
+      ],
+      "truth": [
+        "cafeteria",
+        "medical",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.5936638242550645
+    },
+    {
+      "group": "evaluation-third",
+      "case": 3,
+      "heldout": false,
+      "answer": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "truth": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.8998511810513015
+    },
+    {
+      "group": "evaluation-third",
+      "case": 5,
+      "heldout": true,
+      "answer": [
+        "cafeteria",
+        "medical",
+        "classroom"
+      ],
+      "truth": [
+        "cafeteria",
+        "medical",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.46702885439604125
+    },
+    {
+      "group": "evaluation-timestamp-20261213",
+      "case": 0,
+      "heldout": false,
+      "answer": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "truth": [
+        null,
+        "medical",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.7917438298439092
+    },
+    {
+      "group": "evaluation-timestamp-20261213",
+      "case": 1,
+      "heldout": true,
+      "answer": [
+        "classroom",
+        "cafeteria",
+        "medical"
+      ],
+      "truth": [
+        null,
+        "cafeteria",
+        "medical"
+      ],
+      "correct": true,
+      "margin": 0.6154215582681912
+    },
+    {
+      "group": "evaluation-timestamp-20261213",
+      "case": 2,
+      "heldout": true,
+      "answer": [
+        "medical",
+        "classroom",
+        "cafeteria"
+      ],
+      "truth": [
+        null,
+        "classroom",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.7758997958684477
+    },
+    {
+      "group": "evaluation-timestamp-20261213",
+      "case": 3,
+      "heldout": false,
+      "answer": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "truth": [
+        null,
+        "cafeteria",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.9630510484523764
+    },
+    {
+      "group": "evaluation-timestamp-20261213",
+      "case": 4,
+      "heldout": false,
+      "answer": [
+        "cafeteria",
+        "classroom",
+        "medical"
+      ],
+      "truth": [
+        null,
+        "classroom",
+        "medical"
+      ],
+      "correct": true,
+      "margin": 1.0220667532090602
+    },
+    {
+      "group": "evaluation-timestamp-20261213",
+      "case": 5,
+      "heldout": true,
+      "answer": [
+        "cafeteria",
+        "medical",
+        "classroom"
+      ],
+      "truth": [
+        null,
+        "medical",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.4910439377910747
+    },
+    {
+      "group": "training-sync-20261213",
+      "case": 0,
+      "heldout": false,
+      "answer": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "truth": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.7740484175291136
+    },
+    {
+      "group": "training-sync-20261213",
+      "case": 3,
+      "heldout": false,
+      "answer": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "truth": [
+        "medical",
+        "cafeteria",
+        "classroom"
+      ],
+      "correct": true,
+      "margin": 0.9811935199720823
+    },
+    {
+      "group": "training-sync-20261213",
+      "case": 4,
+      "heldout": false,
+      "answer": [
+        "cafeteria",
+        "classroom",
+        "medical"
+      ],
+      "truth": [
+        "cafeteria",
+        "classroom",
+        "medical"
+      ],
+      "correct": true,
+      "margin": 0.8873056111501467
+    },
+    {
+      "group": "validation-timestamp-20261213",
+      "case": 0,
+      "heldout": false,
+      "answer": [
+        "classroom",
+        "medical",
+        "cafeteria"
+      ],
+      "truth": [
+        null,
+        "medical",
+        "cafeteria"
+      ],
+      "correct": true,
+      "margin": 0.813423496610358
+    }
+  ]
+}
