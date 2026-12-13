@@ -96,13 +96,15 @@ class ConeSensor(RGBD):
                 choices.append(item)
         return max(choices, key=lambda item: item.area, default=None)
 
-    def observe_cone(self, color, seconds, previous=None, early_detections=None):
+    def observe_cone(self, color, seconds, previous=None, early_detections=None, give_up=None):
         """Accept only new RGB/depth pairs received after this stopped survey.
 
         seconds is the maximum survey time including settling. With early_detections=N the survey
         ends as soon as N detections form a consensus (ys-m2-opt-20261130: RGB delivery in the v2
         simulator varies from 0 to ~9 frames/s, so a fixed short window can starve while a long
-        fixed window wastes time when frames are plentiful)."""
+        fixed window wastes time when frames are plentiful). With give_up=(s, n) the survey also ends
+        once at least s seconds of the window and n projected frames have passed without a single
+        detection (ys-m24-opt-20261201): the target is not in this view, so try the next heading."""
         epoch = self.mission.respawn_count
 
         def check_respawn():
@@ -128,8 +130,13 @@ class ConeSensor(RGBD):
         counts = {"polls": 0, "new_rgb": 0, "new_depth": 0, "paired": 0, "projected": 0,
                   "stamp_gap_rejects": 0, "window_s": round(max(0., seconds - min(.8, max(0., seconds))), 2)}
         seen_rgb, seen_depth = last_rgb, last_depth
+        window_start = deadline - seconds + min(.8, max(0., seconds))  # after settling; no extra clock read
         while time.monotonic() < deadline:
             check_respawn()
+            if (give_up and not observations and counts["projected"] >= give_up[1]
+                    and time.monotonic() - window_start >= give_up[0]):
+                counts["gave_up_empty"] = True
+                break
             rgb = self.mission.latest('/camera/color/image_raw', Image, timeout=0.)
             depth = self.mission.latest('/camera/depth/image_raw', Image, timeout=0.)
             counts["polls"] += 1
