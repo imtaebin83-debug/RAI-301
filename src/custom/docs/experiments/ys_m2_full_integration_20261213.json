@@ -1,0 +1,1481 @@
+{
+  "m2_code_commit": "ae73e128301c87214c2fcc03472637f0b7853c7c",
+  "main_base": "24a56c180e8e104c2bda9eded9b9cf261b8bfb62",
+  "proposed_main_code_commit": "a7d88177f167cda9815c892bfe1d5c61055294ae",
+  "published_source_sha256": {
+    "src/custom/mission_2/mission_2.py": {
+      "sha256": "ebe9adec7a66d88cd3eb659ff2298d055172e3e7e56e996972f0711100ad9a07",
+      "bytes": 9014
+    },
+    "src/custom/mission_2/moving.py": {
+      "sha256": "a4ecac3b6087379dd0ed56f55d3570d2f2614328f8e5db8607dccadff87b12b5",
+      "bytes": 9180
+    },
+    "src/custom/mission_2/navigation.py": {
+      "sha256": "da3fc31fb3f61a47efcfba8819fb31c29a4a9250489fcaf1c7fc1a7e11293831",
+      "bytes": 13060
+    },
+    "src/custom/mission_2/moving_observation.py": {
+      "sha256": "711b9451b273ef88d2728df23bf2fc86a95ef4b56796373620df38cdaa0913df",
+      "bytes": 3344
+    },
+    "src/custom/mission_2/perception.py": {
+      "sha256": "c0a6ed6fe1273e7d3fa14b98795e5942b9ce66fa9384d4afd98b19bfc1e13adc",
+      "bytes": 10133
+    },
+    "src/custom/m4_localizer_node.py": {
+      "sha256": "8a08f1d52ccad550d5cfecfe71de9028e98434e0e76f41b691ee8fe6cbc3131d",
+      "bytes": 5128
+    },
+    "src/custom/m4_localization.py": {
+      "sha256": "c5f2e974f12bc27528ebd6983b88aaa02b0bc2f89877f21b75919507809920e2",
+      "bytes": 22970
+    },
+    "src/custom/m4_inertial.py": {
+      "sha256": "3ff53929fb98d8a785a4005963aefa73db0ead9a6fea72f73eb5bcfa23f59629",
+      "bytes": 3079
+    },
+    "src/custom/m4_icp_registration.py": {
+      "sha256": "a5bdd10a33fba6c40c407c2687137b1a95657616d469b596b8d0442b3ee6e837",
+      "bytes": 4649
+    },
+    "src/custom/bringup.launch.py": {
+      "sha256": "485dc72977319c8152c26065c522eb4c611128b479dbbf0169f7c2285f7e848b",
+      "bytes": 1118
+    },
+    "src/custom/robot.yaml": {
+      "sha256": "2f9af2ef80ae3e0337eee0ee3da8b52feb8847b26ada4712cf7b6796c62eb5c5",
+      "bytes": 583
+    },
+    "src/custom/docs/experiments/ys_m2_moving_20261213_results.json": {
+      "sha256": "111c62199e281e8bfe8aad91cc102d3d0fd00ee6a3a40521b4eb1590434d4994",
+      "bytes": 128584
+    },
+    "src/custom/docs/experiments/ys_m2_moving_20261213.md": {
+      "sha256": "baff08b66313e97d7c9c6327c03b5d8ea51dfc1129c879668a442b895bae3e6f",
+      "bytes": 2225
+    }
+  },
+  "runs": {
+    "latest_drafts": {
+      "exit": 1,
+      "passed_merge_gate": false,
+      "official": {
+        "run": {
+          "started_at": "2026-12-13T14:42:13+09:00",
+          "package": "ys-m4-50s-20261211",
+          "mode": "auto",
+          "config": "/home/aril/rai-worktrees/ys-m4-50s-20261211/m2-publication-tests-20261213/latest_drafts/config.yaml",
+          "scenario": "/home/aril/rai-worktrees/ys-m4-50s-20261211/m2-publication-tests-20261213/latest_drafts/scenario.yaml",
+          "referee": {
+            "goal_radius_m": 0.5,
+            "cone_box_m": 0.5,
+            "cone_box_offset_m": 0.75,
+            "m4_room": "classroom",
+            "m1_goal": [
+              15.5,
+              18.0,
+              90.0
+            ],
+            "m2_color": "green"
+          },
+          "plans": [],
+          "ended_at": "2026-12-13T14:52:47+09:00"
+        },
+        "missions": [
+          {
+            "mission": 1,
+            "label": "Point-goal navigation",
+            "verdict": "PASS",
+            "success": true,
+            "seconds": 22.31,
+            "started_at": "2026-12-13T14:42:13+09:00",
+            "ended_at": "2026-12-13T14:42:35+09:00",
+            "checks": [
+              {
+                "name": "check",
+                "ok": true,
+                "summary": "0.07 m < 0.50 m from goal world (15.50, 18.00)"
+              }
+            ],
+            "reported": {
+              "status": "done",
+              "detail": ""
+            },
+            "referee": {
+              "mission": 1,
+              "pelvis": [
+                15.506,
+                17.925,
+                0.78
+              ],
+              "success": true,
+              "summary": "0.07 m < 0.50 m from goal world (15.50, 18.00)",
+              "goal": [
+                15.5,
+                18.0
+              ],
+              "goal_world": [
+                15.5,
+                18.0
+              ],
+              "distance_m": 0.075,
+              "threshold_m": 0.5
+            },
+            "data": {
+              "controller_reached": true,
+              "estimated_pose": [
+                15.499978460100518,
+                17.911231358506015,
+                1.69499236416882
+              ]
+            }
+          },
+          {
+            "mission": 2,
+            "label": "Cone colour navigation",
+            "verdict": "PASS",
+            "success": true,
+            "seconds": 8.09,
+            "started_at": "2026-12-13T14:42:36+09:00",
+            "ended_at": "2026-12-13T14:42:44+09:00",
+            "checks": [
+              {
+                "name": "check",
+                "ok": true,
+                "summary": "green cone box: |dx| 0.03 < 0.25, |dy| 0.06 < 0.25 m"
+              }
+            ],
+            "reported": {
+              "status": "done",
+              "detail": ""
+            },
+            "referee": {
+              "mission": 2,
+              "pelvis": [
+                15.47,
+                23.994,
+                0.78
+              ],
+              "success": true,
+              "summary": "green cone box: |dx| 0.03 < 0.25, |dy| 0.06 < 0.25 m",
+              "color": "green",
+              "box_center": [
+                15.5,
+                24.05
+              ],
+              "box_m": 0.5,
+              "dx_m": -0.03,
+              "dy_m": -0.056
+            },
+            "data": {
+              "color": "green",
+              "reached": true,
+              "cone_xy": [
+                15.48978165685704,
+                24.679713613661058
+              ],
+              "phase_seconds": {
+                "begin": 0.10082685016095638,
+                "recognized": 1.2707971190102398,
+                "target_locked": 3.603512612171471,
+                "approach": 8.02222588006407,
+                "verified": 8.02227210602723
+              },
+              "final_stop": {
+                "estimated_pose": [
+                  15.468147393994554,
+                  23.992888777773423,
+                  1.6336634098574552
+                ],
+                "target_xy": [
+                  15.48978165685704,
+                  24.009713613661056
+                ],
+                "error_m": 0.02740650346631102,
+                "settle_seconds": 0.35519120190292597,
+                "settled_motion_m": 0.014261779274583147
+              },
+              "final_pose_error_m": 0.02740650346631102,
+              "observations": [
+                [
+                  15.563834655203411,
+                  24.68660341468239
+                ],
+                [
+                  15.488386009505556,
+                  24.677832840167426
+                ],
+                [
+                  15.491177304208525,
+                  24.67758459269906
+                ],
+                [
+                  15.54894029926943,
+                  24.67479304668047
+                ],
+                [
+                  15.530150752248144,
+                  24.667887837418267
+                ],
+                [
+                  15.479166232847515,
+                  24.681594387154693
+                ],
+                [
+                  15.441128308465306,
+                  24.688972540890923
+                ],
+                [
+                  15.486498485990472,
+                  24.68222712240374
+                ]
+              ],
+              "sensor_counts": {
+                "pairs": 13,
+                "projected": 13,
+                "detections": 13
+              },
+              "capture_stamp_ns": 26802000000,
+              "estimated_path_m": 6.239684759709127,
+              "experiment": "m2-moving-v10"
+            }
+          },
+          {
+            "mission": 3,
+            "label": "Cliff crossing",
+            "verdict": "PASS",
+            "success": true,
+            "seconds": 137.0,
+            "started_at": "2026-12-13T14:42:46+09:00",
+            "ended_at": "2026-12-13T14:45:03+09:00",
+            "checks": [
+              {
+                "name": "check",
+                "ok": true,
+                "summary": "crossed entrance -> exit; pelvis (13.72, 11.36) inside the exit zone x 13.00..14.20, y 10.78..11.97"
+              }
+            ],
+            "reported": {
+              "status": "done",
+              "detail": ""
+            },
+            "referee": {
+              "mission": 3,
+              "pelvis": [
+                13.719,
+                11.364,
+                0.78
+              ],
+              "success": true,
+              "summary": "crossed entrance -> exit; pelvis (13.72, 11.36) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+              "crossed": true,
+              "in_exit_zone": true,
+              "exit_zone": [
+                13.0,
+                14.2,
+                10.775,
+                11.975
+              ]
+            },
+            "data": {
+              "controller_reached": true,
+              "route_waypoints_completed": 11,
+              "last_target": [
+                13.65,
+                11.375
+              ],
+              "failure_reason": "",
+              "gap_falls": 0,
+              "available_wall_seconds": 1800.0,
+              "segment_timings": [
+                {
+                  "kind": "entry",
+                  "target": [
+                    14.0,
+                    20.125
+                  ],
+                  "speed_limit_mps": 0.6,
+                  "reached": true,
+                  "turn_command_s": 5.2,
+                  "translation_command_s": 12.942,
+                  "entry_peak_forward_mps": 0.6,
+                  "entry_internal_stop_commands": 0,
+                  "entry_door_crossing": {
+                    "estimated_xy": [
+                      15.494,
+                      20.98
+                    ],
+                    "forward_command_mps": 0.4298
+                  },
+                  "entry_pose_reobservations": 0,
+                  "entry_route": "cone_door",
+                  "entry_stage": "direct_corridor",
+                  "moving_turn_commands": 43,
+                  "corner_stop_commands": 0,
+                  "entry_corner_status": "blended",
+                  "wall_s": 18.808
+                },
+                {
+                  "kind": "strip",
+                  "target": [
+                    6.075,
+                    20.125
+                  ],
+                  "speed_limit_mps": 0.4,
+                  "reached": true,
+                  "turn_command_s": 0.0,
+                  "translation_command_s": 16.448,
+                  "fast_straight_limit_mps": 0.6,
+                  "fast_straight_commands": 202,
+                  "alignment_peak_vx_mps": 0.6,
+                  "middle_peak_vx_mps": 0.6,
+                  "near_cap_command_s": 11.551,
+                  "last_near_cap_remaining_m": 1.179,
+                  "adaptive_braking": true,
+                  "pass_through_x_m": 12.4,
+                  "pass_through": {
+                    "estimated_xy": [
+                      12.306,
+                      20.179
+                    ],
+                    "forward_command_mps": 0.5999
+                  },
+                  "checkpoint_stop_commands": 0,
+                  "rolling_status": "blended",
+                  "moving_turn_commands": 40,
+                  "corner_stop_commands": 0,
+                  "wall_s": 16.449,
+                  "sim_s": 16.47
+                },
+                {
+                  "kind": "connector",
+                  "target": [
+                    6.075,
+                    18.425
+                  ],
+                  "speed_limit_mps": 0.28,
+                  "reached": true,
+                  "turn_command_s": 0.0,
+                  "translation_command_s": 6.226,
+                  "rolling_status": "blended",
+                  "moving_turn_commands": 37,
+                  "corner_stop_commands": 0,
+                  "wall_s": 6.226,
+                  "sim_s": 6.22
+                },
+                {
+                  "kind": "strip",
+                  "target": [
+                    12.425,
+                    18.425
+                  ],
+                  "speed_limit_mps": 0.4,
+                  "reached": true,
+                  "turn_command_s": 0.0,
+                  "translation_command_s": 13.125,
+                  "fast_straight_limit_mps": 0.6,
+                  "fast_straight_commands": 147,
+                  "alignment_peak_vx_mps": 0.6,
+                  "middle_peak_vx_mps": 0.6,
+                  "near_cap_command_s": 8.407,
+                  "last_near_cap_remaining_m": 1.145,
+                  "adaptive_braking": true,
+                  "rolling_status": "blended",
+                  "moving_turn_commands": 44,
+                  "corner_stop_commands": 0,
+                  "wall_s": 13.125,
+                  "sim_s": 13.112
+                },
+                {
+                  "kind": "connector",
+                  "target": [
+                    12.425,
+                    16.65
+                  ],
+                  "speed_limit_mps": 0.28,
+                  "reached": true,
+                  "turn_command_s": 0.0,
+                  "translation_command_s": 6.89,
+                  "rolling_status": "blended",
+                  "moving_turn_commands": 43,
+                  "corner_stop_commands": 0,
+                  "wall_s": 6.89,
+                  "sim_s": 6.9
+                },
+                {
+                  "kind": "strip",
+                  "target": [
+                    6.075,
+                    16.65
+                  ],
+                  "speed_limit_mps": 0.4,
+                  "reached": true,
+                  "turn_command_s": 0.0,
+                  "translation_command_s": 12.997,
+                  "fast_straight_limit_mps": 0.6,
+                  "fast_straight_commands": 132,
+                  "alignment_peak_vx_mps": 0.5998,
+                  "middle_peak_vx_mps": 0.6,
+                  "near_cap_command_s": 7.739,
+                  "last_near_cap_remaining_m": 1.151,
+                  "adaptive_braking": true,
+                  "rolling_status": "blended",
+                  "moving_turn_commands": 40,
+                  "corner_stop_commands": 0,
+                  "wall_s": 12.997,
+                  "sim_s": 13.0
+                },
+                {
+                  "kind": "connector",
+                  "target": [
+                    6.075,
+                    14.85
+                  ],
+                  "speed_limit_mps": 0.28,
+                  "reached": true,
+                  "turn_command_s": 0.0,
+                  "translation_command_s": 6.828,
+                  "rolling_status": "blended",
+                  "moving_turn_commands": 38,
+                  "corner_stop_commands": 0,
+                  "wall_s": 6.828,
+                  "sim_s": 6.8
+                },
+                {
+                  "kind": "strip",
+                  "target": [
+                    12.425,
+                    14.85
+                  ],
+                  "speed_limit_mps": 0.4,
+                  "reached": true,
+                  "turn_command_s": 0.0,
+                  "translation_command_s": 12.876,
+                  "fast_straight_limit_mps": 0.6,
+                  "fast_straight_commands": 146,
+                  "alignment_peak_vx_mps": 0.6,
+                  "middle_peak_vx_mps": 0.6,
+                  "near_cap_command_s": 8.403,
+                  "last_near_cap_remaining_m": 1.119,
+                  "adaptive_braking": true,
+                  "rolling_status": "blended",
+                  "moving_turn_commands": 45,
+                  "corner_stop_commands": 0,
+                  "wall_s": 12.876,
+                  "sim_s": 12.9
+                },
+                {
+                  "kind": "connector",
+                  "target": [
+                    12.425,
+                    13.075
+                  ],
+                  "speed_limit_mps": 0.28,
+                  "reached": true,
+                  "turn_command_s": 0.0,
+                  "translation_command_s": 6.469,
+                  "rolling_status": "blended",
+                  "moving_turn_commands": 39,
+                  "corner_stop_commands": 0,
+                  "wall_s": 6.469,
+                  "sim_s": 6.48
+                },
+                {
+                  "kind": "strip",
+                  "target": [
+                    6.075,
+                    13.075
+                  ],
+                  "speed_limit_mps": 0.4,
+                  "reached": true,
+                  "turn_command_s": 0.0,
+                  "translation_command_s": 12.761,
+                  "fast_straight_limit_mps": 0.6,
+                  "fast_straight_commands": 135,
+                  "alignment_peak_vx_mps": 0.5999,
+                  "middle_peak_vx_mps": 0.6,
+                  "near_cap_command_s": 7.68,
+                  "last_near_cap_remaining_m": 1.248,
+                  "adaptive_braking": true,
+                  "rolling_status": "blended",
+                  "moving_turn_commands": 39,
+                  "corner_stop_commands": 0,
+                  "wall_s": 12.761,
+                  "sim_s": 12.72
+                },
+                {
+                  "kind": "connector",
+                  "target": [
+                    6.075,
+                    11.375
+                  ],
+                  "speed_limit_mps": 0.28,
+                  "reached": true,
+                  "turn_command_s": 0.0,
+                  "translation_command_s": 4.349,
+                  "wall_s": 4.954,
+                  "sim_s": 4.99
+                },
+                {
+                  "kind": "exit",
+                  "target": [
+                    13.65,
+                    11.375
+                  ],
+                  "speed_limit_mps": 0.4,
+                  "reached": true,
+                  "turn_command_s": 2.597,
+                  "translation_command_s": 14.749,
+                  "fast_straight_limit_mps": 0.6,
+                  "fast_straight_commands": 132,
+                  "alignment_peak_vx_mps": 0.5998,
+                  "middle_peak_vx_mps": 0.6,
+                  "near_cap_command_s": 7.554,
+                  "last_near_cap_remaining_m": 1.73,
+                  "adaptive_braking": false,
+                  "wall_s": 18.553,
+                  "sim_s": 18.508
+                }
+              ]
+            }
+          },
+          {
+            "mission": 4,
+            "label": "Semantic delivery",
+            "verdict": "FAIL",
+            "success": false,
+            "seconds": 2.98,
+            "started_at": "2026-12-13T14:45:04+09:00",
+            "ended_at": "2026-12-13T14:45:07+09:00",
+            "checks": [
+              {
+                "name": "rooms",
+                "ok": false,
+                "summary": "0/3 rooms right"
+              },
+              {
+                "name": "delivery",
+                "ok": false,
+                "summary": "pelvis (13.73, 11.40) in no room; target classroom x 18.25..23.00, y 14.10..20.90"
+              }
+            ],
+            "reported": {
+              "status": "done",
+              "detail": ""
+            },
+            "referee": {
+              "mission": 4,
+              "pelvis": [
+                13.729,
+                11.405,
+                0.78
+              ],
+              "success": false,
+              "summary": "pelvis (13.73, 11.40) in no room; target classroom x 18.25..23.00, y 14.10..20.90",
+              "room": "classroom",
+              "room_box": [
+                18.25,
+                23.0,
+                14.1,
+                20.9
+              ],
+              "pelvis_room": "no room",
+              "rooms": {
+                "classroom": [
+                  18.25,
+                  23.0,
+                  14.1,
+                  20.9
+                ],
+                "medical": [
+                  18.25,
+                  23.0,
+                  7.1,
+                  13.9
+                ],
+                "cafeteria": [
+                  18.25,
+                  23.0,
+                  0.1,
+                  6.9
+                ]
+              }
+            },
+            "data": {
+              "rooms": [],
+              "error": "Stale localization: localization measurement is 1.05s behind sensor clock",
+              "diagnostic_predicted_rooms": [],
+              "vlm_observations": [],
+              "room_assignment": null,
+              "views": [],
+              "phase_seconds": {
+                "arrived": 0.09744318691082299
+              },
+              "experiment": "two-view-canonical-vlm-v4-sync2"
+            },
+            "rooms": {
+              "ok": false,
+              "correct": 0,
+              "total": 3,
+              "truth": "north classroom | middle medical | south cafeteria",
+              "answer": "no answer (self.result(rooms=[...]))",
+              "rows": [
+                {
+                  "room": "classroom",
+                  "slot": "north",
+                  "answer_xy": null,
+                  "answer_in": null,
+                  "ok": false
+                },
+                {
+                  "room": "medical",
+                  "slot": "middle",
+                  "answer_xy": null,
+                  "answer_in": null,
+                  "ok": false
+                },
+                {
+                  "room": "cafeteria",
+                  "slot": "south",
+                  "answer_xy": null,
+                  "answer_in": null,
+                  "ok": false
+                }
+              ],
+              "given": {}
+            }
+          },
+          {
+            "mission": 5,
+            "label": "Pencil pick-and-place (Panda)",
+            "verdict": "PASS",
+            "success": true,
+            "seconds": 27.16,
+            "started_at": "2026-12-13T14:45:08+09:00",
+            "ended_at": "2026-12-13T14:45:35+09:00",
+            "checks": [
+              {
+                "name": "check",
+                "ok": true,
+                "summary": "pencil tip 0.144 > 0.02 m below the rim, inside the opening, released"
+              }
+            ],
+            "reported": {
+              "status": "done",
+              "detail": ""
+            },
+            "referee": {
+              "mission": 5,
+              "pelvis": [
+                13.729,
+                11.405,
+                0.78
+              ],
+              "success": true,
+              "summary": "pencil tip 0.144 > 0.02 m below the rim, inside the opening, released",
+              "tilt_deg": 35.97,
+              "tip_depth_m": 0.1435,
+              "in_opening": true,
+              "held": false
+            },
+            "data": {
+              "learned_policy": true,
+              "commands": 260,
+              "checkpoint": "keyposes.json",
+              "controller": "task-parameterized-keypose-bc",
+              "policy_complete": true,
+              "detail": "Bounded policy rollout complete; original referee determines insertion success"
+            }
+          },
+          {
+            "mission": 6,
+            "label": "Soccer goal scoring",
+            "verdict": "FAIL",
+            "success": false,
+            "seconds": 428.32,
+            "started_at": "2026-12-13T14:45:37+09:00",
+            "ended_at": "2026-12-13T14:52:45+09:00",
+            "checks": [
+              {
+                "name": "check",
+                "ok": false,
+                "summary": "ball (7.56, 7.44) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)"
+              }
+            ],
+            "reported": {
+              "status": "done",
+              "detail": ""
+            },
+            "referee": {
+              "mission": 6,
+              "pelvis": [
+                16.003,
+                11.0,
+                0.78
+              ],
+              "success": false,
+              "summary": "ball (7.56, 7.44) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+              "ball": [
+                7.564,
+                7.436,
+                0.11
+              ],
+              "goal_box": [
+                6.82,
+                11.68,
+                0.66,
+                1.96,
+                1.93
+              ]
+            },
+            "data": {
+              "error": "Public respawn invalidated ball observations; restart required",
+              "restart_required": true,
+              "observed_frames": 56,
+              "pushes": 4,
+              "blind_pushes": 2,
+              "reacquisitions": 0,
+              "cycles": 9,
+              "localization_waits": 6,
+              "unseen_after_goal_push": 0,
+              "respawn_restarts": 3,
+              "goal_confirmed_after_push": 0,
+              "turn_aligns": 4,
+              "initial_search_seconds": [
+                2.08,
+                1.78,
+                7.24
+              ],
+              "first_side_view": "unseen",
+              "first_push_advance_m": 0.978,
+              "first_push_cross_m": -0.43,
+              "first_reobserve_seconds": 74.5,
+              "cycle_timings": [
+                {
+                  "cycle": 1,
+                  "ball_y": 8.15,
+                  "next_ball_y": 7.17,
+                  "seconds": 122.74
+                },
+                {
+                  "cycle": 2,
+                  "ball_y": 7.17,
+                  "next_ball_y": 3.523,
+                  "seconds": 44.86
+                },
+                {
+                  "cycle": 3,
+                  "ball_y": 3.523,
+                  "seconds": 31.55
+                },
+                {
+                  "cycle": 4,
+                  "ball_y": 3.523,
+                  "seconds": 0.0
+                },
+                {
+                  "cycle": 5,
+                  "ball_y": 8.314,
+                  "next_ball_y": 3.537,
+                  "seconds": 53.45
+                },
+                {
+                  "cycle": 6,
+                  "ball_y": 3.537,
+                  "seconds": 28.81
+                },
+                {
+                  "cycle": 7,
+                  "ball_y": 3.537,
+                  "seconds": 0.0
+                },
+                {
+                  "cycle": 8,
+                  "ball_y": 6.169,
+                  "next_ball_y": 3.058,
+                  "seconds": 48.07
+                },
+                {
+                  "cycle": 9,
+                  "ball_y": 3.058,
+                  "seconds": 28.0
+                }
+              ],
+              "later_side_views": 1
+            }
+          }
+        ],
+        "total": {
+          "missions": 6,
+          "passed": 4,
+          "failed": 2,
+          "not_judged": 0,
+          "mission_seconds": 625.86,
+          "respawns": 3,
+          "penalty_seconds": 90.0,
+          "total_seconds": 715.86,
+          "run_seconds": 634.18,
+          "by_mission": [
+            "1 PASS 22.3s",
+            "2 PASS 8.1s",
+            "3 PASS 137.0s",
+            "4 FAIL 3.0s",
+            "5 PASS 27.2s",
+            "6 FAIL 428.3s"
+          ],
+          "complete": true,
+          "updated_at": "2026-12-13T14:52:47+09:00"
+        }
+      },
+      "main_base": "24a56c180e8e104c2bda9eded9b9cf261b8bfb62",
+      "other_mission_sources": {
+        "1": {
+          "ref": "origin/opt/m1-CSH-20261127-02",
+          "sha": "c68108fc5d00283305c977acc091613b9c289551"
+        },
+        "3": {
+          "ref": "origin/opt/m3-hskim-20261127",
+          "sha": "c419654fc31804cf2e462db2b554fd93a57504f5"
+        },
+        "5": {
+          "ref": "origin/opt/m5-tb-20261201",
+          "sha": "331c62cfb9ffd3a64f645ca6ba1498dc161dac95"
+        },
+        "6": {
+          "ref": "origin/opt/m6-sync-recovery-tb-20261201",
+          "sha": "5451a536af04a1d69fa3228dd86873dba3e20d86"
+        }
+      }
+    },
+    "prospective_main": {
+      "exit": 1,
+      "passed_merge_gate": false,
+      "official": {
+        "run": {
+          "started_at": "2026-12-13T14:52:53+09:00",
+          "package": "ys-m4-50s-20261211",
+          "mode": "auto",
+          "config": "/home/aril/rai-worktrees/ys-m4-50s-20261211/m2-publication-tests-20261213/prospective_main/config.yaml",
+          "scenario": "/home/aril/rai-worktrees/ys-m4-50s-20261211/m2-publication-tests-20261213/prospective_main/scenario.yaml",
+          "referee": {
+            "goal_radius_m": 0.5,
+            "cone_box_m": 0.5,
+            "cone_box_offset_m": 0.75,
+            "m4_room": "classroom",
+            "m1_goal": [
+              15.5,
+              18.0,
+              90.0
+            ],
+            "m2_color": "green"
+          },
+          "plans": [],
+          "ended_at": "2026-12-13T14:56:56+09:00"
+        },
+        "missions": [
+          {
+            "mission": 1,
+            "label": "Point-goal navigation",
+            "verdict": "PASS",
+            "success": true,
+            "seconds": 21.8,
+            "started_at": "2026-12-13T14:52:53+09:00",
+            "ended_at": "2026-12-13T14:53:15+09:00",
+            "checks": [
+              {
+                "name": "check",
+                "ok": true,
+                "summary": "0.08 m < 0.50 m from goal world (15.50, 18.00)"
+              }
+            ],
+            "reported": {
+              "status": "done",
+              "detail": ""
+            },
+            "referee": {
+              "mission": 1,
+              "pelvis": [
+                15.524,
+                17.927,
+                0.78
+              ],
+              "success": true,
+              "summary": "0.08 m < 0.50 m from goal world (15.50, 18.00)",
+              "goal": [
+                15.5,
+                18.0
+              ],
+              "goal_world": [
+                15.5,
+                18.0
+              ],
+              "distance_m": 0.077,
+              "threshold_m": 0.5
+            },
+            "data": {
+              "controller_reached": true,
+              "estimated_pose": [
+                15.530166630279634,
+                17.86858761326645,
+                1.8352649066670554
+              ]
+            }
+          },
+          {
+            "mission": 2,
+            "label": "Cone colour navigation",
+            "verdict": "PASS",
+            "success": true,
+            "seconds": 8.51,
+            "started_at": "2026-12-13T14:53:16+09:00",
+            "ended_at": "2026-12-13T14:53:25+09:00",
+            "checks": [
+              {
+                "name": "check",
+                "ok": true,
+                "summary": "green cone box: |dx| 0.01 < 0.25, |dy| 0.04 < 0.25 m"
+              }
+            ],
+            "reported": {
+              "status": "done",
+              "detail": ""
+            },
+            "referee": {
+              "mission": 2,
+              "pelvis": [
+                15.493,
+                24.012,
+                0.78
+              ],
+              "success": true,
+              "summary": "green cone box: |dx| 0.01 < 0.25, |dy| 0.04 < 0.25 m",
+              "color": "green",
+              "box_center": [
+                15.5,
+                24.05
+              ],
+              "box_m": 0.5,
+              "dx_m": -0.007,
+              "dy_m": -0.038
+            },
+            "data": {
+              "color": "green",
+              "reached": true,
+              "cone_xy": [
+                15.490623146389801,
+                24.685348430686048
+              ],
+              "phase_seconds": {
+                "begin": 0.20465505891479552,
+                "recognized": 1.3057393648196012,
+                "target_locked": 3.6057873179670423,
+                "approach": 8.446822536876425,
+                "verified": 8.446869865991175
+              },
+              "final_stop": {
+                "estimated_pose": [
+                  15.485349890450701,
+                  24.017455148352923,
+                  1.672399247414908
+                ],
+                "target_xy": [
+                  15.490623146389801,
+                  24.015348430686046
+                ],
+                "error_m": 0.005678511030823405,
+                "settle_seconds": 0.31893720105290413,
+                "settled_motion_m": 0.002984604920383916
+              },
+              "final_pose_error_m": 0.005678511030823405,
+              "observations": [
+                [
+                  15.466186269647949,
+                  24.687304617311767
+                ],
+                [
+                  15.48852734151214,
+                  24.686367686788614
+                ],
+                [
+                  15.547852850097279,
+                  24.678438526304618
+                ],
+                [
+                  15.496763986164469,
+                  24.682624020747625
+                ],
+                [
+                  15.492718951267461,
+                  24.687097021662492
+                ],
+                [
+                  15.453096715335334,
+                  24.68426467924751
+                ],
+                [
+                  15.505100235880395,
+                  24.691132832591897
+                ],
+                [
+                  15.457604041008276,
+                  24.684329174583485
+                ]
+              ],
+              "sensor_counts": {
+                "pairs": 12,
+                "projected": 12,
+                "detections": 12
+              },
+              "capture_stamp_ns": 26452000000,
+              "estimated_path_m": 6.273749071000569,
+              "experiment": "m2-moving-v10"
+            }
+          },
+          {
+            "mission": 3,
+            "label": "Cliff crossing",
+            "verdict": "FAIL",
+            "success": false,
+            "seconds": 85.1,
+            "started_at": "2026-12-13T14:53:26+09:00",
+            "ended_at": "2026-12-13T14:54:51+09:00",
+            "checks": [
+              {
+                "name": "check",
+                "ok": false,
+                "summary": "did not cross the course entrance -> exit; pelvis (14.41, 21.18) outside the exit zone x 13.00..14.20, y 10.78..11.97"
+              }
+            ],
+            "reported": {
+              "status": "done",
+              "detail": ""
+            },
+            "referee": {
+              "mission": 3,
+              "pelvis": [
+                14.411,
+                21.175,
+                0.782
+              ],
+              "success": false,
+              "summary": "did not cross the course entrance -> exit; pelvis (14.41, 21.18) outside the exit zone x 13.00..14.20, y 10.78..11.97",
+              "crossed": false,
+              "in_exit_zone": false,
+              "exit_zone": [
+                13.0,
+                14.2,
+                10.775,
+                11.975
+              ]
+            },
+            "data": {
+              "controller_reached": false,
+              "gap_falls": 0
+            }
+          },
+          {
+            "mission": 4,
+            "label": "Semantic delivery",
+            "verdict": "FAIL",
+            "success": false,
+            "seconds": 7.34,
+            "started_at": "2026-12-13T14:54:53+09:00",
+            "ended_at": "2026-12-13T14:55:00+09:00",
+            "checks": [
+              {
+                "name": "rooms",
+                "ok": false,
+                "summary": "0/3 rooms right"
+              },
+              {
+                "name": "delivery",
+                "ok": false,
+                "summary": "pelvis (14.38, 21.25) in no room; target classroom x 18.25..23.00, y 14.10..20.90"
+              }
+            ],
+            "reported": {
+              "status": "done",
+              "detail": ""
+            },
+            "referee": {
+              "mission": 4,
+              "pelvis": [
+                14.378,
+                21.25,
+                0.777
+              ],
+              "success": false,
+              "summary": "pelvis (14.38, 21.25) in no room; target classroom x 18.25..23.00, y 14.10..20.90",
+              "room": "classroom",
+              "room_box": [
+                18.25,
+                23.0,
+                14.1,
+                20.9
+              ],
+              "pelvis_room": "no room",
+              "rooms": {
+                "classroom": [
+                  18.25,
+                  23.0,
+                  14.1,
+                  20.9
+                ],
+                "medical": [
+                  18.25,
+                  23.0,
+                  7.1,
+                  13.9
+                ],
+                "cafeteria": [
+                  18.25,
+                  23.0,
+                  0.1,
+                  6.9
+                ]
+              }
+            },
+            "data": {
+              "rooms": [],
+              "error": "VLM scores do not distinguish a room assignment",
+              "diagnostic_predicted_rooms": [
+                "cafeteria",
+                "classroom",
+                "medical"
+              ],
+              "vlm_observations": [
+                {
+                  "label": "classroom",
+                  "scores": {
+                    "classroom": 0.7221241969266884,
+                    "medical": 0.26761479867983873,
+                    "cafeteria": 0.01026100439347255
+                  },
+                  "score_kind": "trained_canonical_frozen_vlm_features_ridge",
+                  "model": "/home/aril/rai-worktrees/ys-m4-50s-20261211/src/custom/models/SmolVLM-500M-Instruct",
+                  "backend": "local-cuda",
+                  "precision": "torch.bfloat16",
+                  "inference_seconds": 0.6327820389997214,
+                  "load_seconds": 0.5216875809710473,
+                  "crop_center": 295.84847700031855,
+                  "crop_sizes": [
+                    [
+                      320,
+                      480
+                    ],
+                    [
+                      224,
+                      360
+                    ]
+                  ],
+                  "head_sha256": "c14a7a9626805d31bae13187998248f8a551741cdf3f60a3e03ce59cd5559479",
+                  "head_training": "v4 synchronized training cases 0,3,4; cases 1,2,5 held out"
+                },
+                {
+                  "label": "classroom",
+                  "scores": {
+                    "classroom": 0.7200960258440761,
+                    "medical": 0.27860965683630085,
+                    "cafeteria": 0.0012943173196234281
+                  },
+                  "score_kind": "trained_canonical_frozen_vlm_features_ridge",
+                  "model": "/home/aril/rai-worktrees/ys-m4-50s-20261211/src/custom/models/SmolVLM-500M-Instruct",
+                  "backend": "local-cuda",
+                  "precision": "torch.bfloat16",
+                  "inference_seconds": 0.6333440530579537,
+                  "load_seconds": 0.5216875809710473,
+                  "crop_center": 399.34673816603026,
+                  "crop_sizes": [
+                    [
+                      320,
+                      480
+                    ],
+                    [
+                      224,
+                      360
+                    ]
+                  ],
+                  "head_sha256": "c14a7a9626805d31bae13187998248f8a551741cdf3f60a3e03ce59cd5559479",
+                  "head_training": "v4 synchronized training cases 0,3,4; cases 1,2,5 held out"
+                },
+                {
+                  "label": "classroom",
+                  "scores": {
+                    "classroom": 0.7118914238340168,
+                    "medical": 0.2826017467665627,
+                    "cafeteria": 0.005506829399420821
+                  },
+                  "score_kind": "trained_canonical_frozen_vlm_features_ridge",
+                  "model": "/home/aril/rai-worktrees/ys-m4-50s-20261211/src/custom/models/SmolVLM-500M-Instruct",
+                  "backend": "local-cuda",
+                  "precision": "torch.bfloat16",
+                  "inference_seconds": 0.6306507999543101,
+                  "load_seconds": 0.5216875809710473,
+                  "crop_center": 462.52456717022443,
+                  "crop_sizes": [
+                    [
+                      320,
+                      480
+                    ],
+                    [
+                      224,
+                      360
+                    ]
+                  ],
+                  "head_sha256": "c14a7a9626805d31bae13187998248f8a551741cdf3f60a3e03ce59cd5559479",
+                  "head_training": "v4 synchronized training cases 0,3,4; cases 1,2,5 held out"
+                }
+              ],
+              "room_assignment": {
+                "method": "two_view_trained_vlm_ensemble",
+                "margin": 0.012196691940321136,
+                "observed_doors": [
+                  1,
+                  2
+                ]
+              },
+              "views": [
+                {
+                  "door": 1,
+                  "pose": [
+                    14.362728689397949,
+                    21.220285692456418,
+                    -1.1397490192461595
+                  ],
+                  "crop_center": 399.34673816603026,
+                  "stamp": [
+                    120,
+                    652000000
+                  ],
+                  "projection": {
+                    "image_stamp": [
+                      120,
+                      652000000
+                    ],
+                    "pose_stamp": [
+                      120,
+                      602000000
+                    ],
+                    "optical_point": [
+                      1.3748343897745272,
+                      -3.1734361517003022,
+                      10.694173509606427
+                    ],
+                    "crop_center": 399.34673816603026
+                  }
+                },
+                {
+                  "door": 2,
+                  "pose": [
+                    14.36430504121658,
+                    21.220937085169822,
+                    -1.141116285159222
+                  ],
+                  "crop_center": 462.52456717022443,
+                  "stamp": [
+                    121,
+                    152000000
+                  ],
+                  "projection": {
+                    "image_stamp": [
+                      121,
+                      152000000
+                    ],
+                    "pose_stamp": [
+                      121,
+                      102000000
+                    ],
+                    "optical_point": [
+                      4.000661881469004,
+                      -2.6711741045464046,
+                      17.32479222542431
+                    ],
+                    "crop_center": 462.52456717022443
+                  }
+                },
+                {
+                  "door": 0,
+                  "pose": [
+                    14.370521412425008,
+                    21.260254757087413,
+                    -0.8204824949707473
+                  ],
+                  "crop_center": 295.84847700031855,
+                  "stamp": [
+                    125,
+                    602000000
+                  ],
+                  "projection": {
+                    "image_stamp": [
+                      125,
+                      602000000
+                    ],
+                    "pose_stamp": [
+                      125,
+                      502000000
+                    ],
+                    "optical_point": [
+                      -0.1956543527127792,
+                      -1.2349912271773964,
+                      5.000010413253028
+                    ],
+                    "crop_center": 295.84847700031855
+                  }
+                }
+              ],
+              "phase_seconds": {
+                "arrived": 0.20618753600865602,
+                "image_1": 1.5893431219737977,
+                "image_2": 2.02403830899857
+              },
+              "experiment": "two-view-canonical-vlm-v4-sync2"
+            },
+            "rooms": {
+              "ok": false,
+              "correct": 0,
+              "total": 3,
+              "truth": "north classroom | middle medical | south cafeteria",
+              "answer": "no answer (self.result(rooms=[...]))",
+              "rows": [
+                {
+                  "room": "classroom",
+                  "slot": "north",
+                  "answer_xy": null,
+                  "answer_in": null,
+                  "ok": false
+                },
+                {
+                  "room": "medical",
+                  "slot": "middle",
+                  "answer_xy": null,
+                  "answer_in": null,
+                  "ok": false
+                },
+                {
+                  "room": "cafeteria",
+                  "slot": "south",
+                  "answer_xy": null,
+                  "answer_in": null,
+                  "ok": false
+                }
+              ],
+              "given": {}
+            }
+          },
+          {
+            "mission": 5,
+            "label": "Pencil pick-and-place (Panda)",
+            "verdict": "PASS",
+            "success": true,
+            "seconds": 30.22,
+            "started_at": "2026-12-13T14:55:01+09:00",
+            "ended_at": "2026-12-13T14:55:31+09:00",
+            "checks": [
+              {
+                "name": "check",
+                "ok": true,
+                "summary": "pencil tip 0.143 > 0.02 m below the rim, inside the opening, released"
+              }
+            ],
+            "reported": {
+              "status": "done",
+              "detail": ""
+            },
+            "referee": {
+              "mission": 5,
+              "pelvis": [
+                14.378,
+                21.25,
+                0.777
+              ],
+              "success": true,
+              "summary": "pencil tip 0.143 > 0.02 m below the rim, inside the opening, released",
+              "tilt_deg": 36.0,
+              "tip_depth_m": 0.1435,
+              "in_opening": true,
+              "held": false
+            },
+            "data": {
+              "learned_policy": true,
+              "commands": 299,
+              "checkpoint": "keyposes.json",
+              "controller": "task-parameterized-keypose-bc",
+              "policy_complete": true,
+              "detail": "Bounded policy rollout complete; original referee determines insertion success"
+            }
+          },
+          {
+            "mission": 6,
+            "label": "Soccer goal scoring",
+            "verdict": "FAIL",
+            "success": false,
+            "seconds": 81.03,
+            "started_at": "2026-12-13T14:55:33+09:00",
+            "ended_at": "2026-12-13T14:56:54+09:00",
+            "checks": [
+              {
+                "name": "check",
+                "ok": false,
+                "summary": "ball (9.36, 7.87) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)"
+              }
+            ],
+            "reported": {
+              "status": "done",
+              "detail": ""
+            },
+            "referee": {
+              "mission": 6,
+              "pelvis": [
+                9.116,
+                5.605,
+                0.777
+              ],
+              "success": false,
+              "summary": "ball (9.36, 7.87) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+              "ball": [
+                9.364,
+                7.865,
+                0.11
+              ],
+              "goal_box": [
+                6.82,
+                11.68,
+                0.66,
+                1.96,
+                1.93
+              ]
+            },
+            "data": {
+              "observations": 0,
+              "error": "Push budget exhausted or ball lost; referee decides success"
+            }
+          }
+        ],
+        "total": {
+          "missions": 6,
+          "passed": 3,
+          "failed": 3,
+          "not_judged": 0,
+          "mission_seconds": 234.0,
+          "respawns": 0,
+          "penalty_seconds": 0.0,
+          "total_seconds": 234.0,
+          "run_seconds": 242.67,
+          "by_mission": [
+            "1 PASS 21.8s",
+            "2 PASS 8.5s",
+            "3 FAIL 85.1s",
+            "4 FAIL 7.3s",
+            "5 PASS 30.2s",
+            "6 FAIL 81.0s"
+          ],
+          "complete": true,
+          "updated_at": "2026-12-13T14:56:56+09:00"
+        }
+      },
+      "main_base": "24a56c180e8e104c2bda9eded9b9cf261b8bfb62",
+      "other_mission_sources": {}
+    }
+  }
+}
