@@ -115,32 +115,68 @@ class Navigator:
             self.localizer.update()
             if not self.localizer.stale:
                 break
+            self.stop()
+            if self.localizer.terminal:
+                raise RuntimeError('Terminal localization: '+self.localizer.last_error)
             time.sleep(.05)
         if self.localizer.stale:
             self.stop()
             raise RuntimeError('Localization unavailable: '+self.localizer.last_error)
 
-    def pose(self):
-        result=self.localizer.update()
-        if self.localizer.stale:
+    def pose(self, timeout=8.):
+        """Keep the freshness gate; stop through a bounded, transient outage.
+
+        Every caller, including camera alignment, uses this recovery. After an
+        outage, require a full second of healthy, advancing sensor poses before
+        returning control. Terminal faults and respawns never resume movement.
+        """
+        started = time.monotonic()
+        deadline = started + max(0., min(8., timeout))
+        event = None
+        stable_since = last_advance = previous = None
+        advances = 0
+        while True:
+            self.mission._check_respawn()
+            result = self.localizer.update()
+            now = time.monotonic()
+            if self.localizer.terminal:
+                self.stop()
+                raise RuntimeError('Terminal localization: ' + self.localizer.last_error)
+            if not self.localizer.stale and event is None:
+                return result
             self.stop()
-            raise RuntimeError('Stale localization: '+self.localizer.last_error)
-        return result
+            if event is None:
+                event = {'reason': self.localizer.last_error, 'recovered': False}
+                self.mission._pose_recoveries.append(event)
+                self.mission.log('[mission 4] stopped: waiting for fresh localization')
+            event['wait_seconds'] = now - started
+            if now >= deadline:
+                raise RuntimeError('Stale localization: ' + self.localizer.last_error)
+            if self.localizer.stale:
+                stable_since = last_advance = previous = None
+                advances = 0
+            else:
+                stamp = self.localizer._stamp
+                if last_advance is not None and now - last_advance > .5:
+                    stable_since = previous = None
+                    advances = 0
+                if previous is None or stamp > previous:
+                    advances += 1
+                    last_advance = now
+                    if stable_since is None:
+                        stable_since = now
+                previous = stamp
+                if advances >= 3 and now - stable_since >= 1.:
+                    event['recovered'] = True
+                    self.mission.log('[mission 4] fresh localization resumed')
+                    return result
+            time.sleep(min(.04, max(0., deadline - time.monotonic())))
 
     def stop(self):
         self.mission.stop()
 
     def _observed_pose(self, deadline):
-        """Stop on invalid estimates; wait a bounded time for sensor recovery."""
-        until = min(deadline, time.monotonic() + .8)
-        while True:
-            try:
-                return self.pose()
-            except RuntimeError:
-                self.stop()
-                if self.localizer.terminal or time.monotonic() >= until:
-                    raise
-                time.sleep(.04)
+        return self.pose(timeout=max(0., deadline - time.monotonic()))
 
     def camera_to_world(self, points, frame):
         try:

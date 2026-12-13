@@ -10,7 +10,7 @@ from launch_ros.substitutions import FindPackageShare  # noqa: F401
 
 
 def generate_launch_description() -> LaunchDescription:
-    localizer = 'custom.m4_localizer_node' if (os.getenv('HAIC_M4_SINGLE_LOCATION', '1') != '0' and bool(os.getenv('HAIC_VLM_PYTHON'))) else 'custom.localizer_node'
+    localizer = 'custom.m4_localizer_node' if (os.getenv('HAIC_M2_MOVING', '1') != '0' or (os.getenv('HAIC_M4_SINGLE_LOCATION', '1') != '0' and bool(os.getenv('HAIC_VLM_PYTHON')))) else 'custom.localizer_node'
     return LaunchDescription([
         ExecuteProcess(cmd=[str(Path(os.environ['CONDA_PREFIX'])/'bin'/'python') if os.getenv('CONDA_PREFIX') else sys.executable, '-m', localizer],
             cwd=str(Path(__file__).resolve().parent.parent),

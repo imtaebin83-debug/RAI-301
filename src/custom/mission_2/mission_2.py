@@ -168,5 +168,11 @@ class Mission2(Mission):
             self.stop()
 
 
+# Moving RGB-D controller; explicit opt-out preserves the stationary controller.
+import os
+if os.getenv('HAIC_M2_MOVING', '1') != '0':
+    from custom.mission_2.moving import Mission2
+
+
 if __name__ == "__main__":
     raise SystemExit(run_standalone(Mission2))
