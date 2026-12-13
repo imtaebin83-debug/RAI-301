@@ -299,7 +299,7 @@ class Mission4(Mission):
             else:
                 until=time.monotonic()+6
                 while time.monotonic()<until:
-                    angle=nav.pose()[2];err=math.atan2(math.sin(aim-angle),math.cos(aim-angle))
+                    angle=nav._observed_pose(until)[2];err=math.atan2(math.sin(aim-angle),math.cos(aim-angle))
                     if abs(err)<.08:break
                     self.cmd_vel(0,0,math.copysign(min(.45,max(.15,1.5*abs(err))),err))
                     time.sleep(.04)
@@ -330,12 +330,26 @@ class Mission4(Mission):
             from sensor_msgs.msg import Image
             self.latest('/camera/color/image_raw', Image, timeout=0.)
             nav = Navigator(self, None)
+            px, py, _ = nav.pose()
+            phases['start_pose'] = [px, py]
+            # The fast survey is calibrated around the public M3 exit. Do not
+            # mistake an upstream failure in the cone room for a valid arrival.
+            if not (13.0 <= px <= 17.5 and 10.8 <= py <= 12.0):
+                if not (13.0 <= px <= 18.0 and 10.5 <= py <= 27.0):
+                    raise RuntimeError('M4 start outside supported public corridor recovery')
+                self.log('[mission 4] unexpected start: routing through public doors to observation area')
+                if not nav.route_to(14.0, 11.4, tolerance=.12, timeout=100., speed=.6):
+                    raise RuntimeError('Could not recover M4 observation area: '+nav.last_failure)
+                px, py, _ = nav.pose()
+                if not (13.0 <= px <= 17.5 and 10.8 <= py <= 12.0):
+                    raise RuntimeError('Observation area arrival not confirmed')
+                phases['start_recovery'] = time.monotonic()-started
             approach_deadline=time.monotonic()+10
-            origin_y=nav.pose()[1]
-            observation_x=min(15.5,max(13.7,nav.pose()[0]))
+            origin_y=py
+            observation_x=min(15.5,max(13.7,px))
             while time.monotonic()<approach_deadline:
                 self._check_respawn()
-                px,py,yaw=nav.pose();dx=observation_x-px;dy=origin_y-py
+                px,py,yaw=nav._observed_pose(approach_deadline);dx=observation_x-px;dy=origin_y-py
                 if math.hypot(dx,dy)<.12:break
                 vx=math.cos(yaw)*dx+math.sin(yaw)*dy
                 vy=-math.sin(yaw)*dx+math.cos(yaw)*dy
@@ -379,10 +393,10 @@ class Mission4(Mission):
             if not nav.deliver_room(y,timeout=60):raise RuntimeError('Room delivery failed')
             phases['entered'] = time.monotonic()-started
             return self.result(rooms=answer, vlm_observations=observations, room_assignment=assignment,
-                               views=views, phase_seconds=phases, experiment='two-view-canonical-vlm-v4-sync2')
+                               views=views, phase_seconds=phases, pose_recoveries=self._pose_recoveries, experiment='two-view-canonical-vlm-v4-recovery')
         except Exception as exc:
             return self.result(rooms=[], error=str(exc), diagnostic_predicted_rooms=answer, vlm_observations=observations, room_assignment=assignment, views=views, phase_seconds=phases,
-                               experiment='two-view-canonical-vlm-v4-sync2')
+                               pose_recoveries=self._pose_recoveries, experiment='two-view-canonical-vlm-v4-recovery')
         finally:
             if self._vlm_worker is not None:
                 self._vlm_worker.close()
