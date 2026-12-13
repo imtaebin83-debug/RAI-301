@@ -108,8 +108,15 @@ class RespawnRestart(RuntimeError):
     ball has been placed again, so every ball observation is invalid."""
 
 
+# The referee scores the ball centre between the inner post faces
+# (README).  The margin only covers the 1-3 cm estimate error: a full
+# ball radius made a ball resting at x 11.59 in the net corner look
+# "not scored" and the run wasted 370 s trying to play it.
+IN_GOAL_X_MARGIN = .05
+
+
 def in_goal(xy) -> bool:
-    return (POST_X[0]+BALL_RADIUS < xy[0] < POST_X[1]-BALL_RADIUS
+    return (POST_X[0]+IN_GOAL_X_MARGIN < xy[0] < POST_X[1]-IN_GOAL_X_MARGIN
             and .66 < xy[1] < GOAL_LINE_Y-BALL_RADIUS-.06)
 
 

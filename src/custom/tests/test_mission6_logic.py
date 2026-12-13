@@ -61,6 +61,7 @@ class PlanTests(unittest.TestCase):
         self.assertFalse(m6.in_goal((9.25, 2.2)))       # before the goal line
         self.assertFalse(m6.in_goal((6.85, 1.4)))       # ball overlaps the left post
         self.assertFalse(m6.in_goal((11.65, 1.4)))
+        self.assertTrue(m6.in_goal((11.59, .78)))       # resting in the net corner
 
 
 class AlignAndRecoveryTests(unittest.TestCase):
