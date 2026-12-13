@@ -80,6 +80,20 @@ STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error
 KICK_X = .33                # m: stop with the ball this far ahead of the pelvis
 KICK_RANGE = 6.5            # m from the shot target: farther, +-10 deg misses the mouth
 KICK_MAX = 2                # kicks per run; then dribble only
+# Wall balls: the dribble stand-off is in the camera blind zone, and blind
+# wall pushes cost 100-300 s (12/13 q1: dev-default 439 s, dev-north-west
+# 540 s FAIL after the ball was pushed to (7.5, 9.0)). From the north-wall
+# spawns the goal is 6.6-7.1 m away, just past KICK_RANGE, and a kick that
+# misses still clears the ball from the wall.
+KICK_RANGE_WALL = 7.2         # the east-leaning target from (7.5, 8.3) is 7.1 m away
+KICK_WALL_STANDOFFS = (VIEW_RANGE, 2.1, BLIND_STANDOFF)   # align ran at 2.1-2.3 m
+KICK_WALL_TARGET_X = (POST_X[0] + .65, POST_X[1] - .65)   # targets tried, nearest PREFER_X first
+# 12/14 w1 dev-north-west: aimed at the centre (-73 deg), the kick turned 23 deg
+# clockwise past the west post into the dead corner behind the line (FAIL).
+# Kicks from north starts mostly turn clockwise (12 kicks: median -6, two of
+# -23/-24 deg), so wall kicks lean to the east half: from (7.5, 8.3) the 2.0 m
+# stand-off allows -71 deg, inside -95..-57 deg between the posts.
+KICK_WALL_PREFER_X = GOAL_CENTRE[0] + .55
 KICK_BOX = ((.22, .45), (-.22, .22))   # accepted pelvis-frame ball offset at the kick
 KICK_STOP_LEAD = .05        # m: the gait keeps moving this much after a stop command
 KICK_ALIGN = .05            # m lateral camera offset accepted before the blind approach
@@ -159,6 +173,33 @@ def kick_landing(origin, heading, reach=KICK_REACH):
             break
         last = p
     return last, False
+
+
+def kick_plan(ball, wall=False):
+    """(aim, pelvis yaw, stand-off) for a kick, or None.
+
+    Normally only the goal centre within KICK_RANGE. For a wall ball also
+    off-centre targets (nearest KICK_WALL_PREFER_X first), shorter stand-offs and
+    up to KICK_RANGE_WALL."""
+    ball = np.asarray(ball, dtype=float)
+    offset = kick_policy.heading_offset(KICK_X, 0.)
+    if wall:
+        xs = sorted(np.linspace(*KICK_WALL_TARGET_X, 33), key=lambda v: abs(v - KICK_WALL_PREFER_X))
+        reach, standoffs = KICK_RANGE_WALL, KICK_WALL_STANDOFFS
+    else:
+        xs, reach, standoffs = [GOAL_CENTRE[0]], KICK_RANGE, (VIEW_RANGE,)
+    for x in xs:
+        target = np.array([x, SHOT_TARGET_Y])
+        if float(np.linalg.norm(target - ball)) > reach:
+            continue
+        aim = unit(target - ball)
+        yaw = math.atan2(aim[1], aim[0]) - offset
+        facing = np.array([math.cos(yaw), math.sin(yaw)])
+        for distance in standoffs:
+            stand = ball - facing*distance
+            if np.allclose(clamp_robot(stand), stand, atol=1e-6):
+                return aim, yaw, stand
+    return None
 
 
 def unit(v):
@@ -907,15 +948,13 @@ class Mission6(Mission):
         Returns the new ball estimate (or None), or NO_KICK when the shot is
         out of range or the stand-off point is off the pitch.
         """
-        target = np.array([GOAL_CENTRE[0], SHOT_TARGET_Y])
-        if in_goal(ball) or float(np.linalg.norm(target - ball)) > KICK_RANGE:
+        if in_goal(ball):
             return NO_KICK
-        aim = unit(target - ball)
-        yaw = math.atan2(aim[1], aim[0]) - kick_policy.heading_offset(KICK_X, 0.)
+        plan = kick_plan(ball, wall=self._wall_ball(ball))
+        if plan is None:
+            return NO_KICK
+        aim, yaw, stand = plan
         facing = np.array([math.cos(yaw), math.sin(yaw)])
-        stand = ball - facing*VIEW_RANGE
-        if not np.allclose(clamp_robot(stand), stand, atol=1e-6):
-            return NO_KICK
         self.stats['kicks'] = self.stats.get('kicks', 0) + 1
         self.log(f'[mission 6] kick cycle: ball=({ball[0]:.2f},{ball[1]:.2f}) stand=({stand[0]:.2f},'
                  f'{stand[1]:.2f}) pelvis heading {math.degrees(yaw):.0f}deg, aim {math.degrees(math.atan2(aim[1], aim[0])):.0f}deg')
@@ -960,6 +999,11 @@ class Mission6(Mission):
         origin = np.array([x, y]) + np.array([[math.cos(now_yaw), -math.sin(now_yaw)],
                                               [math.sin(now_yaw), math.cos(now_yaw)]]) @ np.array(rel)
         return self._after_kick(origin, shot)
+
+    def _wall_ball(self, ball):
+        """The dribble plan would start from a blind stand-off (_wall_kick)."""
+        _, stand, _ = self._plan(ball)
+        return float(np.linalg.norm(stand - ball)) < BLIND_STANDOFF
 
     def _after_kick(self, origin=None, heading=None):
         """Look where the kick was predicted to go, then decide.

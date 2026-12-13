@@ -64,6 +64,37 @@ class PlanTests(unittest.TestCase):
         self.assertTrue(m6.in_goal((11.59, .78)))       # resting in the net corner
 
 
+class KickPlanTests(unittest.TestCase):
+    def test_open_field_kick_is_unchanged(self):
+        ball = np.array([9.25, 6.0])
+        aim, yaw, stand = m6.kick_plan(ball)
+        np.testing.assert_allclose(aim, m6.unit(np.array([9.25, m6.SHOT_TARGET_Y]) - ball))
+        self.assertAlmostEqual(np.linalg.norm(stand - ball), m6.VIEW_RANGE)
+        self.assertIsNone(m6.kick_plan(np.array([9.25, 8.15])))     # 6.6 m: dribble
+
+    def test_north_wall_spawns_get_a_kick_with_a_legal_standoff(self):
+        # 12/13 q1: dev-default and dev-north-west lost 100-300 s in blind wall pushes.
+        for ball in ((9.25, 8.15), (7.5, 8.3)):
+            ball = np.array(ball)
+            self.assertTrue(bare_mission()._wall_ball(ball), ball)
+            plan = m6.kick_plan(ball, wall=True)
+            self.assertIsNotNone(plan, ball)
+            aim, yaw, stand = plan
+            np.testing.assert_allclose(m6.clamp_robot(stand), stand, atol=1e-6)
+            self.assertGreaterEqual(np.linalg.norm(stand - ball), m6.BLIND_STANDOFF - 1e-6)
+            self.assertTrue(m6.kick_enters_goal(ball, aim), ball)
+
+    def test_wall_kick_leans_east_against_the_clockwise_turn(self):
+        # dev-default: lean east of the centre; dev-north-west: 2.0 m stand-off
+        # allows -71 deg (the centre aim -73 deg turned past the west post).
+        for ball, expected in (((9.25, 8.15), -85.), ((7.5, 8.3), -71.)):
+            aim, _, stand = m6.kick_plan(np.array(ball), wall=True)
+            self.assertAlmostEqual(math.degrees(math.atan2(aim[1], aim[0])), expected, delta=1.5)
+
+    def test_open_field_ball_is_not_a_wall_ball(self):
+        self.assertFalse(bare_mission()._wall_ball(np.array([9.25, 6.0])))
+
+
 class AlignAndRecoveryTests(unittest.TestCase):
     def test_later_shot_checks_the_scoring_depth_inside_the_posts(self):
         mission = bare_mission()
