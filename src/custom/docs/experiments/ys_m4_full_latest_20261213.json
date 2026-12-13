@@ -1,0 +1,1019 @@
+{
+  "m4_code_commit": "1ff781edcc0b4e3ffa383d54cfbb27943aaca29e",
+  "mission_versions": {
+    "1": {
+      "ref": "origin/opt/m1-CSH-20261127-02",
+      "sha": "c68108fc5d00283305c977acc091613b9c289551"
+    },
+    "2": {
+      "ref": "origin/main",
+      "sha": "2cacf2f8917e23064512fd6690c20b9086c75cdb"
+    },
+    "3": {
+      "ref": "origin/opt/m3-hskim-20261127",
+      "sha": "c419654fc31804cf2e462db2b554fd93a57504f5"
+    },
+    "5": {
+      "ref": "origin/opt/m5-tb-20261201",
+      "sha": "331c62cfb9ffd3a64f645ca6ba1498dc161dac95"
+    },
+    "6": {
+      "ref": "origin/opt/m6-sync-recovery-tb-20261201",
+      "sha": "5451a536af04a1d69fa3228dd86873dba3e20d86"
+    },
+    "4": {
+      "publication": {
+        "base_main": "2cacf2f8917e23064512fd6690c20b9086c75cdb",
+        "base_m4": "957d1e98aa5881e3aeaa72086f3ec5efdc30e71e",
+        "m4_branch": "opt/m4-inference-ys-20261202",
+        "files": {
+          "src/custom/mission_4/mission_4.py": {
+            "sha256": "f73f249663a358262cf4b38eda00df788e269b8da1eb8570e4684aa9363d39b1",
+            "bytes": 24934
+          },
+          "src/custom/mission_4/single_location.py": {
+            "sha256": "8bb9909374b9a94a1db6742d50d275f1205d127325e1ffa6498633acd921445b",
+            "bytes": 31020
+          },
+          "src/custom/m4_navigation.py": {
+            "sha256": "4ec85439f87d5161395b28be3c215d7821b78d8a5717b3d29ba88b437274e4d9",
+            "bytes": 13540
+          },
+          "src/custom/m4_vlm.py": {
+            "sha256": "7bf7a4d71a5456ffe5391f0bf5588e1fdc8bab83918f2bf377c2e4ce7d9d6cff",
+            "bytes": 23870
+          },
+          "src/custom/mission_4/room_head.npz": {
+            "sha256": "c14a7a9626805d31bae13187998248f8a551741cdf3f60a3e03ce59cd5559479",
+            "bytes": 118337
+          },
+          "src/custom/m4_localizer_node.py": {
+            "sha256": "8a08f1d52ccad550d5cfecfe71de9028e98434e0e76f41b691ee8fe6cbc3131d",
+            "bytes": 5128
+          },
+          "src/custom/m4_localization.py": {
+            "sha256": "c5f2e974f12bc27528ebd6983b88aaa02b0bc2f89877f21b75919507809920e2",
+            "bytes": 22970
+          },
+          "src/custom/m4_inertial.py": {
+            "sha256": "3ff53929fb98d8a785a4005963aefa73db0ead9a6fea72f73eb5bcfa23f59629",
+            "bytes": 3079
+          },
+          "src/custom/m4_icp_registration.py": {
+            "sha256": "a5bdd10a33fba6c40c407c2687137b1a95657616d469b596b8d0442b3ee6e837",
+            "bytes": 4649
+          },
+          "src/custom/bringup.launch.py": {
+            "sha256": "9c0ea1b549e70d23faab31716445e24341dca085ba0e67be942439055458f29b",
+            "bytes": 1073
+          },
+          "src/custom/robot.yaml": {
+            "sha256": "2f9af2ef80ae3e0337eee0ee3da8b52feb8847b26ada4712cf7b6796c62eb5c5",
+            "bytes": 583
+          },
+          "src/custom/docs/experiments/ys_m4_single_location_20261213_results.json": {
+            "sha256": "803f8b3171ab662dbc96790140be49eccbab70a49eeb0b9ae3013e09fc1fc7fa",
+            "bytes": 238297
+          },
+          "src/custom/docs/experiments/ys_m4_single_location_20261213_classifier.json": {
+            "sha256": "a0ff677028035c89e9d376d40b53bf7c9e36b9f7f21d8a756ade7d1f454d93c4",
+            "bytes": 15264
+          },
+          "src/custom/docs/experiments/ys_m4_single_location_20261213.md": {
+            "sha256": "2d4c1b7b22e479ad035c12ea8dab84b332ea310a916050ed5979a82745557220",
+            "bytes": 2890
+          }
+        }
+      },
+      "head_sha256": "c14a7a9626805d31bae13187998248f8a551741cdf3f60a3e03ce59cd5559479"
+    }
+  },
+  "published_source_sha256": {
+    "src/custom/mission_4/mission_4.py": {
+      "sha256": "f73f249663a358262cf4b38eda00df788e269b8da1eb8570e4684aa9363d39b1",
+      "bytes": 24934
+    },
+    "src/custom/mission_4/single_location.py": {
+      "sha256": "8bb9909374b9a94a1db6742d50d275f1205d127325e1ffa6498633acd921445b",
+      "bytes": 31020
+    },
+    "src/custom/m4_navigation.py": {
+      "sha256": "4ec85439f87d5161395b28be3c215d7821b78d8a5717b3d29ba88b437274e4d9",
+      "bytes": 13540
+    },
+    "src/custom/m4_vlm.py": {
+      "sha256": "7bf7a4d71a5456ffe5391f0bf5588e1fdc8bab83918f2bf377c2e4ce7d9d6cff",
+      "bytes": 23870
+    },
+    "src/custom/mission_4/room_head.npz": {
+      "sha256": "c14a7a9626805d31bae13187998248f8a551741cdf3f60a3e03ce59cd5559479",
+      "bytes": 118337
+    },
+    "src/custom/m4_localizer_node.py": {
+      "sha256": "8a08f1d52ccad550d5cfecfe71de9028e98434e0e76f41b691ee8fe6cbc3131d",
+      "bytes": 5128
+    },
+    "src/custom/m4_localization.py": {
+      "sha256": "c5f2e974f12bc27528ebd6983b88aaa02b0bc2f89877f21b75919507809920e2",
+      "bytes": 22970
+    },
+    "src/custom/m4_inertial.py": {
+      "sha256": "3ff53929fb98d8a785a4005963aefa73db0ead9a6fea72f73eb5bcfa23f59629",
+      "bytes": 3079
+    },
+    "src/custom/m4_icp_registration.py": {
+      "sha256": "a5bdd10a33fba6c40c407c2687137b1a95657616d469b596b8d0442b3ee6e837",
+      "bytes": 4649
+    },
+    "src/custom/bringup.launch.py": {
+      "sha256": "9c0ea1b549e70d23faab31716445e24341dca085ba0e67be942439055458f29b",
+      "bytes": 1073
+    },
+    "src/custom/robot.yaml": {
+      "sha256": "2f9af2ef80ae3e0337eee0ee3da8b52feb8847b26ada4712cf7b6796c62eb5c5",
+      "bytes": 583
+    },
+    "src/custom/docs/experiments/ys_m4_single_location_20261213_results.json": {
+      "sha256": "803f8b3171ab662dbc96790140be49eccbab70a49eeb0b9ae3013e09fc1fc7fa",
+      "bytes": 238297
+    },
+    "src/custom/docs/experiments/ys_m4_single_location_20261213_classifier.json": {
+      "sha256": "a0ff677028035c89e9d376d40b53bf7c9e36b9f7f21d8a756ade7d1f454d93c4",
+      "bytes": 15264
+    },
+    "src/custom/docs/experiments/ys_m4_single_location_20261213.md": {
+      "sha256": "2d4c1b7b22e479ad035c12ea8dab84b332ea310a916050ed5979a82745557220",
+      "bytes": 2890
+    }
+  },
+  "official": {
+    "run": {
+      "started_at": "2026-12-13T12:12:34+09:00",
+      "package": "ys-m4-50s-20261211",
+      "mode": "auto",
+      "config": "/home/aril/rai-worktrees/ys-m4-50s-20261211/integration-published-20261213/config.yaml",
+      "scenario": "/home/aril/rai-worktrees/ys-m4-50s-20261211/integration-published-20261213/scenario.yaml",
+      "referee": {
+        "goal_radius_m": 0.5,
+        "cone_box_m": 0.5,
+        "cone_box_offset_m": 0.75,
+        "m4_room": "classroom",
+        "m1_goal": [
+          15.5,
+          18.0,
+          90.0
+        ],
+        "m2_color": "green"
+      },
+      "plans": [],
+      "ended_at": "2026-12-13T12:21:42+09:00"
+    },
+    "missions": [
+      {
+        "mission": 1,
+        "label": "Point-goal navigation",
+        "verdict": "PASS",
+        "success": true,
+        "seconds": 22.47,
+        "started_at": "2026-12-13T12:12:34+09:00",
+        "ended_at": "2026-12-13T12:12:56+09:00",
+        "checks": [
+          {
+            "name": "check",
+            "ok": true,
+            "summary": "0.07 m < 0.50 m from goal world (15.50, 18.00)"
+          }
+        ],
+        "reported": {
+          "status": "done",
+          "detail": ""
+        },
+        "referee": {
+          "mission": 1,
+          "pelvis": [
+            15.505,
+            17.928,
+            0.78
+          ],
+          "success": true,
+          "summary": "0.07 m < 0.50 m from goal world (15.50, 18.00)",
+          "goal": [
+            15.5,
+            18.0
+          ],
+          "goal_world": [
+            15.5,
+            18.0
+          ],
+          "distance_m": 0.072,
+          "threshold_m": 0.5
+        },
+        "data": {
+          "controller_reached": true,
+          "estimated_pose": [
+            15.498819285273278,
+            17.929084498538245,
+            1.6838003992279507
+          ]
+        }
+      },
+      {
+        "mission": 2,
+        "label": "Cone colour navigation",
+        "verdict": "PASS",
+        "success": true,
+        "seconds": 18.1,
+        "started_at": "2026-12-13T12:12:57+09:00",
+        "ended_at": "2026-12-13T12:13:15+09:00",
+        "checks": [
+          {
+            "name": "check",
+            "ok": true,
+            "summary": "green cone box: |dx| 0.01 < 0.25, |dy| 0.04 < 0.25 m"
+          }
+        ],
+        "reported": {
+          "status": "done",
+          "detail": ""
+        },
+        "referee": {
+          "mission": 2,
+          "pelvis": [
+            15.487,
+            24.007,
+            0.78
+          ],
+          "success": true,
+          "summary": "green cone box: |dx| 0.01 < 0.25, |dy| 0.04 < 0.25 m",
+          "color": "green",
+          "box_center": [
+            15.5,
+            24.05
+          ],
+          "box_m": 0.5,
+          "dx_m": -0.013,
+          "dy_m": -0.043
+        },
+        "data": {
+          "color": "green",
+          "reached": true,
+          "phase_seconds": {
+            "begin": 0.103,
+            "observation_point": 4.755,
+            "survey_0": 8.028,
+            "approach": 17.53,
+            "verified": 18.031
+          },
+          "cone_xy": [
+            15.484601995012063,
+            24.676800522690627
+          ],
+          "measurements": [
+            {
+              "surface_xy": [
+                15.484601995012063,
+                24.676800522690627
+              ],
+              "target_xy": [
+                15.484601995012063,
+                24.006800522690625
+              ],
+              "error_m": 3.8615608448042793
+            }
+          ],
+          "surface_correction_m": 0.08,
+          "final_leg_m": 3.8615608448042793,
+          "final_pose_error_m": 0.004161657989773128,
+          "final_stop": {
+            "estimated_pose": [
+              15.481558262508148,
+              24.009638671676928,
+              1.631098968856444
+            ],
+            "target_xy": [
+              15.484601995012063,
+              24.006800522690625
+            ],
+            "error_m": 0.004161657989773128,
+            "settle_seconds": 0.5
+          },
+          "final_verification": "settled_sensor_pose_against_fresh_cone_target"
+        }
+      },
+      {
+        "mission": 3,
+        "label": "Cliff crossing",
+        "verdict": "PASS",
+        "success": true,
+        "seconds": 135.3,
+        "started_at": "2026-12-13T12:13:17+09:00",
+        "ended_at": "2026-12-13T12:15:32+09:00",
+        "checks": [
+          {
+            "name": "check",
+            "ok": true,
+            "summary": "crossed entrance -> exit; pelvis (13.67, 11.38) inside the exit zone x 13.00..14.20, y 10.78..11.97"
+          }
+        ],
+        "reported": {
+          "status": "done",
+          "detail": ""
+        },
+        "referee": {
+          "mission": 3,
+          "pelvis": [
+            13.669,
+            11.378,
+            0.78
+          ],
+          "success": true,
+          "summary": "crossed entrance -> exit; pelvis (13.67, 11.38) inside the exit zone x 13.00..14.20, y 10.78..11.97",
+          "crossed": true,
+          "in_exit_zone": true,
+          "exit_zone": [
+            13.0,
+            14.2,
+            10.775,
+            11.975
+          ]
+        },
+        "data": {
+          "controller_reached": true,
+          "route_waypoints_completed": 11,
+          "last_target": [
+            13.65,
+            11.375
+          ],
+          "failure_reason": "",
+          "gap_falls": 0,
+          "available_wall_seconds": 1800.0,
+          "segment_timings": [
+            {
+              "kind": "entry",
+              "target": [
+                14.0,
+                20.125
+              ],
+              "speed_limit_mps": 0.6,
+              "reached": true,
+              "turn_command_s": 5.197,
+              "translation_command_s": 12.872,
+              "entry_peak_forward_mps": 0.6,
+              "entry_internal_stop_commands": 0,
+              "entry_door_crossing": {
+                "estimated_xy": [
+                  15.498,
+                  20.987
+                ],
+                "forward_command_mps": 0.4296
+              },
+              "entry_pose_reobservations": 0,
+              "entry_route": "cone_door",
+              "entry_stage": "direct_corridor",
+              "moving_turn_commands": 40,
+              "corner_stop_commands": 0,
+              "entry_corner_status": "blended",
+              "wall_s": 18.613
+            },
+            {
+              "kind": "strip",
+              "target": [
+                6.075,
+                20.125
+              ],
+              "speed_limit_mps": 0.4,
+              "reached": true,
+              "turn_command_s": 0.0,
+              "translation_command_s": 16.382,
+              "fast_straight_limit_mps": 0.6,
+              "fast_straight_commands": 206,
+              "alignment_peak_vx_mps": 0.6,
+              "middle_peak_vx_mps": 0.6,
+              "near_cap_command_s": 11.906,
+              "last_near_cap_remaining_m": 1.19,
+              "adaptive_braking": true,
+              "pass_through_x_m": 12.4,
+              "pass_through": {
+                "estimated_xy": [
+                  12.31,
+                  20.163
+                ],
+                "forward_command_mps": 0.5999
+              },
+              "checkpoint_stop_commands": 0,
+              "rolling_status": "blended",
+              "moving_turn_commands": 37,
+              "corner_stop_commands": 0,
+              "wall_s": 16.382,
+              "sim_s": 16.392
+            },
+            {
+              "kind": "connector",
+              "target": [
+                6.075,
+                18.425
+              ],
+              "speed_limit_mps": 0.28,
+              "reached": true,
+              "turn_command_s": 0.0,
+              "translation_command_s": 6.284,
+              "rolling_status": "blended",
+              "moving_turn_commands": 37,
+              "corner_stop_commands": 0,
+              "wall_s": 6.284,
+              "sim_s": 6.28
+            },
+            {
+              "kind": "strip",
+              "target": [
+                12.425,
+                18.425
+              ],
+              "speed_limit_mps": 0.4,
+              "reached": true,
+              "turn_command_s": 0.0,
+              "translation_command_s": 13.064,
+              "fast_straight_limit_mps": 0.6,
+              "fast_straight_commands": 151,
+              "alignment_peak_vx_mps": 0.6,
+              "middle_peak_vx_mps": 0.6,
+              "near_cap_command_s": 8.466,
+              "last_near_cap_remaining_m": 1.186,
+              "adaptive_braking": true,
+              "rolling_status": "blended",
+              "moving_turn_commands": 43,
+              "corner_stop_commands": 0,
+              "wall_s": 13.064,
+              "sim_s": 13.04
+            },
+            {
+              "kind": "connector",
+              "target": [
+                12.425,
+                16.65
+              ],
+              "speed_limit_mps": 0.28,
+              "reached": true,
+              "turn_command_s": 0.0,
+              "translation_command_s": 6.707,
+              "rolling_status": "blended",
+              "moving_turn_commands": 42,
+              "corner_stop_commands": 0,
+              "wall_s": 6.707,
+              "sim_s": 6.72
+            },
+            {
+              "kind": "strip",
+              "target": [
+                6.075,
+                16.65
+              ],
+              "speed_limit_mps": 0.4,
+              "reached": true,
+              "turn_command_s": 0.0,
+              "translation_command_s": 12.879,
+              "fast_straight_limit_mps": 0.6,
+              "fast_straight_commands": 147,
+              "alignment_peak_vx_mps": 0.5998,
+              "middle_peak_vx_mps": 0.6,
+              "near_cap_command_s": 8.465,
+              "last_near_cap_remaining_m": 1.137,
+              "adaptive_braking": true,
+              "rolling_status": "blended",
+              "moving_turn_commands": 35,
+              "corner_stop_commands": 0,
+              "wall_s": 12.879,
+              "sim_s": 12.88
+            },
+            {
+              "kind": "connector",
+              "target": [
+                6.075,
+                14.85
+              ],
+              "speed_limit_mps": 0.28,
+              "reached": true,
+              "turn_command_s": 0.0,
+              "translation_command_s": 6.525,
+              "rolling_status": "blended",
+              "moving_turn_commands": 37,
+              "corner_stop_commands": 0,
+              "wall_s": 6.525,
+              "sim_s": 6.54
+            },
+            {
+              "kind": "strip",
+              "target": [
+                12.425,
+                14.85
+              ],
+              "speed_limit_mps": 0.4,
+              "reached": true,
+              "turn_command_s": 0.0,
+              "translation_command_s": 12.941,
+              "fast_straight_limit_mps": 0.6,
+              "fast_straight_commands": 148,
+              "alignment_peak_vx_mps": 0.5995,
+              "middle_peak_vx_mps": 0.6,
+              "near_cap_command_s": 8.587,
+              "last_near_cap_remaining_m": 1.095,
+              "adaptive_braking": true,
+              "rolling_status": "blended",
+              "moving_turn_commands": 42,
+              "corner_stop_commands": 0,
+              "wall_s": 12.941,
+              "sim_s": 12.94
+            },
+            {
+              "kind": "connector",
+              "target": [
+                12.425,
+                13.075
+              ],
+              "speed_limit_mps": 0.28,
+              "reached": true,
+              "turn_command_s": 0.0,
+              "translation_command_s": 6.772,
+              "rolling_status": "blended",
+              "moving_turn_commands": 39,
+              "corner_stop_commands": 0,
+              "wall_s": 6.772,
+              "sim_s": 6.72
+            },
+            {
+              "kind": "strip",
+              "target": [
+                6.075,
+                13.075
+              ],
+              "speed_limit_mps": 0.4,
+              "reached": true,
+              "turn_command_s": 0.0,
+              "translation_command_s": 12.759,
+              "fast_straight_limit_mps": 0.6,
+              "fast_straight_commands": 128,
+              "alignment_peak_vx_mps": 0.5997,
+              "middle_peak_vx_mps": 0.6,
+              "near_cap_command_s": 7.378,
+              "last_near_cap_remaining_m": 1.119,
+              "adaptive_braking": true,
+              "rolling_status": "blended",
+              "moving_turn_commands": 40,
+              "corner_stop_commands": 0,
+              "wall_s": 12.759,
+              "sim_s": 12.798
+            },
+            {
+              "kind": "connector",
+              "target": [
+                6.075,
+                11.375
+              ],
+              "speed_limit_mps": 0.28,
+              "reached": true,
+              "turn_command_s": 0.0,
+              "translation_command_s": 4.416,
+              "wall_s": 4.899,
+              "sim_s": 4.9
+            },
+            {
+              "kind": "exit",
+              "target": [
+                13.65,
+                11.375
+              ],
+              "speed_limit_mps": 0.4,
+              "reached": true,
+              "turn_command_s": 2.538,
+              "translation_command_s": 13.911,
+              "fast_straight_limit_mps": 0.6,
+              "fast_straight_commands": 171,
+              "alignment_peak_vx_mps": 0.5999,
+              "middle_peak_vx_mps": 0.6,
+              "near_cap_command_s": 9.315,
+              "last_near_cap_remaining_m": 1.777,
+              "adaptive_braking": false,
+              "wall_s": 17.376,
+              "sim_s": 17.3
+            }
+          ]
+        }
+      },
+      {
+        "mission": 4,
+        "label": "Semantic delivery",
+        "verdict": "PASS",
+        "success": true,
+        "seconds": 20.69,
+        "started_at": "2026-12-13T12:15:33+09:00",
+        "ended_at": "2026-12-13T12:15:54+09:00",
+        "checks": [
+          {
+            "name": "rooms",
+            "ok": true,
+            "summary": "3/3 rooms right"
+          },
+          {
+            "name": "delivery",
+            "ok": true,
+            "summary": "pelvis (19.25, 18.49) in classroom; target classroom x 18.25..23.00, y 14.10..20.90"
+          }
+        ],
+        "reported": {
+          "status": "done",
+          "detail": ""
+        },
+        "referee": {
+          "mission": 4,
+          "pelvis": [
+            19.252,
+            18.489,
+            0.776
+          ],
+          "success": true,
+          "summary": "pelvis (19.25, 18.49) in classroom; target classroom x 18.25..23.00, y 14.10..20.90",
+          "room": "classroom",
+          "room_box": [
+            18.25,
+            23.0,
+            14.1,
+            20.9
+          ],
+          "pelvis_room": "classroom",
+          "rooms": {
+            "classroom": [
+              18.25,
+              23.0,
+              14.1,
+              20.9
+            ],
+            "medical": [
+              18.25,
+              23.0,
+              7.1,
+              13.9
+            ],
+            "cafeteria": [
+              18.25,
+              23.0,
+              0.1,
+              6.9
+            ]
+          }
+        },
+        "data": {
+          "rooms": [
+            "classroom",
+            "medical",
+            "cafeteria"
+          ],
+          "vlm_observations": [
+            {
+              "label": "medical",
+              "scores": {
+                "classroom": -0.04869146871477581,
+                "medical": 0.9878831990532202,
+                "cafeteria": 0.060808269661554615
+              },
+              "score_kind": "trained_canonical_frozen_vlm_features_ridge",
+              "model": "/home/aril/rai-worktrees/ys-m4-50s-20261211/src/custom/models/SmolVLM-500M-Instruct",
+              "backend": "local-cuda",
+              "precision": "torch.bfloat16",
+              "inference_seconds": 0.7439127180259675,
+              "load_seconds": 0.6949546439573169,
+              "crop_center": 334.99580681040015,
+              "crop_sizes": [
+                [
+                  320,
+                  480
+                ],
+                [
+                  224,
+                  360
+                ]
+              ],
+              "head_sha256": "c14a7a9626805d31bae13187998248f8a551741cdf3f60a3e03ce59cd5559479",
+              "head_training": "v4 synchronized training cases 0,3,4; cases 1,2,5 held out"
+            },
+            {
+              "label": "cafeteria",
+              "scores": {
+                "classroom": 0.09300044097622959,
+                "medical": 0.12431720439123209,
+                "cafeteria": 0.7826823546325383
+              },
+              "score_kind": "trained_canonical_frozen_vlm_features_ridge",
+              "model": "/home/aril/rai-worktrees/ys-m4-50s-20261211/src/custom/models/SmolVLM-500M-Instruct",
+              "backend": "local-cuda",
+              "precision": "torch.bfloat16",
+              "inference_seconds": 0.7970260418951511,
+              "load_seconds": 0.6949546439573169,
+              "crop_center": 430.8205793132018,
+              "crop_sizes": [
+                [
+                  320,
+                  480
+                ],
+                [
+                  224,
+                  360
+                ]
+              ],
+              "head_sha256": "c14a7a9626805d31bae13187998248f8a551741cdf3f60a3e03ce59cd5559479",
+              "head_training": "v4 synchronized training cases 0,3,4; cases 1,2,5 held out"
+            }
+          ],
+          "room_assignment": {
+            "method": "two_view_trained_vlm_ensemble",
+            "margin": 0.6896819136563088,
+            "observed_doors": [
+              1,
+              2
+            ]
+          },
+          "views": [
+            {
+              "door": 1,
+              "pose": [
+                13.677021873728036,
+                11.289631515198032,
+                -0.1594159720441397
+              ],
+              "crop_center": 334.99580681040015,
+              "stamp": [
+                180,
+                950000000
+              ],
+              "projection": {
+                "image_stamp": [
+                  180,
+                  950000000
+                ],
+                "pose_stamp": [
+                  181,
+                  0
+                ],
+                "optical_point": [
+                  0.10153707145779656,
+                  -1.0974109399585483,
+                  4.179080278647566
+                ],
+                "crop_center": 334.99580681040015
+              }
+            },
+            {
+              "door": 2,
+              "pose": [
+                13.818606017635043,
+                11.179523024971383,
+                -0.8898566302918796
+              ],
+              "crop_center": 430.8205793132018,
+              "stamp": [
+                187,
+                500000000
+              ],
+              "projection": {
+                "image_stamp": [
+                  187,
+                  500000000
+                ],
+                "pose_stamp": [
+                  187,
+                  300000000
+                ],
+                "optical_point": [
+                  1.5146038597008733,
+                  -1.1652416785090263,
+                  8.435378230296049
+                ],
+                "crop_center": 430.8205793132018
+              }
+            }
+          ],
+          "phase_seconds": {
+            "arrived": 0.06983604398556054,
+            "image_1": 1.6108825518749654,
+            "image_2": 8.061034904792905,
+            "recognized": 8.858802015893161,
+            "entered": 20.496999226976186
+          },
+          "experiment": "two-view-canonical-vlm-v4-sync2"
+        },
+        "rooms": {
+          "ok": true,
+          "correct": 3,
+          "total": 3,
+          "truth": "north classroom | middle medical | south cafeteria",
+          "answer": "north classroom | middle medical | south cafeteria",
+          "rows": [
+            {
+              "room": "classroom",
+              "slot": "north",
+              "answer_xy": [
+                20.625,
+                17.5
+              ],
+              "answer_in": "classroom",
+              "ok": true
+            },
+            {
+              "room": "medical",
+              "slot": "middle",
+              "answer_xy": [
+                20.625,
+                10.5
+              ],
+              "answer_in": "medical",
+              "ok": true
+            },
+            {
+              "room": "cafeteria",
+              "slot": "south",
+              "answer_xy": [
+                20.625,
+                3.5
+              ],
+              "answer_in": "cafeteria",
+              "ok": true
+            }
+          ],
+          "given": {
+            "classroom": [
+              20.625,
+              17.5
+            ],
+            "medical": [
+              20.625,
+              10.5
+            ],
+            "cafeteria": [
+              20.625,
+              3.5
+            ]
+          }
+        }
+      },
+      {
+        "mission": 5,
+        "label": "Pencil pick-and-place (Panda)",
+        "verdict": "PASS",
+        "success": true,
+        "seconds": 31.55,
+        "started_at": "2026-12-13T12:15:55+09:00",
+        "ended_at": "2026-12-13T12:16:27+09:00",
+        "checks": [
+          {
+            "name": "check",
+            "ok": true,
+            "summary": "pencil tip 0.143 > 0.02 m below the rim, inside the opening, released"
+          }
+        ],
+        "reported": {
+          "status": "done",
+          "detail": ""
+        },
+        "referee": {
+          "mission": 5,
+          "pelvis": [
+            19.252,
+            18.489,
+            0.776
+          ],
+          "success": true,
+          "summary": "pencil tip 0.143 > 0.02 m below the rim, inside the opening, released",
+          "tilt_deg": 36.04,
+          "tip_depth_m": 0.1435,
+          "in_opening": true,
+          "held": false
+        },
+        "data": {
+          "learned_policy": true,
+          "commands": 261,
+          "checkpoint": "keyposes.json",
+          "controller": "task-parameterized-keypose-bc",
+          "policy_complete": true,
+          "detail": "Bounded policy rollout complete; original referee determines insertion success"
+        }
+      },
+      {
+        "mission": 6,
+        "label": "Soccer goal scoring",
+        "verdict": "PASS",
+        "success": true,
+        "seconds": 311.61,
+        "started_at": "2026-12-13T12:16:28+09:00",
+        "ended_at": "2026-12-13T12:21:40+09:00",
+        "checks": [
+          {
+            "name": "check",
+            "ok": true,
+            "summary": "ball (8.87, 1.10) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)"
+          }
+        ],
+        "reported": {
+          "status": "done",
+          "detail": ""
+        },
+        "referee": {
+          "mission": 6,
+          "pelvis": [
+            8.023,
+            4.986,
+            0.779
+          ],
+          "success": true,
+          "summary": "ball (8.87, 1.10) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+          "ball": [
+            8.865,
+            1.1,
+            0.11
+          ],
+          "goal_box": [
+            6.82,
+            11.68,
+            0.66,
+            1.96,
+            1.93
+          ]
+        },
+        "data": {
+          "ball_xy": [
+            8.726,
+            1.625
+          ],
+          "observed_frames": 36,
+          "pushes": 3,
+          "blind_pushes": 1,
+          "reacquisitions": 0,
+          "cycles": 5,
+          "localization_waits": 3,
+          "unseen_after_goal_push": 0,
+          "respawn_restarts": 1,
+          "goal_confirmed_after_push": 0,
+          "turn_aligns": 3,
+          "initial_search_seconds": [
+            1.79,
+            1.56
+          ],
+          "first_side_view": "unseen",
+          "first_push_advance_m": 2.164,
+          "first_push_cross_m": -0.045,
+          "first_reobserve_seconds": 50.43,
+          "cycle_timings": [
+            {
+              "cycle": 1,
+              "ball_y": 8.154,
+              "next_ball_y": 5.995,
+              "seconds": 103.58
+            },
+            {
+              "cycle": 2,
+              "ball_y": 5.995,
+              "next_ball_y": 4.052,
+              "seconds": 59.72
+            },
+            {
+              "cycle": 3,
+              "ball_y": 4.052,
+              "seconds": 34.95
+            },
+            {
+              "cycle": 4,
+              "ball_y": 4.052,
+              "seconds": 0.0
+            },
+            {
+              "cycle": 5,
+              "ball_y": 6.399,
+              "next_ball_y": 1.625,
+              "seconds": 33.32
+            }
+          ],
+          "later_side_views": 1
+        }
+      }
+    ],
+    "total": {
+      "missions": 6,
+      "passed": 6,
+      "failed": 0,
+      "not_judged": 0,
+      "mission_seconds": 539.72,
+      "respawns": 1,
+      "penalty_seconds": 30.0,
+      "total_seconds": 569.72,
+      "run_seconds": 548.3,
+      "by_mission": [
+        "1 PASS 22.5s",
+        "2 PASS 18.1s",
+        "3 PASS 135.3s",
+        "4 PASS 20.7s",
+        "5 PASS 31.6s",
+        "6 PASS 311.6s"
+      ],
+      "complete": true,
+      "updated_at": "2026-12-13T12:21:42+09:00"
+    }
+  }
+}

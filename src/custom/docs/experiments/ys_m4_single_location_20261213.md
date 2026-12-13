@@ -50,3 +50,12 @@ Official evidence is in the adjacent results JSON. The full original tests and
 training evidence remain in /home/aril/rai-worktrees/ys-m4-50s-20261211.
 The publication changes module names, dispatch and optional image output only;
 the full latest-mission integration run is recorded separately after publication.
+
+## Full latest-mission integration follow-up
+
+The subsequent continuous 1→2→3→4→5→6 run passed all six missions, but M4 took
+20.69 seconds after an extra camera realignment and M6 had one fall/respawn.
+The score total was 569.72 seconds, including the 30-second penalty.
+The earlier 18/18 sub-20-second result remains valid for those isolated trials;
+it is not a guarantee for every longer mission history. See the adjacent
+ys_m4_full_latest_20261213 report and evidence JSON for exact times and branches.
