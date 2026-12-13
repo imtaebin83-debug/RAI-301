@@ -94,6 +94,21 @@ KICK_WALL_TARGET_X = (POST_X[0] + .65, POST_X[1] - .65)   # targets tried, neare
 # -23/-24 deg), so wall kicks lean to the east half: from (7.5, 8.3) the 2.0 m
 # stand-off allows -71 deg, inside -95..-57 deg between the posts.
 KICK_WALL_PREFER_X = GOAL_CENTRE[0] + .55
+# Side-wall balls (12/14 t3 dev-default FAIL): a kick turned 25 deg
+# counter-clockwise and the ball stopped 0.4 m from the east wall at
+# (12.60, 3.88). Every dribble stand-off needs the pelvis beyond ROBOT_X, so
+# each push stopped at once (12 identical cycles, 400 s). The kick heads ~60
+# deg left of the pelvis, so from the east wall no goal-ward kick exists (a
+# west-wall ball still gets one). The ball is pushed north along the wall,
+# away from the dead corner beside the goal, with the 0.34 m clearance
+# already used at the north wall. Tried and dropped (12/14, wall-east-*):
+# a clearing kick to the north-west left the ball against the north wall
+# (3/3), and a bank kick into the east wall did not rebound (2/2).
+SIDE_ESCAPE_X = (ROBOT_X[0] - .31, ROBOT_X[1] + .31)   # stand-off: 0.34 m from the side walls
+SIDE_PUSH_X = (ROBOT_X[0] - .37, ROBOT_X[1] + .37)     # push stop: 0.28 m (12/14 x1: a stand 2 cm
+                                                       # inside the stop ended every push at once)
+SIDE_ESCAPE_MIN_Y = 2.25    # beside the goal (outside the posts) the robot may go this far south
+SIDE_RUNUP = 1.3            # m south of the ball before the push north
 KICK_BOX = ((.22, .45), (-.22, .22))   # accepted pelvis-frame ball offset at the kick
 KICK_STOP_LEAD = .05        # m: the gait keeps moving this much after a stop command
 KICK_ALIGN = .05            # m lateral camera offset accepted before the blind approach
@@ -200,6 +215,12 @@ def kick_plan(ball, wall=False):
             if np.allclose(clamp_robot(stand), stand, atol=1e-6):
                 return aim, yaw, stand
     return None
+
+
+def side_wall_ball(ball) -> bool:
+    """Too close to a side wall for any dribble stand-off inside ROBOT_X."""
+    return ((ball[0] > ROBOT_X[1] - .05 or ball[0] < ROBOT_X[0] + .05)
+            and ball[1] > GOAL_LINE_Y and not in_goal(ball))
 
 
 def unit(v):
@@ -463,7 +484,7 @@ class Mission6(Mission):
         return self._goto(*stand, tolerance=tolerance, timeout=timeout)
 
     # ----------------------------------------------------------------- control
-    def _push(self, direction, length, speed=None):
+    def _push(self, direction, length, speed=None, x_limits=ROBOT_X, y_field=ROBOT_Y_FIELD):
         """Walk along the line through the observed ball centre (body-frame
         cmd_vel) for ``length`` m from the current position.
 
@@ -487,8 +508,8 @@ class Mission6(Mission):
                 if float(np.dot(p-start, direction)) >= length:
                     break
                 mouth = POST_X[0]+.45 < x < POST_X[1]-.45
-                if y < (ROBOT_Y_MOUTH if mouth else ROBOT_Y_FIELD) or not (ROBOT_X[0] < x < ROBOT_X[1]):
-                    at_goal = mouth or y < ROBOT_Y_FIELD+.05
+                if y < (ROBOT_Y_MOUTH if mouth else y_field) or not (x_limits[0] < x < x_limits[1]):
+                    at_goal = mouth or y < y_field+.05
                     self.log(f'[mission 6] push stopped at pitch/goal limit ({x:.2f},{y:.2f})')
                     break
                 cross = float(np.cross(direction, p-start))  # ball is on this line after alignment
@@ -877,6 +898,8 @@ class Mission6(Mission):
             fresh = self._kick_cycle(ball)
             if fresh is not NO_KICK:
                 return fresh
+        if side_wall_ball(ball):
+            return self._side_wall_escape(ball)
         direction, stand, toward_goal = self._plan(ball)
         later = self.stats['pushes'] > 0
         reuse = False
@@ -1062,6 +1085,10 @@ class Mission6(Mission):
             self.log('[mission 6] after kick: predicted wide and nothing in view; searching')
             self.stats['reacquisitions'] += 1
             return self._acquire()
+        if fresh is None and origin is not None:
+            # 12/14 x2 wall-west-mid: a kick 0.4 m from the west wall moved the
+            # ball 0.5 m; it lay below the image and was taken as scored (FAIL).
+            fresh = self._look_at_spot(origin)
         if fresh is None:
             self.log('[mission 6] after kick: no ball in view towards the goal; taking the kick as scored')
             self.stats['kick_goal_assumed'] = True
@@ -1077,6 +1104,17 @@ class Mission6(Mission):
             return fresh
         self.log(f'[mission 6] after kick: ball still in the field ({fresh[0]:.2f},{fresh[1]:.2f})')
         return fresh
+
+    def _look_at_spot(self, spot, distance=2.4):
+        """Back off to ``distance`` from a floor point and look at it."""
+        here = np.array(self._pose()[:2])
+        target = clamp_robot(np.asarray(spot) + distance*unit(here - np.asarray(spot)))
+        self.log(f'[mission 6] after kick: checking the kick spot ({spot[0]:.2f},{spot[1]:.2f}) '
+                 f'from ({target[0]:.2f},{target[1]:.2f})')
+        self._goto(float(target[0]), float(target[1]), tolerance=.3, timeout=20.)
+        here = np.array(self._pose()[:2])
+        self._face(math.atan2(*(np.asarray(spot) - here)[::-1]), timeout=10.)
+        return self._observe(3., prior=np.asarray(spot), gate=1.5, settle=.6)
 
     def _approach_blind(self, yaw, ahead, lateral):
         """Walk along ``yaw`` until the ball is KICK_X ahead; returns its
@@ -1143,6 +1181,32 @@ class Mission6(Mission):
             return ball
         direction = displacement / distance
         at_goal = self._push(direction, distance + NUDGE_THROUGH, .36)
+        return self._observe_after_push(ball, direction, at_goal)
+
+    def _side_wall_escape(self, ball):
+        """Free a ball lying against a side wall (see SIDE_ESCAPE_X)."""
+        self.stats['side_wall_escapes'] = self.stats.get('side_wall_escapes', 0) + 1
+        east = ball[0] > GOAL_CENTRE[0]
+        # Push north along the wall: away from the dead corner beside the goal.
+        start_y = max(SIDE_ESCAPE_MIN_Y, float(ball[1]) - SIDE_RUNUP)
+        approach_x = ROBOT_X[1] if east else ROBOT_X[0]
+        # Pelvis on, or just wall-side of, the ball line: contact then rolls it off the wall.
+        stand_x = (min(SIDE_ESCAPE_X[1] - .1, float(ball[0]) + .05) if east
+                   else max(SIDE_ESCAPE_X[0] + .1, float(ball[0]) - .05))
+        self.log(f'[mission 6] side wall escape: ball ({ball[0]:.2f},{ball[1]:.2f}) via ({stand_x:.2f},{start_y:.2f})')
+        if not self._goto(approach_x, start_y, tolerance=.3, timeout=25.):
+            return ball
+        if not self._goto(stand_x, start_y, tolerance=.16, timeout=12., speed=.28):
+            return ball
+        displacement = ball - np.array(self._pose()[:2])
+        distance = float(np.linalg.norm(displacement))
+        if not (.48 <= distance <= 1.8 and displacement[1] > .45 and abs(displacement[0]) < .35):
+            self.log('[mission 6] side wall escape: no run-up behind the ball')
+            return ball
+        direction = displacement / distance
+        self._face(math.atan2(direction[1], direction[0]), timeout=8.)
+        at_goal = self._push(direction, distance + NUDGE_THROUGH, .36,
+                             x_limits=SIDE_PUSH_X, y_field=SIDE_ESCAPE_MIN_Y - .1)
         return self._observe_after_push(ball, direction, at_goal)
 
     def _wall_kick(self, ball, direction, stand):

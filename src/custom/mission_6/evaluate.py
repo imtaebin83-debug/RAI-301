@@ -29,6 +29,15 @@ DEVELOPMENT = {
     'dev-centre': [9.25, 6.8],
 }
 
+# Recovery checks only, outside the public spawn area: where wide kicks left
+# the ball against a side wall (12/14 t3 dev-default stopped at (12.60, 3.89)).
+STRESS = {
+    'wall-east-low': [12.60, 3.88],
+    'wall-east-mid': [12.65, 6.0],
+    'wall-west-low': [5.95, 3.9],
+    'wall-west-mid': [5.95, 6.5],
+}
+
 
 def evaluation_balls(count=6):
     rng = random.Random(EVAL_SEED)
@@ -42,6 +51,8 @@ def cases():
               for key, xy in DEVELOPMENT.items()]
     values += [{'id': key, 'missions': [6], 'split': 'm6-evaluation', 'ball_xy': xy}
                for key, xy in evaluation_balls().items()]
+    values += [{'id': key, 'missions': [6], 'split': 'm6-stress', 'ball_xy': xy}
+               for key, xy in STRESS.items()]
     # Continuation from the classroom end pose of Mission 4 (no reset between).
     values.append({'id': 'chain-4-5-6-default', 'missions': [4, 5, 6], 'split': 'm6-continuation',
                    'ball_xy': DEVELOPMENT['dev-default']})
@@ -55,7 +66,7 @@ def main():
                         help="case id, 'dev' for all development cases or 'eval' for all evaluation cases")
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    groups = {'dev': 'm6-development', 'eval': 'm6-evaluation'}
+    groups = {'dev': 'm6-development', 'eval': 'm6-evaluation', 'stress': 'm6-stress'}
     selected = [c for c in cases() if c['id'] in args.case or c['split'] in
                 {groups[g] for g in args.case if g in groups}]
     if not selected:

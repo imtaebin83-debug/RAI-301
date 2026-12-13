@@ -95,6 +95,43 @@ class KickPlanTests(unittest.TestCase):
         self.assertFalse(bare_mission()._wall_ball(np.array([9.25, 6.0])))
 
 
+class SideWallTests(unittest.TestCase):
+    def mission(self, pose):
+        mission = bare_mission()
+        mission.stats = {'pushes': 1, 'reacquisitions': 0}
+        mission.kick = None
+        mission.calls = []
+        mission._pose = lambda: pose
+        mission._goto = lambda *a, **k: mission.calls.append(('goto', a)) or True
+        mission._face = lambda *a, **k: True
+        mission._push = lambda direction, length, speed=None, **k: mission.calls.append(
+            ('push', direction, k)) or False
+        mission._observe_after_push = lambda ball, direction, at_goal: np.array([12.4, 6.0])
+        return mission
+
+    def test_side_wall_balls(self):
+        self.assertTrue(m6.side_wall_ball(np.array([12.60, 3.88])))   # 12/14 t3 dev-default
+        self.assertTrue(m6.side_wall_ball(np.array([5.95, 5.0])))
+        self.assertFalse(m6.side_wall_ball(np.array([12.0, 4.0])))
+        self.assertFalse(m6.side_wall_ball(np.array([12.6, 1.5])))    # beside the goal, behind the line
+
+    def test_low_east_wall_ball_is_pushed_north_beyond_the_normal_limit(self):
+        mission = self.mission((12.54, 2.58, math.pi/2))
+        fresh = mission._side_wall_escape(np.array([12.60, 3.88]))
+        np.testing.assert_allclose(fresh, [12.4, 6.0])
+        push = [c for c in mission.calls if c[0] == 'push'][0]
+        self.assertGreater(push[1][1], .9)            # northwards, away from the goal corner
+        self.assertGreater(push[2]['x_limits'][1], 12.6)
+        self.assertLess(push[2]['y_field'], m6.ROBOT_Y_FIELD)
+
+    def test_west_wall_ball_is_also_pushed_north(self):
+        mission = self.mission((6.0, 2.6, math.pi/2))
+        mission._side_wall_escape(np.array([5.95, 3.9]))
+        push = [c for c in mission.calls if c[0] == 'push'][0]
+        self.assertGreater(push[1][1], .9)
+        self.assertLess(push[2]['x_limits'][0], 5.95)
+
+
 class AlignAndRecoveryTests(unittest.TestCase):
     def test_later_shot_checks_the_scoring_depth_inside_the_posts(self):
         mission = bare_mission()
@@ -281,7 +318,19 @@ class AfterKickTests(unittest.TestCase):
         mission._observe = lambda *a, **k: None if seen is None else np.array(seen)
         mission._scan = lambda *a, **k: None
         mission._back_and_look = lambda *a, **k: None
+        mission._goto = lambda *a, **k: True
+        mission._face = lambda *a, **k: True
         return mission
+
+    def test_weak_kick_next_to_the_spot_is_not_taken_as_scored(self):
+        # 12/14 x2 wall-west-mid: the ball moved 0.5 m and lay below the image.
+        mission = self.mission(None)
+        looked = []
+        mission._look_at_spot = lambda spot: looked.append(spot) or np.array([5.89, 6.05])
+        fresh = mission._after_kick(np.array([5.92, 6.52]), math.radians(-50))
+        np.testing.assert_allclose(fresh, [5.89, 6.05])
+        self.assertEqual(len(looked), 1)
+        self.assertFalse(mission.stats.get('kick_goal_assumed'))
 
     def test_weak_kick_below_the_image_is_found_by_backing_up(self):
         mission = self.mission(None)                    # p1 dev-default: stopped 1.3 m ahead
