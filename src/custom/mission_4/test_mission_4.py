@@ -8,9 +8,25 @@ import numpy as np
 from sensor_msgs.msg import Image
 
 from custom.mission_4.mission_4 import Mission4, ROOM_HEADING_TIMEOUT
+from custom.mission_4 import mission_4 as m4
 from custom.mission_4 import evaluate
 from custom.vlm import ROOM_LABELS, assign_rooms, classify_views, combine_views
 from custom.mission_4.room_scoring import calibrated_observation, score_room_image
+
+
+# Run-level tests below exercise the original batch path: the streaming worker
+# is made unavailable, which is the same fallback a failed worker start takes.
+# StreamingWorkerTests patch RoomWorker explicitly with a fake.
+_no_stream = patch('custom.mission_4.mission_4.RoomWorker',
+                   side_effect=RuntimeError('streaming disabled in CPU tests'))
+
+
+def setUpModule():
+    _no_stream.start()
+
+
+def tearDownModule():
+    _no_stream.stop()
 
 
 def mission_stub(**kwargs):
@@ -160,7 +176,9 @@ class CameraTests(unittest.TestCase):
     def test_travel_uses_one_central_corridor_goal(self):
         nav = Mock()
         Mission4._travel(SimpleNamespace(_navigate=lambda nav, action, timeout: action(timeout)), nav, 17.5, lambda limit: limit)
-        nav.route_to.assert_called_once_with(16.0, 17.5, tolerance=.18, timeout=100)
+        from custom.mission_4.mission_4 import TRAVEL_SPEED
+        nav.route_to.assert_called_once_with(16.0, 17.5, tolerance=.18, timeout=100,
+                                             speed=TRAVEL_SPEED)
         nav.goto.assert_not_called()
 
     def test_failed_waypoint_prevents_room_entry(self):
@@ -189,8 +207,8 @@ class CameraTests(unittest.TestCase):
         self.assertEqual(result['rooms'], list(labels))
         self.assertEqual(result['failed_stage'], 'classroom entry')
         self.assertIn('could not enter', result['error'])
-        nav.goto.assert_called_once_with(20.0, 3.59, tolerance=.15,
-                                        timeout=40, speed=.20)
+        nav.goto.assert_called_once_with(19.0, 3.59, tolerance=.15,
+                                        timeout=40, speed=m4.ENTRY_SPEED)
         mission.stop.assert_called()
 
 
@@ -355,3 +373,331 @@ class PoseRecoveryTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class FakeWorker:
+    """Records the order of worker calls; returns fixed per-view observations."""
+
+    def __init__(self, labels, log, fail=None):
+        # labels are north->south; each image carries the door it was taken at.
+        self.by_door = dict(zip(m4.DOOR_Y, labels))
+        self.log, self.fail = log, fail
+        self.submitted, self.doors = [], []
+        self.closed = False
+
+    def warm(self, size):
+        self.log.append(('warm', tuple(size)))
+
+    def submit(self, image, threads=None):
+        self.log.append(('submit', image.info.get('door'), threads))
+        self.submitted.append(image)
+        self.doors.append(image.info.get('door'))
+        return len(self.submitted) - 1
+
+    def collect(self, tickets, timeout):
+        self.log.append(('collect', tuple(tickets)))
+        if self.fail:
+            raise self.fail
+        return [observation(self.by_door[self.doors[t]]) for t in tickets]
+
+    def close(self):
+        self.closed = True
+
+
+class SurveyHarness:
+    labels = ('medical', 'cafeteria', 'classroom')
+
+    def run_with(self, worker_factory, classify=None, start_y=11., latest=None):
+        from PIL import Image as PILImage
+        order = []
+
+        def image(**kwargs):
+            view = PILImage.new('RGB', (64, 48))
+            view.info['door'] = [e for e in order if e[0] == 'travel'][-1][1]
+            return view
+        mission = mission_stub(begin_mission=Mock(return_value=None), stop=Mock(),
+            log=Mock(), result=lambda **data: data, _face_room=Mock(),
+            _image=Mock(side_effect=image),
+            _last_image_stamp=[2, 0],
+            latest=Mock(side_effect=latest) if latest else Mock(return_value=SimpleNamespace(width=640, height=480)),
+            _navigate=lambda nav, action, timeout: action(timeout))
+        mission._travel = Mock(side_effect=lambda nav, door_y, remaining: order.append(('travel', door_y)))
+        self.mission = mission
+        nav = Mock()
+        nav.pose.return_value = (16., start_y, 0.)
+        nav.goto.return_value = True
+        worker = worker_factory(order)
+        classify = classify or Mock(return_value=[observation(l) for l in self.labels])
+        with patch('custom.mission_4.mission_4.RoomWorker', return_value=worker), \
+             patch('custom.mission_4.mission_4.Navigator', return_value=nav), \
+             patch('custom.mission_4.mission_4.classify_views', classify), \
+             patch('custom.mission_4.mission_4.time.sleep'), \
+             patch.dict('os.environ', {}, clear=True):
+            result = Mission4.run(mission)
+        return result, order, worker, classify
+
+
+class StreamingWorkerTests(SurveyHarness, unittest.TestCase):
+    @patch.object(m4, "EARLY_DECISION", False)
+    def test_views_are_scored_while_walking_and_collected_once(self):
+        result, order, worker, classify = self.run_with(lambda log: FakeWorker(self.labels, log))
+        self.assertEqual(result['rooms'], list(self.labels))
+        self.assertNotIn('error', result)
+        classify.assert_not_called()
+        # Warm-up first; each view is submitted before travelling to the next door.
+        self.assertEqual(order[0], ('warm', (640, 480)))
+        self.assertEqual(self.mission.latest.call_count, 3)  # subscribe, check, read size
+        final = m4.FINAL_VLM_THREADS
+        self.assertEqual(order[1:8], [('travel', 10.5), ('submit', 10.5, None),
+            ('travel', 17.5), ('submit', 17.5, final), ('travel', 3.59),
+            ('submit', 3.59, final), ('collect', (1, 0, 2))])
+        self.assertTrue(worker.closed)
+        self.assertEqual(order[8], ('travel', 3.59))
+        self.assertFalse(result['early_decision'])
+        self.assertEqual(result['survey_order'], [1, 0, 2])
+        from custom.mission_4.mission_4 import IMAGE_WAIT_SECONDS
+        self.assertEqual([c.kwargs['timeout'] for c in self.mission._image.call_args_list],
+                         [IMAGE_WAIT_SECONDS] * 3)
+
+    def test_worker_failure_falls_back_to_one_batch_on_same_images(self):
+        result, order, worker, classify = self.run_with(
+            lambda log: FakeWorker(self.labels, log, fail=RuntimeError('worker exited')))
+        self.assertEqual(result['rooms'], list(self.labels))
+        self.assertNotIn('error', result)
+        classify.assert_called_once()
+        self.assertEqual(classify.call_args.args[0],
+                         sorted(worker.submitted, key=lambda image: -image.info["door"]))
+        self.assertTrue(worker.closed)
+
+    def test_worker_timeout_is_not_retried_as_a_batch(self):
+        result, order, worker, classify = self.run_with(
+            lambda log: FakeWorker(self.labels, log, fail=TimeoutError('VLM survey timeout')))
+        self.assertEqual(result['failed_stage'], 'VLM survey inference')
+        self.assertEqual(result['rooms'], [])
+        classify.assert_not_called()
+        self.assertTrue(worker.closed)
+
+    def test_ambiguous_survey_scores_crops_on_the_same_worker(self):
+        class Ambiguous(FakeWorker):
+            def collect(self, tickets, timeout):
+                self.log.append(('collect', tuple(tickets)))
+                if tickets[0] < 3:
+                    return [{'label': 'medical', 'scores': {l: -5. for l in ROOM_LABELS}}] * 3
+                # crops are submitted north->south after the three views
+                return [observation(self.by_door[m4.DOOR_Y[t - 3]]) for t in tickets]
+        result, order, worker, classify = self.run_with(lambda log: Ambiguous(self.labels, log))
+        self.assertEqual(result['rooms'], list(self.labels))
+        self.assertEqual(len(result['vlm_retries']), 1)
+        self.assertEqual(len(worker.submitted), 6)
+        classify.assert_not_called()
+
+
+class ServeProtocolTests(unittest.TestCase):
+    def test_serve_measures_neutral_once_and_reports_per_view_results(self):
+        import io, json, tempfile
+        from pathlib import Path
+        from PIL import Image as PILImage
+        from custom import vlm
+        calls = []
+
+        def score(path):
+            calls.append(Path(path).name)
+            neutral = Path(path).name == 'neutral.png'
+            return {'label': 'medical', 'scores': {
+                'classroom': -9., 'medical': -2. if neutral else -1., 'cafeteria': -9.}}
+        with tempfile.TemporaryDirectory() as directory:
+            view = Path(directory) / 'view.png'
+            PILImage.new('RGB', (32, 24)).save(view)
+            requests = [{'id': 0, 'warm': [32, 24]}, {'id': 1, 'path': str(view)},
+                        {'id': 2, 'path': str(view), 'threads': 2}, {'id': 3, 'path': '/missing.png'}]
+            stdin = io.StringIO(''.join(json.dumps(r) + '\n' for r in requests))
+            stdout = io.StringIO()
+            import torch
+            threads_before = torch.get_num_threads()
+            self.addCleanup(torch.set_num_threads, threads_before)
+            with patch.object(vlm, '_load_local_model', return_value=(None, None, 'm', 'sdpa', .5)), \
+                 patch.object(vlm, '_description_scorer', return_value=score), \
+                 patch.object(vlm.sys, 'stdin', stdin), patch.object(vlm.sys, 'stdout', stdout):
+                vlm._serve()
+        replies = [json.loads(line) for line in stdout.getvalue().splitlines()]
+        self.assertEqual([r['id'] for r in replies], [0, 1, 2, 3])
+        self.assertIn('warm_seconds', replies[0])
+        self.assertEqual(calls, ['neutral.png', 'view.png', 'view.png'])
+        first, second = replies[1]['result'], replies[2]['result']
+        self.assertEqual(first['scores']['medical'], 1.)  # raw minus measured neutral
+        self.assertEqual((first['load_seconds'], second['load_seconds']), (.5, 0.))
+        self.assertEqual(first['worker'], 'streaming')
+        self.assertEqual(second['threads'], 2)
+        self.assertIn('error', replies[3])
+
+    def test_room_worker_round_trip_timeout_and_exit(self):
+        import sys
+        from custom import vlm
+        from PIL import Image as PILImage
+        echo = ("import json,sys\n"
+                "for line in sys.stdin:\n"
+                "    r=json.loads(line)\n"
+                "    if 'warm' in r: print(json.dumps({'id':r['id'],'warm_seconds':0}),flush=True)\n"
+                "    elif r['path'].endswith('view-3.png'): pass\n"
+                "    else: print(json.dumps({'id':r['id'],'result':{'label':'medical','id':r['id']}}),flush=True)\n")
+        real = vlm.subprocess.Popen
+        seen = {}
+
+        def popen(command, **kwargs):
+            seen['command'], seen['env'] = command, kwargs['env']
+            return real([sys.executable, '-c', echo], **kwargs)
+        with patch.object(vlm.subprocess, 'Popen', side_effect=popen):
+            worker = vlm.RoomWorker()
+        try:
+            self.assertEqual(seen['command'][:3], ['nice', '-n', '10'])
+            self.assertEqual(seen['command'][-1], '--serve')
+            self.assertEqual(seen['env']['CUDA_VISIBLE_DEVICES'], '')
+            worker.warm((4, 3))
+            tickets = [worker.submit(PILImage.new('RGB', (4, 3))) for _ in range(2)]
+            self.assertEqual([r['id'] for r in worker.collect(tickets, timeout=10)], [1, 2])
+            self.assertEqual(worker.events[0]['warm_seconds'], 0)
+            silent = worker.submit(PILImage.new('RGB', (4, 3)))  # never answered
+            with self.assertRaises(TimeoutError):
+                worker.collect([silent], timeout=.3)
+            worker._process.stdin.close()
+            with self.assertRaises(RuntimeError):
+                worker.collect([silent], timeout=10)
+        finally:
+            worker.close()
+
+
+class SurveyOrderTests(SurveyHarness, unittest.TestCase):
+    def test_south_start_sweeps_north_and_keeps_north_to_south_answers(self):
+        labels = ('classroom', 'medical', 'cafeteria')
+        result, order, worker, classify = self.run_with(
+            lambda log: FakeWorker(labels, log), start_y=2.0)
+        final = m4.FINAL_VLM_THREADS
+        self.assertEqual(result['survey_order'], [1, 2, 0])
+        self.assertEqual(result['rooms'], list(labels))
+        self.assertTrue(result['early_decision'])
+        self.assertEqual([e[1] for e in order if e[0] == 'travel'], [10.5, 3.59, 17.5])
+        self.assertEqual([v['door_y'] for v in result['views']], [10.5, 3.59])
+
+    def test_midpoint_start_observes_middle_then_north(self):
+        result, order, worker, classify = self.run_with(
+            lambda log: FakeWorker(self.labels, log), start_y=10.6)
+        self.assertEqual(result['survey_order'], [1, 0, 2])
+
+    def test_fallback_batch_keeps_north_to_south_images(self):
+        labels = ('classroom', 'medical', 'cafeteria')
+        classify = Mock(return_value=[observation(l) for l in labels])
+        result, order, worker, classify = self.run_with(
+            lambda log: FakeWorker(labels, log, fail=RuntimeError('worker exited')),
+            classify=classify, start_y=2.0)
+        doors = [image.info['door'] for image in classify.call_args.args[0]]
+        self.assertEqual(doors, list(m4.DOOR_Y))
+        self.assertEqual(result['rooms'], list(labels))
+
+
+class FaceTurnTests(unittest.TestCase):
+    def test_large_heading_error_turns_at_the_mission_cap(self):
+        nav = Mock()
+        nav.pose.side_effect = [(16., 3.5, -1.5), (16., 3.5, .0)]
+        mission = mission_stub(stop=Mock(), cmd_vel=Mock())
+        with patch('custom.mission_4.mission_4.time.monotonic', return_value=0.), \
+             patch('custom.mission_4.mission_4.time.sleep'):
+            Mission4._face_room(mission, nav, 1.)
+        mission.cmd_vel.assert_called_once_with(0, 0, m4.FACE_MAX_TURN)
+
+
+def realistic(label):
+    """Calibrated scores shaped like the saved surveys: cafeteria alone looks like classroom."""
+    return {'classroom': {'label': 'classroom', 'scores': {'classroom': 12., 'medical': -6., 'cafeteria': -2.}},
+            'cafeteria': {'label': 'classroom', 'scores': {'classroom': 7., 'medical': -6., 'cafeteria': 3.}},
+            'medical': {'label': 'medical', 'scores': {'classroom': -4., 'medical': 9., 'cafeteria': -5.}}}[label]
+
+
+class RealisticWorker(FakeWorker):
+    def collect(self, tickets, timeout):
+        self.log.append(('collect', tuple(tickets)))
+        if self.fail:
+            raise self.fail
+        return [realistic(self.by_door[self.doors[t]]) for t in tickets]
+
+
+class TwoRoomDecisionTests(SurveyHarness, unittest.TestCase):
+    def test_rule_compares_classroom_and_cafeteria_and_infers_medical(self):
+        answer, details = m4.two_room_decision((0, realistic('cafeteria')), (1, realistic('classroom')))
+        self.assertEqual(answer, ['cafeteria', 'classroom', 'medical'])
+        self.assertEqual(details['independent_labels'], ['classroom', 'classroom'])
+        self.assertEqual(details['inferred_medical_door'], 2)
+        answer, _ = m4.two_room_decision((2, realistic('classroom')), (1, realistic('cafeteria')))
+        self.assertEqual(answer, ['medical', 'cafeteria', 'classroom'])
+
+    def test_rule_accepts_clear_medical_and_rejects_close_or_invalid_scores(self):
+        self.assertEqual(m4.two_room_decision((0, realistic('medical')), (1, realistic('classroom')))[0],
+                         ['medical', 'classroom', 'cafeteria'])
+        self.assertIsNone(m4.two_room_decision((0, realistic('classroom')), (1, realistic('classroom'))))
+        close = {'scores': {'classroom': 7.5, 'medical': -6., 'cafeteria': 3.}}
+        self.assertIsNone(m4.two_room_decision((0, close), (1, realistic('cafeteria'))))  # gap 0.5
+        self.assertIsNone(m4.two_room_decision((0, {'label': 'classroom'}), (1, realistic('cafeteria'))))
+        bad = {'scores': {'classroom': float('nan'), 'medical': 0., 'cafeteria': 0.}}
+        self.assertIsNone(m4.two_room_decision((0, bad), (1, realistic('cafeteria'))))
+
+    def test_medical_assignment_requires_gap_of_at_least_eight(self):
+        medical = {'scores': {'medical': 20., 'classroom': -20., 'cafeteria': -20.}}
+        for gap, accepted in [(7.99, False), (8., True)]:
+            other = {'scores': {'medical': -20., 'classroom': gap, 'cafeteria': 0.}}
+            decision = m4.two_room_decision((1, medical), (2, other))
+            self.assertEqual(decision is not None, accepted)
+            if accepted:
+                self.assertEqual(decision[0], ['cafeteria', 'medical', 'classroom'])
+
+    def test_early_decision_skips_third_room_and_returns_to_classroom(self):
+        labels = ('classroom', 'cafeteria', 'medical')   # north, middle, south
+        result, order, worker, classify = self.run_with(lambda log: RealisticWorker(labels, log))
+        self.assertEqual(result['rooms'], list(labels))
+        self.assertTrue(result['early_decision'])
+        self.assertNotIn('error', result)
+        travels = [e[1] for e in order if e[0] == 'travel']
+        self.assertEqual(travels, [10.5, 17.5, 17.5])     # never walks to the south door
+        self.assertEqual(len(worker.submitted), 2)
+        self.assertEqual([e for e in order if e[0] == 'collect'], [('collect', (0,)), ('collect', (1,))])
+        self.assertEqual([v['door_y'] for v in result['views']], [10.5, 17.5])
+        self.assertEqual(result['room_assignment']['method'], 'two_room_medical_gated')
+        self.assertTrue(worker.closed)
+        classify.assert_not_called()
+
+    def test_early_decision_from_the_south_enters_the_current_room(self):
+        labels = ('medical', 'classroom', 'cafeteria')
+        result, order, worker, classify = self.run_with(lambda log: RealisticWorker(labels, log), start_y=2.)
+        self.assertEqual(result['rooms'], list(labels))
+        self.assertEqual([e[1] for e in order if e[0] == 'travel'], [10.5, 3.59, 10.5])
+
+    def test_early_check_failure_continues_the_three_room_survey(self):
+        class FlakyFirst(RealisticWorker):
+            def collect(self, tickets, timeout):
+                if tickets == [0]:
+                    self.log.append(('collect', tuple(tickets)))
+                    raise TimeoutError('slow')
+                return super().collect(tickets, timeout)
+        labels = ('classroom', 'cafeteria', 'medical')
+        result, order, worker, classify = self.run_with(lambda log: FlakyFirst(labels, log))
+        self.assertFalse(result['early_decision'])
+        self.assertEqual(result['rooms'], list(labels))
+        self.assertEqual(len(worker.submitted), 3)
+
+    def test_warm_up_waits_off_the_main_thread_when_no_frame_is_cached(self):
+        import threading
+        labels = ('medical', 'cafeteria', 'classroom')
+        frames = iter([None, None])       # subscribe, check -> no frame yet
+        warmed = threading.Event()
+
+        class Warm(RealisticWorker):
+            def warm(self, size):
+                super().warm(size)
+                warmed.set()
+
+        def latest(topic, kind, timeout=0.):
+            value = next(frames, SimpleNamespace(width=640, height=480))
+            return value
+        result, order, worker, classify = self.run_with(
+            lambda log: Warm(labels, log), latest=latest)
+        self.assertTrue(warmed.wait(2))
+        self.assertIn(('warm', (640, 480)), order)
+        self.assertEqual(result['rooms'], list(labels))

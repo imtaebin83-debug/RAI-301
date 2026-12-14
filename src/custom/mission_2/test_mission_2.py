@@ -108,9 +108,93 @@ class ConsensusTests(unittest.TestCase):
         world[:,:,2] = .3
         self.assertIsNone(sensor.cone('blue',data))
 
+    def test_empty_heading_is_left_early_but_a_partly_visible_cone_is_not(self):
+        # ys-m24-opt-20261201: no detection at all after 2 s and 8 frames -> next heading.
+        ends = {}
+        for name, hit_every in (('empty', None), ('rare', 10), ('no_give_up', None)):
+            clock = [0.]
+            calls = []
+            mission = mission_stub(stop=lambda: None, log=Mock())
+
+            def latest(topic, *a, **k):
+                return SimpleNamespace(
+                    header=SimpleNamespace(stamp=SimpleNamespace(sec=int(clock[0] * 1000), nanosec=0)),
+                    encoding='rgb8' if 'color' in topic else '32FC1')
+            mission.latest = latest
+            sensor = ConeSensor(mission, Mock())
+            sensor._projection = SimpleNamespace(frame=lambda timeout=0.: ('frame',))
+
+            def cone(color, data=None, hit_every=hit_every):
+                calls.append(1)
+                if hit_every and len(calls) % hit_every == 0:
+                    return Detection(16.9, 24.7, 3., (1, 1), 100.)
+                return None
+            sensor.cone = cone
+
+            def sleep(seconds):
+                clock[0] += max(seconds, .05)
+            give_up = None if name == 'no_give_up' else (2.0, 8)
+            with patch('custom.mission_2.perception.time.monotonic', side_effect=lambda: clock[0]), \
+                 patch('custom.mission_2.perception.time.sleep', side_effect=sleep):
+                sensor.observe_cone('orange', 6.0, give_up=give_up)
+            ends[name] = clock[0]
+        self.assertLess(ends['empty'], 3.2)          # 0.8 s settle + 2 s + one poll
+        self.assertGreaterEqual(ends['rare'], 5.9)   # some detections: keep the full window
+        self.assertGreaterEqual(ends['no_give_up'], 5.9)
+
+    def test_survey_stops_early_once_detections_agree(self):
+        # ys-m2-opt-20261130: with early_detections the survey ends at the first agreeing set
+        # instead of waiting out the window; without it the whole window is used.
+        counts = {}
+        for early in (4, None):
+            clock = [0.]
+            calls = []
+            mission = mission_stub(stop=lambda: None, log=Mock())
+
+            def latest(topic, *a, **k):
+                # Every poll sees a new, paired RGB/depth message.
+                return SimpleNamespace(
+                    header=SimpleNamespace(stamp=SimpleNamespace(sec=int(clock[0] * 1000), nanosec=0)),
+                    encoding='rgb8' if 'color' in topic else '32FC1')
+            mission.latest = latest
+            sensor = ConeSensor(mission, Mock())
+            sensor._projection = SimpleNamespace(frame=lambda timeout=0.: ('frame',))
+
+            def cone(color, data=None):
+                calls.append(1)
+                return Detection(16.9, 24.7, 3., (1, 1), 100.)
+            sensor.cone = cone
+
+            def sleep(seconds):
+                clock[0] += max(seconds, .05)
+            with patch('custom.mission_2.perception.time.monotonic', side_effect=lambda: clock[0]), \
+                 patch('custom.mission_2.perception.time.sleep', side_effect=sleep):
+                result = sensor.observe_cone('orange', 1.8, early_detections=early)
+            self.assertIsNotNone(result)
+            counts[early] = len(calls)
+        self.assertEqual(counts[4], 4)
+        self.assertGreater(counts[None], 10)
+
+    def test_cone_cut_by_image_edge_is_rejected(self):
+        # ys-m2-opt-20261130: a cone cut by a side edge gives a biased centre and is rejected.
+        def frame(rows, cols):
+            hsv = np.zeros((30,30,3),dtype=np.uint8)
+            hsv[rows, cols] = [115,220,210]
+            world = np.zeros((30,30,3)); world[:] = [17.,24.7,0.]
+            world[:,:,2] = np.arange(30)[:,None]/40.
+            return (cv2.cvtColor(hsv,cv2.COLOR_HSV2RGB),np.full((30,30),2.),world,
+                    np.full((30,30),-1.6),np.ones((30,30),bool))
+        sensor = ConeSensor.__new__(ConeSensor)
+        self.assertIsNotNone(sensor.cone("blue", frame(slice(3,28), slice(10,20))))
+        self.assertIsNotNone(sensor.cone("blue", frame(slice(5,30), slice(10,20))))  # base on bottom edge is kept
+        self.assertIsNone(sensor.cone("blue", frame(slice(3,28), slice(22,30))))   # right edge
+        self.assertIsNone(sensor.cone("blue", frame(slice(3,28), slice(0,8))))     # left edge
+
     def test_manifest_covers_three_colors_and_prior_mission_endpoints(self):
         cases = evaluate.cases()
-        self.assertEqual(len({item['id'] for item in cases}), 21)
+        self.assertEqual(len({item['id'] for item in cases}), 23)
+        transitions = [item for item in cases if item['split'] == 'transition']
+        self.assertEqual(sorted(item['missions'][0] for item in transitions), [1, 4])
         for color in ('blue', 'green', 'orange'):
             self.assertTrue(any(item['m2_color'] == color and item['missions'] == [1, 2]
                                 for item in cases))
@@ -200,6 +284,8 @@ class MissionFailureTests(unittest.TestCase):
         with patch('custom.mission_2.mission_2.Navigator', return_value=nav):
             result = Mission2.run(mission)
         self.assertIn('observation point', result['error'])
+        from custom.mission_2 import mission_2 as m2
+        self.assertEqual(nav.route_to.call_args.kwargs['speed'], m2.TRAVEL_SPEED)
         mission.log.assert_called_with('[mission 2] target cone: blue')
         mission.stop.assert_called_once()
 
@@ -221,15 +307,17 @@ class MissionFailureTests(unittest.TestCase):
         mission.stop.assert_called_once()
 
     def test_measured_approach_verifies_final_stop(self):
+        from custom.mission_2 import mission_2 as m2
         mission = self.mission()
-        position = [15.5, 22.3, 1.57]
+        # ys-m2-opt-20261130: survey from the corridor end, approach at the configured speed
+        # within the bound that moved back with the survey point.
+        position = [15.5, m2.SURVEY_Y, 1.57]
         nav = Mock()
         nav.pose.side_effect = lambda: tuple(position)
 
         def goto(x, y, **kwargs):
-            bound = 3.5
-            self.assertLessEqual(np.hypot(x-position[0], y-position[1]), bound)
-            self.assertLessEqual(kwargs['speed'], .18)
+            self.assertLessEqual(np.hypot(x-position[0], y-position[1]), m2.MAX_APPROACH_M)
+            self.assertEqual(kwargs['speed'], m2.APPROACH_SPEED)
             position[:2] = [x, y]
             return True
 
@@ -240,7 +328,7 @@ class MissionFailureTests(unittest.TestCase):
             result = Mission2.run(mission)
             self.assertTrue(result['reached'])
             self.assertEqual(sensor.return_value.observe_cone.call_count, 1)
-            self.assertLessEqual(result['final_leg_m'], 3.5)
+            self.assertLessEqual(result['final_leg_m'], m2.MAX_APPROACH_M)
             self.assertLess(result['final_pose_error_m'], .12)
         self.assertEqual(nav.goto.call_count, 1)
         self.assertEqual(nav.face.call_count, 1)  # Survey only; no turn after reaching the target.

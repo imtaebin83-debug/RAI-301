@@ -14,6 +14,21 @@ from custom.mission_4 import test_mission_4 as existing_tests
 from custom.vlm import _team_endpoint, _NoRedirect, classify_room, classify_views
 
 
+
+# Run-level tests below exercise the original batch path: the streaming worker
+# is made unavailable, which is the same fallback a failed worker start takes.
+# StreamingWorkerTests patch RoomWorker explicitly with a fake.
+_no_stream = patch('custom.mission_4.mission_4.RoomWorker',
+                   side_effect=RuntimeError('streaming disabled in CPU tests'))
+
+
+def setUpModule():
+    _no_stream.start()
+
+
+def tearDownModule():
+    _no_stream.stop()
+
 class V2RoomTests(unittest.TestCase):
     def fixture(self):
         mission = mission_stub(begin_mission=Mock(return_value=None), stop=Mock(),

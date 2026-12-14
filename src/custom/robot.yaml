@@ -33,8 +33,8 @@ sensors:
 walking:
   policy: null
   max_vel:
-    vx: 0.6
+    vx: 1.0
     vy: 0.4
-    wz: 0.7
+    wz: 1.0
 policies:
   kick: mission_6/kick_policy.onnx   # learned standing kick (mission_6/kick.py)

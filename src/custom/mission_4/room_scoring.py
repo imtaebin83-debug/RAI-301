@@ -37,15 +37,23 @@ def calibrated_observation(raw, neutral, size):
             'prompt': DESCRIPTION_PROMPT, 'candidate_descriptions': dict(DESCRIPTIONS)}
 
 
-def score_room_image(image_path, score, calibration_cache):
-    """Score one actual image; cache a neutral reference per resolution per worker."""
+def neutral_reference(size, score, calibration_cache):
+    """Measure (once per resolution per worker) the neutral gray-image scores."""
     from PIL import Image
-    with Image.open(image_path) as image:
-        size = image.size
+    size = tuple(size)
     if size not in calibration_cache:
         with tempfile.TemporaryDirectory(prefix='haic-neutral-room-') as directory:
             neutral_path = Path(directory) / 'neutral.png'
             Image.new('RGB', size, (127, 127, 127)).save(neutral_path)
             calibration_cache[size] = score(neutral_path)
+    return calibration_cache[size]
+
+
+def score_room_image(image_path, score, calibration_cache):
+    """Score one actual image; cache a neutral reference per resolution per worker."""
+    from PIL import Image
+    with Image.open(image_path) as image:
+        size = image.size
+    neutral_reference(size, score, calibration_cache)
     raw = score(image_path)
     return calibrated_observation(raw, calibration_cache[size], size)
