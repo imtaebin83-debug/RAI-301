@@ -1,0 +1,48 @@
+Infrastructure events (not simulator attempts)
+
+- An initial default-baseline wrapper invocation returned 75 because another
+  worktree held the shared GPU lock. baseline/default.log is consequently empty.
+  The newly measured baseline consists of seed301, roundtrip and after-m1-green;
+  the old 23.14s default number is explicitly labelled as a prior report.
+- One queued comparison lock timed out before any simulator was launched. It
+  was retried when the device became available; no other process was stopped.
+- run_remaining.sh initially enabled nounset before ROS activation. ROS's stock
+  setup referenced unset AMENT_TRACE_SETUP_FILES. Moving nounset after source
+  fixed this private script; the shared ROS/Conda setup was not edited.
+- Git had no author identity. Commits use a per-command Codex identity; no
+  shared/global Git configuration was changed.
+
+Evaluation interpretation
+
+- Older ICP and pre-vector-control trials are retained, including failed M3/M6.
+- A roundtrip's final referee PASS does not make its heading/checkpoint probe
+  complete. The baseline final heading had stale localization; its probe failed.
+- The latest M6 failure is retained even though the shared IMU scheduling race
+  was fixed. It observed and approached the ball, then lost a stable RGB-D ball
+  estimate. Do not describe this as a scored goal or a verified detector fix.
+- Some successful simulations print an RCLError about an invalid wait-set
+  context during shutdown, after verdicts. This is in the stock MissionRunner
+  spin thread. The read-only mission_api.py was not patched; logs retain it.
+- No fresh Conda installation or all-six-mission continuous run was performed.
+
+Starter v2 port:
+- Runtime frozen at a3c56be, merged official/team origin/main 56f307d. All v1
+  evidence remains separately labelled; it is not counted as v2 validation.
+- First optional owner test launch had cwd resolving custom from the candidate
+  rather than the integration fixture. The corrected fixture import revealed
+  the owner's existing optional RGBD.cone(data=...) dependency (three color
+  subtest errors). The supplied owner API in a separate CPU-only temporary
+  source passes all 44 tests. An initial temporary-source setup omitted ROS
+  PYTHONPATH and was corrected before running those 44 tests. These CPU setup
+  attempts are preserved in named logs, not counted as simulator attempts.
+- The live v2 M2/M4 fixture retains origin/main vision.py. Its exact source
+  hashes were captured before simulation. The optional owner API was used
+  only in the CPU fixture; it is not a submitted shared-vision change.
+- The outer v2_validation.sh exec session reported exit 143 when collected
+  after its final case. All per-case workers recorded returncode=0; both final
+  M3/M6 official files are complete=true and contain the finished verdicts.
+  The outer-session signal cause is not established. It is not hidden as a
+  mission success or substituted for the original per-case results.
+- Plot rendering initially used a newer Matplotlib legend location option.
+  It was adjusted to the installed version and visually inspected without
+  upgrading the environment.

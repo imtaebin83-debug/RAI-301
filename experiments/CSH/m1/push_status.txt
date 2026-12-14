@@ -1,0 +1,16 @@
+Publication succeeded on 2026-11-30.
+Repository: https://github.com/imtaebin83-debug/RAI-301
+Branch: opt/m1-CSH-20261127-02
+Authenticated account: brysslkex
+Repository API confirmed permissions.push=true.
+Actual explicit-branch HTTPS push succeeded (exit 0), publishing 58db20e and
+its ancestors. This status update is committed and pushed subsequently;
+delivery_manifest.json records the final commit and remote verification.
+
+Earlier authenticated attempts returned HTTP 403 with permissions.push=false;
+earlier missing HTTPS credentials, GitHub App 403 and SSH publickey failures
+are historical evidence. Repository write access is now available.
+No force push or main merge was performed. Shared Git configuration was not
+changed; credentials and private keys were not printed or committed.
+Local delivery.patch, delivery.bundle, delivery_push.log and
+delivery_manifest.json remain ignored generated artifacts.

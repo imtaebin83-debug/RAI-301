@@ -1,4 +1,4 @@
-"""LLM instruction planner: compatible API or local Qwen CPU inference.
+"""LLM planner: team-hosted local-model API or local Qwen CPU inference.
 
 Rules are available only when HAIC_ALLOW_RULE_PLANNER=1 is explicitly set for
 development. HAIC_REQUIRE_LLM=1 always disables that development path.
@@ -6,6 +6,7 @@ development. HAIC_REQUIRE_LLM=1 always disables that development path.
 from __future__ import annotations
 
 import json
+import ipaddress
 import math
 import os
 from pathlib import Path
@@ -13,6 +14,8 @@ import re
 import subprocess
 import sys
 import urllib.request
+from urllib.parse import urlsplit
+from custom.planner.worker import generate_local
 
 SYSTEM = '''Extract an ordered robot mission plan from the user's instruction.
 Return only valid JSON with a steps array. Every step has integer mission and object params.
@@ -28,6 +31,22 @@ Example instruction: Navigate to (14.2,7.7), then cross the cliff.
 Example answer: {"steps":[{"mission":1,"params":{"goal":[14.2,7.7]}},{"mission":3,"params":{}}]}
 Example instruction: Deliver the pencil to the classroom, then put a pencil into the holder.
 Example answer: {"steps":[{"mission":4,"params":{}},{"mission":5,"params":{}}]}'''
+
+SYSTEM += '''
+Understand both English and Korean. Output every requested action in order,
+including the final action in a long sentence. Color values must be English:
+초록/초록색/녹색 = green; 파랑/파란색/청색 = blue; 주황/주황색 = orange.
+절벽/틈 건너기 = mission 3; 방 알아내기/교실에 연필 배달 = mission 4;
+연필꽂이에 연필 꽂기 = mission 5; 축구/득점 = mission 6.
+Example instruction: 초록색 콘으로 이동하고 절벽을 건넌 후 교실에 연필을 배달해.
+Example answer: {"steps":[{"mission":2,"params":{"color":"green"}},{"mission":3,"params":{}},{"mission":4,"params":{}}]}
+Example instruction: (16, 4.5)로 가고 주황색 콘을 찾아가.
+Example answer: {"steps":[{"mission":1,"params":{"goal":[16,4.5]}},{"mission":2,"params":{"color":"orange"}}]}
+Example instruction: 콘을 찾아가.
+Example answer: {"steps":[]}
+Example instruction: Make coffee.
+Example answer: {"steps":[]}
+'''
 
 
 def validate(payload: dict) -> list:
@@ -133,19 +152,53 @@ def _fallback(instruction: str) -> list:
     return validate({"steps": [step for _, step in sorted(found, key=lambda p: p[0])]})
 
 
+def _team_endpoint(endpoint: str) -> str:
+    """v2 permits local models on a team server, not external model APIs.
+
+    Require an explicit localhost/private IP; no DNS guessing or default
+    commercial endpoint. Operators must use their own authorized model server.
+    """
+    parsed = urlsplit(endpoint)
+    allowed = parsed.hostname == 'localhost'
+    if not allowed:
+        try:
+            address = ipaddress.ip_address(parsed.hostname or '')
+            networks = ('10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16',
+                        '100.64.0.0/10', '127.0.0.0/8', '::1/128', 'fc00::/7')
+            allowed = any(address in ipaddress.ip_network(net) for net in networks)
+        except ValueError:
+            pass
+    if (not allowed or parsed.scheme not in ('http', 'https') or
+            parsed.username is not None or parsed.password is not None or
+            parsed.query or parsed.fragment):
+        raise ValueError('v2 requires HAIC_LLM_BASE_URL on an explicit localhost/private team server')
+    return endpoint.rstrip('/')
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ValueError('team model endpoint redirects are disabled')
+
+
 def plan(instruction: str) -> list:
     if not isinstance(instruction, str) or not instruction.strip():
         raise ValueError("instruction is empty")
+    if len(instruction) > 4000:
+        raise ValueError("instruction exceeds 4000 characters")
     key = os.getenv("HAIC_LLM_API_KEY") or os.getenv("OPENAI_API_KEY")
     model = os.getenv("HAIC_LLM_MODEL")
-    if key and model:
-        endpoint = os.getenv("HAIC_LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+    base = os.getenv('HAIC_LLM_BASE_URL')
+    if model and (key or base):
+        endpoint = _team_endpoint(base or '')
         body = {"model": model, "temperature": 0, "messages": [
             {"role": "system", "content": SYSTEM}, {"role": "user", "content": instruction}]}
+        headers = {'Content-Type': 'application/json'}
+        if key:
+            headers['Authorization'] = 'Bearer ' + key
         request = urllib.request.Request(endpoint + "/chat/completions",
-            data=json.dumps(body).encode(), headers={"Authorization": "Bearer " + key,
-                                                     "Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=30) as response:
+            data=json.dumps(body).encode(), headers=headers)
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
+        with opener.open(request, timeout=30) as response:
             answer = json.load(response)["choices"][0]["message"]["content"]
         return parse_plan(answer)
     if (os.getenv("HAIC_ALLOW_RULE_PLANNER") == "1" and
@@ -154,6 +207,8 @@ def plan(instruction: str) -> list:
         return _fallback(instruction)
     helper = Path(__file__).resolve().parent / "local_model.py"
     print("[planner] local Qwen CPU language-model inference", file=sys.stderr)
+    if os.getenv('HAIC_PLANNER_ONESHOT') != '1':
+        return parse_plan(generate_local({'system': SYSTEM, 'instruction': instruction}, timeout=45))
     completed = subprocess.run([sys.executable, str(helper)],
         input=json.dumps({"system": SYSTEM, "instruction": instruction}),
         text=True, capture_output=True, timeout=45, check=False)

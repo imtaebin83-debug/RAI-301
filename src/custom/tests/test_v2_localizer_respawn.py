@@ -18,7 +18,8 @@ class RespawnTests(unittest.TestCase):
         loc._recovery_times = [1., 2.]
         self.assertEqual(loc.update(), (16., 11., 0.))
         self.assertIsNone(loc._world_lidar0)
-        self.assertEqual(loc._stamp, (12, 34))
+        self.assertIsNone(loc.measurement_stamp)
+        self.assertEqual(loc._attempt_stamp, (12, 34))
         self.assertEqual(loc._anchor, {'pos': [16., 11.], 'yaw_deg': 0.})
         self.assertEqual(loc.quality, 0.)
         self.assertEqual(loc._recovery_times, [])
