@@ -194,6 +194,16 @@ class SideWallTests(unittest.TestCase):
         self.assertGreater(push[2]['x_limits'][1], 12.6)
         self.assertLess(push[2]['y_field'], m6.ROBOT_Y_FIELD)
 
+    def test_keeper_swatted_ball_beside_the_goal_gets_a_run_up(self):
+        # 12/15 n1/n2: balls at (12.75-12.8, 2.5-2.9) had "no run-up behind the ball".
+        mission = self.mission((12.55, 1.25, math.pi/2))
+        mission._side_wall_escape(np.array([12.78, 2.55]))
+        gotos = [c[1] for c in mission.calls if c[0] == 'goto']
+        self.assertAlmostEqual(gotos[0][1], 1.25)
+        self.assertFalse(m6.in_keeper_x(gotos[0][0]))
+        push = [c for c in mission.calls if c[0] == 'push'][0]
+        self.assertGreater(push[1][1], .9)
+
     def test_west_wall_ball_is_also_pushed_north(self):
         mission = self.mission((6.0, 2.6, math.pi/2))
         mission._side_wall_escape(np.array([5.95, 3.9]))

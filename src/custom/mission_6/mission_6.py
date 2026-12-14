@@ -122,7 +122,13 @@ KICK_WALL_PREFER_X = GOAL_CENTRE[0] + .55
 SIDE_ESCAPE_X = (ROBOT_X[0] - .31, ROBOT_X[1] + .31)   # stand-off: 0.34 m from the side walls
 SIDE_PUSH_X = (ROBOT_X[0] - .37, ROBOT_X[1] + .37)     # push stop: 0.28 m (12/14 x1: a stand 2 cm
                                                        # inside the stop ended every push at once)
-SIDE_ESCAPE_MIN_Y = 2.25    # beside the goal (outside the posts) the robot may go this far south
+SIDE_ESCAPE_MIN_Y = 1.25    # beside the goal (between the side net, x 6.76 / 11.74, and the side
+                            # wall) the robot may go this far south. Was 2.25: a keeper-swatted
+                            # ball at (12.75-12.8, 2.5-2.9) then had no run-up behind it (12/15
+                            # n1/n2: all 4 FAILs). The keeper box never goes below y 2.25.
+SIDE_DESCENT_X = ((ROBOT_X[0] + SIDE_ESCAPE_X[0]) / 2,    # walk down beside the goal this close to
+                  (ROBOT_X[1] + SIDE_ESCAPE_X[1]) / 2)    # the wall: 12/15 k1 drifted to x 12.0 at
+                                                          # y 2.5, inside the keeper's sweep
 SIDE_RUNUP = 1.3            # m south of the ball before the push north
 KICK_BOX = ((.22, .45), (-.22, .22))   # accepted pelvis-frame ball offset at the kick
 KICK_STOP_LEAD = .05        # m: the gait keeps moving this much after a stop command
@@ -1258,7 +1264,7 @@ class Mission6(Mission):
         east = ball[0] > GOAL_CENTRE[0]
         # Push north along the wall: away from the dead corner beside the goal.
         start_y = max(SIDE_ESCAPE_MIN_Y, float(ball[1]) - SIDE_RUNUP)
-        approach_x = ROBOT_X[1] if east else ROBOT_X[0]
+        approach_x = SIDE_DESCENT_X[1] if east else SIDE_DESCENT_X[0]
         # Pelvis on, or just wall-side of, the ball line: contact then rolls it off the wall.
         stand_x = (min(SIDE_ESCAPE_X[1] - .1, float(ball[0]) + .05) if east
                    else max(SIDE_ESCAPE_X[0] + .1, float(ball[0]) - .05))
