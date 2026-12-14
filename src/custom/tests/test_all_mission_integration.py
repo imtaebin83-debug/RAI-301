@@ -75,7 +75,7 @@ class IntegrationTests(unittest.TestCase):
         node.stop.assert_called_once()
 
     def test_soccer_uses_shared_navigation_and_remaining_budget(self):
-        node=SimpleNamespace(_check_run=Mock(),nav=Mock(),deadline=time.monotonic()+2.)
+        node=SimpleNamespace(_check_run=Mock(),nav=Mock(),deadline=time.monotonic()+2.,_pose=lambda:(9.,8.,0.))
         Mission6._goto(node,10.,5.,timeout=40.,speed=.28)
         args=node.nav.goto.call_args
         self.assertEqual(args.args,(10.,5.))

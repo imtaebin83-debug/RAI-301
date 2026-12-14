@@ -241,6 +241,32 @@ def near_keeper(p) -> bool:
     return in_keeper_x(p[0]) and p[1] < KEEPER_CLEAR_Y
 
 
+KEEPER_SAFE_Y = KEEPER_CLEAR_Y + .25   # detour height when a walk would cross the keeper's reach
+
+
+def keeper_route(start, target):
+    """Waypoints ending at ``target`` that keep the pelvis out of the
+    keeper's reach. A straight walk that would cross it (12/15 h2: three
+    falls walking from the goal mouth to a ball beside a post) goes up to
+    KEEPER_SAFE_Y, across, and down outside the sweep instead."""
+    start = np.asarray(start[:2], float)
+    target = np.asarray(target[:2], float)
+    if not any(near_keeper(start + (target - start)*t) for t in np.linspace(0., 1., 41)):
+        return [tuple(target)]
+    route = []
+    if start[1] < KEEPER_SAFE_Y:
+        route.append((float(start[0]), KEEPER_SAFE_Y))
+    if target[1] < KEEPER_SAFE_Y:
+        route.append((float(target[0]), KEEPER_SAFE_Y))
+    route.append(tuple(target))
+    kept, last = [], start
+    for point in route:
+        if np.linalg.norm(np.asarray(point) - last) > .15 or point is route[-1]:
+            kept.append(point)
+            last = np.asarray(point)
+    return kept
+
+
 def side_wall_ball(ball) -> bool:
     """Too close to a side wall for any dribble stand-off inside ROBOT_X."""
     return ((ball[0] > ROBOT_X[1] - .05 or ball[0] < ROBOT_X[0] + .05)
@@ -325,8 +351,13 @@ class Mission6(Mission):
     def _goto(self, x, y, tolerance=.2, timeout=40., speed=.38):
         """Use the tested shared vector controller, not the old clipping copy."""
         self._check_run()
-        return self.nav.goto(x, y, tolerance=tolerance,
-                             timeout=min(timeout, self.deadline-time.monotonic()), speed=speed)
+        until = min(time.monotonic() + timeout, self.deadline)
+        route = keeper_route(self._pose()[:2], (x, y))
+        for wx, wy in route[:-1]:
+            self.log(f'[mission 6] keeper detour via ({wx:.2f},{wy:.2f})')
+            if not self.nav.goto(wx, wy, tolerance=.3, timeout=until-time.monotonic(), speed=speed):
+                return False
+        return self.nav.goto(x, y, tolerance=tolerance, timeout=until-time.monotonic(), speed=speed)
 
     # ------------------------------------------------------------------ vision
     def _observe(self, seconds=3., prior=None, gate=None, min_frames=2, settle=.6, enough=4,

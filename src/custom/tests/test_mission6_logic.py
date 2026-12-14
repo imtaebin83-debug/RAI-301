@@ -135,6 +135,29 @@ class KeeperTests(unittest.TestCase):
         self.assertEqual(mission.stats['pushes'], 1)
         self.assertEqual(len(list(track)), 5)
 
+    def test_walk_from_the_mouth_to_a_ball_beside_a_post_goes_around_the_keeper(self):
+        # 12/15 h2: (8.85,3.39) -> (6.15,2.25) in a straight line fell to the keeper.
+        route = m6.keeper_route((8.85, 3.39), (6.15, 2.25))
+        self.assertEqual(route, [(8.85, m6.KEEPER_SAFE_Y), (6.15, m6.KEEPER_SAFE_Y), (6.15, 2.25)])
+        legs = zip([(8.85, 3.39)] + route[:-1], route)
+        for a, b in list(legs)[1:]:
+            for t in np.linspace(0, 1, 41):
+                self.assertFalse(m6.near_keeper(np.array(a) + (np.array(b) - np.array(a))*t))
+
+    def test_walks_clear_of_the_keeper_are_unchanged(self):
+        self.assertEqual(m6.keeper_route((9.0, 7.0), (11.0, 3.4)), [(11.0, 3.4)])
+        self.assertEqual(m6.keeper_route((6.15, 5.0), (6.15, 2.25)), [(6.15, 2.25)])
+
+    def test_goto_walks_the_keeper_detour(self):
+        mission = bare_mission()
+        mission.deadline = float('inf')
+        mission._check_run = lambda: None
+        mission._pose = lambda: (8.85, 3.39, 0.)
+        calls = []
+        mission.nav = SimpleNamespace(goto=lambda x, y, **k: calls.append((x, y)) or True)
+        self.assertTrue(mission._goto(6.15, 2.25))
+        self.assertEqual(calls, [(8.85, m6.KEEPER_SAFE_Y), (6.15, m6.KEEPER_SAFE_Y), (6.15, 2.25)])
+
     def test_push_beside_the_keeper_keeps_the_normal_limit(self):
         self.assertFalse(m6.in_keeper_x(5.9))
         self.assertFalse(m6.in_keeper_x(12.6))
