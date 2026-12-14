@@ -36,6 +36,9 @@ STRESS = {
     'wall-east-mid': [12.65, 6.0],
     'wall-west-low': [5.95, 3.9],
     'wall-west-mid': [5.95, 6.5],
+    # Beside the goal, where the keeper knocked goal-bound balls (12/15 n1/n2).
+    'goal-side-east': [12.78, 2.60],
+    'goal-side-west': [5.72, 2.60],
 }
 
 
