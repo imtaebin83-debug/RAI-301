@@ -50,6 +50,8 @@ NORTH_SIDE_STAND_Y = 10.16  # >= 0.34 m clearance, for a sideways escape only
 KEEPER_X = (6.70, 11.81)
 KEEPER_Y = (2.25, 2.94)
 KEEPER_CLEAR_Y = 3.40
+KEEPER_STOP_LEAD = .35   # 12/14 m1/m2: pushes stopped at y 3.32-3.39 (estimate) ended with
+                          # the pelvis at y 3.10-3.14 (gait momentum + localizer offset)
 ROBOT_Y_FIELD = KEEPER_CLEAR_Y   # was 2.55 (and 1.75 in the mouth) before the keeper
 # --- Camera geometry (head camera pitch 15 deg in robot.yaml) -------------
 VIEW_RANGE = 2.3            # preferred stand-off: whole ball in view
@@ -525,8 +527,9 @@ class Mission6(Mission):
                 if float(np.dot(p-start, direction)) >= length:
                     break
                 mouth = POST_X[0]+.45 < x < POST_X[1]-.45
-                if y < y_field or not (x_limits[0] < x < x_limits[1]):
-                    at_goal = mouth or y < y_field+.05
+                lead = KEEPER_STOP_LEAD if near_keeper((x, y_field)) else 0.
+                if y < y_field + lead or not (x_limits[0] < x < x_limits[1]):
+                    at_goal = mouth or y < y_field+lead+.05
                     self.log(f'[mission 6] push stopped at pitch/goal limit ({x:.2f},{y:.2f})')
                     break
                 cross = float(np.cross(direction, p-start))  # ball is on this line after alignment

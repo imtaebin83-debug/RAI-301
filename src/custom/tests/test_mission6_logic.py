@@ -122,7 +122,7 @@ class KeeperTests(unittest.TestCase):
         mission = bare_mission()
         mission.stats = {'pushes': 0}
         mission.deadline = float('inf')
-        track = iter([(9.25, 4.4, -math.pi/2), (9.25, 3.9, -math.pi/2), (9.25, 3.38, -math.pi/2)]
+        track = iter([(9.25, 4.4, -math.pi/2), (9.25, 3.9, -math.pi/2), (9.25, 3.73, -math.pi/2)]
                      + [(9.25, 1.9, -math.pi/2)] * 5)
         mission._pose = lambda: next(track)
         mission.cmd_vel = lambda *a: None
