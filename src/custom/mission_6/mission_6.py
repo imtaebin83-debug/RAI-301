@@ -231,9 +231,14 @@ def kick_plan(ball, wall=False):
     return None
 
 
+def in_keeper_x(x) -> bool:
+    """Pelvis x within the goalkeeper's sweep (plus a body margin)."""
+    return KEEPER_X[0] - .45 < x < KEEPER_X[1] + .45
+
+
 def near_keeper(p) -> bool:
     """Pelvis at ``p`` within reach of the goalkeeper's sweep."""
-    return (KEEPER_X[0] - .45 < p[0] < KEEPER_X[1] + .45) and p[1] < KEEPER_CLEAR_Y
+    return in_keeper_x(p[0]) and p[1] < KEEPER_CLEAR_Y
 
 
 def side_wall_ball(ball) -> bool:
@@ -527,7 +532,7 @@ class Mission6(Mission):
                 if float(np.dot(p-start, direction)) >= length:
                     break
                 mouth = POST_X[0]+.45 < x < POST_X[1]-.45
-                lead = KEEPER_STOP_LEAD if near_keeper((x, y_field)) else 0.
+                lead = KEEPER_STOP_LEAD if in_keeper_x(x) else 0.
                 if y < y_field + lead or not (x_limits[0] < x < x_limits[1]):
                     at_goal = mouth or y < y_field+lead+.05
                     self.log(f'[mission 6] push stopped at pitch/goal limit ({x:.2f},{y:.2f})')

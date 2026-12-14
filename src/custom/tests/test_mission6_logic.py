@@ -122,8 +122,10 @@ class KeeperTests(unittest.TestCase):
         mission = bare_mission()
         mission.stats = {'pushes': 0}
         mission.deadline = float('inf')
+        # Stops at the first estimate within KEEPER_STOP_LEAD of the limit
+        # (y 3.73 < 3.40 + 0.35); none of the later poses is read.
         track = iter([(9.25, 4.4, -math.pi/2), (9.25, 3.9, -math.pi/2), (9.25, 3.73, -math.pi/2)]
-                     + [(9.25, 1.9, -math.pi/2)] * 5)
+                     + [(9.25, 3.5, -math.pi/2)] * 5)
         mission._pose = lambda: next(track)
         mission.cmd_vel = lambda *a: None
         mission.nav = SimpleNamespace(stop=lambda: None)
@@ -131,6 +133,12 @@ class KeeperTests(unittest.TestCase):
             at_goal = mission._push(np.array([0., -1.]), 12.)
         self.assertTrue(at_goal)
         self.assertEqual(mission.stats['pushes'], 1)
+        self.assertEqual(len(list(track)), 5)
+
+    def test_push_beside_the_keeper_keeps_the_normal_limit(self):
+        self.assertFalse(m6.in_keeper_x(5.9))
+        self.assertFalse(m6.in_keeper_x(12.6))
+        self.assertTrue(m6.in_keeper_x(9.25))
 
 
 class SideWallTests(unittest.TestCase):
