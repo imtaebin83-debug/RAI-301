@@ -28,6 +28,7 @@ from custom.navigation import Navigator, wrap  # noqa: E402
 from custom.vision import BALL_RADIUS, PITCH_XY  # noqa: E402
 from custom.mission_6.sync_rgbd import SoccerRGBD as RGBD, body_xy  # noqa: E402
 from custom.mission_6 import kick as kick_policy  # noqa: E402
+from custom.mission_6 import keeper as keeper_timing  # noqa: E402
 
 # Public pitch geometry (README coordinate table).
 GOAL_CENTRE = np.array([9.25, 1.4])
@@ -1079,14 +1080,49 @@ class Mission6(Mission):
                  f'expected heading {math.degrees(shot):.0f}deg')
         self.stop()
         time.sleep(.3)
+        origin = np.array([x, y]) + np.array([[math.cos(now_yaw), -math.sin(now_yaw)],
+                                              [math.sin(now_yaw), math.cos(now_yaw)]]) @ np.array(rel)
+        self._keeper_wait(origin, shot)
+        started = self._sim_now()
+        self.log(f'[mission 6] kick start sim t={started if started is not None else float("nan"):.3f}')
         report = self.kick.run(rel, log=self.log)
         self.stats.setdefault('kick_reports', []).append(report)
         self.stats['pushes'] += 1
         time.sleep(1.5)                     # walking resumes 0.2 s after the last joint command
         self._check_run()
-        origin = np.array([x, y]) + np.array([[math.cos(now_yaw), -math.sin(now_yaw)],
-                                              [math.sin(now_yaw), math.cos(now_yaw)]]) @ np.array(rel)
         return self._after_kick(origin, shot)
+
+    def _sim_now(self):
+        """Simulator time (s) from the public /clock, or None."""
+        from rosgraph_msgs.msg import Clock
+        message = self.latest('/clock', Clock, timeout=.5)
+        return None if message is None else message.clock.sec + message.clock.nanosec * 1e-9
+
+    def _keeper_wait(self, origin, shot):
+        """Delay a goal-bound kick so the ball passes the keeper's band away
+        from the keeper (keeper.py). Without a good LiDAR fit, kick at once."""
+        tracker = getattr(self, 'keeper', None)
+        if tracker is None or not keeper_timing.goal_bound(origin, shot):
+            return
+        now = self._sim_now()
+        fit = None if now is None else tracker.fit(now)
+        if fit is None or not fit.good():
+            self.stats['keeper_no_fit'] = self.stats.get('keeper_no_fit', 0) + 1
+            self.log(f'[mission 6] keeper: no usable fit ({"no samples" if fit is None else fit.describe()}); '
+                     f'kick at once')
+            return
+        delay, margin = keeper_timing.plan_fire(fit, now, origin, shot)
+        self.log(f'[mission 6] keeper: {fit.describe()}; kick in {delay:.2f}s, margin {margin:.2f}s '
+                 f'(sim t={now:.3f}, ball ({origin[0]:.2f},{origin[1]:.2f}), heading {math.degrees(shot):.0f}deg)')
+        self.stats.setdefault('keeper_waits', []).append(round(delay, 2))
+        target = now + delay
+        until = time.monotonic() + 2 * delay + 1.
+        while time.monotonic() < until:
+            self._check_run()
+            current = self._sim_now()
+            if current is None or current >= target:
+                break
+            time.sleep(.005)
 
     def _wall_ball(self, ball):
         """The dribble plan would start from a blind stand-off (_wall_kick)."""
@@ -1378,6 +1414,12 @@ class Mission6(Mission):
                 self.log(f'[mission 6] kick policy {policies["kick"].name} loaded')
             self.nav = Navigator(self, None)
             self.sensor = RGBD(self, self.nav)
+            self.keeper = None
+            if self.kick is not None and os.environ.get('RAI_M6_KEEPER_TIMING', '1') != '0':
+                try:
+                    self.keeper = keeper_timing.KeeperTracker(self)
+                except Exception as exc:     # timing is optional; kicking still works
+                    self.log(f'[mission 6] keeper tracker unavailable: {exc}')
             while not self._expired():
                 if self.stats.get('kick_goal_assumed'):
                     return self.result(note='kick taken as scored after one look',

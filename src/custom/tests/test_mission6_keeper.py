@@ -1,0 +1,104 @@
+"""Mission 6 goalkeeper timing from LiDAR (custom/mission_6/keeper.py)."""
+import math
+import unittest
+
+import numpy as np
+
+from custom.mission_6 import keeper as k
+
+
+def keeper_x(t, period=3.0):
+    """The 12/4 keeper as measured (diagnostics only; tests stand in for it)."""
+    return 9.255 + 2.205 * math.sin(2 * math.pi * t / period)
+
+
+def box_face(centre, y=2.94, rng=None):
+    """LiDAR returns from the keeper's north face plus floor and a post."""
+    rng = rng or np.random.default_rng(0)
+    xs = np.linspace(centre - k.HALF_WIDTH, centre + k.HALF_WIDTH, 11)
+    zs = np.linspace(.4, 1.4, 6)
+    face = np.array([(x, y + rng.normal(0, .02), z) for x in xs for z in zs])
+    floor = np.column_stack((rng.uniform(6, 12, 50), rng.uniform(2, 4, 50), np.zeros(50)))
+    post = np.array([(6.82, 2.13, z) for z in np.linspace(.3, 1.9, 8)])
+    ball = np.array([(9.0, 3.05, .11)])
+    return np.vstack((face, floor, post, ball))
+
+
+class KeeperCentreTests(unittest.TestCase):
+    def test_centre_of_the_visible_face(self):
+        for centre in (7.05, 8.4, 9.255, 11.46):
+            self.assertAlmostEqual(k.keeper_centre(box_face(centre)), centre, delta=.03)
+
+    def test_nothing_in_the_band(self):
+        self.assertIsNone(k.keeper_centre(np.empty((0, 3))))
+        far = box_face(9.0, y=5.0)
+        self.assertIsNone(k.keeper_centre(far))
+
+    def test_a_post_alone_is_not_the_keeper(self):
+        post = np.array([(6.82, 2.2, z) for z in np.linspace(.3, 1.9, 12)])
+        self.assertIsNone(k.keeper_centre(post))
+
+
+class FitTests(unittest.TestCase):
+    def samples(self, start, seconds, period=3.0, noise=.04, drop=0.):
+        rng = np.random.default_rng(1)
+        t = np.arange(start, start + seconds, .1)
+        t = t[rng.uniform(size=len(t)) >= drop]
+        x = np.array([keeper_x(v, period) for v in t]) + rng.normal(0, noise, len(t))
+        x[::17] += .6                               # a few bad clusters
+        return t, x
+
+    def test_recovers_period_and_phase_late_in_a_run(self):
+        t, x = self.samples(140., 6.)
+        fit = k.fit_sine(t, x)
+        self.assertTrue(fit.good(), fit.describe())
+        self.assertAlmostEqual(fit.period, 3.0, delta=.05)
+        future = np.arange(146., 150., .05)
+        error = np.abs(fit(future) - [keeper_x(v) for v in future])
+        self.assertLess(error.max(), .25)
+
+    def test_other_periods(self):
+        for period in (2.0, 4.0):
+            t, x = self.samples(30., 6., period=period, drop=.3)
+            fit = k.fit_sine(t, x)
+            self.assertAlmostEqual(fit.period, period, delta=.08)
+
+    def test_too_short_is_not_good(self):
+        t, x = self.samples(10., 1.5)
+        fit = k.fit_sine(t, x)
+        self.assertFalse(fit.good())
+
+
+class PlanTests(unittest.TestCase):
+    def truth_fit(self):
+        t = np.arange(100., 106., .1)
+        return k.fit_sine(t, [keeper_x(v) for v in t])
+
+    def test_planned_kick_misses_the_keeper(self):
+        fit = self.truth_fit()
+        origin, heading = np.array([9.3, 6.8]), math.radians(-88)
+        for now in np.arange(106., 109., .37):
+            delay, margin = k.plan_fire(fit, now, origin, heading)
+            self.assertLessEqual(delay, k.MAX_WAIT_S)
+            self.assertGreater(margin, .3)
+            self.assertFalse(k.collides(fit, origin, heading, now + delay))
+
+    def test_some_firing_times_collide(self):
+        fit = self.truth_fit()
+        origin, heading = np.array([9.3, 6.8]), math.radians(-88)
+        hits = [k.collides(fit, origin, heading, f) for f in np.arange(106., 109., .05)]
+        self.assertTrue(any(hits))
+        self.assertFalse(all(hits))
+
+    def test_kick_wide_of_the_keeper_fires_at_once(self):
+        fit = self.truth_fit()
+        self.assertEqual(k.plan_fire(fit, 106., np.array([9.3, 6.8]), math.radians(0)), (0., math.inf))
+
+    def test_goal_bound(self):
+        self.assertTrue(k.goal_bound(np.array([9.3, 6.8]), math.radians(-80)))
+        self.assertFalse(k.goal_bound(np.array([9.3, 6.8]), math.radians(-10)))
+        self.assertFalse(k.goal_bound(np.array([9.3, 2.5]), math.radians(-90)))
+
+
+if __name__ == '__main__':
+    unittest.main()
