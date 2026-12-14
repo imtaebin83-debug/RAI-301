@@ -122,10 +122,11 @@ class KeeperTests(unittest.TestCase):
         mission = bare_mission()
         mission.stats = {'pushes': 0}
         mission.deadline = float('inf')
-        # Stops at the first estimate within KEEPER_STOP_LEAD of the limit
-        # (y 3.73 < 3.40 + 0.35); none of the later poses is read.
-        track = iter([(9.25, 4.4, -math.pi/2), (9.25, 3.9, -math.pi/2), (9.25, 3.73, -math.pi/2)]
-                     + [(9.25, 3.5, -math.pi/2)] * 5)
+        # Stops at the first estimate below KEEPER_CLEAR_Y + KEEPER_STOP_LEAD;
+        # none of the later poses is read.
+        stop_y = m6.KEEPER_CLEAR_Y + m6.KEEPER_STOP_LEAD - .01
+        track = iter([(9.25, 4.4, -math.pi/2), (9.25, 3.9, -math.pi/2), (9.25, stop_y, -math.pi/2)]
+                     + [(9.25, 1.9, -math.pi/2)] * 5)
         mission._pose = lambda: next(track)
         mission.cmd_vel = lambda *a: None
         mission.nav = SimpleNamespace(stop=lambda: None)

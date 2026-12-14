@@ -50,8 +50,11 @@ NORTH_SIDE_STAND_Y = 10.16  # >= 0.34 m clearance, for a sideways escape only
 KEEPER_X = (6.70, 11.81)
 KEEPER_Y = (2.25, 2.94)
 KEEPER_CLEAR_Y = 3.40
-KEEPER_STOP_LEAD = .35   # 12/14 m1/m2: pushes stopped at y 3.32-3.39 (estimate) ended with
-                          # the pelvis at y 3.10-3.14 (gait momentum + localizer offset)
+KEEPER_STOP_LEAD = 0.    # extra stop margin for mouth pushes. Pushes stopping at estimate
+                          # y 3.39 end with the pelvis at ~3.10 (gait momentum), which still
+                          # touches a ball resting at y 3.0-3.3 in front of the goal. With
+                          # .35 (12/15 k1/k2) such a ball could never be reached: 4 of 12 runs
+                          # repeated the same push until the 540 s budget. Keep 0.
 ROBOT_Y_FIELD = KEEPER_CLEAR_Y   # was 2.55 (and 1.75 in the mouth) before the keeper
 # --- Camera geometry (head camera pitch 15 deg in robot.yaml) -------------
 VIEW_RANGE = 2.3            # preferred stand-off: whole ball in view
