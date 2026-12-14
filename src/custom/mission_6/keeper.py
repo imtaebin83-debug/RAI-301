@@ -46,9 +46,9 @@ PERIODS = np.arange(1.5, 8.0001, .01)
 # Slow kicks (about 1 in 4, 3-4 m/s) arrive 0.5-1.5 s later; not modelled.
 BALL_V0 = 6.0
 BALL_DECEL = 1.5
-# Kick start (KickPolicy.run) to foot contact, s of sim time. Measured from
-# the 'kick start' log and truth ball motion; see KICK_CONTACT_NOTE.
-KICK_CONTACT_S = 1.0
+# Kick start (KickPolicy.run) to foot contact, s of sim time: 0.18-0.27 s,
+# mostly 0.25 (12/15 g1, 'kick start' log vs ball motion in the sim).
+KICK_CONTACT_S = .25
 CLEAR_MARGIN = .15            # extra x clearance between keeper box and ball
 MAX_WAIT_S = 3.5
 
