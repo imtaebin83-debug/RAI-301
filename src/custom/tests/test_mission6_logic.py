@@ -95,6 +95,44 @@ class KickPlanTests(unittest.TestCase):
         self.assertFalse(bare_mission()._wall_ball(np.array([9.25, 6.0])))
 
 
+class KeeperTests(unittest.TestCase):
+    """12/4 hidden rule: goalkeeper box x 6.70-11.81, y 2.25-2.94."""
+
+    def test_robot_targets_stay_north_of_the_keeper(self):
+        for p in ((9.25, 1.0), (7.0, 2.6), (11.5, 3.0), (6.2, 2.3)):
+            self.assertGreaterEqual(m6.clamp_robot(np.array(p))[1], m6.KEEPER_CLEAR_Y)
+        self.assertGreater(m6.KEEPER_CLEAR_Y - m6.KEEPER_Y[1], .4)
+        self.assertGreater(m6.GOAL_VIEW_Y, m6.KEEPER_CLEAR_Y)
+
+    def test_near_keeper(self):
+        self.assertTrue(m6.near_keeper((9.25, 3.2)))
+        self.assertTrue(m6.near_keeper((6.4, 3.0)))
+        self.assertFalse(m6.near_keeper((9.25, 3.5)))
+        self.assertFalse(m6.near_keeper((12.4, 2.6)))   # beside the goal, east of the sweep
+
+    def test_no_kick_from_inside_the_keeper_reach(self):
+        for ball in ((9.25, 3.15), (8.0, 3.2), (10.5, 3.25)):
+            plan = m6.kick_plan(np.array(ball))
+            if plan is not None:
+                aim, yaw, stand = plan
+                spot = np.array(ball) - np.array([math.cos(yaw), math.sin(yaw)]) * m6.KICK_X
+                self.assertFalse(m6.near_keeper(spot), ball)
+
+    def test_mouth_push_stops_before_the_keeper(self):
+        mission = bare_mission()
+        mission.stats = {'pushes': 0}
+        mission.deadline = float('inf')
+        track = iter([(9.25, 4.4, -math.pi/2), (9.25, 3.9, -math.pi/2), (9.25, 3.38, -math.pi/2)]
+                     + [(9.25, 1.9, -math.pi/2)] * 5)
+        mission._pose = lambda: next(track)
+        mission.cmd_vel = lambda *a: None
+        mission.nav = SimpleNamespace(stop=lambda: None)
+        with patch.object(m6.time, 'sleep', lambda s: None):
+            at_goal = mission._push(np.array([0., -1.]), 12.)
+        self.assertTrue(at_goal)
+        self.assertEqual(mission.stats['pushes'], 1)
+
+
 class SideWallTests(unittest.TestCase):
     def mission(self, pose):
         mission = bare_mission()
@@ -349,8 +387,26 @@ class AfterKickTests(unittest.TestCase):
         self.assertFalse(m6.on_post((6.73, 2.40)))      # in front of the post
         self.assertFalse(m6.on_post((9.25, 1.40)))
 
-    def test_unseen_ball_is_taken_as_scored(self):
+    def test_unseen_ball_is_looked_for_in_the_goal_and_field_first(self):
+        # 12/4 keeper: a blocked kick can leave the ball anywhere out of view.
         mission = self.mission(None)
+        calls = []
+        mission._look_into_goal = lambda ball, far=True: calls.append('goal') or None
+        mission._acquire = lambda *a, **k: calls.append('search') or np.array([7.4, 4.9])
+        np.testing.assert_allclose(mission._after_kick(), [7.4, 4.9])
+        self.assertEqual(calls, ['goal', 'search'])
+        self.assertNotIn('kick_goal_assumed', mission.stats)
+
+    def test_unseen_ball_seen_in_the_net_ends(self):
+        mission = self.mission(None)
+        mission._look_into_goal = lambda ball, far=True: np.array([9.0, 1.0])
+        mission._acquire = lambda *a, **k: self.fail('no search once the net shows the ball')
+        np.testing.assert_allclose(mission._after_kick(), [9.0, 1.0])
+
+    def test_ball_found_nowhere_is_taken_as_scored(self):
+        mission = self.mission(None)
+        mission._look_into_goal = lambda ball, far=True: None
+        mission._acquire = lambda *a, **k: None
         self.assertIsNone(mission._after_kick())
         self.assertTrue(mission.stats['kick_goal_assumed'])
 

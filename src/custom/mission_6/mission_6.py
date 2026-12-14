@@ -41,8 +41,16 @@ EAST_VIEW = (12.2, 4.2)
 ROBOT_X = (6.15, 12.35)     # pelvis >= 0.65 m from the side walls (contact tilts the head camera)
 ROBOT_Y_MAX = 9.8           # >= 0.7 m from the north wall
 NORTH_SIDE_STAND_Y = 10.16  # >= 0.34 m clearance, for a sideways escape only
-ROBOT_Y_FIELD = 2.55        # pelvis stays outside the goal unless between posts
-ROBOT_Y_MOUTH = 1.75
+# 12/4 hidden rule (README): a goalkeeper sweeps the goal mouth once per 3 s,
+# collision box x 6.70-11.81 (centre 7.05-11.46 +-0.35), y 2.25-2.94. It moves
+# up to ~4.6 m/s and is not pushed back: 12/14 g1 dev-south-east, a finishing
+# push walked the pelvis to (10.2, 3.1), the keeper hit the ball and then the
+# robot, which fell (respawn, +30 s). The pelvis never goes south of
+# KEEPER_CLEAR_Y: box edge + ~0.3 m body half width + ~0.15 m pose error.
+KEEPER_X = (6.70, 11.81)
+KEEPER_Y = (2.25, 2.94)
+KEEPER_CLEAR_Y = 3.40
+ROBOT_Y_FIELD = KEEPER_CLEAR_Y   # was 2.55 (and 1.75 in the mouth) before the keeper
 # --- Camera geometry (head camera pitch 15 deg in robot.yaml) -------------
 VIEW_RANGE = 2.3            # preferred stand-off: whole ball in view
 MIN_VIEW = 1.6              # nearest stand-off (near walls)
@@ -66,7 +74,7 @@ BACKUP_VX = -.16            # m/s backward walk (also the shared Navigator limit
 ALIGN_TOLERANCE = .08       # lateral ball offset accepted before a kick (ball radius 0.11 m)
 TURN_ALIGN_MAX = .35        # m lateral offset absorbed by kicking along the line through the ball
 STRAFE_GAIN = .6            # s*m/s per m of offset; 1.2 moved 1.6-1.9x the offset (12/2 dev-centre)
-GOAL_VIEW_Y = 3.4           # stand here to look into the net from ~2 m
+GOAL_VIEW_Y = 3.7           # look into the net from ~2.5 m (3.4 before the keeper; goto tolerance .3)
 GOAL_FAR_VIEW_Y = 6.8       # first look from ~5-6 m: 12/12 in-goal ball seen 3/3 at 5.7-8.8 m,
                             # ~1/8 at 2.6-4.4 m (standing camera misses the near floor)
 STUCK_CYCLES = 2            # cycles on the same estimate without a push before rejecting it
@@ -79,7 +87,9 @@ STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error
 # pelvis heading, so the robot lines up rotated by that much.
 KICK_X = .33                # m: stop with the ball this far ahead of the pelvis
 KICK_RANGE = 6.5            # m from the shot target: farther, +-10 deg misses the mouth
-KICK_MAX = 2                # kicks per run; then dribble only
+KICK_MAX = 4                # kicks per run; then dribble only. 2 before the keeper: past
+                            # goal crossings (74, no keeper) replayed against it give ~30 %
+                            # blocked for kicks but ~all for pushed (slow) balls.
 # Wall balls: the dribble stand-off is in the camera blind zone, and blind
 # wall pushes cost 100-300 s (12/13 q1: dev-default 439 s, dev-north-west
 # 540 s FAIL after the ball was pushed to (7.5, 9.0)). From the north-wall
@@ -210,11 +220,18 @@ def kick_plan(ball, wall=False):
         aim = unit(target - ball)
         yaw = math.atan2(aim[1], aim[0]) - offset
         facing = np.array([math.cos(yaw), math.sin(yaw)])
+        if near_keeper(ball - facing*KICK_X):
+            continue        # the pelvis would kick from inside the keeper's reach
         for distance in standoffs:
             stand = ball - facing*distance
             if np.allclose(clamp_robot(stand), stand, atol=1e-6):
                 return aim, yaw, stand
     return None
+
+
+def near_keeper(p) -> bool:
+    """Pelvis at ``p`` within reach of the goalkeeper's sweep."""
+    return (KEEPER_X[0] - .45 < p[0] < KEEPER_X[1] + .45) and p[1] < KEEPER_CLEAR_Y
 
 
 def side_wall_ball(ball) -> bool:
@@ -410,7 +427,7 @@ class Mission6(Mission):
         centre = math.atan2(7.0-y, 9.25-x)
         near_offsets = (0., -.45, .45)
         far_offsets = (-.9, .9, -1.35, 1.35, math.pi)
-        vantages = (EAST_VIEW, (9.25, 3.3), (6.5, 4.2), (6.5, 9.4), (12.1, 9.4))
+        vantages = (EAST_VIEW, (9.25, GOAL_VIEW_Y), (6.5, 4.2), (6.5, 9.4), (12.1, 9.4))
         if from_entry:
             ball = self._scan([centre+o for o in near_offsets])
             if ball is not None:
@@ -508,7 +525,7 @@ class Mission6(Mission):
                 if float(np.dot(p-start, direction)) >= length:
                     break
                 mouth = POST_X[0]+.45 < x < POST_X[1]-.45
-                if y < (ROBOT_Y_MOUTH if mouth else y_field) or not (x_limits[0] < x < x_limits[1]):
+                if y < y_field or not (x_limits[0] < x < x_limits[1]):
                     at_goal = mouth or y < y_field+.05
                     self.log(f'[mission 6] push stopped at pitch/goal limit ({x:.2f},{y:.2f})')
                     break
@@ -957,7 +974,7 @@ class Mission6(Mission):
         if toward_goal:
             extra, speed = (12. if to_line < FINISH_RANGE else DRIBBLE_SEGMENT), PUSH_SPEED
             if later and to_line < FINISH_RANGE:
-                extra = max(DRIBBLE_SEGMENT, (ball[1] - ROBOT_Y_MOUTH + .18) / -direction[1])
+                extra = max(DRIBBLE_SEGMENT, (ball[1] - ROBOT_Y_FIELD + .18) / -direction[1])
         else:
             extra, speed = NUDGE_THROUGH, NUDGE_SPEED      # free it from the wall gently
         self.log(f'[mission 6] {"kick" if toward_goal else "nudge"} {ahead+extra:.1f} m at {speed:.2f} m/s, '
@@ -1090,7 +1107,17 @@ class Mission6(Mission):
             # ball 0.5 m; it lay below the image and was taken as scored (FAIL).
             fresh = self._look_at_spot(origin)
         if fresh is None:
-            self.log('[mission 6] after kick: no ball in view towards the goal; taking the kick as scored')
+            # Before the keeper every official-sim kick toward the goal scored,
+            # so an unseen ball was taken as scored. The keeper blocks ~30 %
+            # and can knock the ball out of view: check the net (detected on
+            # the first look since the net mask, a489a8e), then search.
+            self.log('[mission 6] after kick: no ball in view; looking into the goal before searching')
+            fresh = self._look_into_goal(GOAL_CENTRE)
+            if fresh is None:
+                self.stats['reacquisitions'] += 1
+                fresh = self._acquire()
+        if fresh is None:
+            self.log('[mission 6] after kick: ball not found in the goal or the field; taking the kick as scored')
             self.stats['kick_goal_assumed'] = True
             return None
         if in_goal(fresh):
