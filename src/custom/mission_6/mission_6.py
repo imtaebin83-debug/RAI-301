@@ -143,6 +143,9 @@ CLEAR_KICK_MAX_X = SIDE_PUSH_X[1] - .02    # kick spot at least 0.30 m from the 
 CLEAR_KICK_PRE = .60             # m south of the kick spot, walked in diagonally (low beside
                                  # the goal the localizer dropped out: 12/15 u1/u2 y 1.5-2.1)
 CLEAR_KICKS_MAX = 3
+CLEAR_KICK_BALL_MAX_X = 12.72    # ball touching the wall (x ~12.8): the kicking foot cannot get
+                                 # past it (12/15 e1/e2: 2 misses, 1 nudge, then a fall at the wall);
+                                 # balls at x 12.59-12.65 were all kicked back into the field
 KICK_BOX = ((.22, .45), (-.22, .22))   # accepted pelvis-frame ball offset at the kick
 KICK_STOP_LEAD = .05        # m: the gait keeps moving this much after a stop command
 KICK_ALIGN = .05            # m lateral camera offset accepted before the blind approach
@@ -1315,7 +1318,8 @@ class Mission6(Mission):
         CLEAR_KICK_HEADING). Returns the new estimate, or NO_KICK."""
         if (getattr(self, 'kick', None) is None
                 or self.stats.get('clear_kicks', 0) >= CLEAR_KICKS_MAX
-                or not CLEAR_KICK_Y[0] <= ball[1] <= CLEAR_KICK_Y[1]):
+                or not CLEAR_KICK_Y[0] <= ball[1] <= CLEAR_KICK_Y[1]
+                or ball[0] > CLEAR_KICK_BALL_MAX_X):
             return NO_KICK
         yaw = CLEAR_KICK_HEADING - kick_policy.heading_offset(KICK_X, 0.)
         facing = np.array([math.cos(yaw), math.sin(yaw)])

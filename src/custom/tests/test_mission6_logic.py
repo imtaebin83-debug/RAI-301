@@ -228,7 +228,7 @@ class EastWallClearTests(unittest.TestCase):
         return mission
 
     def test_ball_on_the_east_wall_is_kicked_north_west(self):
-        ball = np.array([12.84, 3.0])
+        ball = np.array([12.65, 3.0])
         yaw = m6.CLEAR_KICK_HEADING - m6.kick_policy.heading_offset(m6.KICK_X, 0.)
         spot = ball - m6.KICK_X * np.array([math.cos(yaw), math.sin(yaw)])
         mission = self.mission([(spot[0], spot[1], yaw)])
@@ -246,14 +246,18 @@ class EastWallClearTests(unittest.TestCase):
     def test_corner_ball_starts_clear_of_the_side_net(self):
         mission = self.mission([(12.68, 1.9, 1.04)])
         with patch.object(m6.time, 'sleep', lambda s: None):
-            mission._east_wall_clear(np.array([12.8, 2.3]))
+            mission._east_wall_clear(np.array([12.7, 2.3]))
         self.assertGreater(mission.calls[0][1][0], 12.2)
 
     def test_ball_not_where_expected_is_not_kicked(self):
         mission = self.mission([(12.3, 2.0, 1.04)])
-        result = mission._east_wall_clear(np.array([12.84, 3.0]))
+        result = mission._east_wall_clear(np.array([12.65, 3.0]))
         self.assertIs(result, m6.NO_KICK)
         self.assertFalse([c for c in mission.calls if c[0] == 'kick'])
+
+    def test_ball_touching_the_wall_is_pushed_instead(self):
+        mission = self.mission([])
+        self.assertIs(mission._east_wall_clear(np.array([12.80, 3.0])), m6.NO_KICK)
 
     def test_low_ball_behind_the_goal_line_is_left_alone(self):
         mission = self.mission([])
