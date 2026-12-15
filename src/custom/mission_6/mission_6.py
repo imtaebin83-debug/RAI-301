@@ -312,19 +312,23 @@ def side_wall_ball(ball) -> bool:
 
 
 BESIDE_GOAL_X = (KEEPER_X[0] - .15, KEEPER_X[1] + .15)   # the keeper box never touches the ball
-BESIDE_GOAL_MAX_Y = KEEPER_CLEAR_Y + .2
+BESIDE_GOAL_MAX_Y = 5.0      # from here down, _plan's only stand-offs (pelvis x <= ROBOT_X[1])
+                             # push the ball south into the dead spot beside the goal (12/16 z4/z5:
+                             # escaped to (12.07-12.24, 3.66), then nudged back at -83..-96 deg)
 BESIDE_GOAL_SLANT = .35      # escape push: m towards the field centre per m north, so the ball
                              # lands where a goal kick spot exists (kick spots need pelvis
                              # x <= ROBOT_X[1]; a ball at x >= ~12.0 has none)
-BESIDE_GOAL_SETTLE_S = 2.5   # after that push: at 0.36 m/s the ball rolled 4.4 m for 3 s and was
-                             # located mid-roll, 1.3 m short; the walk to the next stand-off
-                             # then knocked it against the east wall (12/16 z2)
+BESIDE_GOAL_SETTLE_S = 3.   # after that push: the ball rolled 4.4 m for 3 s and was located
+                             # mid-roll, 1.3 m short; the walk to the next stand-off then knocked
+                             # it against the east wall (12/16 z2). At NUDGE_SPEED it moved only
+                             # 0.5-1.7 m (z3-z5), so the push speed stays 0.36 m/s
 
 
 def beside_goal_ball(ball) -> bool:
     """Resting in front of the goal line beside the goal: out of the keeper's
     reach, below the pelvis limit KEEPER_CLEAR_Y, and with no kick spot.
-    12/16 ev1 eval-0: (12.13, 3.08), every push stopped at y 3.37 short of it."""
+    12/16 ev1 eval-0: (12.13, 3.08), every push stopped at y 3.37 short of it.
+    Up to BESIDE_GOAL_MAX_Y the escape repeats until the ball is clear."""
     return ((ball[0] > BESIDE_GOAL_X[1] or ball[0] < BESIDE_GOAL_X[0])
             and GOAL_LINE_Y < ball[1] < BESIDE_GOAL_MAX_Y and not side_wall_ball(ball))
 
@@ -1429,7 +1433,7 @@ class Mission6(Mission):
             return ball
         direction = displacement / distance
         self._face(math.atan2(direction[1], direction[0]), timeout=8.)
-        at_goal = self._push(direction, distance + NUDGE_THROUGH, NUDGE_SPEED if slant else .36,
+        at_goal = self._push(direction, distance + NUDGE_THROUGH, .36,
                              x_limits=SIDE_PUSH_X, y_field=SIDE_ESCAPE_MIN_Y - .1)
         if slant:
             time.sleep(BESIDE_GOAL_SETTLE_S)

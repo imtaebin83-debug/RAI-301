@@ -247,7 +247,8 @@ class SideWallTests(unittest.TestCase):
         self.assertTrue(m6.beside_goal_ball(np.array([12.13, 3.08])))
         self.assertTrue(m6.beside_goal_ball(np.array([6.40, 3.20])))
         self.assertFalse(m6.beside_goal_ball(np.array([11.50, 3.10])))   # keeper can reach it
-        self.assertFalse(m6.beside_goal_ball(np.array([12.13, 4.00])))   # normal play
+        self.assertTrue(m6.beside_goal_ball(np.array([12.07, 3.66])))    # z4/z5 after one escape
+        self.assertFalse(m6.beside_goal_ball(np.array([12.13, 5.50])))   # normal play
         self.assertFalse(m6.beside_goal_ball(np.array([12.60, 3.00])))   # side wall case
         self.assertFalse(m6.beside_goal_ball(np.array([12.13, 1.90])))   # behind the line
 
@@ -268,7 +269,7 @@ class SideWallTests(unittest.TestCase):
         push = [c for c in mission.calls if c[0] == 'push'][0]
         self.assertGreater(push[1][1], .9)
         self.assertLess(push[1][0], -.25)                            # towards the field centre
-        self.assertEqual(push[2]['speed'], m6.NUDGE_SPEED)
+        self.assertEqual(push[2]['speed'], .36)
 
     def test_beside_the_goal_ball_skips_the_kick_and_escapes(self):
         mission = self.mission((12.6, 1.8, math.pi/2))
