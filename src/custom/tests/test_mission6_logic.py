@@ -256,13 +256,19 @@ class SideWallTests(unittest.TestCase):
         start_y = ball[1] - m6.SIDE_RUNUP
         stand_x = min(m6.SIDE_ESCAPE_X[1] - .1, ball[0] + .05 + m6.BESIDE_GOAL_SLANT * m6.SIDE_RUNUP)
         mission = self.mission((stand_x, start_y, math.pi/2))
-        mission._side_wall_escape(ball)
+        mission._push = lambda direction, length, speed=None, **k: mission.calls.append(
+            ('push', direction, dict(k, speed=speed))) or False
+        sleeps = []
+        with patch.object(m6.time, 'sleep', sleeps.append):
+            mission._side_wall_escape(ball)
+        self.assertIn(m6.BESIDE_GOAL_SETTLE_S, sleeps)               # ball still rolling
         gotos = [c[1] for c in mission.calls if c[0] == 'goto']
         self.assertAlmostEqual(gotos[-1][0], stand_x)
         self.assertGreater(gotos[-1][0] - .25, m6.KEEPER_X[1])     # body clear of the keeper box
         push = [c for c in mission.calls if c[0] == 'push'][0]
         self.assertGreater(push[1][1], .9)
         self.assertLess(push[1][0], -.25)                            # towards the field centre
+        self.assertEqual(push[2]['speed'], m6.NUDGE_SPEED)
 
     def test_beside_the_goal_ball_skips_the_kick_and_escapes(self):
         mission = self.mission((12.6, 1.8, math.pi/2))

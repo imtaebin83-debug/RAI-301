@@ -316,6 +316,9 @@ BESIDE_GOAL_MAX_Y = KEEPER_CLEAR_Y + .2
 BESIDE_GOAL_SLANT = .35      # escape push: m towards the field centre per m north, so the ball
                              # lands where a goal kick spot exists (kick spots need pelvis
                              # x <= ROBOT_X[1]; a ball at x >= ~12.0 has none)
+BESIDE_GOAL_SETTLE_S = 2.5   # after that push: at 0.36 m/s the ball rolled 4.4 m for 3 s and was
+                             # located mid-roll, 1.3 m short; the walk to the next stand-off
+                             # then knocked it against the east wall (12/16 z2)
 
 
 def beside_goal_ball(ball) -> bool:
@@ -1426,8 +1429,10 @@ class Mission6(Mission):
             return ball
         direction = displacement / distance
         self._face(math.atan2(direction[1], direction[0]), timeout=8.)
-        at_goal = self._push(direction, distance + NUDGE_THROUGH, .36,
+        at_goal = self._push(direction, distance + NUDGE_THROUGH, NUDGE_SPEED if slant else .36,
                              x_limits=SIDE_PUSH_X, y_field=SIDE_ESCAPE_MIN_Y - .1)
+        if slant:
+            time.sleep(BESIDE_GOAL_SETTLE_S)
         return self._observe_after_push(ball, direction, at_goal)
 
     def _wall_kick(self, ball, direction, stand):
