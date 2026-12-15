@@ -212,6 +212,54 @@ class SideWallTests(unittest.TestCase):
         self.assertLess(push[2]['x_limits'][0], 5.95)
 
 
+class EastWallClearTests(unittest.TestCase):
+    def mission(self, poses):
+        mission = bare_mission()
+        mission.stats = {'pushes': 0, 'reacquisitions': 0}
+        mission.kick = SimpleNamespace(run=lambda rel, log=None: mission.calls.append(('kick', rel)) or {})
+        mission.calls = []
+        track = iter(poses)
+        mission._pose = lambda: next(track)
+        mission._goto = lambda *a, **k: mission.calls.append(('goto', a)) or True
+        mission._face = lambda *a, **k: True
+        mission.stop = lambda: None
+        mission._check_run = lambda: None
+        mission._look_at_spot = lambda spot: np.array([10.0, 6.0])
+        return mission
+
+    def test_ball_on_the_east_wall_is_kicked_north_west(self):
+        ball = np.array([12.84, 3.0])
+        yaw = m6.CLEAR_KICK_HEADING - m6.kick_policy.heading_offset(m6.KICK_X, 0.)
+        spot = ball - m6.KICK_X * np.array([math.cos(yaw), math.sin(yaw)])
+        mission = self.mission([(spot[0], spot[1], yaw)])
+        with patch.object(m6.time, 'sleep', lambda s: None):
+            fresh = mission._east_wall_clear(ball)
+        np.testing.assert_allclose(fresh, [10.0, 6.0])
+        gotos = [c[1] for c in mission.calls if c[0] == 'goto']
+        self.assertLess(gotos[0][1], spot[1] - .5)          # from the south
+        self.assertLessEqual(gotos[1][0], m6.CLEAR_KICK_MAX_X)
+        self.assertGreater(m6.SIDE_PUSH_X[1] + .28 - gotos[1][0], .29)   # >= 0.29 m from the wall
+        kick = [c for c in mission.calls if c[0] == 'kick'][0]
+        self.assertAlmostEqual(kick[1][0], m6.KICK_X, delta=.02)
+        self.assertAlmostEqual(kick[1][1], 0., delta=.03)
+
+    def test_corner_ball_starts_clear_of_the_side_net(self):
+        mission = self.mission([(12.68, 1.9, 1.04)])
+        with patch.object(m6.time, 'sleep', lambda s: None):
+            mission._east_wall_clear(np.array([12.8, 2.3]))
+        self.assertGreater(mission.calls[0][1][0], 12.2)
+
+    def test_ball_not_where_expected_is_not_kicked(self):
+        mission = self.mission([(12.3, 2.0, 1.04)])
+        result = mission._east_wall_clear(np.array([12.84, 3.0]))
+        self.assertIs(result, m6.NO_KICK)
+        self.assertFalse([c for c in mission.calls if c[0] == 'kick'])
+
+    def test_low_ball_behind_the_goal_line_is_left_alone(self):
+        mission = self.mission([])
+        self.assertIs(mission._east_wall_clear(np.array([12.8, 1.4])), m6.NO_KICK)
+
+
 class AlignAndRecoveryTests(unittest.TestCase):
     def test_later_shot_checks_the_scoring_depth_inside_the_posts(self):
         mission = bare_mission()

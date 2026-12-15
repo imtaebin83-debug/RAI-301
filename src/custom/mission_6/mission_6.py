@@ -131,6 +131,18 @@ SIDE_DESCENT_X = ((ROBOT_X[0] + SIDE_ESCAPE_X[0]) / 2,    # walk down beside the
                   (ROBOT_X[1] + SIDE_ESCAPE_X[1]) / 2)    # the wall: 12/15 k1 drifted to x 12.0 at
                                                           # y 2.5, inside the keeper's sweep
 SIDE_RUNUP = 1.3            # m south of the ball before the push north
+# East-wall balls: the robot can only stand west of a ball against the east
+# wall, so no push moves it west (12/14-15: pushes slid it 0.1-0.6 m north
+# along the wall per cycle; wall-east stress 1/12 PASS) and no kick reaches
+# the goal (the kick heads ~60 deg left of the pelvis: from the wall only
+# -15..135 deg). A clearing kick to the north-west puts it back in the field
+# (fast kicks reach the north wall, which _escape_north_wall handles).
+CLEAR_KICK_HEADING = math.radians(120.)
+CLEAR_KICK_Y = (2.0, 8.0)        # ball y: room for the approach from the south
+CLEAR_KICK_MAX_X = SIDE_PUSH_X[1] - .02    # kick spot at least 0.30 m from the wall
+CLEAR_KICK_PRE = .60             # m south of the kick spot, walked in diagonally (low beside
+                                 # the goal the localizer dropped out: 12/15 u1/u2 y 1.5-2.1)
+CLEAR_KICKS_MAX = 3
 KICK_BOX = ((.22, .45), (-.22, .22))   # accepted pelvis-frame ball offset at the kick
 KICK_STOP_LEAD = .05        # m: the gait keeps moving this much after a stop command
 KICK_ALIGN = .05            # m lateral camera offset accepted before the blind approach
@@ -965,6 +977,10 @@ class Mission6(Mission):
             if fresh is not NO_KICK:
                 return fresh
         if side_wall_ball(ball):
+            if ball[0] > GOAL_CENTRE[0]:
+                fresh = self._east_wall_clear(ball)
+                if fresh is not NO_KICK:
+                    return fresh
             return self._side_wall_escape(ball)
         direction, stand, toward_goal = self._plan(ball)
         later = self.stats['pushes'] > 0
@@ -1293,6 +1309,55 @@ class Mission6(Mission):
         direction = displacement / distance
         at_goal = self._push(direction, distance + NUDGE_THROUGH, .36)
         return self._observe_after_push(ball, direction, at_goal)
+
+    def _east_wall_clear(self, ball):
+        """Kick a ball off the east wall towards the north-west (see
+        CLEAR_KICK_HEADING). Returns the new estimate, or NO_KICK."""
+        if (getattr(self, 'kick', None) is None
+                or self.stats.get('clear_kicks', 0) >= CLEAR_KICKS_MAX
+                or not CLEAR_KICK_Y[0] <= ball[1] <= CLEAR_KICK_Y[1]):
+            return NO_KICK
+        yaw = CLEAR_KICK_HEADING - kick_policy.heading_offset(KICK_X, 0.)
+        facing = np.array([math.cos(yaw), math.sin(yaw)])
+        spot = ball - KICK_X * facing
+        spot[0] = min(spot[0], CLEAR_KICK_MAX_X)
+        pre_y = spot[1] - CLEAR_KICK_PRE
+        # Beside the goal stay well east of the side net (x 11.74).
+        pre_x = ROBOT_X[1] if pre_y < GOAL_LINE_Y + .3 else min(ROBOT_X[1], spot[0] - .30)
+        pre = np.array([pre_x, pre_y])
+        self.stats['clear_kicks'] = self.stats.get('clear_kicks', 0) + 1
+        self.log(f'[mission 6] east wall: clearing kick, ball ({ball[0]:.2f},{ball[1]:.2f}) from '
+                 f'({spot[0]:.2f},{spot[1]:.2f}) via ({pre[0]:.2f},{pre[1]:.2f}), pelvis heading '
+                 f'{math.degrees(yaw):.0f}deg')
+        if not self._goto(*pre, tolerance=.2, timeout=40.):
+            return NO_KICK
+        self._face(math.atan2(*(spot - pre)[::-1]), timeout=8.)
+        if not self._goto(*spot, tolerance=.08, timeout=15., speed=.2):
+            return NO_KICK
+        self._face(yaw, timeout=8.)
+        x, y, now_yaw = self._pose()
+        d = ball - np.array([x, y])
+        rel = (math.cos(now_yaw)*d[0] + math.sin(now_yaw)*d[1],
+               -math.sin(now_yaw)*d[0] + math.cos(now_yaw)*d[1])
+        if not (KICK_BOX[0][0] <= rel[0] <= KICK_BOX[0][1] and KICK_BOX[1][0] <= rel[1] <= KICK_BOX[1][1]):
+            self.log(f'[mission 6] east wall: ball at {rel[0]:.2f} m ahead, {rel[1]:+.2f} m left; no clearing kick')
+            return NO_KICK
+        shot = now_yaw + kick_policy.heading_offset(*rel)
+        self.log(f'[mission 6] east wall: kick from ({x:.2f},{y:.2f}), ball {rel[0]:.2f} m ahead, '
+                 f'{rel[1]:+.2f} m left, expected heading {math.degrees(shot):.0f}deg')
+        self.stop()
+        time.sleep(.3)
+        report = self.kick.run(rel, log=self.log)
+        self.stats.setdefault('kick_reports', []).append(report)
+        self.stats['pushes'] += 1
+        time.sleep(1.5)
+        self._check_run()
+        landing = clamp_robot(ball + 4.0 * np.array([math.cos(shot), math.sin(shot)]))
+        fresh = self._look_at_spot(landing)
+        if fresh is None:
+            self.stats['reacquisitions'] += 1
+            fresh = self._acquire()
+        return fresh
 
     def _side_wall_escape(self, ball):
         """Free a ball lying against a side wall (see SIDE_ESCAPE_X)."""
