@@ -39,6 +39,9 @@ STRESS = {
     # Beside the goal, where the keeper knocked goal-bound balls (12/15 n1/n2).
     'goal-side-east': [12.78, 2.60],
     'goal-side-west': [5.72, 2.60],
+    # Beside the goal off the wall, out of the keeper's reach (12/16 ev1 eval-0).
+    'goal-side-east-inner': [12.14, 3.10],
+    'goal-side-west-inner': [6.36, 3.10],
     # Resting in front of the goal, just outside the keeper's box (y <= 2.94).
     'mouth-west': [7.60, 3.12],
     'mouth-centre': [9.00, 3.12],

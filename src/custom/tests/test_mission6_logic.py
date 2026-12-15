@@ -242,6 +242,34 @@ class SideWallTests(unittest.TestCase):
         push = [c for c in mission.calls if c[0] == 'push'][0]
         self.assertGreater(push[1][1], .9)
 
+    def test_ball_beside_the_goal_off_the_wall(self):
+        # 12/16 ev1 eval-0: (12.13, 3.08) - no kick spot, pushes stopped short at y 3.37.
+        self.assertTrue(m6.beside_goal_ball(np.array([12.13, 3.08])))
+        self.assertTrue(m6.beside_goal_ball(np.array([6.40, 3.20])))
+        self.assertFalse(m6.beside_goal_ball(np.array([11.50, 3.10])))   # keeper can reach it
+        self.assertFalse(m6.beside_goal_ball(np.array([12.13, 4.00])))   # normal play
+        self.assertFalse(m6.beside_goal_ball(np.array([12.60, 3.00])))   # side wall case
+        self.assertFalse(m6.beside_goal_ball(np.array([12.13, 1.90])))   # behind the line
+
+    def test_ball_beside_the_goal_is_pushed_north_west_from_outside_the_keeper_reach(self):
+        ball = np.array([12.13, 3.08])
+        start_y = ball[1] - m6.SIDE_RUNUP
+        stand_x = min(m6.SIDE_ESCAPE_X[1] - .1, ball[0] + .05 + m6.BESIDE_GOAL_SLANT * m6.SIDE_RUNUP)
+        mission = self.mission((stand_x, start_y, math.pi/2))
+        mission._side_wall_escape(ball)
+        gotos = [c[1] for c in mission.calls if c[0] == 'goto']
+        self.assertAlmostEqual(gotos[-1][0], stand_x)
+        self.assertGreater(gotos[-1][0] - .25, m6.KEEPER_X[1])     # body clear of the keeper box
+        push = [c for c in mission.calls if c[0] == 'push'][0]
+        self.assertGreater(push[1][1], .9)
+        self.assertLess(push[1][0], -.25)                            # towards the field centre
+
+    def test_beside_the_goal_ball_skips_the_kick_and_escapes(self):
+        mission = self.mission((12.6, 1.8, math.pi/2))
+        mission.stats.update(cycles=1, kicks=0)
+        mission._side_wall_escape = lambda ball: 'escape'
+        self.assertEqual(mission._cycle(np.array([12.13, 3.08])), 'escape')
+
     def test_west_wall_ball_is_also_pushed_north(self):
         mission = self.mission((6.0, 2.6, math.pi/2))
         mission._side_wall_escape(np.array([5.95, 3.9]))

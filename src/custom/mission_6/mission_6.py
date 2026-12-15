@@ -311,6 +311,21 @@ def side_wall_ball(ball) -> bool:
             and ball[1] > GOAL_LINE_Y and not in_goal(ball))
 
 
+BESIDE_GOAL_X = (KEEPER_X[0] - .15, KEEPER_X[1] + .15)   # the keeper box never touches the ball
+BESIDE_GOAL_MAX_Y = KEEPER_CLEAR_Y + .2
+BESIDE_GOAL_SLANT = .35      # escape push: m towards the field centre per m north, so the ball
+                             # lands where a goal kick spot exists (kick spots need pelvis
+                             # x <= ROBOT_X[1]; a ball at x >= ~12.0 has none)
+
+
+def beside_goal_ball(ball) -> bool:
+    """Resting in front of the goal line beside the goal: out of the keeper's
+    reach, below the pelvis limit KEEPER_CLEAR_Y, and with no kick spot.
+    12/16 ev1 eval-0: (12.13, 3.08), every push stopped at y 3.37 short of it."""
+    return ((ball[0] > BESIDE_GOAL_X[1] or ball[0] < BESIDE_GOAL_X[0])
+            and GOAL_LINE_Y < ball[1] < BESIDE_GOAL_MAX_Y and not side_wall_ball(ball))
+
+
 def unit(v):
     n = float(np.linalg.norm(v))
     return v/n if n > 1e-6 else np.array([0., -1.])
@@ -997,8 +1012,8 @@ class Mission6(Mission):
             fresh = self._kick_cycle(ball)
             if fresh is not NO_KICK:
                 return fresh
-        if side_wall_ball(ball):
-            if ball[0] > GOAL_CENTRE[0]:
+        if side_wall_ball(ball) or beside_goal_ball(ball):
+            if side_wall_ball(ball) and ball[0] > GOAL_CENTRE[0]:
                 fresh = self._east_wall_clear(ball)
                 if fresh is not NO_KICK:
                     return fresh
@@ -1393,8 +1408,11 @@ class Mission6(Mission):
         start_y = max(SIDE_ESCAPE_MIN_Y, float(ball[1]) - SIDE_RUNUP)
         approach_x = SIDE_DESCENT_X[1] if east else SIDE_DESCENT_X[0]
         # Pelvis on, or just wall-side of, the ball line: contact then rolls it off the wall.
-        stand_x = (min(SIDE_ESCAPE_X[1] - .1, float(ball[0]) + .05) if east
-                   else max(SIDE_ESCAPE_X[0] + .1, float(ball[0]) - .05))
+        # A ball beside the goal but off the wall is pushed north and towards the field centre.
+        slant = BESIDE_GOAL_SLANT if beside_goal_ball(ball) else 0.
+        offset = .05 + slant * (float(ball[1]) - start_y)
+        stand_x = (min(SIDE_ESCAPE_X[1] - .1, float(ball[0]) + offset) if east
+                   else max(SIDE_ESCAPE_X[0] + .1, float(ball[0]) - offset))
         self.log(f'[mission 6] side wall escape: ball ({ball[0]:.2f},{ball[1]:.2f}) via ({stand_x:.2f},{start_y:.2f})')
         if not self._goto(approach_x, start_y, tolerance=.3, timeout=25.):
             return ball
@@ -1402,7 +1420,8 @@ class Mission6(Mission):
             return ball
         displacement = ball - np.array(self._pose()[:2])
         distance = float(np.linalg.norm(displacement))
-        if not (.48 <= distance <= 1.8 and displacement[1] > .45 and abs(displacement[0]) < .35):
+        if not (.48 <= distance <= 1.8 and displacement[1] > .45
+                and abs(displacement[0]) < .35 + slant * displacement[1]):
             self.log('[mission 6] side wall escape: no run-up behind the ball')
             return ball
         direction = displacement / distance
