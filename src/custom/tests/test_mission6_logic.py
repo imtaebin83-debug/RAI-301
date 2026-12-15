@@ -753,3 +753,38 @@ class RespawnRestartTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ApproachBlindTests(unittest.TestCase):
+    """Simulated gait: body-frame cmd_vel integrated on a fake clock."""
+
+    def walk(self, ahead, lateral):
+        mission = bare_mission()
+        state = {'pose': np.array([0., 0., 0.]), 'vel': (0., 0., 0.), 't': 0.}
+
+        def sleep(dt):
+            vx, vy, w = state['vel']
+            x, y, th = state['pose']
+            state['pose'] = np.array([x + (vx*math.cos(th) - vy*math.sin(th))*dt,
+                                      y + (vx*math.sin(th) + vy*math.cos(th))*dt, th + w*dt])
+            state['t'] += dt
+        mission.deadline = float('inf')
+        mission.nav = SimpleNamespace(stop=lambda: state.update(vel=(0., 0., 0.)))
+        mission.cmd_vel = lambda vx, vy, w: state.update(vel=(vx, vy, w))
+        mission._pose = lambda: tuple(state['pose'])
+        fake_time = SimpleNamespace(monotonic=lambda: state['t'], sleep=sleep)
+        with patch.object(m6, 'time', fake_time):
+            rel = mission._approach_blind(0., ahead, lateral)
+        return rel, state['pose']
+
+    def test_remaining_camera_offset_is_walked_off_sideways(self):
+        rel, pose = self.walk(2.0, .12)
+        self.assertIsNotNone(rel)
+        self.assertLess(abs(rel[1]), .04)
+        self.assertGreater(pose[1], .08)
+        self.assertTrue(m6.KICK_BOX[0][0] <= rel[0] <= m6.KICK_BOX[0][1])
+
+    def test_aligned_ball_keeps_the_start_line(self):
+        rel, pose = self.walk(2.0, 0.)
+        self.assertIsNotNone(rel)
+        self.assertLess(abs(pose[1]), .01)

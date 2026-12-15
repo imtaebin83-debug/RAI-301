@@ -154,8 +154,10 @@ CLEAR_KICK_BALL_MAX_X = 12.72    # ball touching the wall (x ~12.8): the kicking
 KICK_BOX = ((.22, .45), (-.22, .22))   # accepted pelvis-frame ball offset at the kick
 KICK_STOP_LEAD = .05        # m: the gait keeps moving this much after a stop command
 KICK_ALIGN = .05            # m lateral camera offset accepted before the blind approach
-KICK_ALIGN_LAST = .15       # accepted on the last attempt (trained box is +-0.22 m; the
-                            # blind approach also corrects lateral offset)
+KICK_ALIGN_LAST = .15       # accepted from KICK_ALIGN_LATE_ATTEMPT on (trained box is +-0.22 m);
+                            # _approach_blind shifts sideways by the remaining offset
+KICK_ALIGN_LATE_ATTEMPT = 2  # in-place strafing at ~2 m oscillated: 58/261 cycles used all
+                             # 5 attempts, 7 failed (e.g. -0.07,+0.07,+0.08,-0.18); 12/15
 NO_KICK = object()          # _kick_cycle: conditions not met, dribble instead
 KICK_SIDE_LOOK = .7         # rad: after a kick, also look this far either side of the goal
 KICK_DEEP_Y = GOAL_LINE_Y - .35   # an estimate this far past the line counts as scored
@@ -1093,7 +1095,8 @@ class Mission6(Mission):
             ball = fresh
             ahead, lateral = (float(v) for v in self.last_rel)
             self.log(f'[mission 6] kick align {attempt}: ball {ahead:.2f} m ahead, {lateral:+.2f} m left')
-            if abs(lateral) < KICK_ALIGN or (attempt == 4 and abs(lateral) < KICK_ALIGN_LAST):
+            if abs(lateral) < KICK_ALIGN or (attempt >= KICK_ALIGN_LATE_ATTEMPT
+                                             and abs(lateral) < KICK_ALIGN_LAST):
                 break
             vy = math.copysign(min(STRAFE_MAX, max(STRAFE_MIN, abs(lateral))), lateral)
             until = min(self.deadline, time.monotonic()+min(4., max(STRAFE_PULSE_MIN, STRAFE_GAIN*abs(lateral)/abs(vy))))
@@ -1264,10 +1267,12 @@ class Mission6(Mission):
         return self._observe(3., prior=np.asarray(spot), gate=1.5, settle=.6)
 
     def _approach_blind(self, yaw, ahead, lateral):
-        """Walk along ``yaw`` until the ball is KICK_X ahead; returns its
+        """Walk along ``yaw`` until the ball is KICK_X ahead, drifting sideways
+        onto the ball line (``lateral`` m left of the start); returns its
         pelvis-frame offset from odometry, or None if it cannot be placed in
         the trained box."""
         start = np.array(self._pose()[:2])
+        shift = float(np.clip(lateral, *KICK_BOX[1]))
         facing = np.array([math.cos(yaw), math.sin(yaw)])
         goal = ahead - KICK_X - KICK_STOP_LEAD
         deadline = min(self.deadline, time.monotonic() + goal/.1 + 6.)
@@ -1280,7 +1285,7 @@ class Mission6(Mission):
                     break
                 vx = .3 if remaining > .5 else .12
                 cross = float(np.cross(facing, d))
-                self.cmd_vel(vx, float(np.clip(-1.5*cross, -.15, .15)), float(np.clip(1.5*wrap(yaw-now), -.3, .3)))
+                self.cmd_vel(vx, float(np.clip(1.5*(shift-cross), -.15, .15)), float(np.clip(1.5*wrap(yaw-now), -.3, .3)))
                 time.sleep(.05)
         finally:
             self.nav.stop()
