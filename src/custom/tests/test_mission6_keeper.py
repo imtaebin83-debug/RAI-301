@@ -94,6 +94,22 @@ class PlanTests(unittest.TestCase):
         fit = self.truth_fit()
         self.assertEqual(k.plan_fire(fit, 106., np.array([9.3, 6.8]), math.radians(0)), (0., math.inf))
 
+    def test_kick_next_to_the_band_also_keeps_the_keeper_off_the_body(self):
+        fit = self.truth_fit()
+        origin, heading, pelvis = np.array([9.0, 3.1]), math.radians(-80), (9.26, 3.27)
+        for now in np.arange(106., 109., .41):
+            delay, margin = k.plan_fire(fit, now, origin, heading, pelvis=pelvis)
+            self.assertGreater(margin, .1)
+            self.assertFalse(k.body_collides(fit, pelvis, now + delay))
+            self.assertFalse(k.collides(fit, origin, heading, now + delay))
+
+    def test_body_check_only_next_to_the_band(self):
+        fit = self.truth_fit()
+        self.assertFalse(k.body_collides(fit, (9.25, 6.0), 106.))
+        hits = [k.body_collides(fit, (9.25, 3.3), f) for f in np.arange(106., 109., .1)]
+        self.assertTrue(any(hits))
+        self.assertFalse(all(hits))
+
     def test_goal_bound(self):
         self.assertTrue(k.goal_bound(np.array([9.3, 6.8]), math.radians(-80)))
         self.assertFalse(k.goal_bound(np.array([9.3, 6.8]), math.radians(-10)))

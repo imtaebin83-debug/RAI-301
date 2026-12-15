@@ -50,6 +50,12 @@ BALL_DECEL = 1.5
 # mostly 0.25 (12/15 g1, 'kick start' log vs ball motion in the sim).
 KICK_CONTACT_S = .25
 CLEAR_MARGIN = .15            # extra x clearance between keeper box and ball
+# A kick from just outside the band (pelvis y < BODY_NEAR_Y): the keeper must
+# also stay clear of the kicking leg, which reaches towards the band around
+# foot contact (KICK_CONTACT_S), for the first BODY_KICK_S of the kick.
+BODY_NEAR_Y = 3.6
+BODY_HALF_WIDTH = .35
+BODY_KICK_S = .6
 MAX_WAIT_S = 3.5
 
 
@@ -161,13 +167,24 @@ def collides(fit, origin, heading, fire_t, contact_s=KICK_CONTACT_S, step=.02, h
     return bool((np.abs(bx[inside] - kx) < HALF_WIDTH + BALL_R + CLEAR_MARGIN).any())
 
 
-def plan_fire(fit, now, origin, heading, contact_s=KICK_CONTACT_S, max_wait=MAX_WAIT_S, step=.02):
+def body_collides(fit, pelvis, fire_t, step=.05):
+    """Whether the keeper comes near a robot kicking from just outside its band."""
+    if pelvis is None or pelvis[1] >= BODY_NEAR_Y:
+        return False
+    t = np.arange(fire_t, fire_t + BODY_KICK_S, step)
+    return bool((np.abs(fit(t) - pelvis[0]) < HALF_WIDTH + BODY_HALF_WIDTH).any())
+
+
+def plan_fire(fit, now, origin, heading, contact_s=KICK_CONTACT_S, max_wait=MAX_WAIT_S, step=.02,
+              pelvis=None):
     """(delay, robustness) for starting the kick: the delay in [0, max_wait]
-    whose ball passage is furthest in firing time from any collision. A
-    robustness of inf means no firing time in the search range collides."""
+    whose ball passage (and, near the band, the kicking body) is furthest in
+    firing time from any collision. A robustness of inf means no firing time
+    in the search range collides."""
     span = max_wait + 2.
     fires = np.arange(now - 1., now + span, step)
-    hit = np.array([collides(fit, origin, heading, f, contact_s) for f in fires])
+    hit = np.array([collides(fit, origin, heading, f, contact_s) or body_collides(fit, pelvis, f)
+                    for f in fires])
     if not hit.any():
         return 0., math.inf
     hit_times = fires[hit]

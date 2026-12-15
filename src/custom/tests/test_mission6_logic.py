@@ -111,12 +111,22 @@ class KeeperTests(unittest.TestCase):
         self.assertFalse(m6.near_keeper((12.4, 2.6)))   # beside the goal, east of the sweep
 
     def test_no_kick_from_inside_the_keeper_reach(self):
-        for ball in ((9.25, 3.15), (8.0, 3.2), (10.5, 3.25)):
+        for ball in ((9.25, 3.0), (9.25, 3.15), (8.0, 3.2), (10.5, 3.25), (9.6, 3.06)):
             plan = m6.kick_plan(np.array(ball))
             if plan is not None:
                 aim, yaw, stand = plan
                 spot = np.array(ball) - np.array([math.cos(yaw), math.sin(yaw)]) * m6.KICK_X
-                self.assertFalse(m6.near_keeper(spot), ball)
+                self.assertGreaterEqual(spot[1], m6.KEEPER_KICK_Y, ball)
+                self.assertFalse(m6.near_keeper(stand), ball)
+
+    def test_ball_resting_in_front_of_the_goal_is_kicked(self):
+        # 12/15: balls at y 3.06-3.25 were pushed slowly into the keeper's sweep.
+        for ball in ((7.4, 3.06), (8.9, 3.1), (9.6, 3.06), (10.1, 3.2), (10.7, 3.3)):
+            plan = m6.kick_plan(np.array(ball))
+            self.assertIsNotNone(plan, ball)
+            aim = plan[0]
+            target_x = ball[0] + aim[0] * (ball[1] - m6.SHOT_TARGET_Y) / -aim[1]
+            self.assertTrue(m6.POST_X[0] + .55 < target_x < m6.POST_X[1] - .55, (ball, target_x))
 
     def test_mouth_push_stops_before_the_keeper(self):
         mission = bare_mission()

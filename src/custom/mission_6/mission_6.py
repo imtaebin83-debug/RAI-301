@@ -51,6 +51,11 @@ NORTH_SIDE_STAND_Y = 10.16  # >= 0.34 m clearance, for a sideways escape only
 KEEPER_X = (6.70, 11.81)
 KEEPER_Y = (2.25, 2.94)
 KEEPER_CLEAR_Y = 3.40
+MOUTH_KICK_Y = 4.0       # ball y below which kick_plan tries aims across the mouth
+KEEPER_KICK_Y = 3.20     # a kick may start from a pelvis this close (box edge y 2.94): a ball
+                         # resting at y 3.05-3.5 in front of the goal is kicked, timed to the
+                         # keeper, instead of pushed slowly into its sweep (12/15: most FAILs
+                         # were such pushes knocked into the corner beside the goal)
 KEEPER_STOP_LEAD = 0.    # extra stop margin for mouth pushes. Pushes stopping at estimate
                           # y 3.39 end with the pelvis at ~3.10 (gait momentum), which still
                           # touches a ball resting at y 3.0-3.3 in front of the goal. With
@@ -238,6 +243,11 @@ def kick_plan(ball, wall=False):
     if wall:
         xs = sorted(np.linspace(*KICK_WALL_TARGET_X, 33), key=lambda v: abs(v - KICK_WALL_PREFER_X))
         reach, standoffs = KICK_RANGE_WALL, KICK_WALL_STANDOFFS
+    elif ball[1] < MOUTH_KICK_Y:
+        # In front of the goal the centre aim often needs a pelvis inside the
+        # keeper's reach; any point well inside the posts will do.
+        xs = sorted(np.linspace(POST_X[0] + .6, POST_X[1] - .6, 25), key=lambda v: abs(v - GOAL_CENTRE[0]))
+        reach, standoffs = KICK_RANGE, (VIEW_RANGE, 2.1)
     else:
         xs, reach, standoffs = [GOAL_CENTRE[0]], KICK_RANGE, (VIEW_RANGE,)
     for x in xs:
@@ -247,7 +257,8 @@ def kick_plan(ball, wall=False):
         aim = unit(target - ball)
         yaw = math.atan2(aim[1], aim[0]) - offset
         facing = np.array([math.cos(yaw), math.sin(yaw)])
-        if near_keeper(ball - facing*KICK_X):
+        spot = ball - facing*KICK_X
+        if in_keeper_x(spot[0]) and spot[1] < KEEPER_KICK_Y:
             continue        # the pelvis would kick from inside the keeper's reach
         for distance in standoffs:
             stand = ball - facing*distance
@@ -1135,7 +1146,8 @@ class Mission6(Mission):
             self.log(f'[mission 6] keeper: no usable fit ({"no samples" if fit is None else fit.describe()}); '
                      f'kick at once')
             return
-        delay, margin = keeper_timing.plan_fire(fit, now, origin, shot)
+        x, y, _ = self._pose()
+        delay, margin = keeper_timing.plan_fire(fit, now, origin, shot, pelvis=(x, y))
         self.log(f'[mission 6] keeper: {fit.describe()}; kick in {delay:.2f}s, margin {margin:.2f}s '
                  f'(sim t={now:.3f}, ball ({origin[0]:.2f},{origin[1]:.2f}), heading {math.degrees(shot):.0f}deg)')
         self.stats.setdefault('keeper_waits', []).append(round(delay, 2))
