@@ -318,6 +318,8 @@ BESIDE_GOAL_MAX_Y = 5.0      # from here down, _plan's only stand-offs (pelvis x
 BESIDE_GOAL_SLANT = .35      # escape push: m towards the field centre per m north, so the ball
                              # lands where a goal kick spot exists (kick spots need pelvis
                              # x <= ROBOT_X[1]; a ball at x >= ~12.0 has none)
+BESIDE_GOAL_CONTACT = .10    # escape push line this far wall-side of the ball centre: through the
+                             # centre the ball went east as often as west (12/16 z6: to the wall)
 BESIDE_GOAL_SETTLE_S = 3.   # after that push: the ball rolled 4.4 m for 3 s and was located
                              # mid-roll, 1.3 m short; the walk to the next stand-off then knocked
                              # it against the east wall (12/16 z2). At NUDGE_SPEED it moved only
@@ -1425,7 +1427,8 @@ class Mission6(Mission):
             return ball
         if not self._goto(stand_x, start_y, tolerance=.16, timeout=12., speed=.28):
             return ball
-        displacement = ball - np.array(self._pose()[:2])
+        aim = ball + np.array([(1. if east else -1.) * (BESIDE_GOAL_CONTACT if slant else 0.), 0.])
+        displacement = aim - np.array(self._pose()[:2])
         distance = float(np.linalg.norm(displacement))
         if not (.48 <= distance <= 1.8 and displacement[1] > .45
                 and abs(displacement[0]) < .35 + slant * displacement[1]):

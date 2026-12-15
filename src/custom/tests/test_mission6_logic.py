@@ -268,8 +268,11 @@ class SideWallTests(unittest.TestCase):
         self.assertGreater(gotos[-1][0] - .25, m6.KEEPER_X[1])     # body clear of the keeper box
         push = [c for c in mission.calls if c[0] == 'push'][0]
         self.assertGreater(push[1][1], .9)
-        self.assertLess(push[1][0], -.25)                            # towards the field centre
+        self.assertLess(push[1][0], -.2)                             # towards the field centre
         self.assertEqual(push[2]['speed'], .36)
+        # the line passes wall-side (east) of the ball centre
+        offset = np.cross(push[1], ball - np.array([stand_x, start_y]))
+        self.assertGreater(offset, .05)
 
     def test_beside_the_goal_ball_skips_the_kick_and_escapes(self):
         mission = self.mission((12.6, 1.8, math.pi/2))
