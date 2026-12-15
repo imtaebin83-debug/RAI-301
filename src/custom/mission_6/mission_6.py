@@ -589,7 +589,12 @@ class Mission6(Mission):
                     break
                 mouth = POST_X[0]+.45 < x < POST_X[1]-.45
                 lead = KEEPER_STOP_LEAD if in_keeper_x(x) else 0.
-                if y < y_field + lead or not (x_limits[0] < x < x_limits[1]):
+                # An x limit only stops a push heading further out: a pelvis
+                # 1 cm past it ended every inward push at once (12/15 v2
+                # dev-centre: 118 identical cycles; v1 west wall corner).
+                outward = ((x <= x_limits[0] and direction[0] < -.02)
+                           or (x >= x_limits[1] and direction[0] > .02))
+                if y < y_field + lead or outward:
                     at_goal = mouth or y < y_field+lead+.05
                     self.log(f'[mission 6] push stopped at pitch/goal limit ({x:.2f},{y:.2f})')
                     break

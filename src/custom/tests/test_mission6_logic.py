@@ -159,6 +159,34 @@ class KeeperTests(unittest.TestCase):
         self.assertTrue(mission._goto(6.15, 2.25))
         self.assertEqual(calls, [(8.85, m6.KEEPER_SAFE_Y), (6.15, m6.KEEPER_SAFE_Y), (6.15, 2.25)])
 
+    def test_push_from_just_past_the_x_limit_inwards_continues(self):
+        mission = bare_mission()
+        mission.stats = {'pushes': 0}
+        mission.deadline = float('inf')
+        heading = math.radians(-141)
+        direction = np.array([math.cos(heading), math.sin(heading)])
+        # Start pose, then the first check still at the start (x 12.36 > 12.35).
+        track = iter([(12.36, 4.72, heading)]
+                     + [(12.36 + direction[0]*s, 4.72 + direction[1]*s, heading) for s in np.arange(0, 1.3, .1)])
+        mission._pose = lambda: next(track)
+        mission.cmd_vel = lambda *a: None
+        mission.nav = SimpleNamespace(stop=lambda: None)
+        with patch.object(m6.time, 'sleep', lambda s: None):
+            mission._push(direction, .95)
+        self.assertEqual(len(list(track)), 2)      # walked the full length (start + 10 steps)
+
+    def test_push_further_out_past_the_x_limit_stops(self):
+        mission = bare_mission()
+        mission.stats = {'pushes': 0}
+        mission.deadline = float('inf')
+        track = iter([(12.37, 5.0, .3)] * 3)
+        mission._pose = lambda: next(track)
+        mission.cmd_vel = lambda *a: None
+        mission.nav = SimpleNamespace(stop=lambda: None)
+        with patch.object(m6.time, 'sleep', lambda s: None):
+            mission._push(np.array([math.cos(.3), math.sin(.3)]), 1.0)
+        self.assertEqual(len(list(track)), 1)      # start pose, then stopped at the first check
+
     def test_push_beside_the_keeper_keeps_the_normal_limit(self):
         self.assertFalse(m6.in_keeper_x(5.9))
         self.assertFalse(m6.in_keeper_x(12.6))
