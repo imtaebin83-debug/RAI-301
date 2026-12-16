@@ -589,13 +589,41 @@ class AfterKickTests(unittest.TestCase):
     def test_close_to_the_goal_steps_back_before_assuming_a_goal(self):
         mission = self.mission(None)
         mission._pose = lambda: (8.9, 4.0, 1.)
-        looks = iter([None, np.array([10.7, 2.6])])      # e1 dev-default: ball short of the line
+        # centre, east and west halves unseen; e1 dev-default: ball short of the line
+        looks = iter([None, None, None, np.array([10.7, 2.6])])
         mission._observe = lambda *a, **k: next(looks)
         goto = []
         mission._goto = lambda x, y, **k: goto.append((x, y)) or True
         np.testing.assert_array_equal(mission._after_kick(), [10.7, 2.6])
         self.assertEqual(goto[0][1], m6.GOAL_FAR_VIEW_Y)
         self.assertNotIn('kick_goal_assumed', mission.stats)
+
+    def test_close_kick_looks_across_the_goal_before_walking_out(self):
+        # mouth-east h2 12/17: ball in the net at (10.87, 0.81), 43 deg off
+        # the centre heading from (10.51, 3.23); found after a 25 s walk out.
+        mission = self.mission(None)
+        mission._pose = lambda: (10.51, 3.23, -1.7)
+        faced, gates = [], []
+        mission._face = lambda yaw, **k: faced.append(yaw) or True
+        looks = iter([None, np.array([10.87, .81])])
+
+        def observe(*a, **k):
+            gates.append(k.get('gate'))
+            return next(looks)
+        mission._observe = observe
+        mission._goto = lambda *a, **k: self.fail('no walk out when the east half shows the ball')
+        np.testing.assert_allclose(mission._after_kick(np.array([10.20, 3.14]), math.radians(-99.)),
+                                   [10.87, .81])
+        ball_bearing = math.atan2(.81 - 3.23, 10.87 - 10.51)
+        self.assertLess(abs(m6.wrap(faced[-1] - ball_bearing)), math.radians(30.))
+        self.assertEqual(gates[-1], m6.GOAL_GATE)
+        self.assertEqual(mission.stats['goal_side_look_found'], 1)
+
+    def test_far_kick_needs_no_goal_half_looks(self):
+        mission = self.mission(None)
+        mission._pose = lambda: (9.5, 6.8, -1.57)
+        mission._face = lambda *a, **k: self.fail('both halves are inside the centre look')
+        self.assertIsNone(mission._look_across_goal())
 
     def test_ball_on_the_goal_line_is_pushed_straight_in(self):
         direction, stand, toward_goal = m6.Mission6._plan(None, np.array([10.44, 1.98]))
@@ -677,6 +705,27 @@ class BackAndLookTests(unittest.TestCase):
         self.assertEqual(calls[1]['max_back'], m6.BACK_LOOK)
         self.assertEqual(calls[1]['creep_vx'], m6.BACKUP_VX)
         self.assertEqual(mission.stats['back_look_found'], 1)
+
+    def test_back_look_reaches_a_ball_left_behind_the_end_point(self):
+        # goal-side-west v3 12/17: the ball stopped 0.72 m behind the push end; it must
+        # end up beyond the ~1.5 m blind zone, ideally near VIEW_RANGE.
+        self.assertGreaterEqual(m6.BACK_LOOK - .75, m6.VIEW_RANGE)
+
+    def test_full_back_look_skips_the_second_blind_back_up(self):
+        mission = self.mission(pose=(9.3, 4.2, -1.57))
+        scans = []
+        mission._observe = lambda *a, **k: None
+        mission._look_across_push = lambda *a, **k: None
+        mission._scan = lambda headings, *a, **k: scans.append(list(headings)) and None
+        mission._acquire = lambda *a, **k: np.array([9.0, 6.0])
+        result = mission._after_push(np.array([9.3, 5.4]), np.array([0., -1.]), False)
+        np.testing.assert_array_equal(result, [9.0, 6.0])
+        self.assertAlmostEqual(mission.last_back_look, m6.BACK_LOOK)
+        self.assertEqual(len(scans), 1)               # in-place sweep only
+        self.assertEqual(mission.stats['reacquisitions'], 1)
+
+    def test_kick_back_look_keeps_its_distance(self):
+        self.assertEqual(m6.KICK_BACK_LOOK, 2.0)
 
     def test_back_up_is_shortened_near_a_wall(self):
         # An off-wall nudge pointing south from the north wall backs north.

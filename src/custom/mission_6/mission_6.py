@@ -89,7 +89,15 @@ GOAL_VIEW_Y = 3.7           # look into the net from ~2.5 m (3.4 before the keep
 GOAL_FAR_VIEW_Y = 6.8       # first look from ~5-6 m: 12/12 in-goal ball seen 3/3 at 5.7-8.8 m,
                             # ~1/8 at 2.6-4.4 m (standing camera misses the near floor)
 STUCK_CYCLES = 2            # cycles on the same estimate without a push before rejecting it
-BACK_LOOK = 2.0             # m backed along the push line while looking for the ball
+BACK_LOOK = 3.2             # m backed along the push line while looking for the ball. 2.0 m
+                            # failed 21/35: truth put a ball that stopped behind the pelvis
+                            # 0.35-0.75 m back from the push end (12/16-17 runs), so 2 m left
+                            # it 1.3-1.65 m ahead, below the image (seen from ~1.5 m), and
+                            # the in-place sweeps from there took ~110 s (goal-side-west v1/v3/g2,
+                            # dev-south-east f3)
+KICK_BACK_LOOK = 2.0        # after a kick (validated 12/16 g/h batches)
+GOAL_LOOK_CORNERS = ((POST_X[1] - .35, 1.0), (POST_X[0] + .35, 1.0))   # east first
+GOAL_LOOK_MIN_OFFSET = math.radians(25.)   # half the +-30 deg detection span, with overlap
 STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error (11/27 chain run)
 
 # --- Public respawn (README 4장) --------------------------------------------
@@ -746,8 +754,10 @@ class Mission6(Mission):
             if fresh is not None:
                 return fresh
         fresh = self._observe(3., prior=guess, gate=4.5, settle=.6)
+        backed = 0.
         if fresh is None and not at_goal:
             fresh = self._back_and_look(direction, guess, 3.)
+            backed = getattr(self, 'last_back_look', 0.)
         first_push = self.stats.get('pushes') == 1 and not at_goal
         if first_push and fresh is None:
             fresh = self._look_across_push(ball, direction)
@@ -765,7 +775,9 @@ class Mission6(Mission):
             offsets = ((.9, 1.8, math.pi, -1.8, -.9) if first_push or later_push
                        else (.9, -.9, 1.8, -1.8, math.pi))
             fresh = self._scan([yaw+o for o in offsets], prior=guess, gate=5.)
-        if fresh is None and not observed_from_side:
+        if fresh is None and not observed_from_side and backed < 2.5:
+            # Skipped after a full back-look: the push line was already seen
+            # from 2.5-3.2 m back.
             self._face(math.atan2(direction[1], direction[0]), timeout=10.)
             self._back_up(2.5, seconds=22.)
             here = np.array(self._pose()[:2])
@@ -787,16 +799,21 @@ class Mission6(Mission):
 
         After a push the ball mostly rests 0.25-0.6 m beside the robot's end
         point, inside the camera blind zone (24 pushes, 12/1-12/2 dev runs).
-        Backing up ~2 m brings it into view straight ahead and leaves the
+        Backing up BACK_LOOK m brings it into view straight ahead and leaves the
         robot behind the ball for the next kick, instead of side-view walks
-        and full turns that took 23-150 s.
+        and full turns that took 23-150 s. A weak push can leave the ball up
+        to ~0.75 m behind the end point (the robot walks past it), hence
+        BACK_LOOK rather than 2 m. Sets ``last_back_look`` to the planned
+        distance (0 when walls left no room).
         """
         # Stay inside the pitch limits (an off-wall nudge backs towards a wall).
         here = np.array(self._pose()[:2])
         distance = next((d for d in np.arange(distance, 0., -.1)
                          if np.allclose(clamp_robot(here-direction*d), here-direction*d, atol=1e-6)), 0.)
+        self.last_back_look = 0.
         if distance < .5:
             return None
+        self.last_back_look = float(distance)
         self._face(math.atan2(direction[1], direction[0]), timeout=6.)
         fresh = self._observe(distance/abs(BACKUP_VX)+3., prior=prior, gate=gate, settle=.2,
                               min_frames=3, creep_vx=BACKUP_VX, max_back=distance)
@@ -1282,7 +1299,9 @@ class Mission6(Mission):
             # 1.3 m ahead -- below the image -- and was taken as scored (FAIL).
             line = (np.array([math.cos(heading), math.sin(heading)]) if origin is not None
                     else unit(GOAL_CENTRE - here))
-            fresh = self._back_and_look(line, None, None)
+            fresh = self._back_and_look(line, None, None, distance=KICK_BACK_LOOK)
+        if fresh is None and into_goal and here[1] < GOAL_FAR_VIEW_Y - 1.:
+            fresh = self._look_across_goal()
         if fresh is None and into_goal and here[1] < GOAL_FAR_VIEW_Y - 1.:
             # 12/12 e1 dev-default: kicked 1.8 m from the goal line, the ball
             # stopped 2.4 m from the robot in front of the goal -- below the
@@ -1336,6 +1355,32 @@ class Mission6(Mission):
             return fresh
         self.log(f'[mission 6] after kick: ball still in the field ({fresh[0]:.2f},{fresh[1]:.2f})')
         return fresh
+
+    def _look_across_goal(self):
+        """Close to the goal, look at its east and west halves.
+
+        Ball detections span only +-30 deg of the heading, and from 2-3 m
+        the mouth spans ~100 deg. 12/16-17 dev runs (mouth-east c1/c2/g1/h2,
+        dev-south-east f4, goal-side-west v3): balls in the net at x 10.7-11.5
+        were missed facing GOAL_CENTRE from y 3-4.5 (~40 deg off) and found
+        only after a ~25 s walk out to GOAL_FAR_VIEW_Y. Kicks
+        drift east of the prediction, so the east half comes first. Gated
+        on the goal so the corner flags stay out.
+        """
+        here = np.array(self._pose()[:2])
+        centre = math.atan2(*(GOAL_CENTRE - here)[::-1])
+        for corner in GOAL_LOOK_CORNERS:
+            yaw = math.atan2(*(np.array(corner) - here)[::-1])
+            if abs(wrap(yaw - centre)) < GOAL_LOOK_MIN_OFFSET:
+                continue                      # inside the centre look already
+            self._face(yaw, timeout=abs(wrap(yaw - self._pose()[2]))/TURN_RATE + 4.)
+            fresh = self._observe(3., prior=GOAL_CENTRE, gate=GOAL_GATE, settle=.6)
+            self.log(f'[mission 6] after kick: look across the goal to ({corner[0]:.2f},{corner[1]:.2f}): '
+                     + ('nothing' if fresh is None else f'({fresh[0]:.2f},{fresh[1]:.2f})'))
+            if fresh is not None:
+                self.stats['goal_side_look_found'] = self.stats.get('goal_side_look_found', 0) + 1
+                return fresh
+        return None
 
     def _look_at_spot(self, spot, distance=2.4):
         """Back off to ``distance`` from a floor point and look at it."""
