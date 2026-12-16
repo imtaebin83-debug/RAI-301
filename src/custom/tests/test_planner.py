@@ -32,56 +32,56 @@ class FallbackTests(unittest.TestCase):
         self.addCleanup(self.environment.stop)
 
     def test_english_order_and_color(self):
-        self.assertEqual(planner.plan("Go to the blue cone, then score a goal."),
+        self.assertEqual(planner.plan_development("Go to the blue cone, then score a goal."),
                          [(2, {"color": "blue"}), 6])
 
     def test_mixed_language_order(self):
-        self.assertEqual(planner.plan("Score a goal, 그다음 주황 콘, then cross the cliff."),
+        self.assertEqual(planner.plan_development("Score a goal, 그다음 주황 콘, then cross the cliff."),
                          [6, (2, {"color": "orange"}), 3])
 
     def test_goal_coordinates_are_not_soccer(self):
-        self.assertEqual(planner.plan("Navigate to goal (14.2, 7.7), then cross the gaps."),
+        self.assertEqual(planner.plan_development("Navigate to goal (14.2, 7.7), then cross the gaps."),
                          [(1, {"goal": [14.2, 7.7]}), 3])
 
     def test_negative_coordinates_remain_coordinates(self):
-        self.assertEqual(planner.plan("좌표 (-1.25, 2.5) 이동"),
+        self.assertEqual(planner.plan_development("좌표 (-1.25, 2.5) 이동"),
                          [(1, {"goal": [-1.25, 2.5]})])
 
     def test_explicit_numeric_sequence(self):
-        self.assertEqual(planner.plan("missions 6, 3, 4"), [6, 3, 4])
+        self.assertEqual(planner.plan_development("missions 6, 3, 4"), [6, 3, 4])
 
     def test_mixed_explicit_arguments(self):
-        self.assertEqual(planner.plan("미션 2 blue cone 다음 미션 1 (16, 5)"),
+        self.assertEqual(planner.plan_development("미션 2 blue cone 다음 미션 1 (16, 5)"),
                          [(2, {"color": "blue"}), (1, {"goal": [16.0, 5.0]})])
 
     def test_number_does_not_supply_goal(self):
         with self.assertRaises(ValueError):
-            planner.plan("missions 1, 2")
+            planner.plan_development("missions 1, 2")
 
     def test_bracketed_numbers_are_not_coordinate(self):
         with self.assertRaises(ValueError):
-            planner.plan("missions [1, 2]")
+            planner.plan_development("missions [1, 2]")
 
     def test_missing_color_rejected(self):
         with self.assertRaises(ValueError):
-            planner.plan("find the cone")
+            planner.plan_development("find the cone")
 
     def test_unknown_or_empty_instruction_rejected(self):
         for instruction in ("", "  ", "make coffee"):
             with self.subTest(instruction=instruction), self.assertRaises(ValueError):
-                planner.plan(instruction)
+                planner.plan_development(instruction)
 
     def test_development_fallback_is_visible(self):
         stream = io.StringIO()
         with contextlib.redirect_stderr(stream):
-            planner.plan("score a goal")
+            planner.plan_development("score a goal")
         self.assertIn("DEVELOPMENT FALLBACK", stream.getvalue())
 
     def test_strict_gate_refuses_missing_llm(self):
         with patch.dict("os.environ", {"HAIC_REQUIRE_LLM": "1", "HAIC_PLANNER_ONESHOT": "1"}):
             with patch.object(planner.subprocess, "run", return_value=subprocess.CompletedProcess(
                     [], 1, "", "weights missing")), self.assertRaises(RuntimeError):
-                planner.plan("score a goal")
+                planner.plan_development("score a goal")
 
     def test_strict_gate_refuses_partial_llm_configuration(self):
         for extra in ({"HAIC_LLM_MODEL": "example"}, {"HAIC_LLM_API_KEY": "dummy"}):
@@ -89,11 +89,11 @@ class FallbackTests(unittest.TestCase):
                     "HAIC_REQUIRE_LLM": "1", "HAIC_PLANNER_ONESHOT": "1", **extra}):
                 with patch.object(planner.subprocess, "run", return_value=subprocess.CompletedProcess(
                         [], 1, "", "weights missing")), self.assertRaises(RuntimeError):
-                    planner.plan("score a goal")
+                    planner.plan_development("score a goal")
 
     def test_duplicate_numeric_steps_not_silently_dropped(self):
         with self.assertRaises(ValueError):
-            planner.plan("missions 6, 6")
+            planner.plan_development("missions 6, 6")
 
 
 class ValidationTests(unittest.TestCase):
@@ -169,7 +169,7 @@ class ApiContractTests(unittest.TestCase):
     def test_strict_configured_llm_path_and_fenced_json(self):
         text = '```json\n{"steps":[{"mission":6},{"mission":2,"params":{"color":"green"}}]}\n```'
         with patch.object(planner.urllib.request.OpenerDirector, "open", return_value=self._response(text)) as call:
-            self.assertEqual(planner.plan("soccer then green cone"), [6, (2, {"color": "green"})])
+            self.assertEqual(planner.plan_development("soccer then green cone"), [6, (2, {"color": "green"})])
         request = call.call_args.args[0]
         self.assertEqual(request.full_url, "http://127.0.0.1:8000/v1/chat/completions")
         self.assertEqual(call.call_args.kwargs["timeout"], 30)
@@ -179,12 +179,12 @@ class ApiContractTests(unittest.TestCase):
     def test_malformed_llm_json_never_silently_falls_back(self):
         with patch.object(planner.urllib.request.OpenerDirector, "open", return_value=self._response("not JSON")):
             with self.assertRaises(json.JSONDecodeError):
-                planner.plan("score a goal")
+                planner.plan_development("score a goal")
 
     def test_network_error_never_silently_falls_back(self):
         with patch.object(planner.urllib.request.OpenerDirector, "open", side_effect=TimeoutError("offline")):
             with self.assertRaises(TimeoutError):
-                planner.plan("score a goal")
+                planner.plan_development("score a goal")
 
     def test_external_or_missing_endpoint_is_rejected_before_network(self):
         for endpoint in ('https://api.openai.com/v1', 'https://example.invalid/v1', '',
@@ -192,7 +192,7 @@ class ApiContractTests(unittest.TestCase):
             with self.subTest(endpoint=endpoint), patch.dict('os.environ', {'HAIC_LLM_BASE_URL': endpoint}):
                 with patch.object(planner.urllib.request, 'build_opener') as network:
                     with self.assertRaises(ValueError):
-                        planner.plan('score a goal')
+                        planner.plan_development('score a goal')
                     network.assert_not_called()
 
     def test_private_team_addresses_and_no_redirects(self):
@@ -218,7 +218,7 @@ class LocalLlmContractTests(unittest.TestCase):
         result = subprocess.CompletedProcess([], 0,
             '{"steps":[{"mission":2,"params":{"color":"orange"}},{"mission":6}]}', "")
         with patch.object(planner.subprocess, "run", return_value=result) as call:
-            self.assertEqual(planner.plan("orange cone then soccer"),
+            self.assertEqual(planner.plan_development("orange cone then soccer"),
                              [(2, {"color": "orange"}), 6])
         self.assertEqual(call.call_args.kwargs["timeout"], 45)
         self.assertEqual(json.loads(call.call_args.kwargs["input"])["instruction"],
@@ -229,24 +229,24 @@ class LocalLlmContractTests(unittest.TestCase):
         result = subprocess.CompletedProcess([], 1, "", "weights missing")
         with patch.object(planner.subprocess, "run", return_value=result):
             with self.assertRaisesRegex(RuntimeError, "weights missing"):
-                planner.plan("score a goal")
+                planner.plan_development("score a goal")
 
     def test_local_invalid_json_rejected(self):
         result = subprocess.CompletedProcess([], 0, "I will score a goal", "")
         with patch.object(planner.subprocess, "run", return_value=result):
             with self.assertRaises(json.JSONDecodeError):
-                planner.plan("score a goal")
+                planner.plan_development("score a goal")
 
     def test_local_timeout_propagates(self):
         with patch.object(planner.subprocess, "run", side_effect=subprocess.TimeoutExpired([], 45)):
             with self.assertRaises(subprocess.TimeoutExpired):
-                planner.plan("score a goal")
+                planner.plan_development("score a goal")
 
     def test_strict_gate_accepts_successful_local_llm(self):
         result = subprocess.CompletedProcess([], 0, '{"steps":[{"mission":6}]}', "")
         with patch.dict("os.environ", {"HAIC_REQUIRE_LLM": "1", "HAIC_ALLOW_RULE_PLANNER": "1"}):
             with patch.object(planner.subprocess, "run", return_value=result) as call:
-                self.assertEqual(planner.plan("score a goal"), [6])
+                self.assertEqual(planner.plan_development("score a goal"), [6])
                 call.assert_called_once()
 
     def test_configured_api_precedes_opted_in_rules(self):
@@ -256,7 +256,7 @@ class LocalLlmContractTests(unittest.TestCase):
                                        "HAIC_LLM_API_KEY": "dummy",
                                        "HAIC_LLM_BASE_URL": "http://127.0.0.1:8000/v1"}):
             with patch.object(planner.urllib.request.OpenerDirector, "open", return_value=response) as call:
-                self.assertEqual(planner.plan("cross cliff"), [3])
+                self.assertEqual(planner.plan_development("cross cliff"), [3])
                 call.assert_called_once()
 
 

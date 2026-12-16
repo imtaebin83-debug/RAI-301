@@ -213,13 +213,8 @@ class RoomWorker:
     def __init__(self, niceness: int = 10):
         self._temp = tempfile.TemporaryDirectory(prefix='haic-room-stream-')
         self._stderr = open(Path(self._temp.name) / 'worker.err', 'w+')
-        self._remote = team_available()
-        if self._remote:
-            command = worker_command('vlm')
-        else:
-            command = [os.environ['HAIC_VLM_PYTHON'], '-m', 'custom.m4_vlm', '--serve']
-        if niceness and not self._remote:
-            command = ['nice', '-n', str(int(niceness)), *command]
+        self._remote = True
+        command = worker_command('vlm')
         self._process = subprocess.Popen(command, stdin=subprocess.PIPE,
             stdout=subprocess.PIPE, stderr=self._stderr, text=True, bufsize=1,
             env={**os.environ, 'CUDA_VISIBLE_DEVICES': '0'})

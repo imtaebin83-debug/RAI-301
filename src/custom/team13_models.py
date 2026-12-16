@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+import subprocess
 
 
 def config_path():
@@ -11,6 +12,42 @@ def config_path():
 
 def team_available():
     return config_path().is_file()
+
+
+class H200Unavailable(RuntimeError):
+    """The Team 13 evaluation model backend cannot be used."""
+
+
+def ssh_command(command):
+    config = config_path()
+    if not config.is_file():
+        raise H200Unavailable(f'Team 13 H200 SSH configuration is missing: {config}')
+    return ['ssh', '-F', str(config), '-T', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=6',
+            '-o', 'ConnectionAttempts=1', 'haic-team13-models', command]
+
+
+def require_h200(timeout=12):
+    """Check team identity, GPU, worker and model assets over the evaluation SSH route."""
+    command = (
+        'test "$GPU_TEAM" = team13 && cd "$HOME/haic-team13-submit-20261217" && '
+        'test -x "$HOME/assignment10/openpi/.venv/bin/python" && '
+        'test -r custom/planner/local_model.py && test -r custom/m4_vlm.py && '
+        'test -r custom/mission_4/room_head.npz && '
+        'test -r models/Qwen2.5-1.5B-Instruct/config.json && '
+        'test -r models/SmolVLM-500M-Instruct/config.json && '
+        'test -n "$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null)" && '
+        'printf "TEAM13_H200_READY\n"'
+    )
+    try:
+        result = subprocess.run(ssh_command(command), stdin=subprocess.DEVNULL,
+                                capture_output=True, text=True, timeout=timeout, check=False)
+    except subprocess.TimeoutExpired as exc:
+        raise H200Unavailable(f'Team 13 H200 readiness check timed out after {timeout}s') from exc
+    except OSError as exc:
+        raise H200Unavailable(f'Cannot start the Team 13 H200 SSH client: {exc.strerror}') from exc
+    if result.returncode or 'TEAM13_H200_READY' not in result.stdout.splitlines():
+        raise H200Unavailable('Team 13 H200 SSH or model readiness check failed. '
+                              'Check the assigned SSH configuration and the two deployed workers.')
 
 
 def worker_command(model):
@@ -30,4 +67,4 @@ def worker_command(model):
         'PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 '
         f'"$HOME/assignment10/openpi/.venv/bin/python" -u {args}'
     )
-    return ['ssh', '-F', str(config_path()), '-T', 'haic-team13-models', command]
+    return ssh_command(command)

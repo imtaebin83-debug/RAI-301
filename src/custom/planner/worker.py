@@ -12,11 +12,12 @@ import tempfile
 import threading
 import time
 
-from custom.team13_models import config_path, team_available, worker_command
+from custom.team13_models import config_path, worker_command
 
 
 class LocalWorker:
-    def __init__(self, helper=None):
+    def __init__(self, helper=None, *, remote=False):
+        self.remote = remote
         self.helper = Path(helper) if helper else Path(__file__).with_name('local_model.py')
         self.process = None
         self._stderr = None
@@ -44,7 +45,7 @@ class LocalWorker:
         if not self._lock.acquire(timeout=timeout):
             raise subprocess.TimeoutExpired(str(self.helper), timeout)
         try:
-            remote = team_available() and self.helper == Path(__file__).with_name('local_model.py')
+            remote = self.remote
             command = (worker_command('llm') if remote
                        else [sys.executable, '-u', str(self.helper), '--worker'])
             key = (tuple(command), config_path().stat().st_mtime_ns if remote else
@@ -101,6 +102,12 @@ class LocalWorker:
 
 _WORKER = LocalWorker()
 atexit.register(_WORKER.close)
+_TEAM_WORKER = LocalWorker(remote=True)
+atexit.register(_TEAM_WORKER.close)
+
+
+def generate_team(payload, timeout=60.):
+    return _TEAM_WORKER.generate(payload, timeout=timeout)
 
 
 def generate_local(payload, timeout=45.):

@@ -1,8 +1,4 @@
-"""LLM planner: team-hosted local-model API or local Qwen CPU inference.
-
-Rules are available only when HAIC_ALLOW_RULE_PLANNER=1 is explicitly set for
-development. HAIC_REQUIRE_LLM=1 always disables that development path.
-"""
+"""H200 competition planner and explicit local development helpers."""
 from __future__ import annotations
 
 import json
@@ -15,7 +11,8 @@ import subprocess
 import sys
 import urllib.request
 from urllib.parse import urlsplit
-from custom.planner.worker import generate_local
+from custom.planner.worker import generate_local, generate_team
+from custom.team13_models import require_h200
 
 SYSTEM = '''Extract an ordered robot mission plan from the user's instruction.
 Return only valid JSON with a steps array. Every step has integer mission and object params.
@@ -210,6 +207,23 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def plan(instruction: str) -> list:
+    """Competition entry point. A failed H200 check cannot produce a plan."""
+    if not isinstance(instruction, str) or not instruction.strip():
+        raise ValueError('instruction is empty')
+    if len(instruction) > 4000:
+        raise ValueError('instruction exceeds 4000 characters')
+    require_h200()
+    print('[planner] team13 H200 Qwen inference over SSH', file=sys.stderr)
+    request = {'system': COMPACT_SYSTEM, 'instruction': instruction}
+    try:
+        return _parse_compact_plan(generate_team(request))
+    except ValueError:
+        print('[planner] retrying invalid concise plan with the steps schema', file=sys.stderr)
+        request['system'] = SYSTEM
+        return parse_plan(generate_team(request))
+
+
+def plan_development(instruction: str) -> list:
     if not isinstance(instruction, str) or not instruction.strip():
         raise ValueError("instruction is empty")
     if len(instruction) > 4000:
@@ -235,17 +249,6 @@ def plan(instruction: str) -> list:
         print("[planner] DEVELOPMENT FALLBACK: explicitly enabled rules", file=sys.stderr)
         return _fallback(instruction)
     helper = Path(__file__).resolve().parent / "local_model.py"
-    from custom.team13_models import team_available
-
-    if team_available():
-        print('[planner] team13 H200 Qwen inference over SSH', file=sys.stderr)
-        request = {'system': COMPACT_SYSTEM, 'instruction': instruction}
-        try:
-            return _parse_compact_plan(generate_local(request, timeout=60))
-        except ValueError:
-            print('[planner] retrying invalid concise plan with the steps schema', file=sys.stderr)
-            request['system'] = SYSTEM
-            return parse_plan(generate_local(request, timeout=60))
     print("[planner] local Qwen CPU language-model inference", file=sys.stderr)
     if os.getenv('HAIC_PLANNER_ONESHOT') != '1':
         return parse_plan(generate_local({'system': SYSTEM, 'instruction': instruction}, timeout=45))

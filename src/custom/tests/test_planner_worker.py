@@ -74,7 +74,7 @@ class PersistentPlanTests(unittest.TestCase):
     def test_default_uses_persistent_actual_llm_with_deadline(self):
         with patch.dict('os.environ', {'HAIC_REQUIRE_LLM': '1'}, clear=True), \
                 patch.object(planner, 'generate_local', return_value='{"steps":[{"mission":6}]}') as call:
-            self.assertEqual(planner.plan('Score a goal.'), [6])
+            self.assertEqual(planner.plan_development('Score a goal.'), [6])
         self.assertEqual(call.call_args.kwargs['timeout'], 45)
         self.assertEqual(call.call_args.args[0]['instruction'], 'Score a goal.')
 
@@ -82,7 +82,25 @@ class PersistentPlanTests(unittest.TestCase):
         with patch.dict('os.environ', {'HAIC_REQUIRE_LLM': '1', 'HAIC_ALLOW_RULE_PLANNER': '1'}, clear=True), \
                 patch.object(planner, 'generate_local', return_value='{"steps":[]}'):
             with self.assertRaisesRegex(ValueError, 'no executable'):
+                planner.plan_development('Score a goal.')
+
+
+class SubmissionPlanTests(unittest.TestCase):
+    def test_missing_h200_blocks_even_when_legacy_environment_is_enabled(self):
+        with patch.dict('os.environ', {'HAIC_ALLOW_RULE_PLANNER': '1',
+                        'HAIC_LLM_BASE_URL': 'http://localhost:1234'}), \
+                patch('custom.team13_models.config_path',
+                      return_value=Path('/missing/team13-evaluation-ssh')), \
+                patch.object(planner, 'generate_team') as generate:
+            with self.assertRaisesRegex(RuntimeError, 'H200 SSH configuration is missing'):
                 planner.plan('Score a goal.')
+        generate.assert_not_called()
+
+    def test_compact_plan_uses_verified_h200(self):
+        with patch.object(planner, 'require_h200') as check, \
+                patch.object(planner, 'generate_team', return_value='{"order":[6]}'):
+            self.assertEqual(planner.plan('Score a goal.'), [6])
+        check.assert_called_once_with()
 
 
 if __name__ == '__main__':
