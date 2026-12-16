@@ -22,8 +22,13 @@ def ssh_command(command):
     config = config_path()
     if not config.is_file():
         raise H200Unavailable(f'Team 13 H200 SSH configuration is missing: {config}')
-    return ['ssh', '-F', str(config), '-T', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=6',
-            '-o', 'ConnectionAttempts=1', 'haic-team13-models', command]
+    # Reuse the authenticated transport for the readiness check and both workers.
+    # A new Kubernetes exec proxy performs a full banner exchange on every dial.
+    control_socket = config.resolve().with_suffix('.control')
+    return ['ssh', '-F', str(config), '-T', '-o', 'BatchMode=yes',
+            '-o', 'ConnectTimeout=10', '-o', 'ConnectionAttempts=1',
+            '-o', 'ControlMaster=auto', '-o', 'ControlPersist=20s',
+            '-o', f'ControlPath={control_socket}', 'haic-team13-models', command]
 
 
 def require_h200(timeout=12):
