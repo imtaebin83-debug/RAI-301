@@ -1530,22 +1530,27 @@ class Mission6(Mission):
             time.sleep(.1)
         return False
 
+    def _can_give_up(self):
+        """A deliberate respawn needs the kick policy (it drives the joints)
+        and a restart left."""
+        return getattr(self, 'kick', None) is not None and self.stats['respawn_restarts'] < RESPAWN_RESTARTS
+
     def _give_up(self, ball):
         """After rejecting ``ball`` as unreachable: fall over on purpose for a
-        new ball placement? Only with a kick policy (it drives the joints) and
-        a restart left; at once for an unrecoverable spot, else when the same
-        spot was rejected GIVE_UP_REPEATS times."""
-        if getattr(self, 'kick', None) is None or self.stats['respawn_restarts'] >= RESPAWN_RESTARTS:
+        new ball placement? At once for an unrecoverable spot, else when the
+        same spot was rejected GIVE_UP_REPEATS times."""
+        if not self._can_give_up():
             return False
         repeats = sum(1 for spot in self._rejected
                       if math.hypot(spot[0]-ball[0], spot[1]-ball[1]) < GIVE_UP_SAME_M)
         return unrecoverable(ball) or repeats >= GIVE_UP_REPEATS
 
-    def _deliberate_respawn(self, ball):
+    def _deliberate_respawn(self, ball, reason='unreachable'):
         """Collapse and wait for the public respawn. True once respawned."""
         self.stats['deliberate_respawns'] = self.stats.get('deliberate_respawns', 0) + 1
-        self.log(f'[mission 6] giving up on ball ({ball[0]:.2f},{ball[1]:.2f}): falling over for a '
-                 f'new ball placement (+30 s)')
+        where = 'unknown' if ball is None else f'({ball[0]:.2f},{ball[1]:.2f})'
+        self.log(f'[mission 6] giving up ({reason}, ball {where}): falling over for a new ball '
+                 f'placement and a fresh localizer start (+30 s)')
         before = self.respawn_count
         self.nav.stop()
         try:
@@ -1614,6 +1619,11 @@ class Mission6(Mission):
                         self.log(f'[mission 6] acquired ball ({fresh[0]:.2f},{fresh[1]:.2f})')
                         ball = fresh
                         continue
+                    # 12/16 r1/r2 goal-side-east: one more push lost sight of a ball
+                    # against the east wall for 340 s, or the localizer low beside the goal.
+                    if unrecoverable(ball) and self._can_give_up() and \
+                            self._deliberate_respawn(ball, 'unrecoverable spot'):
+                        raise RespawnRestart('deliberate respawn')
                     self.stats['cycles'] += 1
                     pushes_before = self.stats['pushes']
                     started = time.monotonic()
@@ -1636,6 +1646,13 @@ class Mission6(Mission):
                     self.stats['localization_waits'] += 1
                     self.log(f'[mission 6] {exc}; waiting for the localizer')
                     if not self._wait_for_localization():
+                        # 12/16 r2: lost low beside the goal, the run ended at 310 s.
+                        # A respawn re-anchors the localizer at (16, 11).
+                        if self._can_give_up() and self._deliberate_respawn(ball, 'localization lost'):
+                            if not self._restart_after_respawn(RespawnRestart('deliberate respawn')):
+                                return self.result(error='deliberate respawn: no restart', **self.stats)
+                            ball, entered = None, False
+                            continue
                         return self.result(error=str(exc), **self.stats)
                     continue
                 if fresh is None and self.stats.get('kick_goal_assumed'):

@@ -919,3 +919,47 @@ class CollapseTests(unittest.TestCase):
         np.testing.assert_allclose(gains[-1]['position'], contract.KP)  # restored last
         self.assertEqual(sent[-1][0], 'gains')                          # no command after restoring
         self.assertEqual(len([m for kind, m in sent if kind == 'cmd']), 5)
+
+
+class DeliberateRespawnRunTests(unittest.TestCase):
+    def run_mission(self, cycle, first_ball):
+        mission = bare_mission()
+        mission.begin_mission = lambda *a, **k: None
+        mission.result = lambda **data: data
+        mission.policies = {'kick': SimpleNamespace(name='kick_policy.onnx')}
+        nav = SimpleNamespace(route_to=lambda *a, **k: True, stop=lambda: None,
+                              localizer=FakeLocalizer([(16., 11., 0.)]))
+        balls = iter([first_ball, np.array([9.25, 1.2])])      # after the respawn: in the goal
+        mission._acquire = lambda **k: next(balls)
+        mission._cycle = cycle
+        mission._wait_for_localization = lambda: False
+        collapses = []
+
+        def collapse(log=None):
+            collapses.append(1)
+            mission._respawn_count += 1
+        fake_kick = SimpleNamespace(collapse=collapse)
+        with patch.object(m6, 'Navigator', return_value=nav), \
+                patch.object(m6, 'RGBD', return_value=SimpleNamespace()), \
+                patch.object(m6.kick_policy, 'KickPolicy', return_value=fake_kick), \
+                patch.object(m6.keeper_timing, 'KeeperTracker', return_value=None):
+            result = mission.run()
+        return result, collapses
+
+    def test_unrecoverable_ball_falls_over_before_trying(self):
+        cycles = []
+        result, collapses = self.run_mission(lambda ball: cycles.append(ball) or ball,
+                                             np.array([12.80, 2.61]))   # 12/16 r1/r2 goal-side-east
+        self.assertEqual(collapses, [1])
+        self.assertEqual(cycles, [])
+        self.assertEqual(result['ball_xy'], [9.25, 1.2])
+        self.assertEqual(result['respawn_restarts'], 1)
+        self.assertEqual(result['deliberate_respawns'], 1)
+
+    def test_lost_localization_falls_over_instead_of_ending(self):
+        def cycle(ball):
+            raise RuntimeError('Stale localization: no accepted LiDAR measurement for 1.01s')
+        result, collapses = self.run_mission(cycle, np.array([10.0, 6.0]))
+        self.assertEqual(collapses, [1])
+        self.assertEqual(result['ball_xy'], [9.25, 1.2])
+        self.assertNotIn('error', result)
