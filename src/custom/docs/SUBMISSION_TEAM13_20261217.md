@@ -33,12 +33,13 @@ Place the custom folder from custom_13.zip in the official starter. The
 official Conda setup installs the starter requirements and the custom
 requirements from that folder. Then run python3 main.py --llm-web and enter
 the English instruction. The separate policy_13.zip contains the seven M5
-HDF5 episodes, their metadata and reproducibility code, plus M6's online-PPO
-training stages, recorded logs and checkpoints. The tuning keeps those
+HDF5 episodes and metadata, the camera data and training source for M4's
+room classifier, and M6's online-PPO training stages, logs and checkpoints. The tuning keeps those
 learned artifacts unchanged.
 
 The optimized controller uses a conservative door route into the M4 survey
-corridor. M6 starts braking earlier during the blind approach to the ball.
+corridor. M6 centres at the room exit facing west before crossing the doorway and starts
+braking earlier during the blind approach to the ball.
 M3 begins its first turn farther inside the public hallway and corrects
 position independently of the turn on narrow waypoints.
 

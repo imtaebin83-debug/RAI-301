@@ -421,6 +421,41 @@ class Mission6(Mission):
                 return False
         return self.nav.goto(x, y, tolerance=tolerance, timeout=until-time.monotonic(), speed=speed)
 
+    def _enter_pitch(self):
+        """Clear the east-room jamb facing west before routing to the pitch."""
+        px, py, _ = self._pose()
+        if px > 18.:
+            door_y = min((17.5, 10.5, 3.59), key=lambda center: abs(center - py))
+            self.log(f'[mission 6] aligning west to leave the room at y={door_y:.2f}')
+            if not self.nav.goto(19.0, door_y, tolerance=.18, timeout=20., speed=.27):
+                return False
+            if not self._face(math.pi, timeout=15.):
+                return False
+            deadline = min(self.deadline, time.monotonic() + 26.)
+            try:
+                while time.monotonic() < deadline:
+                    x, y, yaw = self._pose()
+                    if x <= 16.8:
+                        break
+                    offset = door_y - y
+                    turn = wrap(math.pi - yaw)
+                    # Recentre across the public opening before advancing west.
+                    # Separating the pivot from translation avoids drifting
+                    # into the jamb when coming from the classroom delivery.
+                    west = -.28 if abs(offset) < .16 and abs(turn) < .18 else 0.
+                    north = max(-.18, min(.18, 1.2 * offset))
+                    if abs(turn) > .24:
+                        north = 0.
+                    c, s = math.cos(yaw), math.sin(yaw)
+                    self.cmd_vel(c * west + s * north, -s * west + c * north,
+                                 max(-.22, min(.22, turn)))
+                    time.sleep(.06)
+                else:
+                    return False
+            finally:
+                self.nav.stop()
+        return self.nav.route_to(*ENTRY, timeout=120.)
+
     # ------------------------------------------------------------------ vision
     def _observe(self, seconds=3., prior=None, gate=None, min_frames=2, settle=.6, enough=4,
                  creep_vx=CREEP_VX, max_back=None):
@@ -1552,7 +1587,7 @@ class Mission6(Mission):
                     return self.result(ball_xy=np.round(ball, 3).tolist(), **self.stats)
                 try:
                     if not entered:
-                        if not self.nav.route_to(*ENTRY, timeout=120.):
+                        if not self._enter_pitch():
                             return self.result(error='Could not enter soccer field', **self.stats)
                         entered = True
                     if ball is None:
