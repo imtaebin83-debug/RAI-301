@@ -68,6 +68,36 @@ class FitTests(unittest.TestCase):
         fit = k.fit_sine(t, x)
         self.assertFalse(fit.good())
 
+    def test_few_tight_samples_are_good(self):
+        # 12/16 east-v1: n=9 over 4.9 s at rms 0.035 was the keeper, but rejected.
+        rng = np.random.default_rng(3)
+        t = np.sort(rng.uniform(200., 204.9, 9))
+        x = np.array([keeper_x(v) for v in t]) + rng.normal(0, .02, len(t))
+        fit = k.fit_sine(t, x)
+        self.assertTrue(fit.good(), fit.describe())
+        self.assertAlmostEqual(fit.period, 3.0, delta=.1)
+
+    def test_wrong_clusters_among_the_keeper_samples(self):
+        # 12/16 east-v1 at pelvis y ~3.3: fits of rms 1.0-1.5.
+        rng = np.random.default_rng(4)
+        t = np.arange(300., 305.5, .2)
+        x = np.array([keeper_x(v) for v in t]) + rng.normal(0, .03, len(t))
+        wrong = rng.uniform(size=len(t)) < .35
+        x[wrong] = rng.uniform(9.5, 11.5, wrong.sum())
+        fit = k.fit_sine(t, x)
+        self.assertTrue(fit.good(), fit.describe())
+        self.assertAlmostEqual(fit.period, 3.0, delta=.05)
+        future = np.arange(305.5, 308., .05)
+        self.assertLess(np.abs(fit(future) - [keeper_x(v) for v in future]).max(), .25)
+
+    def test_scattered_clusters_are_not_good(self):
+        rng = np.random.default_rng(5)
+        for seed in range(5):
+            t = np.arange(0., 5.5, .2)
+            x = np.random.default_rng(seed).uniform(7., 11.5, len(t))
+            fit = k.fit_sine(t, x)
+            self.assertFalse(fit.good(), fit.describe())
+
 
 class PlanTests(unittest.TestCase):
     def truth_fit(self):
