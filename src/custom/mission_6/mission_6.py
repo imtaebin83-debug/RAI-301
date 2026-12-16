@@ -172,6 +172,13 @@ KICK_REACH = 6.             # m: predicted roll used to place the first look
 
 RESPAWN_RESTARTS = 2        # README: the whole run allows two respawns; a third ends it anyway
 RESPAWN_EXTENSION = 150.    # walk back from (16, 11) and search again
+# Deliberate respawn: a public respawn draws a new ball placement (README 4장), so a ball the
+# robot cannot recover is traded for +30 s and a fresh start. 12/16 f1: both FAILs spent
+# ~450 s (540 s budget) on a keeper-swatted ball against the east wall. No per-mission time
+# limit exists (README); restarting from (16, 11) took 50-140 s in dev runs.
+GIVE_UP_WAIT_S = 12.        # after the collapse: fall rule needs 5 s down, then the respawn
+GIVE_UP_REPEATS = 2         # rejections of the same spot before giving up elsewhere
+GIVE_UP_SAME_M = .6
 RESPAWN_RELOCALIZE = 20.    # wait for the localizer to re-anchor on a fresh scan
 RESPAWN_POSE = (16., 11.)   # README: public respawn point, 0 deg
 
@@ -186,6 +193,15 @@ class RespawnRestart(RuntimeError):
 # ball radius made a ball resting at x 11.59 in the net corner look
 # "not scored" and the run wasted 370 s trying to play it.
 IN_GOAL_X_MARGIN = .05
+
+
+def unrecoverable(ball) -> bool:
+    """Ball where no push or kick has ever freed it: touching the east wall
+    (12/14-16: pushes slid it along the wall, clearing kicks missed and fell;
+    a west-wall ball still gets a kick), or past the goal line outside the
+    posts (in the corner behind the line, 12/16 ev1 eval-4)."""
+    return ((ball[0] > CLEAR_KICK_BALL_MAX_X and ball[1] > GOAL_LINE_Y)
+            or (ball[1] < GOAL_LINE_Y and not POST_X[0] < ball[0] < POST_X[1]))
 
 
 def in_goal(xy) -> bool:
@@ -1514,6 +1530,36 @@ class Mission6(Mission):
             time.sleep(.1)
         return False
 
+    def _give_up(self, ball):
+        """After rejecting ``ball`` as unreachable: fall over on purpose for a
+        new ball placement? Only with a kick policy (it drives the joints) and
+        a restart left; at once for an unrecoverable spot, else when the same
+        spot was rejected GIVE_UP_REPEATS times."""
+        if getattr(self, 'kick', None) is None or self.stats['respawn_restarts'] >= RESPAWN_RESTARTS:
+            return False
+        repeats = sum(1 for spot in self._rejected
+                      if math.hypot(spot[0]-ball[0], spot[1]-ball[1]) < GIVE_UP_SAME_M)
+        return unrecoverable(ball) or repeats >= GIVE_UP_REPEATS
+
+    def _deliberate_respawn(self, ball):
+        """Collapse and wait for the public respawn. True once respawned."""
+        self.stats['deliberate_respawns'] = self.stats.get('deliberate_respawns', 0) + 1
+        self.log(f'[mission 6] giving up on ball ({ball[0]:.2f},{ball[1]:.2f}): falling over for a '
+                 f'new ball placement (+30 s)')
+        before = self.respawn_count
+        self.nav.stop()
+        try:
+            self.kick.collapse(log=self.log)
+        except RuntimeError as exc:
+            self.log(f'[mission 6] collapse failed: {exc}')
+        until = time.monotonic() + GIVE_UP_WAIT_S
+        while time.monotonic() < until and self.respawn_count == before:
+            time.sleep(.1)
+        if self.respawn_count == before:
+            self.log('[mission 6] no respawn after the collapse; playing on')
+            return False
+        return True
+
     def run(self) -> MissionResult:
         self._run_respawn_count = self.respawn_count
         self.deadline = time.monotonic()+BUDGET
@@ -1609,6 +1655,11 @@ class Mission6(Mission):
                     self._rejected.append((float(ball[0]), float(ball[1])))
                     self.stats['rejected_estimates'] = len(self._rejected)
                     stuck = 0
+                    if self._give_up(ball) and self._deliberate_respawn(ball):
+                        if not self._restart_after_respawn(RespawnRestart('deliberate respawn')):
+                            return self.result(error='deliberate respawn: no restart', **self.stats)
+                        ball, entered = None, False
+                        continue
                     fresh = self._acquire()
                     if fresh is None:
                         return self.result(error='Ball lost', **self.stats)

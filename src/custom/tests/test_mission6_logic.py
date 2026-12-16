@@ -826,3 +826,96 @@ class ApproachBlindTests(unittest.TestCase):
         rel, pose = self.walk(2.0, 0.)
         self.assertIsNotNone(rel)
         self.assertLess(abs(pose[1]), .01)
+
+
+class DeliberateRespawnTests(unittest.TestCase):
+    def mission(self):
+        mission = bare_mission()
+        mission.stats = {'respawn_restarts': 0}
+        mission.kick = SimpleNamespace()
+        mission._rejected = []
+        return mission
+
+    def test_unrecoverable_spots(self):
+        self.assertTrue(m6.unrecoverable(np.array([12.80, 2.93])))    # 12/16 f1 dev-south-west
+        self.assertTrue(m6.unrecoverable(np.array([12.80, 0.53])))    # behind the line, ev1 eval-4
+        self.assertTrue(m6.unrecoverable(np.array([5.70, 1.50])))     # behind the line, west corner
+        self.assertFalse(m6.unrecoverable(np.array([9.25, 2.05])))    # on the line between the posts
+        self.assertFalse(m6.unrecoverable(np.array([12.65, 3.00])))   # clearing kick case
+        self.assertFalse(m6.unrecoverable(np.array([5.72, 2.60])))    # west wall: still kicked
+
+    def test_gives_up_at_once_on_an_unrecoverable_ball(self):
+        mission = self.mission()
+        ball = np.array([12.80, 2.93])
+        mission._rejected.append(tuple(ball))
+        self.assertTrue(mission._give_up(ball))
+
+    def test_other_spots_need_a_repeated_rejection(self):
+        mission = self.mission()
+        ball = np.array([6.47, 10.02])                                # NW corner (12/15 e1)
+        mission._rejected.append(tuple(ball))
+        self.assertFalse(mission._give_up(ball))
+        mission._rejected.append((6.40, 10.10))
+        self.assertTrue(mission._give_up(ball))
+
+    def test_no_give_up_without_kick_policy_or_restarts(self):
+        mission = self.mission()
+        ball = np.array([12.80, 2.93])
+        mission.kick = None
+        self.assertFalse(mission._give_up(ball))
+        mission = self.mission()
+        mission.stats['respawn_restarts'] = m6.RESPAWN_RESTARTS
+        self.assertFalse(mission._give_up(ball))
+
+    def test_deliberate_respawn_waits_for_the_public_respawn(self):
+        mission = self.mission()
+        mission.nav = SimpleNamespace(stop=lambda: None)
+        mission._respawn_count = 0
+        calls = []
+
+        def collapse(log=None):
+            calls.append('collapse')
+            mission._respawn_count = 1
+        mission.kick = SimpleNamespace(collapse=collapse)
+        self.assertTrue(mission._deliberate_respawn(np.array([12.8, 2.9])))
+        self.assertEqual(calls, ['collapse'])
+        self.assertEqual(mission.stats['deliberate_respawns'], 1)
+
+    def test_no_respawn_plays_on(self):
+        mission = self.mission()
+        mission.nav = SimpleNamespace(stop=lambda: None)
+        mission._respawn_count = 0
+        mission.kick = SimpleNamespace(collapse=lambda log=None: None)
+        clock = iter(range(0, 100))
+        with patch.object(m6, 'time', SimpleNamespace(monotonic=lambda: next(clock), sleep=lambda s: None)):
+            self.assertFalse(mission._deliberate_respawn(np.array([12.8, 2.9])))
+
+
+class CollapseTests(unittest.TestCase):
+    def test_collapse_restores_the_official_gains(self):
+        from custom.mission_6 import kick
+        from custom.training.kick import contract
+        np.testing.assert_allclose(kick.KP, contract.KP)
+        np.testing.assert_allclose(kick.KD, contract.KD)
+        policy = kick.KickPolicy.__new__(kick.KickPolicy)
+        policy._cv = threading.Condition()
+        policy._index = np.arange(29)
+        policy._q = np.zeros(29, dtype=np.float32)
+        state = {'seq': 0}
+        type(policy)._joint_seq = property(lambda self: state.__setitem__('seq', state['seq'] + 1)
+                                           or state['seq'])
+        sent = []
+        policy._JointState = lambda **k: k
+        policy._Float32 = lambda **k: k
+        policy._pub = SimpleNamespace(publish=lambda m: sent.append(('cmd', m)))
+        policy._gains_pub = SimpleNamespace(publish=lambda m: sent.append(('gains', m)))
+        policy._hold_pub = SimpleNamespace(publish=lambda m: sent.append(('hold', m)))
+        try:
+            policy.collapse(log=lambda text: None, seconds=.1)
+        finally:
+            del type(policy)._joint_seq
+        gains = [m for kind, m in sent if kind == 'gains']
+        self.assertEqual(gains[0]['position'], [0.] * 29)               # limp first
+        np.testing.assert_allclose(gains[-1]['position'], contract.KP)  # restored last
+        self.assertEqual(sent[-1][0], 'gains')                          # no command after restoring
+        self.assertEqual(len([m for kind, m in sent if kind == 'cmd']), 5)

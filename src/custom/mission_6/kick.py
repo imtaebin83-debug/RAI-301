@@ -34,6 +34,16 @@ DEFAULT_POS = np.array([-0.1, 0, 0, 0.3, -0.2, 0, -0.1, 0, 0, 0.3, -0.2, 0, 0, 0
 ACTION_SCALE = np.array([0.548, 0.351, 0.548, 0.351, 0.439, 0.439, 0.548, 0.351, 0.548, 0.351, 0.439,
                          0.439, 0.548, 0.439, 0.439, 0.439, 0.439, 0.439, 0.439, 0.439, 0.075, 0.075,
                          0.439, 0.439, 0.439, 0.439, 0.439, 0.075, 0.075], dtype=np.float32)
+# Official walking-policy PD gains (training/kick/contract.py, pinned from the loader). The
+# simulator keeps the last /g1/joint_gains for every later /g1/joint_command, so a collapse
+# (zero kp) must send these back or the next kick would run limp.
+KP = np.array([40.179, 99.098, 40.179, 99.098, 28.501, 28.501, 40.179, 99.098, 40.179, 99.098, 28.501,
+               28.501, 40.179, 28.501, 28.501, 14.251, 14.251, 14.251, 14.251, 14.251, 16.778, 16.778,
+               14.251, 14.251, 14.251, 14.251, 14.251, 16.778, 16.778])
+KD = np.array([2.558, 6.309, 2.558, 6.309, 1.814, 1.814, 2.558, 6.309, 2.558, 6.309, 1.814, 1.814, 2.558,
+               1.814, 1.814, 0.907, 0.907, 0.907, 0.907, 0.907, 1.068, 1.068, 0.907, 0.907, 0.907, 0.907,
+               0.907, 1.068, 1.068])
+COLLAPSE_S = 2.5                 # zero-stiffness joint commands; then the walking policy resumes
 STEPS = 125                      # 2.5 s at 50 Hz (training EPISODE_S)
 BALL_X = (.24, .42)              # trained ball box in the pelvis frame at the start
 BALL_Y = (-.22, .22)
@@ -81,6 +91,7 @@ class KickPolicy:
         # The kick turns the pelvis up to ~120 deg at 400+ deg/s; the LiDAR
         # localizer (custom/localizer_node.py) pauses on request.
         self._hold_pub = node.create_publisher(Float32, '/custom/localizer_hold', 10)
+        self._gains_pub = node.create_publisher(JointState, '/g1/joint_gains', 10)
         self._Float32 = Float32
 
     # ---------------------------------------------------------------- sensors
@@ -140,6 +151,34 @@ class KickPolicy:
         report = {'ball_xy': [round(x, 3), round(y, 3)], 'max_tilt_deg': round(worst, 1)}
         log(f'[mission 6] kick done {report}')
         return report
+
+    def collapse(self, log=print, seconds=COLLAPSE_S):
+        """Let G1 fall over on purpose: zero stiffness on all 29 joints for
+        ``seconds`` (sim, at 50 Hz), then restore the official gains and stop
+        commanding. Lying down, the walking policy cannot stand up again, so
+        the public fall rule (pelvis < 0.30 m or tilt > 60 deg for 5 s)
+        respawns G1 at (16, 11) with a new ball placement."""
+        names = list(JOINTS)
+        with self._cv:
+            if self._index is None:
+                raise RuntimeError('collapse: no /joint_states yet')
+            seq = self._joint_seq
+        log(f'[mission 6] collapse: zero joint stiffness for {seconds:.1f} s')
+        self.hold_localizer(seconds + 1.)
+        try:
+            self._gains_pub.publish(self._JointState(name=names, position=[0.]*29,
+                                                     velocity=KD.astype(float).tolist()))
+            for _ in range(int(round(seconds/.02))):
+                with self._cv:
+                    if not self._cv.wait_for(lambda: self._joint_seq > seq, timeout=1.):
+                        raise RuntimeError('collapse: /joint_states stalled')
+                    seq = self._joint_seq
+                    q = self._q.astype(float).tolist()
+                self._pub.publish(self._JointState(name=names, position=q))
+        finally:
+            for _ in range(3):
+                self._gains_pub.publish(self._JointState(name=names, position=KP.astype(float).tolist(),
+                                                         velocity=KD.astype(float).tolist()))
 
     def hold_localizer(self, seconds):
         """Ask the LiDAR localizer to pause registration (Localizer.hold)."""
