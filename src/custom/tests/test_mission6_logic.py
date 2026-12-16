@@ -845,7 +845,8 @@ class DeliberateRespawnTests(unittest.TestCase):
         self.assertTrue(m6.unrecoverable(np.array([5.72, 2.60])))     # 12/16 w1-w3 goal-side-west 0/3
         self.assertTrue(m6.unrecoverable(np.array([5.64, 3.83])))     # w1: slid north, still on the wall
         self.assertFalse(m6.unrecoverable(np.array([5.95, 3.90])))    # wall-west-low: 0.35 m off, freed
-        np.testing.assert_allclose(m6.WALL_BALL_X, (5.83, 12.72))
+        np.testing.assert_allclose(m6.WALL_BALL_X, (5.89, 12.72))
+        self.assertTrue(m6.unrecoverable(np.array([5.83, 3.20])))     # 12/16 wall-west-low-g2: kicks missed
 
     def test_gives_up_at_once_on_an_unrecoverable_ball(self):
         mission = self.mission()
@@ -998,3 +999,29 @@ class DeliberateRespawnRunTests(unittest.TestCase):
         self.assertEqual(result['deliberate_respawns'], 1)
         self.assertEqual(result['ball_xy'], [9.25, 1.2])
         self.assertNotIn('error', result)
+
+
+class CornerLookTests(unittest.TestCase):
+    """12/16 mouth-east-g2: a deflected kick stopped at (12.83, 2.58) and the
+    east vantage never looked south; the run timed out."""
+
+    def test_goal_side_vantages_look_into_the_corners(self):
+        east = m6.corner_looks(m6.EAST_VIEW)
+        self.assertEqual(len(east), 1)
+        self.assertAlmostEqual(math.degrees(east[0]), -71.9, delta=1.)
+        mouth = m6.corner_looks((9.25, m6.GOAL_VIEW_Y))
+        self.assertEqual(sorted(round(math.degrees(h)) for h in mouth), [-161, -19])
+        self.assertEqual(len(m6.corner_looks((6.5, 4.2))), 1)
+
+    def test_north_vantages_do_not(self):
+        self.assertEqual(m6.corner_looks((6.5, 9.4)), [])
+        self.assertEqual(m6.corner_looks((12.1, 9.4)), [])
+
+    def test_vantage_scans_the_corner_first(self):
+        mission = bare_mission()
+        mission._goto = lambda *a, **k: True
+        seen = []
+        mission._scan = lambda headings, *a, **k: seen.extend(headings)
+        mission._scan_vantage(m6.EAST_VIEW)
+        self.assertLess(seen[0], -1.)          # south: the east corner
+        self.assertEqual(len(seen), 8)

@@ -183,6 +183,27 @@ RESPAWN_RELOCALIZE = 20.    # wait for the localizer to re-anchor on a fresh sca
 RESPAWN_POSE = (16., 11.)   # README: public respawn point, 0 deg
 
 
+GOAL_CORNERS = ((12.75, 2.5), (5.75, 2.5))   # where deflected kicks stop beside the goal
+CORNER_LOOK_RANGE = (1.5, 5.)
+
+
+def corner_looks(viewpoint):
+    """Headings from a goal-side search vantage to the corners beside the goal.
+
+    The vantage sweep is centred on the pitch (+-77 deg), so it never looks
+    at these corners. 12/16: kicks deflected by the keeper or a post stopped
+    at (12.8, 2.3-2.7) in 3 runs; from (12.2, 4.2) the robot looked north,
+    west and east but never south, and timed out at 540 s (mouth-east-g2).
+    """
+    here = np.asarray(viewpoint, dtype=float)
+    looks = []
+    for corner in GOAL_CORNERS:
+        offset = np.asarray(corner) - here
+        if CORNER_LOOK_RANGE[0] <= np.hypot(*offset) <= CORNER_LOOK_RANGE[1]:
+            looks.append(math.atan2(offset[1], offset[0]))
+    return looks
+
+
 class RespawnRestart(RuntimeError):
     """A public /g1/respawned notification: G1 is back at (16, 11) and the
     ball has been placed again, so every ball observation is invalid."""
@@ -206,8 +227,11 @@ def near_corner_flag(ball) -> bool:
     return any(math.hypot(ball[0]-fx, ball[1]-fy) < FLAG_PHANTOM_M for fx, fy in CORNER_FLAGS)
 
 
-WALL_BALL_X = (PITCH_XY[0] + (PITCH_XY[1] - CLEAR_KICK_BALL_MAX_X), CLEAR_KICK_BALL_MAX_X)
-                            # (5.83, 12.72): within 0.12 m of a side wall (ball radius 0.11)
+WEST_WALL_BALL_MARGIN = .06  # 12/16 wall-west-low-g2: ball at x 5.835 (est. 5.83), just
+                            # inside the old 5.83 bound: two kicks missed, the third fell
+WALL_BALL_X = (PITCH_XY[0] + (PITCH_XY[1] - CLEAR_KICK_BALL_MAX_X) + WEST_WALL_BALL_MARGIN,
+               CLEAR_KICK_BALL_MAX_X)
+                            # (5.89, 12.72): within 0.18 / 0.12 m of the west / east wall (ball radius 0.11)
 
 
 def unrecoverable(ball) -> bool:
@@ -549,7 +573,7 @@ class Mission6(Mission):
         if not self._goto(x, y, tolerance=.3, timeout=35.):
             return None
         centre = math.atan2(7.0-y, 9.25-x)
-        return self._scan([centre+o for o in (0., -.45, .45, -.9, .9, -1.35, 1.35)])
+        return self._scan(corner_looks((x, y)) + [centre+o for o in (0., -.45, .45, -.9, .9, -1.35, 1.35)])
 
     def _acquire(self, from_entry=False):
         """Move to a second viewing angle early if the entry view is blind."""
