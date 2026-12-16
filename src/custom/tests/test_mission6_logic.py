@@ -710,13 +710,38 @@ class BackAndLookTests(unittest.TestCase):
         self.assertEqual(mission.stats['goal_confirmed_after_push'], 1)
 
 
+class EastRoomExitTests(unittest.TestCase):
+    def test_lateral_recentering_happens_before_the_door_crossing(self):
+        mission = bare_mission()
+        mission.deadline = m6.time.monotonic() + 30.
+        poses = iter(((19.1, 18.4, 1.0), (18.9, 17.8, np.pi),
+                      (18.9, 17.51, np.pi), (16.78, 17.48, np.pi)))
+        actions = []
+        doors = []
+        routes = []
+        mission._pose = lambda: next(poses)
+        mission._face = lambda yaw, **_: abs(yaw - np.pi) < 1e-6
+        mission.cmd_vel = lambda *v: actions.append(v)
+        mission.nav = SimpleNamespace(goto=lambda x, y, **_: doors.append((x, y)) or True,
+                                      route_to=lambda x, y, **_: routes.append((x, y)) or True,
+                                      stop=lambda: None)
+        with patch.object(m6.time, 'sleep', lambda _: None):
+            self.assertTrue(mission._enter_pitch())
+        self.assertEqual(doors, [(19.0, 17.5)])
+        self.assertEqual(routes, [m6.ENTRY])
+        self.assertAlmostEqual(actions[0][0], 0.)
+        self.assertGreater(actions[0][1], 0.)
+        self.assertGreater(actions[1][0], .2)
+
+
 class StuckEstimateTests(unittest.TestCase):
     def test_estimate_cycling_without_pushes_is_rejected_and_searched_again(self):
         mission = bare_mission()
         mission.begin_mission = lambda *a, **k: None
         mission.result = lambda **data: data
         phantom, real = np.array([5.86, 10.2]), np.array([8.1, 0.8])
-        nav = SimpleNamespace(route_to=lambda *a, **k: True, stop=lambda: None)
+        nav = SimpleNamespace(route_to=lambda *a, **k: True, stop=lambda: None,
+                              pose=lambda: (16., 11., 0.))
         acquired = iter([phantom, real])
         mission._acquire = lambda **k: next(acquired)
         mission._cycle = lambda ball: ball          # e.g. a failed wall escape: no push
@@ -747,7 +772,7 @@ class RespawnRestartTests(unittest.TestCase):
         routes = []
         localizer = FakeLocalizer(localizer_poses)
         nav = SimpleNamespace(route_to=lambda x, y, timeout: routes.append((x, y)) or True,
-                              stop=lambda: None, localizer=localizer)
+                              stop=lambda: None, localizer=localizer, pose=localizer.update)
         calls = {'n': 0}
 
         def acquire(**options):
