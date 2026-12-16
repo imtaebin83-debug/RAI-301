@@ -842,7 +842,10 @@ class DeliberateRespawnTests(unittest.TestCase):
         self.assertFalse(m6.unrecoverable(np.array([5.70, 1.50])))
         self.assertFalse(m6.unrecoverable(np.array([9.25, 2.05])))    # on the line between the posts
         self.assertFalse(m6.unrecoverable(np.array([12.65, 3.00])))   # clearing kick case
-        self.assertFalse(m6.unrecoverable(np.array([5.72, 2.60])))    # west wall: still kicked
+        self.assertTrue(m6.unrecoverable(np.array([5.72, 2.60])))     # 12/16 w1-w3 goal-side-west 0/3
+        self.assertTrue(m6.unrecoverable(np.array([5.64, 3.83])))     # w1: slid north, still on the wall
+        self.assertFalse(m6.unrecoverable(np.array([5.95, 3.90])))    # wall-west-low: 0.35 m off, freed
+        np.testing.assert_allclose(m6.WALL_BALL_X, (5.83, 12.72))
 
     def test_gives_up_at_once_on_an_unrecoverable_ball(self):
         mission = self.mission()

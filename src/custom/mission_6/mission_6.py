@@ -206,13 +206,20 @@ def near_corner_flag(ball) -> bool:
     return any(math.hypot(ball[0]-fx, ball[1]-fy) < FLAG_PHANTOM_M for fx, fy in CORNER_FLAGS)
 
 
+WALL_BALL_X = (PITCH_XY[0] + (PITCH_XY[1] - CLEAR_KICK_BALL_MAX_X), CLEAR_KICK_BALL_MAX_X)
+                            # (5.83, 12.72): within 0.12 m of a side wall (ball radius 0.11)
+
+
 def unrecoverable(ball) -> bool:
-    """Ball no push or kick has ever freed: touching the east wall in front of
-    the goal line (12/14-16: pushes slid it along the wall, clearing kicks
-    missed and fell; a west-wall ball still gets a kick). Balls behind the
-    goal line are only given up after repeated rejections: a missed
-    detection of a scored ball must not trigger a respawn."""
-    return ball[0] > CLEAR_KICK_BALL_MAX_X and ball[1] > GOAL_LINE_Y
+    """Ball no push or kick has ever freed: touching a side wall in front of
+    the goal line. East (12/14-16): pushes slid it along the wall, clearing
+    kicks missed and fell. West (12/16 w1-w3 goal-side-west 0/3, f2
+    dev-south-east): every escape push stopped at the x limit at once; a ball
+    slid north still hugged the wall and its kick went wide. Balls 0.35 m off
+    a wall are still freed (wall-west-low/-mid 4/4). Balls behind the goal
+    line are only given up after repeated rejections: a missed detection of
+    a scored ball must not trigger a respawn."""
+    return (ball[0] > WALL_BALL_X[1] or ball[0] < WALL_BALL_X[0]) and ball[1] > GOAL_LINE_Y
 
 
 def in_goal(xy) -> bool:
