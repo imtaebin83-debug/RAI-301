@@ -17,6 +17,18 @@ class RegistrationRejected(RuntimeError):
     pass
 
 
+# The first scan after a localizer hold (Mission 6 kick) may follow a push of
+# the body by a wall or the goalkeeper: 0.3-1.3 m in the 12/16 runs. Seeded
+# only at the pre-kick position, ICP slid along a wall and was accepted up to
+# 1.3 m off (support >= 0.55), with no later correction. So that scan is also
+# aligned from a square grid of start positions (+-POST_HOLD_SEARCH_M) and
+# the best-supported result wins.
+POST_HOLD_SEARCH_M = 1.2
+POST_HOLD_STEP_M = .4
+POST_HOLD_GOOD_SUPPORT = .95     # stop searching at this support
+SUPPORT_DISTANCE_M = .22
+
+
 class GuardedKissICP:
     def __init__(self, config):
         from kiss_icp.kiss_icp import KissICP
@@ -55,6 +67,8 @@ class GuardedKissICP:
         candidate = self.icp.registration.align_points_to_map(
             points=source, voxel_map=self.icp.local_map, initial_guess=predicted,
             max_correspondance_distance=3 * sigma, kernel=sigma)
+        if max_dt > 1.0:
+            candidate = self._best_start(source, predicted, candidate, sigma, rotation)
         if not np.isfinite(candidate).all():
             raise RegistrationRejected("nonfinite ICP proposal")
         translation = float(np.linalg.norm(candidate[:3, 3] - self.last_pose[:3, 3]))
@@ -73,7 +87,7 @@ class GuardedKissICP:
         target = self.icp.local_map.point_cloud()
         moved = source @ candidate[:3, :3].T + candidate[:3, 3]
         distance, _ = cKDTree(target).query(moved, workers=1)
-        mask = distance < 0.22
+        mask = distance < SUPPORT_DISTANCE_M
         support = float(mask.mean())
         rmse = float(np.sqrt(np.mean(distance[mask] ** 2))) if mask.any() else 1e9
         self.metrics.update(support=support, rmse=rmse, map_points=len(target),
@@ -90,3 +104,50 @@ class GuardedKissICP:
         self.last_pose = candidate
         self.last_dt = dt
         self.quality = support
+
+    def _best_start(self, source, predicted, candidate, sigma, rotation):
+        """Best-supported ICP result over a grid of start positions around
+        ``predicted`` (plus ``candidate``, aligned from ``predicted`` itself)."""
+        tree = cKDTree(self.icp.local_map.point_cloud())
+
+        def score(pose):
+            if not np.isfinite(pose).all():
+                return -1., 0.
+            if rotation is not None and Rotation.from_matrix(
+                    predicted[:3, :3].T @ pose[:3, :3]).magnitude() > 0.12:
+                return -1., 0.
+            distance, _ = tree.query(source @ pose[:3, :3].T + pose[:3, 3], workers=1)
+            mask = distance < SUPPORT_DISTANCE_M
+            rmse = float(np.sqrt(np.mean(distance[mask] ** 2))) if mask.any() else 1e9
+            return float(mask.mean()), -rmse
+
+        def align(points, start):
+            return self.icp.registration.align_points_to_map(
+                points=points, voxel_map=self.icp.local_map, initial_guess=start,
+                max_correspondance_distance=3 * sigma, kernel=sigma)
+
+        best, best_score = candidate, score(candidate)
+        found = None
+        sparse = np.ascontiguousarray(source[::3])
+        steps = np.arange(-POST_HOLD_SEARCH_M, POST_HOLD_SEARCH_M + 1e-9, POST_HOLD_STEP_M)
+        offsets = sorted(((dx, dy) for dx in steps for dy in steps
+                          if abs(dx) > 1e-9 or abs(dy) > 1e-9), key=lambda d: math.hypot(*d))
+        tried = 0
+        for dx, dy in offsets:
+            if best_score[0] >= POST_HOLD_GOOD_SUPPORT:
+                break
+            start = predicted.copy()
+            start[:2, 3] += (dx, dy)
+            tried += 1
+            pose = align(sparse, start)
+            value = score(pose)
+            if value > best_score:
+                best, best_score, found = pose, value, (dx, dy)
+        if found is not None:
+            refined = align(source, best)       # refine the winner with every point
+            value = score(refined)
+            if value >= best_score:
+                best, best_score = refined, value
+        self.start_search = {"starts": tried + 1, "support": best_score[0], "start": found,
+                             "shift": float(np.linalg.norm(best[:2, 3] - candidate[:2, 3]))}
+        return best

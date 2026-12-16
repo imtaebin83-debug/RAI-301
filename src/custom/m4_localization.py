@@ -519,8 +519,12 @@ class Localizer:
                 pose = correction @ pose
             yaw = math.atan2(pose[1, 0], pose[0, 0])
             if post_hold and isinstance(self._odom, GuardedKissICP) and np.isfinite(pose).all():
+                search = getattr(self._odom, "start_search", None) or {}
+                note = (f"; best of {search['starts']} ICP starts, shifted {search['shift']:.2f}m, "
+                        f"support {search['support']:.2f}" if search else "")
+                self._odom.start_search = None
                 if self._restart_map(points, pelvis_lidar, stamp, pose @ pelvis_lidar,
-                                     "scan after hold registered (gyro-seeded ICP)"):
+                                     "scan after hold registered (gyro-seeded ICP)" + note):
                     return self._pose
             if self._stamp is not None:
                 dt=max(.01,stamp[0]-self._stamp[0]+(stamp[1]-self._stamp[1])*1e-9)

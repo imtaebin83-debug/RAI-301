@@ -145,6 +145,37 @@ class RegistrationTests(unittest.TestCase):
         self.odom.register_frame(current, [], dt=3., rotation=pose[:3, :3], max_dt=7.)
         np.testing.assert_allclose(self.odom.last_pose, pose, atol=.01)
 
+    def test_held_gap_finds_a_pushed_body(self):
+        """12/16: the keeper or a wall pushed the body up to 1.3 m during a
+        kick; the first scan after the hold is aligned from a grid of starts."""
+        from scipy.spatial import cKDTree
+        rng = np.random.default_rng(9)
+        walls = []
+        for a, b in (((-4, -5), (4, -5)), ((4, -5), (4, 5)), ((4, 5), (-4, 5)), ((-4, 5), (-4, -5))):
+            t = rng.uniform(0, 1, 3000)
+            walls.append(np.column_stack((np.outer(1-t, a) + np.outer(t, b), rng.uniform(0, 2.5, 3000))))
+        walls.append(np.column_stack((rng.uniform(-4, 4, 4000), rng.uniform(-5, 5, 4000), np.zeros(4000))))
+        walls.append(np.column_stack((rng.normal(1., .03, 400), rng.normal(-3., .03, 400), rng.uniform(0, 2, 400))))
+        world = np.vstack(walls)
+        from kiss_icp.config import KISSConfig
+        config = KISSConfig()
+        config.mapping.voxel_size = .15
+        config.registration.max_num_threads = 1
+        config.registration.max_num_iterations = 40
+        odom = GuardedKissICP(config)
+        odom.register_frame(world, [])
+        pose = np.eye(4)
+        pose[:3, :3] = Rotation.from_euler('z', np.radians(150.)).as_matrix()
+        pose[:3, 3] = [1.1, .5, 0.]
+        current = (world - pose[:3, 3]) @ pose[:3, :3]
+        odom.register_frame(current, [], dt=4., rotation=pose[:3, :3], max_dt=7.)
+        np.testing.assert_allclose(odom.last_pose[:2, 3], pose[:2, 3], atol=.03)
+        self.assertGreater(odom.start_search['starts'], 1)
+
+    def test_ordinary_scan_has_no_start_search(self):
+        self.odom.register_frame(self.points, [], dt=.1, rotation=np.eye(3))
+        self.assertIsNone(getattr(self.odom, 'start_search', None))
+
 
 class FakeMission:
     gap_falls = 0
