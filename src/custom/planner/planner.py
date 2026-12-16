@@ -49,6 +49,8 @@ Example answer: {"steps":[]}
 '''
 
 
+COMPACT_SYSTEM = 'Turn the user\'s English instructions into a robot plan. Tasks are 1 walk to given coordinates; 2 approach the named colored cone; 3 cross the cliff course; 4 identify rooms and deliver the pencil to its room; 5 put a pencil into its holder; 6 score a soccer goal.\nReply with a single JSON object. "order" is a flat array of task numbers in the same order as the user\'s sentences. Each number represents one requested task, not each sub-action. "goal" is [x,y] for task 1, or null. "color" is "green", "orange", or "blue" for task 2, or null. Copy coordinates and color exactly. Include every requested task once; omit tasks not requested.\nExample: Deliver the pencil to the appropriate room. Walk to (16, 7). Kick the soccer ball into the net. Cross the cliff course. Find the blue cone. Put the pencil into its holder.\nResponse: {"order":[4,1,6,3,2,5],"goal":[16,7],"color":"blue"}\nExample: Go to the orange cone, then cross the cliff course.\nResponse: {"order":[2,3],"goal":null,"color":"orange"}'
+
 def validate(payload: dict) -> list:
     if (not isinstance(payload, dict) or set(payload) != {"steps"} or
             not isinstance(payload.get("steps"), list)):
@@ -84,7 +86,7 @@ def validate(payload: dict) -> list:
     return result
 
 
-def parse_plan(text: str) -> list:
+def _decode_plan_json(text: str) -> dict:
     """Reject duplicate JSON keys instead of silently dropping earlier missions."""
     def unique_object(pairs):
         result = {}
@@ -104,7 +106,29 @@ def parse_plan(text: str) -> list:
         if any(character not in "\"'`" for character in remainder):
             raise ValueError("extra content after planner JSON; refusing ambiguous plan")
         print("[planner] removed trailing quoting after complete LLM JSON", file=sys.stderr)
-    return validate(payload)
+    return payload
+
+
+def parse_plan(text: str) -> list:
+    return validate(_decode_plan_json(text))
+
+
+def _parse_compact_plan(text: str) -> list:
+    payload = _decode_plan_json(text)
+    if not isinstance(payload, dict) or not isinstance(payload.get('order'), list):
+        raise ValueError('compact plan needs an ordered list')
+    order = payload['order']
+    if any(type(n) is not int or not 1 <= n <= 6 for n in order) or len(order) != len(set(order)):
+        raise ValueError('compact plan must use distinct valid mission numbers')
+    steps = []
+    for mission in order:
+        params = {}
+        if mission == 1:
+            params['goal'] = payload.get('goal')
+        elif mission == 2:
+            params['color'] = payload.get('color')
+        steps.append({'mission': mission, 'params': params})
+    return validate({'steps': steps})
 
 
 def _fallback(instruction: str) -> list:
@@ -210,7 +234,13 @@ def plan(instruction: str) -> list:
 
     if team_available():
         print('[planner] team13 H200 Qwen inference over SSH', file=sys.stderr)
-        return parse_plan(generate_local({'system': SYSTEM, 'instruction': instruction}, timeout=90))
+        request = {'system': SYSTEM, 'instruction': instruction}
+        try:
+            return parse_plan(generate_local(request, timeout=60))
+        except ValueError:
+            print('[planner] retrying invalid structured output with concise JSON', file=sys.stderr)
+            request['system'] = COMPACT_SYSTEM
+            return _parse_compact_plan(generate_local(request, timeout=60))
     print("[planner] local Qwen CPU language-model inference", file=sys.stderr)
     if os.getenv('HAIC_PLANNER_ONESHOT') != '1':
         return parse_plan(generate_local({'system': SYSTEM, 'instruction': instruction}, timeout=45))
