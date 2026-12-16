@@ -19,6 +19,12 @@ from custom.icp_registration import GuardedKissICP, RegistrationRejected
 
 # Longest registration pause a mission may request (Localizer.hold).
 HOLD_MAX_S = 5.0
+# After a respawn the robot always restarts upright at the public start pose,
+# where the first scan normally sees ~0.7-0.8 floor support. A much lower value
+# means the scan was taken during the respawn (e.g. still lying down) and would
+# start the map in the wrong place, so skip it and initialize from a later scan.
+RESPAWN_FLOOR_MIN = 0.4
+RESPAWN_INIT_RETRIES = 30
 
 
 def cloud_xyz(message) -> np.ndarray:
@@ -372,7 +378,14 @@ class Localizer:
         # actual pelvis height from the first scan, even when status has z.
         pelvis_points = points @ pelvis_lidar[:3, :3].T + pelvis_lidar[:3, 3]
         level_points = pelvis_points @ world_pelvis[:3, :3].T
-        height, self.floor_quality = floor_height(level_points)
+        height, floor_quality = floor_height(level_points)
+        retries = getattr(self, "_respawn_init_retries", 0)
+        if retries > 0 and floor_quality < RESPAWN_FLOOR_MIN:
+            self._respawn_init_retries = retries - 1
+            raise RegistrationRejected(f"post-respawn scan floor support {floor_quality:.2f} "
+                                       f"< {RESPAWN_FLOOR_MIN}; waiting for the next scan")
+        self._respawn_init_retries = 0
+        self.floor_quality = floor_quality
         world_pelvis[2, 3] = height  # public startup floor is z=0
         self._world_lidar0 = world_pelvis @ pelvis_lidar
         self.mission.log(f"[localizer] {self.backend}, IMU roll/pitch={math.degrees(roll):.1f}/{math.degrees(pitch):.1f} deg, pelvis height={height:.3f}m floor support={self.floor_quality:.2f}")
@@ -439,6 +452,7 @@ class Localizer:
             self._last_world_lidar = None
             self._hold_until = 0.0
             self._post_hold = False
+            self._respawn_init_retries = RESPAWN_INIT_RETRIES
             # The last accepted stamp must stay empty until a new scan is
             # accepted. A cached pre-respawn cloud is only an attempted stamp.
             cached = self.mission.latest('/lidar/points', PointCloud2, timeout=0.)
