@@ -15,6 +15,7 @@ if str(SRC_ROOT) not in sys.path:
 from custom.sensor_mission import Mission
 from mission_api import MissionResult, run_standalone  # noqa: E402
 from custom.m4_navigation import Navigator
+from custom.navigation import Navigator as DoorNavigator
 from custom.m4_vlm import RoomWorker, assign_rooms, classify_views, combine_views
 from geometry_msgs.msg import PoseStamped
 
@@ -349,8 +350,9 @@ class Mission4(Mission):
                 if not (13.0 <= px <= 18.0 and 10.5 <= py <= 27.0):
                     raise RuntimeError('M4 start outside supported public corridor recovery')
                 self.log('[mission 4] unexpected start: routing through public doors to observation area')
-                if not nav.route_to(14.0, 11.4, tolerance=.12, timeout=100., speed=.6):
-                    raise RuntimeError('Could not recover M4 observation area: '+nav.last_failure)
+                recovery = DoorNavigator(self, None)
+                if not recovery.route_to(14.0, 11.4, tolerance=.18, timeout=100., speed=.34):
+                    raise RuntimeError('Could not recover M4 observation area: ' + recovery.last_failure)
                 px, py, _ = nav.pose()
                 if not (13.0 <= px <= 17.5 and 10.8 <= py <= 12.0):
                     raise RuntimeError('Observation area arrival not confirmed')

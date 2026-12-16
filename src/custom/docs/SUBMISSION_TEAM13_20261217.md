@@ -22,6 +22,26 @@ SmolVLM workers use the Team 13 Python environment at
 4.53.2). Provision the same private setup under the evaluator's user home.
 Keep its kubeconfig and identity in that directory, outside the competition ZIP.
 
+## Submission archives and clean environment
+
+Install the private Team 13 H200 SSH configuration in the evaluator account
+before launch. ROS bringup checks it during startup. The competition planner
+checks again before creating a plan and reports a connection or readiness
+error in Streamlit if the check fails. Both model workers use the assigned H200.
+
+Place the custom folder from custom_13.zip in the official starter. The
+official Conda setup installs the starter requirements and the custom
+requirements from that folder. Then run python3 main.py --llm-web and enter
+the English instruction. The separate policy_13.zip contains the seven M5
+HDF5 episodes, their metadata and reproducibility code, plus M6's online-PPO
+training stages, recorded logs and checkpoints. The tuning keeps those
+learned artifacts unchanged.
+
+The optimized controller uses a conservative door route into the M4 survey
+corridor. M6 starts braking earlier during the blind approach to the ball.
+M3 begins its first turn farther inside the public hallway and corrects
+position independently of the turn on narrow waypoints.
+
 ## G1 movement
 
 The official default gait ONNX supplies the 29-joint action. The team's external

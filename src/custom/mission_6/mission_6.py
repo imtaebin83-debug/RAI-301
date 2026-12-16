@@ -152,7 +152,7 @@ CLEAR_KICK_BALL_MAX_X = 12.72    # ball touching the wall (x ~12.8): the kicking
                                  # past it (12/15 e1/e2: 2 misses, 1 nudge, then a fall at the wall);
                                  # balls at x 12.59-12.65 were all kicked back into the field
 KICK_BOX = ((.22, .45), (-.22, .22))   # accepted pelvis-frame ball offset at the kick
-KICK_STOP_LEAD = .05        # m: the gait keeps moving this much after a stop command
+KICK_STOP_LEAD = .11        # m: lead for the external sensor gait's braking distance
 KICK_ALIGN = .05            # m lateral camera offset accepted before the blind approach
 KICK_ALIGN_LAST = .15       # accepted from KICK_ALIGN_LATE_ATTEMPT on (trained box is +-0.22 m);
                             # _approach_blind shifts sideways by the remaining offset

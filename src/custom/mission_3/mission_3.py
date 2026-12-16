@@ -27,7 +27,8 @@ from custom.mission_3.entry_approach import CONE_DOOR_X, CONE_DOOR_Y, entry_mode
 class Mission3(Mission):
     MISSION = 3
 
-    ENTRY = (14.0, 20.125)
+    # Settle and turn in the public corridor before crossing the cliff entrance.
+    ENTRY = (14.45, 20.125)
     EXIT = (13.65, 11.375)
     EXIT_HEADING = 0.0
     FIRST_STRIP_CHECKPOINT_X = 12.4
@@ -396,12 +397,18 @@ class Mission3(Mission):
                 px, py, yaw = nav._observed_pose(until)
                 error = wrap(heading - yaw)
                 dx, dy = previous[0] - px, previous[1] - py
-                if abs(error) <= .14 and math.hypot(dx, dy) <= .16:
+                distance = math.hypot(dx, dy)
+                if abs(error) <= .14 and distance <= .16:
+                    self.stop()
+                    time.sleep(.25)
                     return True
-                vx = math.cos(yaw) * dx + math.sin(yaw) * dy
-                vy = -math.sin(yaw) * dx + math.cos(yaw) * dy
-                self.cmd_vel(max(-.11, min(.11, vx)), max(-.11, min(.11, vy)),
-                             max(-.24, min(.24, .9 * error)))
+                if distance > .22 or abs(error) <= .14:
+                    # Recenter on the strip before continuing the turn.
+                    vx = math.cos(yaw) * dx + math.sin(yaw) * dy
+                    vy = -math.sin(yaw) * dx + math.cos(yaw) * dy
+                    self.cmd_vel(max(-.12, min(.12, vx)), max(-.12, min(.12, vy)), 0.)
+                else:
+                    self.cmd_vel(0., 0., max(-.22, min(.22, .9 * error)))
                 time.sleep(.06)
             return False
         finally:
