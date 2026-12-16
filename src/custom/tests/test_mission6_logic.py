@@ -838,8 +838,8 @@ class DeliberateRespawnTests(unittest.TestCase):
 
     def test_unrecoverable_spots(self):
         self.assertTrue(m6.unrecoverable(np.array([12.80, 2.93])))    # 12/16 f1 dev-south-west
-        self.assertTrue(m6.unrecoverable(np.array([12.80, 0.53])))    # behind the line, ev1 eval-4
-        self.assertTrue(m6.unrecoverable(np.array([5.70, 1.50])))     # behind the line, west corner
+        self.assertFalse(m6.unrecoverable(np.array([12.80, 0.53])))   # behind the line: repeats only
+        self.assertFalse(m6.unrecoverable(np.array([5.70, 1.50])))
         self.assertFalse(m6.unrecoverable(np.array([9.25, 2.05])))    # on the line between the posts
         self.assertFalse(m6.unrecoverable(np.array([12.65, 3.00])))   # clearing kick case
         self.assertFalse(m6.unrecoverable(np.array([5.72, 2.60])))    # west wall: still kicked
@@ -856,6 +856,23 @@ class DeliberateRespawnTests(unittest.TestCase):
         mission._rejected.append(tuple(ball))
         self.assertFalse(mission._give_up(ball))
         mission._rejected.append((6.40, 10.10))
+        self.assertTrue(mission._give_up(ball))
+
+    def test_never_gives_up_next_to_a_corner_flag(self):
+        # 12/16 r4: a phantom at (5.97, 0.70) while the ball was in the goal
+        mission = self.mission()
+        ball = np.array([5.97, 0.70])
+        mission._rejected += [tuple(ball), tuple(ball)]
+        self.assertTrue(m6.near_corner_flag(ball))
+        self.assertFalse(mission._give_up(ball))
+        self.assertFalse(m6.near_corner_flag(np.array([12.80, 2.61])))
+
+    def test_behind_the_line_needs_a_repeated_rejection(self):
+        mission = self.mission()
+        ball = np.array([11.95, 1.40])                                # beside the net, behind the line
+        mission._rejected.append(tuple(ball))
+        self.assertFalse(mission._give_up(ball))
+        mission._rejected.append(tuple(ball))
         self.assertTrue(mission._give_up(ball))
 
     def test_no_give_up_without_kick_policy_or_restarts(self):
@@ -956,10 +973,25 @@ class DeliberateRespawnRunTests(unittest.TestCase):
         self.assertEqual(result['respawn_restarts'], 1)
         self.assertEqual(result['deliberate_respawns'], 1)
 
+    def test_lost_localization_at_the_goal_mouth_does_not_fall_over(self):
+        def cycle(ball):
+            raise RuntimeError('Stale localization: no accepted LiDAR measurement for 1.01s')
+        result, collapses = self.run_mission(cycle, np.array([9.5, 3.0]))
+        self.assertEqual(collapses, [])
+        self.assertIn('error', result)
+
+    def test_phantom_behind_the_line_does_not_fall_over(self):
+        balls = []
+        result, collapses = self.run_mission(lambda ball: balls.append(ball) or np.array([9.25, 1.2]),
+                                             np.array([5.97, 0.70]))   # r4: flag, ball was in the goal
+        self.assertEqual(collapses, [])
+        self.assertEqual(len(balls), 1)
+
     def test_lost_localization_falls_over_instead_of_ending(self):
         def cycle(ball):
             raise RuntimeError('Stale localization: no accepted LiDAR measurement for 1.01s')
         result, collapses = self.run_mission(cycle, np.array([10.0, 6.0]))
         self.assertEqual(collapses, [1])
+        self.assertEqual(result['deliberate_respawns'], 1)
         self.assertEqual(result['ball_xy'], [9.25, 1.2])
         self.assertNotIn('error', result)

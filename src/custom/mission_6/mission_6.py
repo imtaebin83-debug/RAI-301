@@ -195,13 +195,24 @@ class RespawnRestart(RuntimeError):
 IN_GOAL_X_MARGIN = .05
 
 
+CORNER_FLAGS = ((5.78, .28), (12.72, .28), (5.78, 10.45), (12.72, 10.45))
+FLAG_PHANTOM_M = .8         # never give up on an estimate this close to a corner flag
+
+
+def near_corner_flag(ball) -> bool:
+    """Flag bases look like a ball (12/11 dev-south-east: (5.86, 10.20) for 17
+    cycles; 12/16 r4: (5.97, 0.70) while the ball was in the goal, and the
+    deliberate respawn that followed re-placed the scored ball)."""
+    return any(math.hypot(ball[0]-fx, ball[1]-fy) < FLAG_PHANTOM_M for fx, fy in CORNER_FLAGS)
+
+
 def unrecoverable(ball) -> bool:
-    """Ball where no push or kick has ever freed it: touching the east wall
-    (12/14-16: pushes slid it along the wall, clearing kicks missed and fell;
-    a west-wall ball still gets a kick), or past the goal line outside the
-    posts (in the corner behind the line, 12/16 ev1 eval-4)."""
-    return ((ball[0] > CLEAR_KICK_BALL_MAX_X and ball[1] > GOAL_LINE_Y)
-            or (ball[1] < GOAL_LINE_Y and not POST_X[0] < ball[0] < POST_X[1]))
+    """Ball no push or kick has ever freed: touching the east wall in front of
+    the goal line (12/14-16: pushes slid it along the wall, clearing kicks
+    missed and fell; a west-wall ball still gets a kick). Balls behind the
+    goal line are only given up after repeated rejections: a missed
+    detection of a scored ball must not trigger a respawn."""
+    return ball[0] > CLEAR_KICK_BALL_MAX_X and ball[1] > GOAL_LINE_Y
 
 
 def in_goal(xy) -> bool:
@@ -1539,7 +1550,7 @@ class Mission6(Mission):
         """After rejecting ``ball`` as unreachable: fall over on purpose for a
         new ball placement? At once for an unrecoverable spot, else when the
         same spot was rejected GIVE_UP_REPEATS times."""
-        if not self._can_give_up():
+        if not self._can_give_up() or near_corner_flag(ball):
             return False
         repeats = sum(1 for spot in self._rejected
                       if math.hypot(spot[0]-ball[0], spot[1]-ball[1]) < GIVE_UP_SAME_M)
@@ -1621,7 +1632,7 @@ class Mission6(Mission):
                         continue
                     # 12/16 r1/r2 goal-side-east: one more push lost sight of a ball
                     # against the east wall for 340 s, or the localizer low beside the goal.
-                    if unrecoverable(ball) and self._can_give_up() and \
+                    if unrecoverable(ball) and self._can_give_up() and not near_corner_flag(ball) and \
                             self._deliberate_respawn(ball, 'unrecoverable spot'):
                         raise RespawnRestart('deliberate respawn')
                     self.stats['cycles'] += 1
@@ -1648,7 +1659,11 @@ class Mission6(Mission):
                     if not self._wait_for_localization():
                         # 12/16 r2: lost low beside the goal, the run ended at 310 s.
                         # A respawn re-anchors the localizer at (16, 11).
-                        if self._can_give_up() and self._deliberate_respawn(ball, 'localization lost'):
+                        # Not with the ball last seen at the goal mouth: it may be scored.
+                        near_goal = ball is not None and POST_X[0] < ball[0] < POST_X[1] \
+                            and ball[1] < GOAL_LINE_Y + 1.5
+                        if self._can_give_up() and not near_goal and \
+                                self._deliberate_respawn(ball, 'localization lost'):
                             if not self._restart_after_respawn(RespawnRestart('deliberate respawn')):
                                 return self.result(error='deliberate respawn: no restart', **self.stats)
                             ball, entered = None, False
