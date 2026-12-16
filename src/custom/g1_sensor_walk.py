@@ -69,6 +69,9 @@ class Gait:
 
     def step(self, target, gyro, gravity, pos, vel):
         self.command += np.clip(target - self.command, [-.024, -.024, -.048], [.024, .024, .048])
+        if np.linalg.norm(target) <= DEADBAND and np.linalg.norm(self.command) <= DEADBAND:
+            self.reset()
+            return None
         self.phase = (self.phase + 2 * math.pi / 30) % (2 * math.pi)
         phase = ((math.sin(self.phase), math.cos(self.phase))
                  if np.linalg.norm(self.command) >= .1 else (0., 0.))
@@ -169,11 +172,14 @@ class SensorWalker(Node):
         fresh = (self.imu_stamp is not None and self.gravity is not None
                  and abs(now - self.imu_stamp) <= MAX_IMU_SKEW)
         commanded = self.command_stamp is not None and now - self.command_stamp <= MAX_COMMAND_AGE
-        if not fresh or not commanded or np.linalg.norm(self.target) <= DEADBAND:
+        target = self.target if commanded else np.zeros(3)
+        if not fresh:
             if self.active:
                 self.publish(DEFAULT_POS)
                 self.gait.reset()
                 self.active = False
+            return
+        if not self.active and np.linalg.norm(target) <= DEADBAND:
             return
         names = tuple(msg.name)
         if names != self.joint_names:
@@ -187,7 +193,12 @@ class SensorWalker(Node):
         pos = np.asarray(msg.position)[self.indices]
         vel = np.asarray(msg.velocity)[self.indices]
         if np.isfinite(pos).all() and np.isfinite(vel).all():
-            self.publish(self.gait.step(self.target, self.gyro, self.gravity, pos, vel))
+            positions = self.gait.step(target, self.gyro, self.gravity, pos, vel)
+            if positions is None:
+                self.publish(DEFAULT_POS)
+                self.active = False
+                return
+            self.publish(positions)
             self.active = True
             self.count += 1
             if self.count == 1 or self.count % 2500 == 0:

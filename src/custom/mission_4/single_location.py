@@ -288,7 +288,26 @@ class Mission4(Mission):
                 time.sleep(.02)
         raise RuntimeError('No synchronized camera transform: '+str(last_error))
 
+    def _survey_heading(self, nav, aim, anchor):
+        until = time.monotonic() + 32.
+        try:
+            while time.monotonic() < until:
+                x, y, yaw = nav._observed_pose(until)
+                error = math.atan2(math.sin(aim - yaw), math.cos(aim - yaw))
+                dx, dy = anchor[0] - x, anchor[1] - y
+                if abs(error) <= .10 and math.hypot(dx, dy) <= .22:
+                    return
+                vx = math.cos(yaw) * dx + math.sin(yaw) * dy
+                vy = -math.sin(yaw) * dx + math.cos(yaw) * dy
+                self.cmd_vel(max(-.14, min(.14, .9 * vx)), max(-.14, min(.14, .9 * vy)),
+                             max(-.28, min(.28, 1.3 * error)))
+                time.sleep(.06)
+            raise RuntimeError('Camera heading did not settle at the observation point')
+        finally:
+            self.stop()
+
     def _capture_room(self,nav,door):
+        anchor = nav.pose()[:2]
         corrected=None
         for attempt in range(3):
             self._check_respawn()
@@ -296,17 +315,7 @@ class Mission4(Mission):
             yaw=math.atan2(DOOR_Y[door]-py,18.-px)
             error=math.atan2(math.sin(yaw-current_yaw),math.cos(yaw-current_yaw))
             aim=(yaw-math.copysign(min(.15,.75*abs(error)),error)) if corrected is None else corrected
-            if attempt==0:
-                if not nav.face(aim,timeout=32):raise RuntimeError('Camera heading failed')
-            else:
-                until=time.monotonic()+10
-                while time.monotonic()<until:
-                    angle=nav._observed_pose(until)[2];err=math.atan2(math.sin(aim-angle),math.cos(aim-angle))
-                    if abs(err)<.08:break
-                    self.cmd_vel(0,0,math.copysign(min(.45,max(.15,1.5*abs(err))),err))
-                    time.sleep(.04)
-                else:raise RuntimeError('Camera correction timed out')
-            self.stop()
+            self._survey_heading(nav, aim, anchor)
             time.sleep(.30)
             image=self._image(timeout=IMAGE_WAIT_SECONDS)
             u=self._camera_projection(nav,door)

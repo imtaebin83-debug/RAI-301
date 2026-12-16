@@ -388,6 +388,25 @@ class Mission3(Mission):
             )
         return super().cmd_vel(vx, vy, wz)
 
+    def _align_at_waypoint(self, nav, previous, target, deadline):
+        heading = math.atan2(target[1] - previous[1], target[0] - previous[0])
+        until = min(deadline, time.monotonic() + 24.)
+        try:
+            while time.monotonic() < until:
+                px, py, yaw = nav._observed_pose(until)
+                error = wrap(heading - yaw)
+                dx, dy = previous[0] - px, previous[1] - py
+                if abs(error) <= .14 and math.hypot(dx, dy) <= .16:
+                    return True
+                vx = math.cos(yaw) * dx + math.sin(yaw) * dy
+                vy = -math.sin(yaw) * dx + math.cos(yaw) * dy
+                self.cmd_vel(max(-.11, min(.11, vx)), max(-.11, min(.11, vy)),
+                             max(-.24, min(.24, .9 * error)))
+                time.sleep(.06)
+            return False
+        finally:
+            self.stop()
+
     def _drive_segment(self, timings, move, kind, target, speed, timeout, *,
                        straight_start=None, checkpoint=None):
         started = time.monotonic()
@@ -465,6 +484,9 @@ class Mission3(Mission):
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     failure_reason = "mission deadline reached"
+                    break
+                if not self._align_at_waypoint(nav, previous, last_target, deadline):
+                    failure_reason = f"could not turn inside the waypoint at {previous}"
                     break
                 kind = "strip" if previous[1] == last_target[1] else "connector"
                 speed = self.STRAIGHT_SPEED if kind == "strip" else self.CONNECTOR_SPEED
