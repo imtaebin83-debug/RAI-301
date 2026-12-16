@@ -49,3 +49,69 @@ the laptop. The SmolVLM CUDA worker returned the medical room on a recorded
 640×480 camera view in 12.92 seconds from the laptop, including connection and
 worker startup. The test used the renewed Team 13 credential and the separate
 submission worktree.
+
+## Default-layout trials
+
+The official December environment, default scenario and simulator viewer were
+used. The only main argument was `--llm-web`. The HTTP health check succeeded,
+then the test harness sent the English instruction through the official
+Streamlit request channel. A read-only ROS observer counted velocity and joint
+commands throughout each run. The native `/cmd_vel` carried no nonzero commands.
+
+| Commit | M1 | M2 | M3 | M4 | M5 | M6 | Respawns |
+|---|---|---|---|---|---|---|---|
+| f6c0d4c | PASS 20.32s | PASS 9.38s | FAIL 95.52s | FAIL 22.33s | PASS 32.08s | Interrupted | 1 |
+| eefaa20 | PASS 20.49s | PASS 18.59s | FAIL 91.42s | FAIL 35.28s | PASS 34.19s | Interrupted | 1 |
+
+The first two trials were interrupted after a cliff-course fall changed the
+layout for later missions. M4 had no scored room assignment in either trial.
+M6 executed a learned kick and continued recovery in the first trial, with a
+second respawn before an official verdict. In the second trial M4 captured its
+first room view before repeated rejected LiDAR poses blocked the next turn.
+These trials exposed the stop transient and the drift during in-place turns.
+
+On commit `9262e1a`, the official GUI run scored M1, M2, M4 and M5.
+M4 returned the correct class names for all three rooms and entered the
+classroom. The executable plan put the cliff before soccer despite a different
+requested order. The cliff fell after reaching its entrance, then the referee
+respawn randomized the soccer ball. The run was stopped before soccer got an
+official verdict.
+
+The H200 planner uses concise JSON first in `417631d`. An independent
+H200 invocation with the exact default prompt returned
+`[(1, {'goal': [15.5, 18.0]}), (2, {'color': 'green'}), 4, 5, 6, 3]`.
+The simulator test uses the same requested order so a cliff fall cannot
+randomize the earlier missions. The planner validates both schemas and only
+passes the mission order, goal and cone color to the official runner.
+
+| Mission | Official trial at `9262e1a` |
+|---|---|
+| 1 | PASS 20.55s |
+| 2 | PASS 9.93s |
+| 3 | FAIL 116.12s |
+| 4 | PASS 111.83s |
+| 5 | PASS 35.68s |
+| 6 | Interrupted |
+
+## Final default run
+
+Runtime commit `417631d`. The compact H200 planner returned the exact order **1 → 2 → 4 → 5 → 6 → 3**. The web run reached `done` with **3/6 PASS**.
+
+| Mission | Referee verdict | Seconds | Detail |
+|---|---|---:|---|
+| 1 | PASS | 20.58 | 0.09 m from the requested point. |
+| 2 | PASS | 12.25 | In the green-cone target area. |
+| 3 | FAIL | 73.31 | Reached the entry, lost fresh LiDAR localization while turning, and later fell. |
+| 4 | FAIL | 32.66 | Stalled before reaching the survey area from the cone room. An earlier run classified 3/3 rooms and entered the classroom. |
+| 5 | PASS | 33.38 | Pencil released inside the holder. |
+| 6 | FAIL | 540.05 | Default ball layout. Repeated approaches stopped with the ball too close for the kick; wall recovery ended at (5.69, 4.15) at the 540 s timeout. |
+
+Scored mission time was 712.23 s, and the Streamlit timer from the instruction was 732.0 s. The point total for the PASS results is 45 out of 100. The referee recorded no respawn during a judged mission. The simulator logged a fall about three seconds after the Mission 3 verdict, while the viewer was still open.
+
+The ROS observer saw 31,520 external joint commands, 11,342 nonzero team velocity commands, and 0 nonzero commands on native `/cmd_vel`. The launch log reported no ground-truth odometry publisher.
+
+Default-test instruction:
+
+> Walk to (15.5, 18.0). Find the green cone and approach it. Deliver the pencil to the correct room. Put the desk pencil into the holder. Score a soccer goal. Cross the cliff course and exit.
+
+Artifacts are on the team notebook under `/home/aril/rai-team13-default.3Fg4IA`, including `run.log`, `official.json`, `web-progress.json` and `ros_topics.json`. The web page reached `done`, and the owned simulator and ROS launch were then stopped to release the shared lock. Unit tests passed (197 shared plus 58 M5). The M4 rerouting and M6 braking-distance experiments remain staged separately from the verified runtime.
