@@ -37,6 +37,8 @@ class Mission5(Mission):
         interface = None
         policy = None
         commands = 0
+        trace_dir = None
+        metrics = None
         try:
             self.begin_mission(5, timeout=15.)
             from custom.mission_5.policy import load_policy,default_checkpoint
@@ -53,7 +55,13 @@ class Mission5(Mission):
                 raise ValueError("Checkpoint control fps must be in [1,30]")
             policy.reset()
             trace_dir = Path(os.environ['M5_TRACE_DIR']) if os.getenv('M5_TRACE_DIR') else None
-            if trace_dir is not None:trace_dir.mkdir(parents=True,exist_ok=True)
+            if trace_dir is not None:
+                trace_dir.mkdir(parents=True, exist_ok=True)
+                mode = os.environ.get('M5_TRACE_MODE', 'images')
+                if mode not in ('images', 'metrics'):
+                    raise ValueError('M5_TRACE_MODE must be images or metrics')
+                if mode == 'metrics':
+                    metrics = []
             execution_horizon = int(os.environ.get("M5_EXECUTE_HORIZON", "1"))
             if not 1 <= execution_horizon <= 64:
                 raise ValueError("M5_EXECUTE_HORIZON must be in [1,64]")
@@ -75,6 +83,12 @@ class Mission5(Mission):
                     continue
                 if not queue:
                     predicted = policy.act(observation)
+                    if metrics is not None:
+                        metrics.append({'time': sim_now, 'monotonic': time.monotonic(),
+                                        'policy_stage': getattr(policy, 'stage', None),
+                                        'policy_debug': dict(getattr(policy, 'debug', {})),
+                                        'done': bool(getattr(policy, 'done', False)),
+                                        'failed': getattr(policy, 'failed', None)})
                     if getattr(policy,'failed',None):
                         if trace_dir is not None:
                             failure = {'time':sim_now, 'state':observation['state'].tolist(),
@@ -91,7 +105,7 @@ class Mission5(Mission):
                     # Default to one predicted action, then observe/replan.
                     queue.extend(actions[:execution_horizon])
                 action=queue.popleft()
-                if trace_dir is not None and commands%5==0:
+                if trace_dir is not None and metrics is None and commands%5==0:
                     from PIL import Image as PILImage
                     row={'time':sim_now,'state':observation['state'].tolist(),'action':action.tolist(),
                          'policy_stage':getattr(policy,'stage',None),'policy_debug':getattr(policy,'debug',{})}
@@ -119,6 +133,13 @@ class Mission5(Mission):
                 except Exception as error:
                     self.log("[mission 5] Panda hold unavailable: " + str(error))
             self.stop()
+            if metrics is not None:
+                try:
+                    with (trace_dir/'trace.jsonl').open('w', encoding='utf-8') as stream:
+                        for row in metrics:
+                            stream.write(json.dumps(row) + '\n')
+                except OSError as error:
+                    self.log('[mission 5] Could not save metrics: ' + str(error))
 
 
 if __name__ == "__main__":

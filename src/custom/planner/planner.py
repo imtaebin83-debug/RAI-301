@@ -206,6 +206,11 @@ def plan(instruction: str) -> list:
         print("[planner] DEVELOPMENT FALLBACK: explicitly enabled rules", file=sys.stderr)
         return _fallback(instruction)
     helper = Path(__file__).resolve().parent / "local_model.py"
+    from custom.team13_models import team_available
+
+    if team_available():
+        print('[planner] team13 H200 Qwen inference over SSH', file=sys.stderr)
+        return parse_plan(generate_local({'system': SYSTEM, 'instruction': instruction}, timeout=90))
     print("[planner] local Qwen CPU language-model inference", file=sys.stderr)
     if os.getenv('HAIC_PLANNER_ONESHOT') != '1':
         return parse_plan(generate_local({'system': SYSTEM, 'instruction': instruction}, timeout=45))

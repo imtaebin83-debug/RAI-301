@@ -42,6 +42,10 @@ class SensorMission(OfficialMission):
         super().__init__(node_name)
         from std_msgs.msg import Empty
 
+        # Never send movement to the simulator's built-in velocity controller.
+        self.destroy_publisher(self._cmd_vel_pub)
+        self._cmd_vel_pub = self.create_publisher(self._Twist, '/custom/g1/cmd_vel', 10)
+
         self._sensor_cv = threading.Condition()
         self._sensor_subs = {}
         self._sensor_types = {}

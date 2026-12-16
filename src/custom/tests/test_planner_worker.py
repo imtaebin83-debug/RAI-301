@@ -65,6 +65,12 @@ class WorkerTests(unittest.TestCase):
 
 
 class PersistentPlanTests(unittest.TestCase):
+
+    def setUp(self):
+        backend = patch('custom.team13_models.config_path',
+                        return_value=Path('/nonexistent/haic-team13-ssh-config'))
+        backend.start()
+        self.addCleanup(backend.stop)
     def test_default_uses_persistent_actual_llm_with_deadline(self):
         with patch.dict('os.environ', {'HAIC_REQUIRE_LLM': '1'}, clear=True), \
                 patch.object(planner, 'generate_local', return_value='{"steps":[{"mission":6}]}') as call:

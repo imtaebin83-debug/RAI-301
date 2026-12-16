@@ -482,7 +482,9 @@ class Mission4(Mission):
 
 
 # GPU single-location controller; retain the validated CPU controller by default.
-if os.getenv('HAIC_M4_SINGLE_LOCATION', '1') != '0' and bool(os.getenv('HAIC_VLM_PYTHON')):
+from custom.team13_models import team_available
+
+if os.getenv('HAIC_M4_SINGLE_LOCATION', '1') != '0' and (team_available() or os.getenv('HAIC_VLM_PYTHON')):
     from custom.mission_4.single_location import Mission4
 
 

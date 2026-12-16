@@ -12,6 +12,8 @@ import tempfile
 import threading
 import time
 
+from custom.team13_models import config_path, team_available, worker_command
+
 
 class LocalWorker:
     def __init__(self, helper=None):
@@ -42,11 +44,15 @@ class LocalWorker:
         if not self._lock.acquire(timeout=timeout):
             raise subprocess.TimeoutExpired(str(self.helper), timeout)
         try:
-            key = (sys.executable, os.environ.get('HAIC_LOCAL_PLANNER_MODEL'))
+            remote = team_available() and self.helper == Path(__file__).with_name('local_model.py')
+            command = (worker_command('llm') if remote
+                       else [sys.executable, '-u', str(self.helper), '--worker'])
+            key = (tuple(command), config_path().stat().st_mtime_ns if remote else
+                   os.environ.get('HAIC_LOCAL_PLANNER_MODEL'))
             if self.process is None or self.process.poll() is not None or key != self._key:
                 self.close()
                 self._stderr = tempfile.TemporaryFile()
-                self.process = subprocess.Popen([sys.executable, '-u', str(self.helper), '--worker'],
+                self.process = subprocess.Popen(command,
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self._stderr,
                     env={**os.environ, 'TOKENIZERS_PARALLELISM': 'false', 'HF_HUB_OFFLINE': '1'})
                 self._key = key
@@ -75,6 +81,7 @@ class LocalWorker:
                         else:
                             block = os.read(self.process.stdout.fileno(), 4096)
                             if not block:
+                                self._stderr.seek(0, os.SEEK_END)
                                 self._stderr.seek(max(0, self._stderr.tell() - 1000))
                                 detail = self._stderr.read().decode(errors='replace')
                                 raise RuntimeError('local planner worker exited: ' + detail)

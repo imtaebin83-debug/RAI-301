@@ -15,10 +15,14 @@ from custom.sensor_mission import SensorMission, Mission, check_sensor_topic
 class PublicSensorApiTests(unittest.TestCase):
     def make_node(self):
         subscriptions = []
+        publishers = {}
 
         def initialize(node, node_name=None):
             node._api_group = object()
             node.test_node_name = node_name
+            node._Twist = object()
+            node._cmd_vel_pub = object()
+            publishers[node._cmd_vel_pub] = '/cmd_vel'
 
         def subscribe(node, msg_type, topic, callback, qos, **kwargs):
             subscription = SimpleNamespace(msg_type=msg_type, topic=topic,
@@ -26,11 +30,22 @@ class PublicSensorApiTests(unittest.TestCase):
             subscriptions.append(subscription)
             return subscription
 
+        def publisher(node, msg_type, topic, qos):
+            handle = object()
+            publishers[handle] = topic
+            return handle
+
+        def destroy(node, handle):
+            del publishers[handle]
+
         # Keep the real inheritance/API surface, replacing only ROS allocation.
         with patch.object(OfficialMission, '__init__', initialize), \
-             patch.object(SensorMission, 'create_subscription', subscribe):
+             patch.object(SensorMission, 'create_subscription', subscribe), \
+             patch.object(SensorMission, 'create_publisher', publisher), \
+             patch.object(SensorMission, 'destroy_publisher', destroy):
             node = SensorMission('sensor_only_node')
         node.create_subscription = lambda *args, **kwargs: subscribe(node, *args, **kwargs)
+        self.assertEqual(list(publishers.values()), ['/custom/g1/cmd_vel'])
         return node, subscriptions
 
     def test_official_inheritance_and_mission_zero_node(self):

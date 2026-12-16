@@ -1,0 +1,1081 @@
+{
+  "runtime": "d91868f2b16beedb3f887752af41ca203766ceed",
+  "all_pass_with_no_respawns": false,
+  "search_preserved": true,
+  "records": [
+    {
+      "case": "dev-north-east",
+      "commit": "d91868f2b16beedb3f887752af41ca203766ceed",
+      "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": false,
+      "official_seconds": 540.11,
+      "respawns": 0,
+      "initial_search_seconds": 57.84,
+      "first_reobserve_seconds": 72.47,
+      "first_push_advance_m": 0.715,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.31,
+          "next_ball_y": 7.645,
+          "seconds": 133.88
+        },
+        {
+          "cycle": 2,
+          "ball_y": 7.645,
+          "next_ball_y": 7.676,
+          "seconds": 38.43
+        },
+        {
+          "cycle": 3,
+          "ball_y": 7.676,
+          "next_ball_y": 6.864,
+          "seconds": 82.45
+        },
+        {
+          "cycle": 4,
+          "ball_y": 6.864,
+          "next_ball_y": 5.794,
+          "seconds": 95.04
+        },
+        {
+          "cycle": 5,
+          "ball_y": 5.794,
+          "next_ball_y": 2.578,
+          "seconds": 47.95
+        },
+        {
+          "cycle": 6,
+          "ball_y": 2.578,
+          "seconds": 63.54
+        }
+      ],
+      "lane_reuse": 1,
+      "recovered_line": 0,
+      "goal_side_views": 0,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 0,
+      "controller_error": "TimeoutError: Soccer mission deadline reached",
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          9.48,
+          3.823,
+          0.78
+        ],
+        "success": false,
+        "summary": "ball (7.36, 1.98) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          7.356,
+          1.976,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/back-net-dev-north-east.AF4Md5/run/dev-north-east/record.json"
+    },
+    {
+      "case": "dev-default",
+      "commit": "d91868f2b16beedb3f887752af41ca203766ceed",
+      "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": true,
+      "official_seconds": 397.02,
+      "respawns": 0,
+      "initial_search_seconds": 1.5,
+      "first_reobserve_seconds": 48.73,
+      "first_push_advance_m": 1.479,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.114,
+          "next_ball_y": 6.675,
+          "seconds": 93.93
+        },
+        {
+          "cycle": 2,
+          "ball_y": 6.675,
+          "next_ball_y": 5.314,
+          "seconds": 95.54
+        },
+        {
+          "cycle": 3,
+          "ball_y": 5.314,
+          "next_ball_y": 2.795,
+          "seconds": 77.37
+        },
+        {
+          "cycle": 4,
+          "ball_y": 2.795,
+          "next_ball_y": 1.833,
+          "seconds": 105.71
+        }
+      ],
+      "lane_reuse": 1,
+      "recovered_line": 0,
+      "goal_side_views": 0,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 0,
+      "controller_error": null,
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          7.685,
+          3.415,
+          0.78
+        ],
+        "success": true,
+        "summary": "ball (8.19, 1.84) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          8.194,
+          1.838,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/back-net-dev-default.7pUPJk/run/dev-default/record.json"
+    },
+    {
+      "case": "dev-north-east",
+      "commit": "d91868f2b16beedb3f887752af41ca203766ceed",
+      "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": true,
+      "official_seconds": 167.74,
+      "respawns": 0,
+      "initial_search_seconds": 57.4,
+      "first_reobserve_seconds": 1.01,
+      "first_push_advance_m": 3.098,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.312,
+          "next_ball_y": 5.461,
+          "seconds": 61.84
+        },
+        {
+          "cycle": 2,
+          "ball_y": 5.461,
+          "next_ball_y": 1.81,
+          "seconds": 27.79
+        }
+      ],
+      "lane_reuse": 0,
+      "recovered_line": 0,
+      "goal_side_views": 0,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 0,
+      "controller_error": null,
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          9.726,
+          3.718,
+          0.78
+        ],
+        "success": true,
+        "summary": "ball (8.63, 1.71) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          8.626,
+          1.712,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/back-net-dev-north-east.DsrkEC/run/dev-north-east/record.json"
+    },
+    {
+      "case": "dev-default",
+      "commit": "d91868f2b16beedb3f887752af41ca203766ceed",
+      "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": true,
+      "official_seconds": 292.42,
+      "respawns": 0,
+      "initial_search_seconds": 1.66,
+      "first_reobserve_seconds": 49.86,
+      "first_push_advance_m": 1.486,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.144,
+          "next_ball_y": 6.666,
+          "seconds": 98.34
+        },
+        {
+          "cycle": 2,
+          "ball_y": 6.666,
+          "next_ball_y": 4.761,
+          "seconds": 99.88
+        },
+        {
+          "cycle": 3,
+          "ball_y": 4.761,
+          "next_ball_y": 0.758,
+          "seconds": 70.95
+        }
+      ],
+      "lane_reuse": 1,
+      "recovered_line": 0,
+      "goal_side_views": 0,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 1,
+      "controller_error": null,
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          8.797,
+          3.683,
+          0.78
+        ],
+        "success": true,
+        "summary": "ball (7.91, 0.78) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          7.906,
+          0.784,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/back-net-dev-default.lyrixe/run/dev-default/record.json"
+    },
+    {
+      "case": "dev-north-east",
+      "commit": "d91868f2b16beedb3f887752af41ca203766ceed",
+      "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": false,
+      "official_seconds": 540.16,
+      "respawns": 0,
+      "initial_search_seconds": 56.8,
+      "first_reobserve_seconds": 49.52,
+      "first_push_advance_m": 0.837,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.307,
+          "next_ball_y": 7.676,
+          "seconds": 114.07
+        },
+        {
+          "cycle": 2,
+          "ball_y": 7.676,
+          "next_ball_y": 6.259,
+          "seconds": 98.69
+        },
+        {
+          "cycle": 3,
+          "ball_y": 6.259,
+          "next_ball_y": 5.1,
+          "seconds": 81.96
+        },
+        {
+          "cycle": 4,
+          "ball_y": 5.1,
+          "seconds": 165.95
+        }
+      ],
+      "lane_reuse": 1,
+      "recovered_line": 0,
+      "goal_side_views": 1,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 0,
+      "controller_error": "TimeoutError: Soccer mission deadline reached",
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          8.253,
+          5.403,
+          0.78
+        ],
+        "success": false,
+        "summary": "ball (9.21, 4.12) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          9.209,
+          4.12,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/back-net-dev-north-east.bygXrG/run/dev-north-east/record.json"
+    },
+    {
+      "case": "dev-default",
+      "commit": "d91868f2b16beedb3f887752af41ca203766ceed",
+      "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": true,
+      "official_seconds": 247.91,
+      "respawns": 0,
+      "initial_search_seconds": 1.49,
+      "first_reobserve_seconds": 49.29,
+      "first_push_advance_m": 2.167,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.156,
+          "next_ball_y": 5.966,
+          "seconds": 96.75
+        },
+        {
+          "cycle": 2,
+          "ball_y": 5.966,
+          "next_ball_y": 2.256,
+          "seconds": 66.33
+        },
+        {
+          "cycle": 3,
+          "ball_y": 2.256,
+          "next_ball_y": 0.798,
+          "seconds": 62.12
+        }
+      ],
+      "lane_reuse": 1,
+      "recovered_line": 0,
+      "goal_side_views": 0,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 1,
+      "controller_error": null,
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          9.682,
+          4.433,
+          0.78
+        ],
+        "success": true,
+        "summary": "ball (6.92, 0.86) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          6.916,
+          0.86,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/back-net-dev-default.JSj53P/run/dev-default/record.json"
+    }
+  ],
+  "earlier_trials": [
+    {
+      "case": "dev-default",
+      "commit": "f7a9538d093016f4e55e67549f907107bad5bed8",
+      "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": true,
+      "official_seconds": 180.92,
+      "respawns": 0,
+      "initial_search_seconds": 1.62,
+      "first_reobserve_seconds": 30.19,
+      "first_push_advance_m": 2.974,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.132,
+          "next_ball_y": 5.187,
+          "seconds": 79.56
+        },
+        {
+          "cycle": 2,
+          "ball_y": 5.187,
+          "next_ball_y": 2.036,
+          "seconds": 25.06
+        },
+        {
+          "cycle": 3,
+          "ball_y": 2.036,
+          "next_ball_y": 0.79,
+          "seconds": 53.7
+        }
+      ],
+      "lane_reuse": 0,
+      "recovered_line": 0,
+      "goal_side_views": 0,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 1,
+      "controller_error": null,
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          8.011,
+          4.554,
+          0.78
+        ],
+        "success": true,
+        "summary": "ball (9.66, 0.80) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          9.662,
+          0.804,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/pilot-dev-default.TO2MPe/run/dev-default/record.json"
+    },
+    {
+      "case": "dev-north-east",
+      "commit": "f7a9538d093016f4e55e67549f907107bad5bed8",
+      "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": true,
+      "official_seconds": 396.32,
+      "respawns": 0,
+      "initial_search_seconds": 75.16,
+      "first_reobserve_seconds": 52.55,
+      "first_push_advance_m": 1.018,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.322,
+          "next_ball_y": 7.551,
+          "seconds": 116.18
+        },
+        {
+          "cycle": 2,
+          "ball_y": 7.551,
+          "next_ball_y": 7.571,
+          "seconds": 38.5
+        },
+        {
+          "cycle": 3,
+          "ball_y": 7.571,
+          "next_ball_y": 5.973,
+          "seconds": 87.22
+        },
+        {
+          "cycle": 4,
+          "ball_y": 5.973,
+          "next_ball_y": 2.145,
+          "seconds": 13.63
+        },
+        {
+          "cycle": 5,
+          "ball_y": 2.145,
+          "next_ball_y": 1.176,
+          "seconds": 43.54
+        }
+      ],
+      "lane_reuse": 2,
+      "recovered_line": 0,
+      "goal_side_views": 0,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 1,
+      "controller_error": null,
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          10.475,
+          4.106,
+          0.78
+        ],
+        "success": true,
+        "summary": "ball (8.59, 1.21) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          8.591,
+          1.211,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/pilot-dev-north-east.VknDiA/run/dev-north-east/record.json"
+    },
+    {
+      "case": "dev-north-east",
+      "commit": "f7a9538d093016f4e55e67549f907107bad5bed8",
+      "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": true,
+      "official_seconds": 335.02,
+      "respawns": 0,
+      "initial_search_seconds": 57.09,
+      "first_reobserve_seconds": 1.75,
+      "first_push_advance_m": 4.454,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.3,
+          "next_ball_y": 4.098,
+          "seconds": 64.96
+        },
+        {
+          "cycle": 2,
+          "ball_y": 4.098,
+          "next_ball_y": 2.101,
+          "seconds": 56.92
+        },
+        {
+          "cycle": 3,
+          "ball_y": 2.101,
+          "next_ball_y": 0.761,
+          "seconds": 135.1
+        }
+      ],
+      "lane_reuse": 1,
+      "recovered_line": 0,
+      "goal_side_views": 0,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 0,
+      "controller_error": null,
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          6.575,
+          6.22,
+          0.78
+        ],
+        "success": true,
+        "summary": "ball (9.82, 0.83) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          9.818,
+          0.833,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/confirm-dev-north-east.Fy1JRc/run/dev-north-east/record.json"
+    },
+    {
+      "case": "dev-default",
+      "commit": "f7a9538d093016f4e55e67549f907107bad5bed8",
+      "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": true,
+      "official_seconds": 174.33,
+      "respawns": 0,
+      "initial_search_seconds": 2.25,
+      "first_reobserve_seconds": 30.06,
+      "first_push_advance_m": 1.029,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.178,
+          "next_ball_y": 7.135,
+          "seconds": 78.88
+        },
+        {
+          "cycle": 2,
+          "ball_y": 7.135,
+          "next_ball_y": 3.354,
+          "seconds": 31.63
+        },
+        {
+          "cycle": 3,
+          "ball_y": 3.354,
+          "next_ball_y": 0.764,
+          "seconds": 41.04
+        }
+      ],
+      "lane_reuse": 1,
+      "recovered_line": 0,
+      "goal_side_views": 0,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 1,
+      "controller_error": null,
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          9.586,
+          4.226,
+          0.78
+        ],
+        "success": true,
+        "summary": "ball (9.35, 0.77) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          9.351,
+          0.773,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/confirm-dev-default.CMiVlk/run/dev-default/record.json"
+    },
+    {
+      "case": "dev-north-east",
+      "commit": "f7a9538d093016f4e55e67549f907107bad5bed8",
+      "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": false,
+      "official_seconds": 540.1,
+      "respawns": 0,
+      "initial_search_seconds": 57.39,
+      "first_reobserve_seconds": 0.92,
+      "first_push_advance_m": 3.797,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.297,
+          "next_ball_y": 4.738,
+          "seconds": 64.07
+        },
+        {
+          "cycle": 2,
+          "ball_y": 4.738,
+          "next_ball_y": 7.848,
+          "seconds": 311.52
+        },
+        {
+          "cycle": 3,
+          "ball_y": 7.848,
+          "seconds": 86.5
+        }
+      ],
+      "lane_reuse": 0,
+      "recovered_line": 0,
+      "goal_side_views": 0,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 0,
+      "controller_error": "TimeoutError: Soccer mission deadline reached",
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          10.272,
+          6.191,
+          0.779
+        ],
+        "success": false,
+        "summary": "ball (10.53, 5.68) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          10.531,
+          5.677,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/confirm-dev-north-east.zWTaN2/run/dev-north-east/record.json"
+    },
+    {
+      "case": "dev-default",
+      "commit": "f7a9538d093016f4e55e67549f907107bad5bed8",
+      "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": true,
+      "official_seconds": 205.91,
+      "respawns": 0,
+      "initial_search_seconds": 1.81,
+      "first_reobserve_seconds": 1.03,
+      "first_push_advance_m": 3.832,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.149,
+          "next_ball_y": 4.298,
+          "seconds": 48.59
+        },
+        {
+          "cycle": 2,
+          "ball_y": 4.298,
+          "next_ball_y": 3.337,
+          "seconds": 74.97
+        },
+        {
+          "cycle": 3,
+          "ball_y": 3.337,
+          "next_ball_y": 1.507,
+          "seconds": 58.93
+        }
+      ],
+      "lane_reuse": 0,
+      "recovered_line": 0,
+      "goal_side_views": 0,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 1,
+      "controller_error": null,
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          8.422,
+          4.356,
+          0.78
+        ],
+        "success": true,
+        "summary": "ball (8.98, 1.51) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          8.976,
+          1.507,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/confirm-dev-default.ZLi32A/run/dev-default/record.json"
+    },
+    {
+      "case": "dev-north-east",
+      "commit": "2133a04a0fd06dee3d8d012c09b5176357f0cbfb",
+      "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": false,
+      "official_seconds": 540.19,
+      "respawns": 0,
+      "initial_search_seconds": 58.45,
+      "first_reobserve_seconds": 238.03,
+      "first_push_advance_m": -0.758,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.297,
+          "next_ball_y": 9.821,
+          "seconds": 301.68
+        },
+        {
+          "cycle": 2,
+          "ball_y": 9.821,
+          "next_ball_y": 10.028,
+          "seconds": 55.17
+        },
+        {
+          "cycle": 3,
+          "ball_y": 10.028,
+          "next_ball_y": 10.09,
+          "seconds": 56.18
+        },
+        {
+          "cycle": 4,
+          "ball_y": 10.09,
+          "seconds": 47.94
+        }
+      ],
+      "lane_reuse": 0,
+      "recovered_line": 0,
+      "goal_side_views": 0,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 0,
+      "controller_error": "TimeoutError: Soccer mission deadline reached",
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          7.793,
+          8.404,
+          0.78
+        ],
+        "success": false,
+        "summary": "ball (7.15, 10.27) outside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          7.148,
+          10.275,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/side-pilot-dev-north-east.eA9UHo/run/dev-north-east/record.json"
+    },
+    {
+      "case": "dev-default",
+      "commit": "2133a04a0fd06dee3d8d012c09b5176357f0cbfb",
+      "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": true,
+      "official_seconds": 127.94,
+      "respawns": 0,
+      "initial_search_seconds": 2.82,
+      "first_reobserve_seconds": 28.59,
+      "first_push_advance_m": 2.861,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.149,
+          "next_ball_y": 5.281,
+          "seconds": 76.63
+        },
+        {
+          "cycle": 2,
+          "ball_y": 5.281,
+          "next_ball_y": 1.619,
+          "seconds": 27.2
+        }
+      ],
+      "lane_reuse": 0,
+      "recovered_line": 0,
+      "goal_side_views": 0,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 0,
+      "controller_error": null,
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          8.811,
+          3.9,
+          0.779
+        ],
+        "success": true,
+        "summary": "ball (8.45, 1.59) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          8.453,
+          1.587,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/side-pilot-dev-default.ZTQ4m6/run/dev-default/record.json"
+    },
+    {
+      "case": "dev-north-east",
+      "commit": "b531cafc0e84f849fe8a353202a98385c6bc8c87",
+      "scenario_sha256": "64563ddc8b364042803c061a69edcebf367c717ac280300dd4438a7633a6ddb4",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": true,
+      "official_seconds": 445.14,
+      "respawns": 0,
+      "initial_search_seconds": 57.14,
+      "first_reobserve_seconds": 0.9,
+      "first_push_advance_m": 4.878,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.324,
+          "next_ball_y": 3.97,
+          "seconds": 67.14
+        },
+        {
+          "cycle": 2,
+          "ball_y": 3.97,
+          "next_ball_y": 0.613,
+          "seconds": 50.66
+        },
+        {
+          "cycle": 3,
+          "ball_y": 0.613,
+          "next_ball_y": 0.772,
+          "seconds": 248.55
+        }
+      ],
+      "lane_reuse": 0,
+      "recovered_line": 0,
+      "goal_side_views": 1,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 0,
+      "controller_error": null,
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          9.342,
+          3.154,
+          0.78
+        ],
+        "success": true,
+        "summary": "ball (8.84, 0.77) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          8.84,
+          0.772,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/edge-pilot-dev-north-east.lspvk3/run/dev-north-east/record.json"
+    },
+    {
+      "case": "dev-default",
+      "commit": "b531cafc0e84f849fe8a353202a98385c6bc8c87",
+      "scenario_sha256": "bf47f4f665543578105f4a510016468c6ff18d409f5f377ce34927b2f6e75b7c",
+      "config_sha256": {
+        "custom/robot.yaml": "0f1f60d3dbc687f609a0b7a5c7b9e8c5772094b863712e55ae591e94c09e3ec1",
+        "main_config.yaml": "70316b8e52499f5e679974630ecbe0e116bf179fad1e5de380da612e8cf7b745"
+      },
+      "pass": true,
+      "official_seconds": 327.63,
+      "respawns": 0,
+      "initial_search_seconds": 1.61,
+      "first_reobserve_seconds": 53.07,
+      "first_push_advance_m": 3.343,
+      "cycle_timings": [
+        {
+          "cycle": 1,
+          "ball_y": 8.137,
+          "next_ball_y": 4.769,
+          "seconds": 101.31
+        },
+        {
+          "cycle": 2,
+          "ball_y": 4.769,
+          "next_ball_y": 0.501,
+          "seconds": 61.46
+        },
+        {
+          "cycle": 3,
+          "ball_y": 0.501,
+          "next_ball_y": 0.767,
+          "seconds": 141.85
+        }
+      ],
+      "lane_reuse": 0,
+      "recovered_line": 0,
+      "goal_side_views": 1,
+      "north_wall_escapes": 0,
+      "back_net_goal_confirmed": false,
+      "goal_confirmed_after_push": 0,
+      "controller_error": null,
+      "referee": {
+        "mission": 6,
+        "pelvis": [
+          8.116,
+          3.461,
+          0.78
+        ],
+        "success": true,
+        "summary": "ball (8.45, 0.77) inside the goal (centre x 6.82..11.68, y 0.66..1.96: whole ball past the line, between the posts)",
+        "ball": [
+          8.452,
+          0.773,
+          0.11
+        ],
+        "goal_box": [
+          6.82,
+          11.68,
+          0.66,
+          1.96,
+          1.93
+        ]
+      },
+      "record": "/home/aril/rai-backups/20261201-m6-finish/edge-pilot-dev-default.bR2Pbe/run/dev-default/record.json"
+    }
+  ]
+}

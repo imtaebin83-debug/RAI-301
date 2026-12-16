@@ -20,6 +20,12 @@ SPEC.loader.exec_module(planner)
 
 
 class FallbackTests(unittest.TestCase):
+
+    def setUp(self):
+        backend = patch('custom.team13_models.config_path',
+                        return_value=Path('/nonexistent/haic-team13-ssh-config'))
+        backend.start()
+        self.addCleanup(backend.stop)
     def setUp(self):
         self.environment = patch.dict("os.environ", {"HAIC_ALLOW_RULE_PLANNER": "1"}, clear=True)
         self.environment.start()
@@ -198,7 +204,12 @@ class ApiContractTests(unittest.TestCase):
 
 
 class LocalLlmContractTests(unittest.TestCase):
+
     def setUp(self):
+        backend = patch('custom.team13_models.config_path',
+                        return_value=Path('/nonexistent/haic-team13-ssh-config'))
+        backend.start()
+        self.addCleanup(backend.stop)
         self.environment = patch.dict("os.environ", {"HAIC_PLANNER_ONESHOT": "1"}, clear=True)
         self.environment.start()
         self.addCleanup(self.environment.stop)

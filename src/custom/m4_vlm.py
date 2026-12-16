@@ -137,6 +137,12 @@ def classify_views(images, timeout: float = 120.) -> list[dict]:
                 raise TimeoutError('VLM survey timeout')
             results.append(classify_room(image, timeout=remaining))
         return results
+    if team_available():
+        worker = RoomWorker()
+        try:
+            return worker.collect([worker.submit(image) for image in images], timeout)
+        finally:
+            worker.close()
     with tempfile.TemporaryDirectory(prefix='haic-room-survey-') as temp:
         paths = []
         for index, image in enumerate(images):
@@ -178,6 +184,8 @@ def classify_room(image, timeout: float = 65.0) -> dict:
         with opener.open(request, timeout=timeout) as response:
             text = json.load(response)["choices"][0]["message"]["content"]
         return {"label": _label(text), "text": text, "model": model, "backend": "team_local_api"}
+    if team_available():
+        return classify_views([image], timeout=timeout)[0]
     with tempfile.TemporaryDirectory(prefix="haic-room-") as temp:
         path = Path(temp) / "room.png"
         image.save(path)
@@ -187,6 +195,9 @@ def classify_room(image, timeout: float = 65.0) -> dict:
     if completed.returncode:
         raise RuntimeError("local VLM failed: " + completed.stderr[-500:])
     return json.loads(completed.stdout.strip().splitlines()[-1])
+
+
+from custom.team13_models import team_available, worker_command
 
 
 class RoomWorker:
@@ -202,8 +213,12 @@ class RoomWorker:
     def __init__(self, niceness: int = 10):
         self._temp = tempfile.TemporaryDirectory(prefix='haic-room-stream-')
         self._stderr = open(Path(self._temp.name) / 'worker.err', 'w+')
-        command = [os.environ['HAIC_VLM_PYTHON'], '-m', 'custom.m4_vlm', '--serve']
-        if niceness:
+        self._remote = team_available()
+        if self._remote:
+            command = worker_command('vlm')
+        else:
+            command = [os.environ['HAIC_VLM_PYTHON'], '-m', 'custom.m4_vlm', '--serve']
+        if niceness and not self._remote:
             command = ['nice', '-n', str(int(niceness)), *command]
         self._process = subprocess.Popen(command, stdin=subprocess.PIPE,
             stdout=subprocess.PIPE, stderr=self._stderr, text=True, bufsize=1,
@@ -241,9 +256,15 @@ class RoomWorker:
 
     def submit(self, image, threads=None, crop_center=320.) -> int:
         """Queue one view; `threads` (optional) sets the worker's CPU threads from now on."""
-        path = Path(self._temp.name) / f'view-{self._next_id}.png'
-        image.save(path)
-        request = {'path': str(path), 'crop_center': float(crop_center)}
+        request = {'crop_center': float(crop_center)}
+        if self._remote:
+            buffer = io.BytesIO()
+            image.save(buffer, format='PNG')
+            request['png'] = base64.b64encode(buffer.getvalue()).decode('ascii')
+        else:
+            path = Path(self._temp.name) / f'view-{self._next_id}.png'
+            image.save(path)
+            request['path'] = str(path)
         if threads:
             request['threads'] = int(threads)
         return self._send(request)
@@ -461,7 +482,16 @@ def _serve():
                 feature(Image.new('RGB',(320,480),(127,127,127)))
                 reply['warm_seconds']=time.monotonic()-started
             else:
-                image=Image.open(request['path']).convert('RGB');u=float(request['crop_center'])
+                if 'png' in request:
+                    if len(request['png']) > 4_000_000:
+                        raise ValueError('Remote camera frame is too large')
+                    buffer = io.BytesIO(base64.b64decode(request['png'], validate=True))
+                    with Image.open(buffer) as frame:
+                        image = frame.convert('RGB')
+                else:
+                    with Image.open(request['path']) as frame:
+                        image = frame.convert('RGB')
+                u = float(request['crop_center'])
                 if image.size!=(640,480) or not math.isfinite(u) or not 128<=u<=512:raise ValueError('Camera crop quality gate failed')
                 vec=np.concatenate((feature(crop(image,u,320,480)),feature(crop(image,u,224,360))))
                 scores=(vec-head['mean'])@head['weights']+head['bias'];labels=('classroom','medical','cafeteria');label=labels[int(scores.argmax())]

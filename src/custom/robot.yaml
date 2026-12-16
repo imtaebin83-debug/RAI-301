@@ -36,4 +36,5 @@ walking:
     vx: 1.0
     vy: 0.4
     wz: 1.0
-policies: {}
+policies:
+  kick: mission_6/kick_policy.onnx   # learned standing kick (mission_6/kick.py)

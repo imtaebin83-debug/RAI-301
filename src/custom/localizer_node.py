@@ -6,7 +6,7 @@ import threading
 import time
 from geometry_msgs.msg import PoseStamped, TransformStamped
 from scipy.spatial.transform import Rotation
-from std_msgs.msg import String
+from std_msgs.msg import Float32, String
 from tf2_ros import TransformBroadcaster
 from mission_api import START_POSE_WORLD
 from custom.sensor_mission import Mission
@@ -41,6 +41,9 @@ def main():
         if len(initial) != 3 or not all(math.isfinite(v) for v in initial):
             raise ValueError('HAIC_INITIAL_POSE requires finite x,y,yaw_deg')
         loc = Localizer(node, {'pos': initial[:2], 'yaw_deg': initial[2], 'seq': -1})
+        # Mission 6 kick: pause registration during a deliberate fast turn.
+        node.create_subscription(Float32, '/custom/localizer_hold',
+                                 lambda message: loc.hold(message.data), 10)
         pub = node.create_publisher(PoseStamped, '/custom/estimated_pose', 10)
         status_pub = node.create_publisher(String, '/custom/localization_status', 10)
         tf = TransformBroadcaster(node)

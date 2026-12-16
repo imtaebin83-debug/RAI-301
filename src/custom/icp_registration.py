@@ -27,7 +27,7 @@ class GuardedKissICP:
         self.quality = 0.0
         self.metrics = {}
 
-    def register_frame(self, points, timestamps, *, dt=0.1, rotation=None, validator=None):
+    def register_frame(self, points, timestamps, *, dt=0.1, rotation=None, validator=None, max_dt=1.0):
         started = time.monotonic()
         source, downsample = self.icp.voxelize(points)
         if len(source) < 100:
@@ -39,8 +39,10 @@ class GuardedKissICP:
             self.quality = 1.0
             self.metrics = {"support": 1.0, "rmse": 0.0, "seconds": time.monotonic() - started}
             return
-        if not math.isfinite(dt) or not 0 < dt <= 1.0:
-            raise RegistrationRejected(f"scan interval outside 0..1s: {dt}")
+        # max_dt > 1 only for the first scan after a deliberate localizer hold,
+        # whose whole-gap rotation comes from the gyro (Localizer.hold).
+        if not math.isfinite(dt) or not 0 < dt <= max_dt:
+            raise RegistrationRejected(f"scan interval outside 0..{max_dt:g}s: {dt}")
         predicted = self.last_pose.copy()
         # KISS's constant-frame delta assumes an unchanged scan period. Scale
         # only an initial guess by actual sensor dt, never publish integration.
