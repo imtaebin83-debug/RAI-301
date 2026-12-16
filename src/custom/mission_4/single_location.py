@@ -259,7 +259,9 @@ class Mission4(Mission):
         with self._sensor_cv:
             if vx or vy or wz:
                 self._check_respawn()
-            super().cmd_vel(vx, vy, wz)
+            # Slower turns keep the frame-to-frame scan displacement inside
+            # the localization gate while aiming the camera through a door.
+            super().cmd_vel(vx, vy, max(-.32, min(.32, wz)))
 
     def _camera_projection(self,nav,door):
         from rclpy.time import Time
@@ -295,9 +297,9 @@ class Mission4(Mission):
             error=math.atan2(math.sin(yaw-current_yaw),math.cos(yaw-current_yaw))
             aim=(yaw-math.copysign(min(.15,.75*abs(error)),error)) if corrected is None else corrected
             if attempt==0:
-                if not nav.face(aim,timeout=20):raise RuntimeError('Camera heading failed')
+                if not nav.face(aim,timeout=32):raise RuntimeError('Camera heading failed')
             else:
-                until=time.monotonic()+6
+                until=time.monotonic()+10
                 while time.monotonic()<until:
                     angle=nav._observed_pose(until)[2];err=math.atan2(math.sin(aim-angle),math.cos(aim-angle))
                     if abs(err)<.08:break
@@ -305,7 +307,7 @@ class Mission4(Mission):
                     time.sleep(.04)
                 else:raise RuntimeError('Camera correction timed out')
             self.stop()
-            if attempt:time.sleep(.25)
+            time.sleep(.30)
             image=self._image(timeout=IMAGE_WAIT_SECONDS)
             u=self._camera_projection(nav,door)
             pose=nav.pose()
@@ -395,6 +397,7 @@ class Mission4(Mission):
             return self.result(rooms=answer, vlm_observations=observations, room_assignment=assignment,
                                views=views, phase_seconds=phases, pose_recoveries=self._pose_recoveries, experiment='two-view-canonical-vlm-v4-recovery')
         except Exception as exc:
+            self.log(f'[mission 4] incomplete: {exc}; phases {phases}')
             return self.result(rooms=[], error=str(exc), diagnostic_predicted_rooms=answer, vlm_observations=observations, room_assignment=assignment, views=views, phase_seconds=phases,
                                pose_recoveries=self._pose_recoveries, experiment='two-view-canonical-vlm-v4-recovery')
         finally:

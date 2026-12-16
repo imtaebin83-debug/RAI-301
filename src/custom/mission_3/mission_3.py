@@ -53,8 +53,8 @@ class Mission3(Mission):
     ENTRY_TIMEOUT_S = 300.0
     STRAIGHT_SPEED = .34
     LONG_STRAIGHT_SPEED = 0.40
-    FAST_STRAIGHT_SPEED = .60
-    ADAPTIVE_STRAIGHT_BRAKING = True
+    FAST_STRAIGHT_SPEED = .44
+    ADAPTIVE_STRAIGHT_BRAKING = False
     LONG_STRAIGHT_MIN_M = 6.0
     COMMAND_HOLD_S = .5
     CONNECTOR_SPEED = .28
@@ -458,7 +458,7 @@ class Mission3(Mission):
 
             goto = partial(self._goto_with_recovery, nav)
             previous = self.ENTRY
-            for index, last_target in enumerate(self.COURSE):
+            for last_target in self.COURSE:
                 if self.gap_falls != falls:
                     failure_reason = "public respawn observed"
                     break
@@ -476,9 +476,8 @@ class Mission3(Mission):
                 if last_target == self.EXIT:
                     kind = "exit"
                     move = partial(self._goto_exit, nav)
-                elif index < len(self.COURSE) - 2:
-                    move = partial(self._roll_corner, nav,
-                                   RollingCorner(previous, last_target, self.COURSE[index + 1]))
+                # Settle at each strip end before turning across the next
+                # connector. The sensor gait has a different stop transient.
                 if not self._drive_segment(
                     timings, move, kind, last_target, speed, min(self.WAYPOINT_TIMEOUT_S, remaining),
                     straight_start=straight_start,
@@ -507,6 +506,7 @@ class Mission3(Mission):
                 segment_timings=timings,
             )
         except Exception as exc:
+            self.log(f'[mission3] incomplete: {exc}')
             return self.result(error=str(exc), gap_falls=self.gap_falls, segment_timings=timings)
         finally:
             self.stop()
