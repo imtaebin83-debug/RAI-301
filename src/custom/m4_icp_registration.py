@@ -39,7 +39,8 @@ class GuardedKissICP:
         self.quality = 0.0
         self.metrics = {}
 
-    def register_frame(self, points, timestamps, *, dt=0.1, rotation=None, validator=None, max_dt=1.0):
+    def register_frame(self, points, timestamps, *, dt=0.1, rotation=None, validator=None, max_dt=1.0,
+                       search=False):
         started = time.monotonic()
         source, downsample = self.icp.voxelize(points)
         if len(source) < 100:
@@ -51,8 +52,9 @@ class GuardedKissICP:
             self.quality = 1.0
             self.metrics = {"support": 1.0, "rmse": 0.0, "seconds": time.monotonic() - started}
             return
-        # max_dt > 1 only for the first scan after a deliberate localizer hold,
-        # whose whole-gap rotation comes from the gyro (Localizer.hold).
+        # max_dt > 1 only around a deliberate localizer hold: the first scan
+        # after it (whole-gap rotation from the gyro, Localizer.hold) and the
+        # one after that, which a slow start search can delay past 1 s.
         if not math.isfinite(dt) or not 0 < dt <= max_dt:
             raise RegistrationRejected(f"scan interval outside 0..{max_dt:g}s: {dt}")
         predicted = self.last_pose.copy()
@@ -67,7 +69,9 @@ class GuardedKissICP:
         candidate = self.icp.registration.align_points_to_map(
             points=source, voxel_map=self.icp.local_map, initial_guess=predicted,
             max_correspondance_distance=3 * sigma, kernel=sigma)
-        if max_dt > 1.0:
+        # search: the first scan after a localizer hold, when the body may
+        # have been pushed far from its last registered pose.
+        if search:
             candidate = self._best_start(source, predicted, candidate, sigma, rotation)
         if not np.isfinite(candidate).all():
             raise RegistrationRejected("nonfinite ICP proposal")

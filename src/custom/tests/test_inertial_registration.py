@@ -168,12 +168,16 @@ class RegistrationTests(unittest.TestCase):
         pose[:3, :3] = Rotation.from_euler('z', np.radians(150.)).as_matrix()
         pose[:3, 3] = [1.1, .5, 0.]
         current = (world - pose[:3, 3]) @ pose[:3, :3]
-        odom.register_frame(current, [], dt=4., rotation=pose[:3, :3], max_dt=7.)
+        odom.register_frame(current, [], dt=4., rotation=pose[:3, :3], max_dt=7., search=True)
         np.testing.assert_allclose(odom.last_pose[:2, 3], pose[:2, 3], atol=.03)
         self.assertGreater(odom.start_search['starts'], 1)
 
     def test_ordinary_scan_has_no_start_search(self):
         self.odom.register_frame(self.points, [], dt=.1, rotation=np.eye(3))
+        self.assertIsNone(getattr(self.odom, 'start_search', None))
+
+    def test_late_scan_without_search_has_no_start_search(self):
+        self.odom.register_frame(self.points, [], dt=1.5, rotation=np.eye(3), max_dt=7.)
         self.assertIsNone(getattr(self.odom, 'start_search', None))
 
 

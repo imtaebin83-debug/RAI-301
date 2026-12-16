@@ -62,5 +62,45 @@ class RespawnInitTests(unittest.TestCase):
         self.check(m4_localization, M4Rejected)
 
 
+
+class RespawnSkipTests(unittest.TestCase):
+    """The first RESPAWN_SKIP_SCANS new scans after a respawn never start the
+    map (12/16: inits during the teleport were off by up to 0.32 m / 4.2 deg)."""
+
+    def check(self, module):
+        scan = S(header=S(stamp=S(sec=40, nanosec=0), frame_id='lidar_link'))
+        loc = object.__new__(module.Localizer)
+        loc.mission = S(respawn_count=1, latest=lambda *a, **kw: scan, log=lambda text: None)
+        loc._last_respawn_count = 1
+        loc._recovery_blocked = False
+        loc._world_lidar0 = None
+        loc._stamp = None
+        loc._attempt_stamp = None
+        loc._pose = (16., 11., 0.)
+        loc._respawn_skip_scans = module.RESPAWN_SKIP_SCANS
+        loc._odom = None
+        started = []
+        loc._pelvis_lidar = lambda stamp: np.eye(4)
+
+        def initialize(*a):
+            started.append(scan.header.stamp.sec)
+            raise RuntimeError('stop after the init call')
+        loc._initialize = initialize
+        loc.quality = 0.
+        loc.last_error = ''
+        with patch.object(module, 'cloud_xyz', lambda message: np.zeros((500, 3))):
+            for sec in range(40, 40 + module.RESPAWN_SKIP_SCANS + 1):
+                scan.header.stamp.sec = sec
+                loc.update()
+                loc.update()          # the same scan again: no extra skip
+        self.assertEqual(set(started), {40 + module.RESPAWN_SKIP_SCANS})
+
+    def test_localization(self):
+        self.check(localization)
+
+    def test_m4_localization(self):
+        self.check(m4_localization)
+
+
 if __name__ == '__main__':
     unittest.main()

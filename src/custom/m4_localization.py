@@ -25,6 +25,11 @@ HOLD_MAX_S = 5.0
 # start the map in the wrong place, so skip it and initialize from a later scan.
 RESPAWN_FLOOR_MIN = 0.4
 RESPAWN_INIT_RETRIES = 30
+# The first scans after a respawn notification can be taken during the
+# teleport: inits at pelvis height 0.793-0.801 m (spawn z 0.79) were off by
+# 0.14-0.32 m / 1.4-4.2 deg in 3 of 10 cases (12/16), inits at 0.78 m (settled)
+# never (0/15). G1 stands still while the mission waits for the localizer.
+RESPAWN_SKIP_SCANS = 3
 
 
 def cloud_xyz(message) -> np.ndarray:
@@ -275,6 +280,7 @@ class Localizer:
         self.quality = 0.5
         self.recovery_count += 1
         self._post_hold = False
+        self._after_hold_restart = True     # the next scan may come late
         self._recovery_blocked = False      # the rejected map is discarded
         self.last_error = ""
         self.mission.log(f"[localizer] {message}; map restarted at "
@@ -452,7 +458,9 @@ class Localizer:
             self._last_world_lidar = None
             self._hold_until = 0.0
             self._post_hold = False
+            self._after_hold_restart = False
             self._respawn_init_retries = RESPAWN_INIT_RETRIES
+            self._respawn_skip_scans = RESPAWN_SKIP_SCANS
             # The last accepted stamp must stay empty until a new scan is
             # accepted. A cached pre-respawn cloud is only an attempted stamp.
             cached = self.mission.latest('/lidar/points', PointCloud2, timeout=0.)
@@ -471,6 +479,10 @@ class Localizer:
             self.last_error = "registration held for a fast whole-body motion"
             return self._pose
         post_hold = getattr(self, "_post_hold", False)
+        # The scan after a post-hold map restart may arrive late: the start
+        # search can take over 1 s (12/16 wall-west-low-g1: 1.5 s gap, the
+        # localizer stopped although the restarted pose was right).
+        gap_limit = HOLD_MAX_S + 2.0 if post_hold or getattr(self, "_after_hold_restart", False) else 1.0
         points = pelvis_lidar = rotation = None
         message = self.mission.latest("/lidar/points", PointCloud2, timeout=0.0)
         if message is None:
@@ -481,6 +493,11 @@ class Localizer:
         if self._stamp is not None and stamp < self._stamp:
             self.quality = 0.0
             self.last_error = "out-of-order LiDAR timestamp; waiting for newer scan"
+            return self._pose
+        if self._world_lidar0 is None and getattr(self, "_respawn_skip_scans", 0) > 0:
+            self._respawn_skip_scans -= 1
+            self._attempt_stamp = stamp
+            self.last_error = "public respawn: skipping a scan taken while G1 settles"
             return self._pose
         try:
             if message.header.frame_id.lstrip("/") != "lidar_link":
@@ -505,7 +522,7 @@ class Localizer:
                                           @ np.linalg.inv(pelvis_lidar), stamp)
                 self._odom.register_frame(points, np.empty(0, dtype=np.float64), dt=dt,
                                           rotation=rotation, validator=validate_pose,
-                                          max_dt=HOLD_MAX_S + 2.0 if post_hold else 1.0)
+                                          max_dt=gap_limit, search=post_hold)
                 self.metrics = dict(self._odom.metrics)
             else:
                 self._odom.register_frame(points, np.empty(0, dtype=np.float64))
@@ -542,6 +559,7 @@ class Localizer:
             self._last_transform = pose
             self._last_world_lidar = pose @ pelvis_lidar
             self._post_hold = False
+            self._after_hold_restart = False
             self.quality = float(getattr(self._odom, "quality", 1.0))
             self._last_received = time.monotonic()
             self._stamp = stamp
@@ -564,9 +582,9 @@ class Localizer:
             self.quality = 0.0
             if self._stamp is not None:
                 elapsed = stamp[0] - self._stamp[0] + (stamp[1] - self._stamp[1]) * 1e-9
-                if elapsed > 1.0:
+                if elapsed > gap_limit:
                     self._recovery_blocked = True
-                    self.last_error += '; registration gap exceeded 1s; stopped until respawn/restart'
+                    self.last_error += f'; registration gap exceeded {gap_limit:g}s; stopped until respawn/restart'
             # Retain the map and the last measurement. Navigator stops while
             # fresh scans retry registration against this same trusted map.
             self.metrics = dict(self._odom.metrics)
