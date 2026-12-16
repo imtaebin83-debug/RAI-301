@@ -369,6 +369,33 @@ class AlignAndRecoveryTests(unittest.TestCase):
         self.assertAlmostEqual(moves[0], 2.60)
         self.assertEqual(mission.stats['goal_confirmed_after_push'], 1)
 
+    def test_ball_left_short_of_the_goal_is_seen_from_the_retreat(self):
+        # 12/17 j1 dev-south-east: the push stopped at the goal limit with the
+        # ball 1 m behind the pelvis, outside GOAL_GATE.
+        mission = bare_mission()
+        mission.stats = {'goal_confirmed_after_push': 0}
+        mission._pose = lambda: (11.3, 6.6, -1.9)
+        mission._face = lambda *a, **k: None
+        mission._back_up = lambda *a, **k: None
+        gates = []
+
+        def observe(*a, prior=None, gate=None, **k):
+            gates.append(gate)
+            return None if gate == m6.GOAL_GATE else np.array([10.03, 4.14])
+        mission._observe = observe
+        found = mission._look_back_at_goal(np.array([-.3, -.95]), False, np.array([10.48, 5.05]))
+        np.testing.assert_allclose(found, [10.03, 4.14])
+        self.assertEqual(gates, [m6.GOAL_GATE, m6.FIELD_LOOK_GATE])
+
+    def test_field_look_ignores_a_ball_at_the_net(self):
+        mission = bare_mission()
+        mission.stats = {'goal_confirmed_after_push': 0}
+        mission._pose = lambda: (9.3, 6.6, -1.57)
+        mission._face = lambda *a, **k: None
+        mission._back_up = lambda *a, **k: None
+        mission._observe = lambda *a, gate=None, **k: None if gate == m6.GOAL_GATE else np.array([9.3, 2.2])
+        self.assertIsNone(mission._look_back_at_goal(np.array([0., -1.]), False, np.array([9.3, 3.8])))
+
     def test_goal_side_view_clears_shot_line_before_heading_upfield(self):
         mission = bare_mission()
         mission.stats = {'goal_confirmed_after_push': 0}

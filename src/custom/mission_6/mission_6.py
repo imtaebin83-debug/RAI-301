@@ -97,6 +97,7 @@ BACK_LOOK = 3.2             # m backed along the push line while looking for the
                             # dev-south-east f3)
 KICK_BACK_LOOK = 2.0        # after a kick (validated 12/16 g/h batches)
 GOAL_LOOK_CORNERS = ((POST_X[1] - .35, 1.0), (POST_X[0] + .35, 1.0))   # east first
+FIELD_LOOK_GATE = 2.5           # m around the pre-push ball for a ball left short of the goal
 GOAL_LOOK_MIN_OFFSET = math.radians(25.)   # half the +-30 deg detection span, with overlap
 STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error (11/27 chain run)
 
@@ -745,7 +746,7 @@ class Mission6(Mission):
             if later_push:
                 observed_from_side, fresh = self._look_from_goal_side(ball, direction)
             if not observed_from_side:
-                fresh = self._look_back_at_goal(direction, later_push)
+                fresh = self._look_back_at_goal(direction, later_push, ball)
             if fresh is None:
                 # From the goal-side point (y 4.8, ~4 m) a ball deep in the
                 # net was missed in two runs that had already scored (12/2
@@ -904,7 +905,7 @@ class Mission6(Mission):
         self.log(f'[mission 6] repeat RGB-D observation at back net ({confirmed[0]:.2f},{confirmed[1]:.2f})')
         return True
 
-    def _look_back_at_goal(self, direction, allow_early):
+    def _look_back_at_goal(self, direction, allow_early, ball=None):
         heading = math.atan2(direction[1], direction[0])
         self._face(heading, timeout=10.)
         origin = np.array(self._pose()[:2])
@@ -930,6 +931,19 @@ class Mission6(Mission):
         if fresh is not None and in_goal(fresh):
             self.stats['goal_confirmed_after_push'] += 1
             return fresh
+        if ball is not None:
+            # A push stopped at the goal limit can leave the ball behind the
+            # pelvis, still in the field: 12/17 j1 dev-south-east (10.03,
+            # 4.14) was 2.8 m in front of this point but 2.85 m from
+            # GOAL_CENTRE, outside GOAL_GATE; the walk into the mouth then
+            # stood 0.65 m from it (blind) and the search took 144 s. The
+            # retreat backed along the push line, so look straight down it.
+            self._face(heading, timeout=10.)
+            fresh = self._observe(3., prior=ball, gate=FIELD_LOOK_GATE, settle=.6)
+            if fresh is not None and fresh[1] >= GOAL_LINE_Y + .3:
+                self.log(f'[mission 6] ball short of the goal, still in the field ({fresh[0]:.2f},{fresh[1]:.2f})')
+                self.stats['short_of_goal_found'] = self.stats.get('short_of_goal_found', 0) + 1
+                return fresh
         return None
 
     def _look_across_push(self, ball, direction, first=True):
