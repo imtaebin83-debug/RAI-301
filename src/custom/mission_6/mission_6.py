@@ -163,6 +163,20 @@ CLEAR_KICK_BALL_MAX_X = 12.72    # ball touching the wall (x ~12.8): the kicking
                                  # balls at x 12.59-12.65 were all kicked back into the field
 KICK_BOX = ((.22, .45), (-.22, .22))   # accepted pelvis-frame ball offset at the kick
 KICK_STOP_LEAD = .05        # m: the gait keeps moving this much after a stop command
+STANCE_WINDOW = 0.          # m before the stop point from which the stop waits for the gait,
+STANCE_OVERSHOOT = .075     # and at most this far past it (one 0.6 s gait cycle at 0.12 m/s is
+                            # ~7 cm). The window sits late: closer balls kick harder. Gated dev
+                            # runs 12/17-18 (53 kicks): peak ball speed < 4.5 m/s in 35 % from
+                            # 0.27-0.29 m ahead, ~48 % from 0.29-0.33 m, 72 % from >= 0.33 m;
+                            # .02/.055 left the ball ~0.30 m ahead.
+STANCE_RISE = .40           # The kick policy was trained from the default stance only; after a
+STANCE_MAX = .08            # walk the feet stay where they stopped. Official-world MuJoCo with
+                            # the official walking policy (80 stops at 0.12 m/s): stopping while
+                            # the left foot swings forward (stagger rising >= 0.40 m/s, below
+                            # 0.08 m) left it ahead in 12/12 and the kick went 35 +- 2.5 deg vs
+                            # 44.7 +- 9.2 deg for any stop. Real dev runs 12/17: s6/s7 18/18 kicks
+                            # started left foot ahead (0.055-0.067 m); direction minus the
+                            # heading_offset prediction 21.6 -> 11.5 deg std (6.8 below 0.33 m).
 KICK_ALIGN = .05            # m lateral camera offset accepted before the blind approach
 KICK_ALIGN_LAST = .15       # accepted from KICK_ALIGN_LATE_ATTEMPT on (trained box is +-0.22 m);
                             # _approach_blind shifts sideways by the remaining offset
@@ -1423,12 +1437,12 @@ class Mission6(Mission):
                 x, y, now = self._pose()
                 d = np.array([x, y]) - start
                 remaining = goal - float(np.dot(d, facing))
-                if remaining <= 0.:
+                if remaining <= STANCE_WINDOW and self._stance_ready(remaining):
                     break
                 vx = .3 if remaining > .5 else .12
                 cross = float(np.cross(facing, d))
                 self.cmd_vel(vx, float(np.clip(1.5*(shift-cross), -.15, .15)), float(np.clip(1.5*wrap(yaw-now), -.3, .3)))
-                time.sleep(.05)
+                time.sleep(.02 if remaining <= STANCE_WINDOW + .05 else .05)
         finally:
             self.nav.stop()
         for _ in range(2):
@@ -1451,6 +1465,27 @@ class Mission6(Mission):
             finally:
                 self.nav.stop()
         return None
+
+    def _stance_ready(self, remaining):
+        """Stop the final approach now? Inside STANCE_WINDOW wait for the left
+        foot to swing forward (kick.stance()); past STANCE_OVERSHOOT, or without
+        joint data, stop at once (the old rule: remaining <= 0)."""
+        stance = getattr(getattr(self, 'kick', None), 'stance', None)
+        state = stance() if callable(stance) else None
+        if state is None:
+            return remaining <= 0.
+        value, rate = state
+        if rate >= STANCE_RISE and value < STANCE_MAX:
+            self.log(f'[mission 6] kick stop: stagger {value:+.3f} m rising {rate:.2f} m/s, '
+                     f'{-remaining:+.3f} m past the stop point')
+            self.stats['stance_stops'] = self.stats.get('stance_stops', 0) + 1
+            return True
+        if remaining <= -STANCE_OVERSHOOT:
+            self.log(f'[mission 6] kick stop: no left-foot swing within {STANCE_WINDOW + STANCE_OVERSHOOT:.2f} m '
+                     f'(stagger {value:+.3f} m, rate {rate:+.2f} m/s)')
+            self.stats['stance_timeouts'] = self.stats.get('stance_timeouts', 0) + 1
+            return True
+        return False
 
     def _escape_north_wall(self, ball):
         """Approach from the south, then free a ball beyond the normal run-up."""

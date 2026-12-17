@@ -1101,3 +1101,73 @@ class CornerLookTests(unittest.TestCase):
         mission._scan_vantage(m6.EAST_VIEW)
         self.assertLess(seen[0], -1.)          # south: the east corner
         self.assertEqual(len(seen), 8)
+
+
+class StanceStopTests(unittest.TestCase):
+    """_stance_ready: stop the final approach while the left foot swings forward."""
+
+    def mission(self, state):
+        mission = bare_mission()
+        mission.stats = {}
+        mission.log = lambda *a, **k: None
+        mission.kick = SimpleNamespace(stance=lambda: state)
+        return mission
+
+    def test_without_joint_data_the_old_rule_applies(self):
+        mission = bare_mission()
+        mission.kick = None
+        self.assertFalse(mission._stance_ready(.01))
+        self.assertTrue(mission._stance_ready(0.))
+
+    def test_rising_left_foot_stops_inside_the_window(self):
+        mission = self.mission((.02, .6))
+        self.assertTrue(mission._stance_ready(m6.STANCE_WINDOW - .01))
+        self.assertEqual(mission.stats['stance_stops'], 1)
+
+    def test_falling_or_far_ahead_foot_keeps_walking(self):
+        self.assertFalse(self.mission((.03, -.5))._stance_ready(.0))
+        self.assertFalse(self.mission((.09, .5))._stance_ready(.0))
+
+    def test_overshoot_stops_anyway(self):
+        mission = self.mission((.0, -.5))
+        self.assertTrue(mission._stance_ready(-m6.STANCE_OVERSHOOT))
+        self.assertEqual(mission.stats['stance_timeouts'], 1)
+
+
+class StaggerTests(unittest.TestCase):
+    def test_default_stance_is_level_and_left_hip_forward_is_positive(self):
+        from custom.mission_6 import kick
+        q = kick.DEFAULT_POS.copy()
+        self.assertLess(abs(kick.stagger(q)), .002)
+        q[0] -= .1            # left hip pitch forward
+        q[6] += .1            # right hip pitch back
+        self.assertGreater(kick.stagger(q), .1)
+
+
+class KickHoldRefreshTests(unittest.TestCase):
+    def test_kick_keeps_the_localizer_hold_alive_in_sim_time(self):
+        # 12/17 dev-centre-s8: a wall-time hold ended mid-kick in a slow sim.
+        import threading
+        from custom.mission_6 import kick
+        policy = object.__new__(kick.KickPolicy)
+        policy._joint_seq = 0
+
+        class Ticking(threading.Condition):
+            def wait_for(cond, predicate, timeout=None):
+                policy._joint_seq += 1
+                return predicate()
+        policy._cv = Ticking()
+        policy._joint_stamp = 0.
+        policy._gravity = np.array([0., 0., -1.])
+        policy._gyro = np.zeros(3)
+        policy._q = kick.DEFAULT_POS.copy()
+        policy._dq = np.zeros(29)
+        policy.session = SimpleNamespace(run=lambda *a: [np.zeros((1, 29), dtype=np.float32)])
+        policy._JointState = SimpleNamespace
+        policy._pub = SimpleNamespace(publish=lambda msg: None)
+        holds = []
+        policy.hold_localizer = holds.append
+        policy._kick_steps(.3, 0., 0)
+        self.assertEqual(len(holds), (kick.STEPS - 1)//kick.HOLD_REFRESH_STEPS)
+        self.assertTrue(all(h >= 1.5 for h in holds))
+        self.assertAlmostEqual(holds[0], (kick.STEPS - kick.HOLD_REFRESH_STEPS)*.02 + 1.5)

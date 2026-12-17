@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import math
 import threading
+import time
 from collections import deque
 
 import numpy as np
@@ -48,6 +49,20 @@ STEPS = 125                      # 2.5 s at 50 Hz (training EPISODE_S)
 BALL_X = (.24, .42)              # trained ball box in the pelvis frame at the start
 BALL_Y = (-.22, .22)
 HOLD_AFTER_S = 1.0               # localizer pause after the last kick command
+HOLD_REFRESH_STEPS = 25         # re-send the localizer hold every 0.5 sim s of the kick
+# Fore-aft stagger of the feet (left ankle x minus right ankle x in the pelvis
+# frame, m) as a linear function of the 12 leg joint offsets from DEFAULT_POS:
+# fitted to MuJoCo forward kinematics of the official G1 over 440 stances where
+# the walking policy had just stopped (rmse 0.06 mm). Roughly
+# -0.63 (left - right hip pitch) - 0.29 (left - right knee).
+STAGGER_BIAS = .0009
+STAGGER_COEF = np.array([-.6294, .0033, .0038, -.2987, -.0043, -.0003,
+                         .6283, -.0057, .0059, .2845, .0052, -.0110])
+
+
+def stagger(q):
+    """Left foot ahead of the right (m, pelvis frame) for joint positions ``q`` (JOINTS order)."""
+    return float(STAGGER_BIAS + STAGGER_COEF @ (np.asarray(q[:12], dtype=float) - DEFAULT_POS[:12]))
 
 
 def heading_offset(x, y):
@@ -75,6 +90,8 @@ class KickPolicy:
         self._q = np.zeros(29, dtype=np.float32)
         self._dq = np.zeros(29, dtype=np.float32)
         self._joint_seq = 0
+        self._joint_stamp = None
+        self._stance = deque(maxlen=6)      # (sim stamp, stagger) per /joint_states
         self._gyro = np.zeros(3)
         self._accel = deque(maxlen=20)
         self._gravity = None
@@ -104,6 +121,8 @@ class KickPolicy:
                 self._index = np.array([where[name] for name in JOINTS])
             self._q = np.asarray(msg.position, dtype=np.float32)[self._index]
             self._dq = np.asarray(msg.velocity, dtype=np.float32)[self._index]
+            self._joint_stamp = msg.header.stamp.sec + 1e-9*msg.header.stamp.nanosec
+            self._stance.append((self._joint_stamp, stagger(self._q)))
             self._joint_seq += 1
             self._cv.notify_all()
 
@@ -123,6 +142,14 @@ class KickPolicy:
             self._gyro = w
             self._accel.append(a)
 
+    def stance(self):
+        """(stagger m, its rate m/s over the last ~40 ms) from /joint_states, or None."""
+        with self._cv:
+            if len(self._stance) < 3:
+                return None
+            (t0, s0), (t1, s1) = self._stance[-3], self._stance[-1]
+        return s1, ((s1 - s0)/(t1 - t0) if t1 > t0 else 0.)
+
     def ready(self):
         with self._cv:
             return self._index is not None and len(self._accel) >= 5
@@ -141,14 +168,19 @@ class KickPolicy:
             seq = self._joint_seq
         self.hold_localizer(STEPS*.02 + 1.5)
         try:
-            worst = self._kick_steps(x, y, seq)
+            start = {'start_gravity': [round(float(v), 4) for v in self._gravity],
+                     'start_gyro': [round(float(v), 3) for v in self._gyro],
+                     'start_q': [round(float(v), 4) for v in self._q],
+                     'start_stagger': round(stagger(self._q), 4)}
+            worst, timing = self._kick_steps(x, y, seq)
+            timing.update(start)
         finally:
             # Registration resumes once the walking policy has taken over
             # (0.2 s after the last command) and the robot has settled.
             self.hold_localizer(HOLD_AFTER_S)
             with self._cv:
                 self._gravity = None
-        report = {'ball_xy': [round(x, 3), round(y, 3)], 'max_tilt_deg': round(worst, 1)}
+        report = {'ball_xy': [round(x, 3), round(y, 3)], 'max_tilt_deg': round(worst, 1), **timing}
         log(f'[mission 6] kick done {report}')
         return report
 
@@ -188,18 +220,41 @@ class KickPolicy:
         last = np.zeros(29, dtype=np.float32)
         worst = 0.
         names = list(JOINTS)
+        skipped, first_stamp, last_stamp, slowest = 0, None, None, 0.
         for k in range(STEPS):
+            if k and k % HOLD_REFRESH_STEPS == 0:
+                # Localizer.hold runs in wall time. 12/17 dev-centre-s8: the
+                # sim ran slower than real time, the 4 s hold ended 2.4 sim s
+                # into the kick and the 1 s gap rule stopped the localizer
+                # with the ball already in the goal; the localization-lost
+                # respawn then took it out (FAIL). A refreshed hold also
+                # re-arms the post-hold gap allowance while no scan is being
+                # registered (a registration in flight when the first hold
+                # arrived could clear it).
+                self.hold_localizer((STEPS - k)*.02 + 1.5)
             with self._cv:
                 if not self._cv.wait_for(lambda: self._joint_seq > seq, timeout=1.):
                     raise RuntimeError(f'kick: /joint_states stalled at step {k}')
+                if k:
+                    skipped += self._joint_seq - seq - 1
                 seq = self._joint_seq
+                last_stamp = self._joint_stamp
+                if first_stamp is None:
+                    first_stamp = last_stamp
                 gravity = self._gravity.astype(np.float32)
                 obs = np.concatenate((self._gyro.astype(np.float32), gravity, self._q - DEFAULT_POS, self._dq,
                                       last, np.array([x, y, 1., 0., k/STEPS], dtype=np.float32)))
+            begun = time.monotonic()
             last = self.session.run(None, {'obs': obs[None].astype(np.float32)})[0][0].astype(np.float32)
             msg = self._JointState()
             msg.name = names
             msg.position = (DEFAULT_POS + ACTION_SCALE*last).astype(float).tolist()
             self._pub.publish(msg)
+            slowest = max(slowest, time.monotonic() - begun)
             worst = max(worst, math.degrees(math.acos(float(np.clip(-gravity[2], -1., 1.)))))
-        return worst
+        # Diagnostics: /joint_states messages that arrived while a step was being
+        # computed (each one stretches that policy step to 40+ ms of sim time),
+        # the sim time the kick covered (2.48 s at a clean 50 Hz) and the
+        # slowest step in wall time.
+        span = None if first_stamp is None or last_stamp is None else round(last_stamp - first_stamp, 3)
+        return worst, {'skipped': int(skipped), 'sim_span_s': span, 'slowest_step_ms': round(1e3*slowest, 1)}
