@@ -30,6 +30,10 @@ RESPAWN_INIT_RETRIES = 30
 # 0.14-0.32 m / 1.4-4.2 deg in 3 of 10 cases (12/16), inits at 0.78 m (settled)
 # never (0/15). G1 stands still while the mission waits for the localizer.
 RESPAWN_SKIP_SCANS = 3
+# Both respawn guards above are off unless a mission enables them
+# (respawn_guard, topic RESPAWN_GUARD_TOPIC): only Mission 6 does, so a
+# respawn in Missions 1-5 is handled exactly as before.
+RESPAWN_GUARD_TOPIC = '/custom/localizer_respawn_guard'
 
 
 def cloud_xyz(message) -> np.ndarray:
@@ -213,6 +217,15 @@ class Localizer:
     @property
     def measurement_stamp(self):
         return self._stamp
+
+    def respawn_guard(self, enabled):
+        """Enable the post-respawn scan guards (RESPAWN_FLOOR_MIN retries and
+        RESPAWN_SKIP_SCANS). Mission 6 turns them on at its start: its
+        deliberate and kick falls respawn up to twice per run."""
+        enabled = bool(enabled)
+        if enabled != getattr(self, "_respawn_guard", False):
+            self.mission.log(f"[localizer] respawn guard {'on' if enabled else 'off'}")
+        self._respawn_guard = enabled
 
     def hold(self, seconds):
         """Pause registration for ``seconds`` (re-sent requests replace it).
@@ -459,8 +472,9 @@ class Localizer:
             self._hold_until = 0.0
             self._post_hold = False
             self._after_hold_restart = False
-            self._respawn_init_retries = RESPAWN_INIT_RETRIES
-            self._respawn_skip_scans = RESPAWN_SKIP_SCANS
+            guard = getattr(self, "_respawn_guard", False)
+            self._respawn_init_retries = RESPAWN_INIT_RETRIES if guard else 0
+            self._respawn_skip_scans = RESPAWN_SKIP_SCANS if guard else 0
             # The last accepted stamp must stay empty until a new scan is
             # accepted. A cached pre-respawn cloud is only an attempted stamp.
             cached = self.mission.latest('/lidar/points', PointCloud2, timeout=0.)

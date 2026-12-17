@@ -6,11 +6,12 @@ import threading
 import time
 from geometry_msgs.msg import PoseStamped, TransformStamped
 from scipy.spatial.transform import Rotation
-from std_msgs.msg import Float32, String
+from std_msgs.msg import Bool, Float32, String
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from tf2_ros import TransformBroadcaster
 from mission_api import START_POSE_WORLD
 from custom.sensor_mission import Mission
-from custom.localization import Localizer
+from custom.localization import RESPAWN_GUARD_TOPIC, Localizer
 
 
 def main():
@@ -44,6 +45,11 @@ def main():
         # Mission 6 kick: pause registration during a deliberate fast turn.
         node.create_subscription(Float32, '/custom/localizer_hold',
                                  lambda message: loc.hold(message.data), 10)
+        # Mission 6 only: post-respawn scan guards (latched, so a late join works).
+        node.create_subscription(Bool, RESPAWN_GUARD_TOPIC,
+                                 lambda message: loc.respawn_guard(message.data),
+                                 QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                                            durability=DurabilityPolicy.TRANSIENT_LOCAL))
         pub = node.create_publisher(PoseStamped, '/custom/estimated_pose', 10)
         status_pub = node.create_publisher(String, '/custom/localization_status', 10)
         tf = TransformBroadcaster(node)

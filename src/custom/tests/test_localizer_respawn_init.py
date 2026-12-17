@@ -102,5 +102,54 @@ class RespawnSkipTests(unittest.TestCase):
         self.check(m4_localization)
 
 
+class RespawnGuardSwitchTests(unittest.TestCase):
+    """Missions 1-5 never enable the guards: a respawn there resets nothing
+    extra. Mission 6 enables them over RESPAWN_GUARD_TOPIC."""
+
+    def respawn(self, module, guard):
+        loc = object.__new__(module.Localizer)
+        loc.mission = S(respawn_count=1, latest=lambda *a, **kw: None, log=lambda text: None)
+        loc._last_respawn_count = 0
+        loc._new_odometry = lambda: None
+        if guard is not None:
+            loc.respawn_guard(guard)
+        loc.update()
+        return loc._respawn_init_retries, loc._respawn_skip_scans
+
+    def check(self, module):
+        self.assertEqual(self.respawn(module, None), (0, 0))
+        self.assertEqual(self.respawn(module, False), (0, 0))
+        self.assertEqual(self.respawn(module, True),
+                         (module.RESPAWN_INIT_RETRIES, module.RESPAWN_SKIP_SCANS))
+
+    def test_localization(self):
+        self.check(localization)
+
+    def test_m4_localization(self):
+        self.check(m4_localization)
+
+    def test_mission_6_uses_the_same_topic(self):
+        from custom.mission_6 import mission_6 as m6
+        self.assertEqual(m6.LOCALIZER_RESPAWN_GUARD_TOPIC, localization.RESPAWN_GUARD_TOPIC)
+        self.assertEqual(m4_localization.RESPAWN_GUARD_TOPIC, localization.RESPAWN_GUARD_TOPIC)
+
+    def test_mission_6_publishes_true_latched(self):
+        from custom.mission_6 import mission_6 as m6
+        mission = object.__new__(m6.Mission6)
+        sent, made = [], []
+
+        def create(kind, topic, qos):
+            made.append((kind.__name__, topic, qos.durability))
+            return S(publish=sent.append)
+        mission.create_publisher = create
+        mission.log = lambda text: self.fail(text)
+        mission._enable_localizer_respawn_guard()
+        mission._enable_localizer_respawn_guard()
+        from rclpy.qos import DurabilityPolicy
+        self.assertEqual(made, [('Bool', localization.RESPAWN_GUARD_TOPIC,
+                                 DurabilityPolicy.TRANSIENT_LOCAL)])
+        self.assertEqual([m.data for m in sent], [True, True])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -98,7 +98,8 @@ BACK_LOOK = 3.2             # m backed along the push line while looking for the
 KICK_BACK_LOOK = 2.0        # after a kick (validated 12/16 g/h batches)
 GOAL_LOOK_CORNERS = ((POST_X[1] - .35, 1.0), (POST_X[0] + .35, 1.0))   # east first
 FIELD_LOOK_GATE = 2.5           # m around the pre-push ball for a ball left short of the goal
-GOAL_LOOK_MIN_OFFSET = math.radians(25.)   # half the +-30 deg detection span, with overlap
+GOAL_LOOK_MIN_OFFSET = math.radians(25.)
+LOCALIZER_RESPAWN_GUARD_TOPIC = '/custom/localizer_respawn_guard'   # = localization.RESPAWN_GUARD_TOPIC   # half the +-30 deg detection span, with overlap
 STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error (11/27 chain run)
 
 # --- Public respawn (README 4장) --------------------------------------------
@@ -1666,6 +1667,25 @@ class Mission6(Mission):
             return False
         return True
 
+    def _enable_localizer_respawn_guard(self):
+        """Ask the localizer for its post-respawn scan guards (skip the first
+        scans while the G1 settles, retry low-floor-support inits). They are
+        off for Missions 1-5; this mission falls on purpose (and after a
+        missed kick), so it needs them. Latched: never turned off again, a
+        respawn may race the end of a run."""
+        try:
+            if getattr(self, '_respawn_guard_pub', None) is None:
+                from std_msgs.msg import Bool
+                from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+                self._respawn_guard_pub = self.create_publisher(
+                    Bool, LOCALIZER_RESPAWN_GUARD_TOPIC,
+                    QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                               durability=DurabilityPolicy.TRANSIENT_LOCAL))
+                self._respawn_guard_msg = Bool(data=True)
+            self._respawn_guard_pub.publish(self._respawn_guard_msg)
+        except Exception as exc:          # optional: the mission runs without it
+            self.log(f'[mission 6] localizer respawn guard not sent: {type(exc).__name__}: {exc}')
+
     def run(self) -> MissionResult:
         self._run_respawn_count = self.respawn_count
         self.deadline = time.monotonic()+BUDGET
@@ -1680,6 +1700,7 @@ class Mission6(Mission):
         stuck = 0
         try:
             self.begin_mission(6, timeout=15.)
+            self._enable_localizer_respawn_guard()
             self._check_run()
             self.kick = None
             policies = getattr(self, 'policies', None) or {}
