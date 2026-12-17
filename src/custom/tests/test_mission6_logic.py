@@ -1103,6 +1103,7 @@ class CornerLookTests(unittest.TestCase):
         self.assertEqual(len(seen), 8)
 
 
+@patch.object(m6, 'STANCE_GATE', True)
 class StanceStopTests(unittest.TestCase):
     """_stance_ready: stop the final approach while the left foot swings forward."""
 
@@ -1171,3 +1172,15 @@ class KickHoldRefreshTests(unittest.TestCase):
         self.assertEqual(len(holds), (kick.STEPS - 1)//kick.HOLD_REFRESH_STEPS)
         self.assertTrue(all(h >= 1.5 for h in holds))
         self.assertAlmostEqual(holds[0], (kick.STEPS - kick.HOLD_REFRESH_STEPS)*.02 + 1.5)
+
+
+class StanceGateOffTests(unittest.TestCase):
+    def test_gate_off_keeps_the_old_stop_rule(self):
+        self.assertFalse(m6.STANCE_GATE)
+        mission = bare_mission()
+        mission.stats = {}
+        mission.log = lambda *a, **k: None
+        mission.kick = SimpleNamespace(stance=lambda: (.02, .6))
+        self.assertFalse(mission._stance_ready(.01))
+        self.assertTrue(mission._stance_ready(0.))
+        self.assertNotIn('stance_stops', mission.stats)

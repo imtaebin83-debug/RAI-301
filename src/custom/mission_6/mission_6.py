@@ -163,6 +163,9 @@ CLEAR_KICK_BALL_MAX_X = 12.72    # ball touching the wall (x ~12.8): the kicking
                                  # balls at x 12.59-12.65 were all kicked back into the field
 KICK_BOX = ((.22, .45), (-.22, .22))   # accepted pelvis-frame ball offset at the kick
 KICK_STOP_LEAD = .05        # m: the gait keeps moving this much after a stop command
+STANCE_GATE = False         # Off: 12/18, all logged kicks (147 old vs 89 gated) gave the same weak
+                            # share (48 vs 49 %) and strong kicks no tighter (8.5 vs 11.0 deg std),
+                            # while gated dev runs passed later (median ~120 vs 75 s).
 STANCE_WINDOW = 0.          # m before the stop point from which the stop waits for the gait,
 STANCE_OVERSHOOT = .075     # and at most this far past it (one 0.6 s gait cycle at 0.12 m/s is
                             # ~7 cm). The window sits late: closer balls kick harder. Gated dev
@@ -1437,12 +1440,12 @@ class Mission6(Mission):
                 x, y, now = self._pose()
                 d = np.array([x, y]) - start
                 remaining = goal - float(np.dot(d, facing))
-                if remaining <= STANCE_WINDOW and self._stance_ready(remaining):
+                if remaining <= (STANCE_WINDOW if STANCE_GATE else 0.) and self._stance_ready(remaining):
                     break
                 vx = .3 if remaining > .5 else .12
                 cross = float(np.cross(facing, d))
                 self.cmd_vel(vx, float(np.clip(1.5*(shift-cross), -.15, .15)), float(np.clip(1.5*wrap(yaw-now), -.3, .3)))
-                time.sleep(.02 if remaining <= STANCE_WINDOW + .05 else .05)
+                time.sleep(.02 if STANCE_GATE and remaining <= STANCE_WINDOW + .05 else .05)
         finally:
             self.nav.stop()
         for _ in range(2):
@@ -1471,7 +1474,7 @@ class Mission6(Mission):
         foot to swing forward (kick.stance()); past STANCE_OVERSHOOT, or without
         joint data, stop at once (the old rule: remaining <= 0)."""
         stance = getattr(getattr(self, 'kick', None), 'stance', None)
-        state = stance() if callable(stance) else None
+        state = stance() if callable(stance) and STANCE_GATE else None
         if state is None:
             return remaining <= 0.
         value, rate = state
