@@ -3,6 +3,8 @@
 import os
 from pathlib import Path
 import subprocess
+import sys
+import time
 
 
 def config_path():
@@ -31,8 +33,12 @@ def ssh_command(command):
             '-o', f'ControlPath={control_socket}', 'haic-team13-models', command]
 
 
-def require_h200(timeout=12):
-    """Check team identity, GPU, worker and model assets over the evaluation SSH route."""
+def require_h200(timeout=12, attempts=3):
+    """Check team identity, GPU, worker and model assets over the evaluation SSH route.
+
+    A new connection occasionally times out in the SSH banner exchange, so a
+    transport failure is tried again. A server that answers "not ready" is not.
+    """
     command = (
         'test "$GPU_TEAM" = team13 && cd "$HOME/haic-team13-submit-20261217" && '
         'test -x "$HOME/assignment10/openpi/.venv/bin/python" && '
@@ -43,16 +49,27 @@ def require_h200(timeout=12):
         'test -n "$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null)" && '
         'printf "TEAM13_H200_READY\n"'
     )
-    try:
-        result = subprocess.run(ssh_command(command), stdin=subprocess.DEVNULL,
-                                capture_output=True, text=True, timeout=timeout, check=False)
-    except subprocess.TimeoutExpired as exc:
-        raise H200Unavailable(f'Team 13 H200 readiness check timed out after {timeout}s') from exc
-    except OSError as exc:
-        raise H200Unavailable(f'Cannot start the Team 13 H200 SSH client: {exc.strerror}') from exc
-    if result.returncode or 'TEAM13_H200_READY' not in result.stdout.splitlines():
-        raise H200Unavailable('Team 13 H200 SSH or model readiness check failed. '
-                              'Check the assigned SSH configuration and the two deployed workers.')
+    for attempt in range(1, attempts + 1):
+        try:
+            result = subprocess.run(ssh_command(command), stdin=subprocess.DEVNULL,
+                                    capture_output=True, text=True, timeout=timeout, check=False)
+        except subprocess.TimeoutExpired as exc:
+            if attempt == attempts:
+                raise H200Unavailable('Team 13 H200 readiness check timed out after '
+                                      f'{timeout}s ({attempts} attempts)') from exc
+        except OSError as exc:
+            raise H200Unavailable(f'Cannot start the Team 13 H200 SSH client: {exc.strerror}') from exc
+        else:
+            if not result.returncode and 'TEAM13_H200_READY' in result.stdout.splitlines():
+                return
+            # ssh itself exits with 255; any other code comes from the readiness test.
+            if result.returncode != 255 or attempt == attempts:
+                raise H200Unavailable('Team 13 H200 SSH or model readiness check failed. '
+                                      'Check the assigned SSH configuration and the two '
+                                      'deployed workers.')
+        print(f'[h200] connection attempt {attempt}/{attempts} failed; trying again',
+              file=sys.stderr, flush=True)
+        time.sleep(1)
 
 
 def worker_command(model):
