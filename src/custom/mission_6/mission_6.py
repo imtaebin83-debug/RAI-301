@@ -89,7 +89,17 @@ GOAL_VIEW_Y = 3.7           # look into the net from ~2.5 m (3.4 before the keep
 GOAL_FAR_VIEW_Y = 6.8       # first look from ~5-6 m: 12/12 in-goal ball seen 3/3 at 5.7-8.8 m,
                             # ~1/8 at 2.6-4.4 m (standing camera misses the near floor)
 STUCK_CYCLES = 2            # cycles on the same estimate without a push before rejecting it
-BACK_LOOK = 2.0             # m backed along the push line while looking for the ball
+BACK_LOOK = 3.2             # m backed along the push line while looking for the ball. 2.0 m
+                            # failed 21/35: truth put a ball that stopped behind the pelvis
+                            # 0.35-0.75 m back from the push end (12/16-17 runs), so 2 m left
+                            # it 1.3-1.65 m ahead, below the image (seen from ~1.5 m), and
+                            # the in-place sweeps from there took ~110 s (goal-side-west v1/v3/g2,
+                            # dev-south-east f3)
+KICK_BACK_LOOK = 2.0        # after a kick (validated 12/16 g/h batches)
+GOAL_LOOK_CORNERS = ((POST_X[1] - .35, 1.0), (POST_X[0] + .35, 1.0))   # east first
+FIELD_LOOK_GATE = 2.5           # m around the pre-push ball for a ball left short of the goal
+GOAL_LOOK_MIN_OFFSET = math.radians(25.)
+LOCALIZER_RESPAWN_GUARD_TOPIC = '/custom/localizer_respawn_guard'   # = localization.RESPAWN_GUARD_TOPIC   # half the +-30 deg detection span, with overlap
 STRAFE_PULSE_MIN = .3       # s; a 0.5 s minimum moved ~0.4 m for a 0.08 m error (11/27 chain run)
 
 # --- Public respawn (README 4장) --------------------------------------------
@@ -153,6 +163,23 @@ CLEAR_KICK_BALL_MAX_X = 12.72    # ball touching the wall (x ~12.8): the kicking
                                  # balls at x 12.59-12.65 were all kicked back into the field
 KICK_BOX = ((.22, .45), (-.22, .22))   # accepted pelvis-frame ball offset at the kick
 KICK_STOP_LEAD = .11        # m: lead for the external sensor gait's braking distance
+STANCE_GATE = False         # Off: 12/18, all logged kicks (147 old vs 89 gated) gave the same weak
+                            # share (48 vs 49 %) and strong kicks no tighter (8.5 vs 11.0 deg std),
+                            # while gated dev runs passed later (median ~120 vs 75 s).
+STANCE_WINDOW = 0.          # m before the stop point from which the stop waits for the gait,
+STANCE_OVERSHOOT = .075     # and at most this far past it (one 0.6 s gait cycle at 0.12 m/s is
+                            # ~7 cm). The window sits late: closer balls kick harder. Gated dev
+                            # runs 12/17-18 (53 kicks): peak ball speed < 4.5 m/s in 35 % from
+                            # 0.27-0.29 m ahead, ~48 % from 0.29-0.33 m, 72 % from >= 0.33 m;
+                            # .02/.055 left the ball ~0.30 m ahead.
+STANCE_RISE = .40           # The kick policy was trained from the default stance only; after a
+STANCE_MAX = .08            # walk the feet stay where they stopped. Official-world MuJoCo with
+                            # the official walking policy (80 stops at 0.12 m/s): stopping while
+                            # the left foot swings forward (stagger rising >= 0.40 m/s, below
+                            # 0.08 m) left it ahead in 12/12 and the kick went 35 +- 2.5 deg vs
+                            # 44.7 +- 9.2 deg for any stop. Real dev runs 12/17: s6/s7 18/18 kicks
+                            # started left foot ahead (0.055-0.067 m); direction minus the
+                            # heading_offset prediction 21.6 -> 11.5 deg std (6.8 below 0.33 m).
 KICK_ALIGN = .05            # m lateral camera offset accepted before the blind approach
 KICK_ALIGN_LAST = .15       # accepted from KICK_ALIGN_LATE_ATTEMPT on (trained box is +-0.22 m);
                             # _approach_blind shifts sideways by the remaining offset
@@ -172,8 +199,36 @@ KICK_REACH = 6.             # m: predicted roll used to place the first look
 
 RESPAWN_RESTARTS = 2        # README: the whole run allows two respawns; a third ends it anyway
 RESPAWN_EXTENSION = 150.    # walk back from (16, 11) and search again
+# Deliberate respawn: a public respawn draws a new ball placement (README 4장), so a ball the
+# robot cannot recover is traded for +30 s and a fresh start. 12/16 f1: both FAILs spent
+# ~450 s (540 s budget) on a keeper-swatted ball against the east wall. No per-mission time
+# limit exists (README); restarting from (16, 11) took 50-140 s in dev runs.
+GIVE_UP_WAIT_S = 12.        # after the collapse: fall rule needs 5 s down, then the respawn
+GIVE_UP_REPEATS = 2         # rejections of the same spot before giving up elsewhere
+GIVE_UP_SAME_M = .6
 RESPAWN_RELOCALIZE = 20.    # wait for the localizer to re-anchor on a fresh scan
 RESPAWN_POSE = (16., 11.)   # README: public respawn point, 0 deg
+
+
+GOAL_CORNERS = ((12.75, 2.5), (5.75, 2.5))   # where deflected kicks stop beside the goal
+CORNER_LOOK_RANGE = (1.5, 5.)
+
+
+def corner_looks(viewpoint):
+    """Headings from a goal-side search vantage to the corners beside the goal.
+
+    The vantage sweep is centred on the pitch (+-77 deg), so it never looks
+    at these corners. 12/16: kicks deflected by the keeper or a post stopped
+    at (12.8, 2.3-2.7) in 3 runs; from (12.2, 4.2) the robot looked north,
+    west and east but never south, and timed out at 540 s (mouth-east-g2).
+    """
+    here = np.asarray(viewpoint, dtype=float)
+    looks = []
+    for corner in GOAL_CORNERS:
+        offset = np.asarray(corner) - here
+        if CORNER_LOOK_RANGE[0] <= np.hypot(*offset) <= CORNER_LOOK_RANGE[1]:
+            looks.append(math.atan2(offset[1], offset[0]))
+    return looks
 
 
 class RespawnRestart(RuntimeError):
@@ -186,6 +241,36 @@ class RespawnRestart(RuntimeError):
 # ball radius made a ball resting at x 11.59 in the net corner look
 # "not scored" and the run wasted 370 s trying to play it.
 IN_GOAL_X_MARGIN = .05
+
+
+CORNER_FLAGS = ((5.78, .28), (12.72, .28), (5.78, 10.45), (12.72, 10.45))
+FLAG_PHANTOM_M = .8         # never give up on an estimate this close to a corner flag
+
+
+def near_corner_flag(ball) -> bool:
+    """Flag bases look like a ball (12/11 dev-south-east: (5.86, 10.20) for 17
+    cycles; 12/16 r4: (5.97, 0.70) while the ball was in the goal, and the
+    deliberate respawn that followed re-placed the scored ball)."""
+    return any(math.hypot(ball[0]-fx, ball[1]-fy) < FLAG_PHANTOM_M for fx, fy in CORNER_FLAGS)
+
+
+WEST_WALL_BALL_MARGIN = .06  # 12/16 wall-west-low-g2: ball at x 5.835 (est. 5.83), just
+                            # inside the old 5.83 bound: two kicks missed, the third fell
+WALL_BALL_X = (PITCH_XY[0] + (PITCH_XY[1] - CLEAR_KICK_BALL_MAX_X) + WEST_WALL_BALL_MARGIN,
+               CLEAR_KICK_BALL_MAX_X)
+                            # (5.89, 12.72): within 0.18 / 0.12 m of the west / east wall (ball radius 0.11)
+
+
+def unrecoverable(ball) -> bool:
+    """Ball no push or kick has ever freed: touching a side wall in front of
+    the goal line. East (12/14-16): pushes slid it along the wall, clearing
+    kicks missed and fell. West (12/16 w1-w3 goal-side-west 0/3, f2
+    dev-south-east): every escape push stopped at the x limit at once; a ball
+    slid north still hugged the wall and its kick went wide. Balls 0.35 m off
+    a wall are still freed (wall-west-low/-mid 4/4). Balls behind the goal
+    line are only given up after repeated rejections: a missed detection of
+    a scored ball must not trigger a respawn."""
+    return (ball[0] > WALL_BALL_X[1] or ball[0] < WALL_BALL_X[0]) and ball[1] > GOAL_LINE_Y
 
 
 def in_goal(xy) -> bool:
@@ -550,7 +635,7 @@ class Mission6(Mission):
         if not self._goto(x, y, tolerance=.3, timeout=35.):
             return None
         centre = math.atan2(7.0-y, 9.25-x)
-        return self._scan([centre+o for o in (0., -.45, .45, -.9, .9, -1.35, 1.35)])
+        return self._scan(corner_looks((x, y)) + [centre+o for o in (0., -.45, .45, -.9, .9, -1.35, 1.35)])
 
     def _acquire(self, from_entry=False):
         """Move to a second viewing angle early if the entry view is blind."""
@@ -714,7 +799,7 @@ class Mission6(Mission):
             if later_push:
                 observed_from_side, fresh = self._look_from_goal_side(ball, direction)
             if not observed_from_side:
-                fresh = self._look_back_at_goal(direction, later_push)
+                fresh = self._look_back_at_goal(direction, later_push, ball)
             if fresh is None:
                 # From the goal-side point (y 4.8, ~4 m) a ball deep in the
                 # net was missed in two runs that had already scored (12/2
@@ -723,8 +808,10 @@ class Mission6(Mission):
             if fresh is not None:
                 return fresh
         fresh = self._observe(3., prior=guess, gate=4.5, settle=.6)
+        backed = 0.
         if fresh is None and not at_goal:
             fresh = self._back_and_look(direction, guess, 3.)
+            backed = getattr(self, 'last_back_look', 0.)
         first_push = self.stats.get('pushes') == 1 and not at_goal
         if first_push and fresh is None:
             fresh = self._look_across_push(ball, direction)
@@ -742,7 +829,9 @@ class Mission6(Mission):
             offsets = ((.9, 1.8, math.pi, -1.8, -.9) if first_push or later_push
                        else (.9, -.9, 1.8, -1.8, math.pi))
             fresh = self._scan([yaw+o for o in offsets], prior=guess, gate=5.)
-        if fresh is None and not observed_from_side:
+        if fresh is None and not observed_from_side and backed < 2.5:
+            # Skipped after a full back-look: the push line was already seen
+            # from 2.5-3.2 m back.
             self._face(math.atan2(direction[1], direction[0]), timeout=10.)
             self._back_up(2.5, seconds=22.)
             here = np.array(self._pose()[:2])
@@ -764,16 +853,21 @@ class Mission6(Mission):
 
         After a push the ball mostly rests 0.25-0.6 m beside the robot's end
         point, inside the camera blind zone (24 pushes, 12/1-12/2 dev runs).
-        Backing up ~2 m brings it into view straight ahead and leaves the
+        Backing up BACK_LOOK m brings it into view straight ahead and leaves the
         robot behind the ball for the next kick, instead of side-view walks
-        and full turns that took 23-150 s.
+        and full turns that took 23-150 s. A weak push can leave the ball up
+        to ~0.75 m behind the end point (the robot walks past it), hence
+        BACK_LOOK rather than 2 m. Sets ``last_back_look`` to the planned
+        distance (0 when walls left no room).
         """
         # Stay inside the pitch limits (an off-wall nudge backs towards a wall).
         here = np.array(self._pose()[:2])
         distance = next((d for d in np.arange(distance, 0., -.1)
                          if np.allclose(clamp_robot(here-direction*d), here-direction*d, atol=1e-6)), 0.)
+        self.last_back_look = 0.
         if distance < .5:
             return None
+        self.last_back_look = float(distance)
         self._face(math.atan2(direction[1], direction[0]), timeout=6.)
         fresh = self._observe(distance/abs(BACKUP_VX)+3., prior=prior, gate=gate, settle=.2,
                               min_frames=3, creep_vx=BACKUP_VX, max_back=distance)
@@ -864,7 +958,7 @@ class Mission6(Mission):
         self.log(f'[mission 6] repeat RGB-D observation at back net ({confirmed[0]:.2f},{confirmed[1]:.2f})')
         return True
 
-    def _look_back_at_goal(self, direction, allow_early):
+    def _look_back_at_goal(self, direction, allow_early, ball=None):
         heading = math.atan2(direction[1], direction[0])
         self._face(heading, timeout=10.)
         origin = np.array(self._pose()[:2])
@@ -890,6 +984,19 @@ class Mission6(Mission):
         if fresh is not None and in_goal(fresh):
             self.stats['goal_confirmed_after_push'] += 1
             return fresh
+        if ball is not None:
+            # A push stopped at the goal limit can leave the ball behind the
+            # pelvis, still in the field: 12/17 j1 dev-south-east (10.03,
+            # 4.14) was 2.8 m in front of this point but 2.85 m from
+            # GOAL_CENTRE, outside GOAL_GATE; the walk into the mouth then
+            # stood 0.65 m from it (blind) and the search took 144 s. The
+            # retreat backed along the push line, so look straight down it.
+            self._face(heading, timeout=10.)
+            fresh = self._observe(3., prior=ball, gate=FIELD_LOOK_GATE, settle=.6)
+            if fresh is not None and fresh[1] >= GOAL_LINE_Y + .3:
+                self.log(f'[mission 6] ball short of the goal, still in the field ({fresh[0]:.2f},{fresh[1]:.2f})')
+                self.stats['short_of_goal_found'] = self.stats.get('short_of_goal_found', 0) + 1
+                return fresh
         return None
 
     def _look_across_push(self, ball, direction, first=True):
@@ -1259,7 +1366,9 @@ class Mission6(Mission):
             # 1.3 m ahead -- below the image -- and was taken as scored (FAIL).
             line = (np.array([math.cos(heading), math.sin(heading)]) if origin is not None
                     else unit(GOAL_CENTRE - here))
-            fresh = self._back_and_look(line, None, None)
+            fresh = self._back_and_look(line, None, None, distance=KICK_BACK_LOOK)
+        if fresh is None and into_goal and here[1] < GOAL_FAR_VIEW_Y - 1.:
+            fresh = self._look_across_goal()
         if fresh is None and into_goal and here[1] < GOAL_FAR_VIEW_Y - 1.:
             # 12/12 e1 dev-default: kicked 1.8 m from the goal line, the ball
             # stopped 2.4 m from the robot in front of the goal -- below the
@@ -1314,6 +1423,32 @@ class Mission6(Mission):
         self.log(f'[mission 6] after kick: ball still in the field ({fresh[0]:.2f},{fresh[1]:.2f})')
         return fresh
 
+    def _look_across_goal(self):
+        """Close to the goal, look at its east and west halves.
+
+        Ball detections span only +-30 deg of the heading, and from 2-3 m
+        the mouth spans ~100 deg. 12/16-17 dev runs (mouth-east c1/c2/g1/h2,
+        dev-south-east f4, goal-side-west v3): balls in the net at x 10.7-11.5
+        were missed facing GOAL_CENTRE from y 3-4.5 (~40 deg off) and found
+        only after a ~25 s walk out to GOAL_FAR_VIEW_Y. Kicks
+        drift east of the prediction, so the east half comes first. Gated
+        on the goal so the corner flags stay out.
+        """
+        here = np.array(self._pose()[:2])
+        centre = math.atan2(*(GOAL_CENTRE - here)[::-1])
+        for corner in GOAL_LOOK_CORNERS:
+            yaw = math.atan2(*(np.array(corner) - here)[::-1])
+            if abs(wrap(yaw - centre)) < GOAL_LOOK_MIN_OFFSET:
+                continue                      # inside the centre look already
+            self._face(yaw, timeout=abs(wrap(yaw - self._pose()[2]))/TURN_RATE + 4.)
+            fresh = self._observe(3., prior=GOAL_CENTRE, gate=GOAL_GATE, settle=.6)
+            self.log(f'[mission 6] after kick: look across the goal to ({corner[0]:.2f},{corner[1]:.2f}): '
+                     + ('nothing' if fresh is None else f'({fresh[0]:.2f},{fresh[1]:.2f})'))
+            if fresh is not None:
+                self.stats['goal_side_look_found'] = self.stats.get('goal_side_look_found', 0) + 1
+                return fresh
+        return None
+
     def _look_at_spot(self, spot, distance=2.4):
         """Back off to ``distance`` from a floor point and look at it."""
         here = np.array(self._pose()[:2])
@@ -1340,12 +1475,12 @@ class Mission6(Mission):
                 x, y, now = self._pose()
                 d = np.array([x, y]) - start
                 remaining = goal - float(np.dot(d, facing))
-                if remaining <= 0.:
+                if remaining <= (STANCE_WINDOW if STANCE_GATE else 0.) and self._stance_ready(remaining):
                     break
                 vx = .3 if remaining > .5 else .12
                 cross = float(np.cross(facing, d))
                 self.cmd_vel(vx, float(np.clip(1.5*(shift-cross), -.15, .15)), float(np.clip(1.5*wrap(yaw-now), -.3, .3)))
-                time.sleep(.05)
+                time.sleep(.02 if STANCE_GATE and remaining <= STANCE_WINDOW + .05 else .05)
         finally:
             self.nav.stop()
         for _ in range(2):
@@ -1368,6 +1503,27 @@ class Mission6(Mission):
             finally:
                 self.nav.stop()
         return None
+
+    def _stance_ready(self, remaining):
+        """Stop the final approach now? Inside STANCE_WINDOW wait for the left
+        foot to swing forward (kick.stance()); past STANCE_OVERSHOOT, or without
+        joint data, stop at once (the old rule: remaining <= 0)."""
+        stance = getattr(getattr(self, 'kick', None), 'stance', None)
+        state = stance() if callable(stance) and STANCE_GATE else None
+        if state is None:
+            return remaining <= 0.
+        value, rate = state
+        if rate >= STANCE_RISE and value < STANCE_MAX:
+            self.log(f'[mission 6] kick stop: stagger {value:+.3f} m rising {rate:.2f} m/s, '
+                     f'{-remaining:+.3f} m past the stop point')
+            self.stats['stance_stops'] = self.stats.get('stance_stops', 0) + 1
+            return True
+        if remaining <= -STANCE_OVERSHOOT:
+            self.log(f'[mission 6] kick stop: no left-foot swing within {STANCE_WINDOW + STANCE_OVERSHOOT:.2f} m '
+                     f'(stagger {value:+.3f} m, rate {rate:+.2f} m/s)')
+            self.stats['stance_timeouts'] = self.stats.get('stance_timeouts', 0) + 1
+            return True
+        return False
 
     def _escape_north_wall(self, ball):
         """Approach from the south, then free a ball beyond the normal run-up."""
@@ -1549,6 +1705,60 @@ class Mission6(Mission):
             time.sleep(.1)
         return False
 
+    def _can_give_up(self):
+        """A deliberate respawn needs the kick policy (it drives the joints)
+        and a restart left."""
+        return getattr(self, 'kick', None) is not None and self.stats['respawn_restarts'] < RESPAWN_RESTARTS
+
+    def _give_up(self, ball):
+        """After rejecting ``ball`` as unreachable: fall over on purpose for a
+        new ball placement? At once for an unrecoverable spot, else when the
+        same spot was rejected GIVE_UP_REPEATS times."""
+        if not self._can_give_up() or near_corner_flag(ball):
+            return False
+        repeats = sum(1 for spot in self._rejected
+                      if math.hypot(spot[0]-ball[0], spot[1]-ball[1]) < GIVE_UP_SAME_M)
+        return unrecoverable(ball) or repeats >= GIVE_UP_REPEATS
+
+    def _deliberate_respawn(self, ball, reason='unreachable'):
+        """Collapse and wait for the public respawn. True once respawned."""
+        self.stats['deliberate_respawns'] = self.stats.get('deliberate_respawns', 0) + 1
+        where = 'unknown' if ball is None else f'({ball[0]:.2f},{ball[1]:.2f})'
+        self.log(f'[mission 6] giving up ({reason}, ball {where}): falling over for a new ball '
+                 f'placement and a fresh localizer start (+30 s)')
+        before = self.respawn_count
+        self.nav.stop()
+        try:
+            self.kick.collapse(log=self.log)
+        except RuntimeError as exc:
+            self.log(f'[mission 6] collapse failed: {exc}')
+        until = time.monotonic() + GIVE_UP_WAIT_S
+        while time.monotonic() < until and self.respawn_count == before:
+            time.sleep(.1)
+        if self.respawn_count == before:
+            self.log('[mission 6] no respawn after the collapse; playing on')
+            return False
+        return True
+
+    def _enable_localizer_respawn_guard(self):
+        """Ask the localizer for its post-respawn scan guards (skip the first
+        scans while the G1 settles, retry low-floor-support inits). They are
+        off for Missions 1-5; this mission falls on purpose (and after a
+        missed kick), so it needs them. Latched: never turned off again, a
+        respawn may race the end of a run."""
+        try:
+            if getattr(self, '_respawn_guard_pub', None) is None:
+                from std_msgs.msg import Bool
+                from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+                self._respawn_guard_pub = self.create_publisher(
+                    Bool, LOCALIZER_RESPAWN_GUARD_TOPIC,
+                    QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                               durability=DurabilityPolicy.TRANSIENT_LOCAL))
+                self._respawn_guard_msg = Bool(data=True)
+            self._respawn_guard_pub.publish(self._respawn_guard_msg)
+        except Exception as exc:          # optional: the mission runs without it
+            self.log(f'[mission 6] localizer respawn guard not sent: {type(exc).__name__}: {exc}')
+
     def run(self) -> MissionResult:
         self._run_respawn_count = self.respawn_count
         self.deadline = time.monotonic()+BUDGET
@@ -1563,6 +1773,7 @@ class Mission6(Mission):
         stuck = 0
         try:
             self.begin_mission(6, timeout=15.)
+            self._enable_localizer_respawn_guard()
             self._check_run()
             self.kick = None
             policies = getattr(self, 'policies', None) or {}
@@ -1603,6 +1814,11 @@ class Mission6(Mission):
                         self.log(f'[mission 6] acquired ball ({fresh[0]:.2f},{fresh[1]:.2f})')
                         ball = fresh
                         continue
+                    # 12/16 r1/r2 goal-side-east: one more push lost sight of a ball
+                    # against the east wall for 340 s, or the localizer low beside the goal.
+                    if unrecoverable(ball) and self._can_give_up() and not near_corner_flag(ball) and \
+                            self._deliberate_respawn(ball, 'unrecoverable spot'):
+                        raise RespawnRestart('deliberate respawn')
                     self.stats['cycles'] += 1
                     pushes_before = self.stats['pushes']
                     started = time.monotonic()
@@ -1625,6 +1841,17 @@ class Mission6(Mission):
                     self.stats['localization_waits'] += 1
                     self.log(f'[mission 6] {exc}; waiting for the localizer')
                     if not self._wait_for_localization():
+                        # 12/16 r2: lost low beside the goal, the run ended at 310 s.
+                        # A respawn re-anchors the localizer at (16, 11).
+                        # Not with the ball last seen at the goal mouth: it may be scored.
+                        near_goal = ball is not None and POST_X[0] < ball[0] < POST_X[1] \
+                            and ball[1] < GOAL_LINE_Y + 1.5
+                        if self._can_give_up() and not near_goal and \
+                                self._deliberate_respawn(ball, 'localization lost'):
+                            if not self._restart_after_respawn(RespawnRestart('deliberate respawn')):
+                                return self.result(error='deliberate respawn: no restart', **self.stats)
+                            ball, entered = None, False
+                            continue
                         return self.result(error=str(exc), **self.stats)
                     continue
                 if fresh is None and self.stats.get('kick_goal_assumed'):
@@ -1644,6 +1871,11 @@ class Mission6(Mission):
                     self._rejected.append((float(ball[0]), float(ball[1])))
                     self.stats['rejected_estimates'] = len(self._rejected)
                     stuck = 0
+                    if self._give_up(ball) and self._deliberate_respawn(ball):
+                        if not self._restart_after_respawn(RespawnRestart('deliberate respawn')):
+                            return self.result(error='deliberate respawn: no restart', **self.stats)
+                        ball, entered = None, False
+                        continue
                     fresh = self._acquire()
                     if fresh is None:
                         return self.result(error='Ball lost', **self.stats)

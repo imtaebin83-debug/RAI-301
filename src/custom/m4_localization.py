@@ -19,6 +19,21 @@ from custom.m4_icp_registration import GuardedKissICP, RegistrationRejected
 
 # Longest registration pause a mission may request (Localizer.hold).
 HOLD_MAX_S = 5.0
+# After a respawn the robot always restarts upright at the public start pose,
+# where the first scan normally sees ~0.7-0.8 floor support. A much lower value
+# means the scan was taken during the respawn (e.g. still lying down) and would
+# start the map in the wrong place, so skip it and initialize from a later scan.
+RESPAWN_FLOOR_MIN = 0.4
+RESPAWN_INIT_RETRIES = 30
+# The first scans after a respawn notification can be taken during the
+# teleport: inits at pelvis height 0.793-0.801 m (spawn z 0.79) were off by
+# 0.14-0.32 m / 1.4-4.2 deg in 3 of 10 cases (12/16), inits at 0.78 m (settled)
+# never (0/15). G1 stands still while the mission waits for the localizer.
+RESPAWN_SKIP_SCANS = 3
+# Both respawn guards above are off unless a mission enables them
+# (respawn_guard, topic RESPAWN_GUARD_TOPIC): only Mission 6 does, so a
+# respawn in Missions 1-5 is handled exactly as before.
+RESPAWN_GUARD_TOPIC = '/custom/localizer_respawn_guard'
 
 
 def cloud_xyz(message) -> np.ndarray:
@@ -203,6 +218,15 @@ class Localizer:
     def measurement_stamp(self):
         return self._stamp
 
+    def respawn_guard(self, enabled):
+        """Enable the post-respawn scan guards (RESPAWN_FLOOR_MIN retries and
+        RESPAWN_SKIP_SCANS). Mission 6 turns them on at its start: its
+        deliberate and kick falls respawn up to twice per run."""
+        enabled = bool(enabled)
+        if enabled != getattr(self, "_respawn_guard", False):
+            self.mission.log(f"[localizer] respawn guard {'on' if enabled else 'off'}")
+        self._respawn_guard = enabled
+
     def hold(self, seconds):
         """Pause registration for ``seconds`` (re-sent requests replace it).
 
@@ -269,6 +293,7 @@ class Localizer:
         self.quality = 0.5
         self.recovery_count += 1
         self._post_hold = False
+        self._after_hold_restart = True     # the next scan may come late
         self._recovery_blocked = False      # the rejected map is discarded
         self.last_error = ""
         self.mission.log(f"[localizer] {message}; map restarted at "
@@ -372,7 +397,14 @@ class Localizer:
         # actual pelvis height from the first scan, even when status has z.
         pelvis_points = points @ pelvis_lidar[:3, :3].T + pelvis_lidar[:3, 3]
         level_points = pelvis_points @ world_pelvis[:3, :3].T
-        height, self.floor_quality = floor_height(level_points)
+        height, floor_quality = floor_height(level_points)
+        retries = getattr(self, "_respawn_init_retries", 0)
+        if retries > 0 and floor_quality < RESPAWN_FLOOR_MIN:
+            self._respawn_init_retries = retries - 1
+            raise RegistrationRejected(f"post-respawn scan floor support {floor_quality:.2f} "
+                                       f"< {RESPAWN_FLOOR_MIN}; waiting for the next scan")
+        self._respawn_init_retries = 0
+        self.floor_quality = floor_quality
         world_pelvis[2, 3] = height  # public startup floor is z=0
         self._world_lidar0 = world_pelvis @ pelvis_lidar
         self.mission.log(f"[localizer] {self.backend}, IMU roll/pitch={math.degrees(roll):.1f}/{math.degrees(pitch):.1f} deg, pelvis height={height:.3f}m floor support={self.floor_quality:.2f}")
@@ -439,6 +471,10 @@ class Localizer:
             self._last_world_lidar = None
             self._hold_until = 0.0
             self._post_hold = False
+            self._after_hold_restart = False
+            guard = getattr(self, "_respawn_guard", False)
+            self._respawn_init_retries = RESPAWN_INIT_RETRIES if guard else 0
+            self._respawn_skip_scans = RESPAWN_SKIP_SCANS if guard else 0
             # The last accepted stamp must stay empty until a new scan is
             # accepted. A cached pre-respawn cloud is only an attempted stamp.
             cached = self.mission.latest('/lidar/points', PointCloud2, timeout=0.)
@@ -457,6 +493,10 @@ class Localizer:
             self.last_error = "registration held for a fast whole-body motion"
             return self._pose
         post_hold = getattr(self, "_post_hold", False)
+        # The scan after a post-hold map restart may arrive late: the start
+        # search can take over 1 s (12/16 wall-west-low-g1: 1.5 s gap, the
+        # localizer stopped although the restarted pose was right).
+        gap_limit = HOLD_MAX_S + 2.0 if post_hold or getattr(self, "_after_hold_restart", False) else 1.0
         points = pelvis_lidar = rotation = None
         message = self.mission.latest("/lidar/points", PointCloud2, timeout=0.0)
         if message is None:
@@ -467,6 +507,11 @@ class Localizer:
         if self._stamp is not None and stamp < self._stamp:
             self.quality = 0.0
             self.last_error = "out-of-order LiDAR timestamp; waiting for newer scan"
+            return self._pose
+        if self._world_lidar0 is None and getattr(self, "_respawn_skip_scans", 0) > 0:
+            self._respawn_skip_scans -= 1
+            self._attempt_stamp = stamp
+            self.last_error = "public respawn: skipping a scan taken while G1 settles"
             return self._pose
         try:
             if message.header.frame_id.lstrip("/") != "lidar_link":
@@ -491,7 +536,7 @@ class Localizer:
                                           @ np.linalg.inv(pelvis_lidar), stamp)
                 self._odom.register_frame(points, np.empty(0, dtype=np.float64), dt=dt,
                                           rotation=rotation, validator=validate_pose,
-                                          max_dt=HOLD_MAX_S + 2.0 if post_hold else 1.0)
+                                          max_dt=gap_limit, search=post_hold)
                 self.metrics = dict(self._odom.metrics)
             else:
                 self._odom.register_frame(points, np.empty(0, dtype=np.float64))
@@ -505,8 +550,12 @@ class Localizer:
                 pose = correction @ pose
             yaw = math.atan2(pose[1, 0], pose[0, 0])
             if post_hold and isinstance(self._odom, GuardedKissICP) and np.isfinite(pose).all():
+                search = getattr(self._odom, "start_search", None) or {}
+                note = (f"; best of {search['starts']} ICP starts, shifted {search['shift']:.2f}m, "
+                        f"support {search['support']:.2f}" if search else "")
+                self._odom.start_search = None
                 if self._restart_map(points, pelvis_lidar, stamp, pose @ pelvis_lidar,
-                                     "scan after hold registered (gyro-seeded ICP)"):
+                                     "scan after hold registered (gyro-seeded ICP)" + note):
                     return self._pose
             if self._stamp is not None:
                 dt=max(.01,stamp[0]-self._stamp[0]+(stamp[1]-self._stamp[1])*1e-9)
@@ -524,6 +573,7 @@ class Localizer:
             self._last_transform = pose
             self._last_world_lidar = pose @ pelvis_lidar
             self._post_hold = False
+            self._after_hold_restart = False
             self.quality = float(getattr(self._odom, "quality", 1.0))
             self._last_received = time.monotonic()
             self._stamp = stamp
@@ -546,9 +596,9 @@ class Localizer:
             self.quality = 0.0
             if self._stamp is not None:
                 elapsed = stamp[0] - self._stamp[0] + (stamp[1] - self._stamp[1]) * 1e-9
-                if elapsed > 1.0:
+                if elapsed > gap_limit:
                     self._recovery_blocked = True
-                    self.last_error += '; registration gap exceeded 1s; stopped until respawn/restart'
+                    self.last_error += f'; registration gap exceeded {gap_limit:g}s; stopped until respawn/restart'
             # Retain the map and the last measurement. Navigator stops while
             # fresh scans retry registration against this same trusted map.
             self.metrics = dict(self._odom.metrics)

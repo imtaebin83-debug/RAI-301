@@ -369,6 +369,33 @@ class AlignAndRecoveryTests(unittest.TestCase):
         self.assertAlmostEqual(moves[0], 2.60)
         self.assertEqual(mission.stats['goal_confirmed_after_push'], 1)
 
+    def test_ball_left_short_of_the_goal_is_seen_from_the_retreat(self):
+        # 12/17 j1 dev-south-east: the push stopped at the goal limit with the
+        # ball 1 m behind the pelvis, outside GOAL_GATE.
+        mission = bare_mission()
+        mission.stats = {'goal_confirmed_after_push': 0}
+        mission._pose = lambda: (11.3, 6.6, -1.9)
+        mission._face = lambda *a, **k: None
+        mission._back_up = lambda *a, **k: None
+        gates = []
+
+        def observe(*a, prior=None, gate=None, **k):
+            gates.append(gate)
+            return None if gate == m6.GOAL_GATE else np.array([10.03, 4.14])
+        mission._observe = observe
+        found = mission._look_back_at_goal(np.array([-.3, -.95]), False, np.array([10.48, 5.05]))
+        np.testing.assert_allclose(found, [10.03, 4.14])
+        self.assertEqual(gates, [m6.GOAL_GATE, m6.FIELD_LOOK_GATE])
+
+    def test_field_look_ignores_a_ball_at_the_net(self):
+        mission = bare_mission()
+        mission.stats = {'goal_confirmed_after_push': 0}
+        mission._pose = lambda: (9.3, 6.6, -1.57)
+        mission._face = lambda *a, **k: None
+        mission._back_up = lambda *a, **k: None
+        mission._observe = lambda *a, gate=None, **k: None if gate == m6.GOAL_GATE else np.array([9.3, 2.2])
+        self.assertIsNone(mission._look_back_at_goal(np.array([0., -1.]), False, np.array([9.3, 3.8])))
+
     def test_goal_side_view_clears_shot_line_before_heading_upfield(self):
         mission = bare_mission()
         mission.stats = {'goal_confirmed_after_push': 0}
@@ -589,13 +616,41 @@ class AfterKickTests(unittest.TestCase):
     def test_close_to_the_goal_steps_back_before_assuming_a_goal(self):
         mission = self.mission(None)
         mission._pose = lambda: (8.9, 4.0, 1.)
-        looks = iter([None, np.array([10.7, 2.6])])      # e1 dev-default: ball short of the line
+        # centre, east and west halves unseen; e1 dev-default: ball short of the line
+        looks = iter([None, None, None, np.array([10.7, 2.6])])
         mission._observe = lambda *a, **k: next(looks)
         goto = []
         mission._goto = lambda x, y, **k: goto.append((x, y)) or True
         np.testing.assert_array_equal(mission._after_kick(), [10.7, 2.6])
         self.assertEqual(goto[0][1], m6.GOAL_FAR_VIEW_Y)
         self.assertNotIn('kick_goal_assumed', mission.stats)
+
+    def test_close_kick_looks_across_the_goal_before_walking_out(self):
+        # mouth-east h2 12/17: ball in the net at (10.87, 0.81), 43 deg off
+        # the centre heading from (10.51, 3.23); found after a 25 s walk out.
+        mission = self.mission(None)
+        mission._pose = lambda: (10.51, 3.23, -1.7)
+        faced, gates = [], []
+        mission._face = lambda yaw, **k: faced.append(yaw) or True
+        looks = iter([None, np.array([10.87, .81])])
+
+        def observe(*a, **k):
+            gates.append(k.get('gate'))
+            return next(looks)
+        mission._observe = observe
+        mission._goto = lambda *a, **k: self.fail('no walk out when the east half shows the ball')
+        np.testing.assert_allclose(mission._after_kick(np.array([10.20, 3.14]), math.radians(-99.)),
+                                   [10.87, .81])
+        ball_bearing = math.atan2(.81 - 3.23, 10.87 - 10.51)
+        self.assertLess(abs(m6.wrap(faced[-1] - ball_bearing)), math.radians(30.))
+        self.assertEqual(gates[-1], m6.GOAL_GATE)
+        self.assertEqual(mission.stats['goal_side_look_found'], 1)
+
+    def test_far_kick_needs_no_goal_half_looks(self):
+        mission = self.mission(None)
+        mission._pose = lambda: (9.5, 6.8, -1.57)
+        mission._face = lambda *a, **k: self.fail('both halves are inside the centre look')
+        self.assertIsNone(mission._look_across_goal())
 
     def test_ball_on_the_goal_line_is_pushed_straight_in(self):
         direction, stand, toward_goal = m6.Mission6._plan(None, np.array([10.44, 1.98]))
@@ -677,6 +732,27 @@ class BackAndLookTests(unittest.TestCase):
         self.assertEqual(calls[1]['max_back'], m6.BACK_LOOK)
         self.assertEqual(calls[1]['creep_vx'], m6.BACKUP_VX)
         self.assertEqual(mission.stats['back_look_found'], 1)
+
+    def test_back_look_reaches_a_ball_left_behind_the_end_point(self):
+        # goal-side-west v3 12/17: the ball stopped 0.72 m behind the push end; it must
+        # end up beyond the ~1.5 m blind zone, ideally near VIEW_RANGE.
+        self.assertGreaterEqual(m6.BACK_LOOK - .75, m6.VIEW_RANGE)
+
+    def test_full_back_look_skips_the_second_blind_back_up(self):
+        mission = self.mission(pose=(9.3, 4.2, -1.57))
+        scans = []
+        mission._observe = lambda *a, **k: None
+        mission._look_across_push = lambda *a, **k: None
+        mission._scan = lambda headings, *a, **k: scans.append(list(headings)) and None
+        mission._acquire = lambda *a, **k: np.array([9.0, 6.0])
+        result = mission._after_push(np.array([9.3, 5.4]), np.array([0., -1.]), False)
+        np.testing.assert_array_equal(result, [9.0, 6.0])
+        self.assertAlmostEqual(mission.last_back_look, m6.BACK_LOOK)
+        self.assertEqual(len(scans), 1)               # in-place sweep only
+        self.assertEqual(mission.stats['reacquisitions'], 1)
+
+    def test_kick_back_look_keeps_its_distance(self):
+        self.assertEqual(m6.KICK_BACK_LOOK, 2.0)
 
     def test_back_up_is_shortened_near_a_wall(self):
         # An off-wall nudge pointing south from the north wall backs north.
@@ -851,3 +927,289 @@ class ApproachBlindTests(unittest.TestCase):
         rel, pose = self.walk(2.0, 0.)
         self.assertIsNotNone(rel)
         self.assertLess(abs(pose[1]), .01)
+
+
+class DeliberateRespawnTests(unittest.TestCase):
+    def mission(self):
+        mission = bare_mission()
+        mission.stats = {'respawn_restarts': 0}
+        mission.kick = SimpleNamespace()
+        mission._rejected = []
+        return mission
+
+    def test_unrecoverable_spots(self):
+        self.assertTrue(m6.unrecoverable(np.array([12.80, 2.93])))    # 12/16 f1 dev-south-west
+        self.assertFalse(m6.unrecoverable(np.array([12.80, 0.53])))   # behind the line: repeats only
+        self.assertFalse(m6.unrecoverable(np.array([5.70, 1.50])))
+        self.assertFalse(m6.unrecoverable(np.array([9.25, 2.05])))    # on the line between the posts
+        self.assertFalse(m6.unrecoverable(np.array([12.65, 3.00])))   # clearing kick case
+        self.assertTrue(m6.unrecoverable(np.array([5.72, 2.60])))     # 12/16 w1-w3 goal-side-west 0/3
+        self.assertTrue(m6.unrecoverable(np.array([5.64, 3.83])))     # w1: slid north, still on the wall
+        self.assertFalse(m6.unrecoverable(np.array([5.95, 3.90])))    # wall-west-low: 0.35 m off, freed
+        np.testing.assert_allclose(m6.WALL_BALL_X, (5.89, 12.72))
+        self.assertTrue(m6.unrecoverable(np.array([5.83, 3.20])))     # 12/16 wall-west-low-g2: kicks missed
+
+    def test_gives_up_at_once_on_an_unrecoverable_ball(self):
+        mission = self.mission()
+        ball = np.array([12.80, 2.93])
+        mission._rejected.append(tuple(ball))
+        self.assertTrue(mission._give_up(ball))
+
+    def test_other_spots_need_a_repeated_rejection(self):
+        mission = self.mission()
+        ball = np.array([6.47, 10.02])                                # NW corner (12/15 e1)
+        mission._rejected.append(tuple(ball))
+        self.assertFalse(mission._give_up(ball))
+        mission._rejected.append((6.40, 10.10))
+        self.assertTrue(mission._give_up(ball))
+
+    def test_never_gives_up_next_to_a_corner_flag(self):
+        # 12/16 r4: a phantom at (5.97, 0.70) while the ball was in the goal
+        mission = self.mission()
+        ball = np.array([5.97, 0.70])
+        mission._rejected += [tuple(ball), tuple(ball)]
+        self.assertTrue(m6.near_corner_flag(ball))
+        self.assertFalse(mission._give_up(ball))
+        self.assertFalse(m6.near_corner_flag(np.array([12.80, 2.61])))
+
+    def test_behind_the_line_needs_a_repeated_rejection(self):
+        mission = self.mission()
+        ball = np.array([11.95, 1.40])                                # beside the net, behind the line
+        mission._rejected.append(tuple(ball))
+        self.assertFalse(mission._give_up(ball))
+        mission._rejected.append(tuple(ball))
+        self.assertTrue(mission._give_up(ball))
+
+    def test_no_give_up_without_kick_policy_or_restarts(self):
+        mission = self.mission()
+        ball = np.array([12.80, 2.93])
+        mission.kick = None
+        self.assertFalse(mission._give_up(ball))
+        mission = self.mission()
+        mission.stats['respawn_restarts'] = m6.RESPAWN_RESTARTS
+        self.assertFalse(mission._give_up(ball))
+
+    def test_deliberate_respawn_waits_for_the_public_respawn(self):
+        mission = self.mission()
+        mission.nav = SimpleNamespace(stop=lambda: None)
+        mission._respawn_count = 0
+        calls = []
+
+        def collapse(log=None):
+            calls.append('collapse')
+            mission._respawn_count = 1
+        mission.kick = SimpleNamespace(collapse=collapse)
+        self.assertTrue(mission._deliberate_respawn(np.array([12.8, 2.9])))
+        self.assertEqual(calls, ['collapse'])
+        self.assertEqual(mission.stats['deliberate_respawns'], 1)
+
+    def test_no_respawn_plays_on(self):
+        mission = self.mission()
+        mission.nav = SimpleNamespace(stop=lambda: None)
+        mission._respawn_count = 0
+        mission.kick = SimpleNamespace(collapse=lambda log=None: None)
+        clock = iter(range(0, 100))
+        with patch.object(m6, 'time', SimpleNamespace(monotonic=lambda: next(clock), sleep=lambda s: None)):
+            self.assertFalse(mission._deliberate_respawn(np.array([12.8, 2.9])))
+
+
+class CollapseTests(unittest.TestCase):
+    def test_collapse_restores_the_official_gains(self):
+        from custom.mission_6 import kick
+        from custom.training.kick import contract
+        np.testing.assert_allclose(kick.KP, contract.KP)
+        np.testing.assert_allclose(kick.KD, contract.KD)
+        policy = kick.KickPolicy.__new__(kick.KickPolicy)
+        policy._cv = threading.Condition()
+        policy._index = np.arange(29)
+        policy._q = np.zeros(29, dtype=np.float32)
+        state = {'seq': 0}
+        type(policy)._joint_seq = property(lambda self: state.__setitem__('seq', state['seq'] + 1)
+                                           or state['seq'])
+        sent = []
+        policy._JointState = lambda **k: k
+        policy._Float32 = lambda **k: k
+        policy._pub = SimpleNamespace(publish=lambda m: sent.append(('cmd', m)))
+        policy._gains_pub = SimpleNamespace(publish=lambda m: sent.append(('gains', m)))
+        policy._hold_pub = SimpleNamespace(publish=lambda m: sent.append(('hold', m)))
+        policy._walk_hold = SimpleNamespace(publish=lambda m: sent.append(('walk_hold', m)))
+        try:
+            policy.collapse(log=lambda text: None, seconds=.1)
+        finally:
+            del type(policy)._joint_seq
+        gains = [m for kind, m in sent if kind == 'gains']
+        self.assertEqual(gains[0]['position'], [0.] * 29)               # limp first
+        np.testing.assert_allclose(gains[-1]['position'], contract.KP)  # restored last
+        self.assertEqual(sent[-1][0], 'gains')                          # no command after restoring
+        self.assertEqual(len([m for kind, m in sent if kind == 'cmd']), 5)
+        # The external sensor gait must stay quiet while G1 goes limp.
+        self.assertEqual(sent[0], ('walk_hold', {'data': 1.1}))
+
+
+class DeliberateRespawnRunTests(unittest.TestCase):
+    def run_mission(self, cycle, first_ball):
+        mission = bare_mission()
+        mission.begin_mission = lambda *a, **k: None
+        mission.result = lambda **data: data
+        mission.policies = {'kick': SimpleNamespace(name='kick_policy.onnx')}
+        nav = SimpleNamespace(route_to=lambda *a, **k: True, stop=lambda: None,
+                              pose=lambda: (16., 11., 0.),   # _enter_pitch: west of the east rooms
+                              localizer=FakeLocalizer([(16., 11., 0.)]))
+        balls = iter([first_ball, np.array([9.25, 1.2])])      # after the respawn: in the goal
+        mission._acquire = lambda **k: next(balls)
+        mission._cycle = cycle
+        mission._wait_for_localization = lambda: False
+        collapses = []
+
+        def collapse(log=None):
+            collapses.append(1)
+            mission._respawn_count += 1
+        fake_kick = SimpleNamespace(collapse=collapse)
+        with patch.object(m6, 'Navigator', return_value=nav), \
+                patch.object(m6, 'RGBD', return_value=SimpleNamespace()), \
+                patch.object(m6.kick_policy, 'KickPolicy', return_value=fake_kick), \
+                patch.object(m6.keeper_timing, 'KeeperTracker', return_value=None):
+            result = mission.run()
+        return result, collapses
+
+    def test_unrecoverable_ball_falls_over_before_trying(self):
+        cycles = []
+        result, collapses = self.run_mission(lambda ball: cycles.append(ball) or ball,
+                                             np.array([12.80, 2.61]))   # 12/16 r1/r2 goal-side-east
+        self.assertEqual(collapses, [1])
+        self.assertEqual(cycles, [])
+        self.assertEqual(result['ball_xy'], [9.25, 1.2])
+        self.assertEqual(result['respawn_restarts'], 1)
+        self.assertEqual(result['deliberate_respawns'], 1)
+
+    def test_lost_localization_at_the_goal_mouth_does_not_fall_over(self):
+        def cycle(ball):
+            raise RuntimeError('Stale localization: no accepted LiDAR measurement for 1.01s')
+        result, collapses = self.run_mission(cycle, np.array([9.5, 3.0]))
+        self.assertEqual(collapses, [])
+        self.assertIn('error', result)
+
+    def test_phantom_behind_the_line_does_not_fall_over(self):
+        balls = []
+        result, collapses = self.run_mission(lambda ball: balls.append(ball) or np.array([9.25, 1.2]),
+                                             np.array([5.97, 0.70]))   # r4: flag, ball was in the goal
+        self.assertEqual(collapses, [])
+        self.assertEqual(len(balls), 1)
+
+    def test_lost_localization_falls_over_instead_of_ending(self):
+        def cycle(ball):
+            raise RuntimeError('Stale localization: no accepted LiDAR measurement for 1.01s')
+        result, collapses = self.run_mission(cycle, np.array([10.0, 6.0]))
+        self.assertEqual(collapses, [1])
+        self.assertEqual(result['deliberate_respawns'], 1)
+        self.assertEqual(result['ball_xy'], [9.25, 1.2])
+        self.assertNotIn('error', result)
+
+
+class CornerLookTests(unittest.TestCase):
+    """12/16 mouth-east-g2: a deflected kick stopped at (12.83, 2.58) and the
+    east vantage never looked south; the run timed out."""
+
+    def test_goal_side_vantages_look_into_the_corners(self):
+        east = m6.corner_looks(m6.EAST_VIEW)
+        self.assertEqual(len(east), 1)
+        self.assertAlmostEqual(math.degrees(east[0]), -71.9, delta=1.)
+        mouth = m6.corner_looks((9.25, m6.GOAL_VIEW_Y))
+        self.assertEqual(sorted(round(math.degrees(h)) for h in mouth), [-161, -19])
+        self.assertEqual(len(m6.corner_looks((6.5, 4.2))), 1)
+
+    def test_north_vantages_do_not(self):
+        self.assertEqual(m6.corner_looks((6.5, 9.4)), [])
+        self.assertEqual(m6.corner_looks((12.1, 9.4)), [])
+
+    def test_vantage_scans_the_corner_first(self):
+        mission = bare_mission()
+        mission._goto = lambda *a, **k: True
+        seen = []
+        mission._scan = lambda headings, *a, **k: seen.extend(headings)
+        mission._scan_vantage(m6.EAST_VIEW)
+        self.assertLess(seen[0], -1.)          # south: the east corner
+        self.assertEqual(len(seen), 8)
+
+
+@patch.object(m6, 'STANCE_GATE', True)
+class StanceStopTests(unittest.TestCase):
+    """_stance_ready: stop the final approach while the left foot swings forward."""
+
+    def mission(self, state):
+        mission = bare_mission()
+        mission.stats = {}
+        mission.log = lambda *a, **k: None
+        mission.kick = SimpleNamespace(stance=lambda: state)
+        return mission
+
+    def test_without_joint_data_the_old_rule_applies(self):
+        mission = bare_mission()
+        mission.kick = None
+        self.assertFalse(mission._stance_ready(.01))
+        self.assertTrue(mission._stance_ready(0.))
+
+    def test_rising_left_foot_stops_inside_the_window(self):
+        mission = self.mission((.02, .6))
+        self.assertTrue(mission._stance_ready(m6.STANCE_WINDOW - .01))
+        self.assertEqual(mission.stats['stance_stops'], 1)
+
+    def test_falling_or_far_ahead_foot_keeps_walking(self):
+        self.assertFalse(self.mission((.03, -.5))._stance_ready(.0))
+        self.assertFalse(self.mission((.09, .5))._stance_ready(.0))
+
+    def test_overshoot_stops_anyway(self):
+        mission = self.mission((.0, -.5))
+        self.assertTrue(mission._stance_ready(-m6.STANCE_OVERSHOOT))
+        self.assertEqual(mission.stats['stance_timeouts'], 1)
+
+
+class StaggerTests(unittest.TestCase):
+    def test_default_stance_is_level_and_left_hip_forward_is_positive(self):
+        from custom.mission_6 import kick
+        q = kick.DEFAULT_POS.copy()
+        self.assertLess(abs(kick.stagger(q)), .002)
+        q[0] -= .1            # left hip pitch forward
+        q[6] += .1            # right hip pitch back
+        self.assertGreater(kick.stagger(q), .1)
+
+
+class KickHoldRefreshTests(unittest.TestCase):
+    def test_kick_keeps_the_localizer_hold_alive_in_sim_time(self):
+        # 12/17 dev-centre-s8: a wall-time hold ended mid-kick in a slow sim.
+        import threading
+        from custom.mission_6 import kick
+        policy = object.__new__(kick.KickPolicy)
+        policy._joint_seq = 0
+
+        class Ticking(threading.Condition):
+            def wait_for(cond, predicate, timeout=None):
+                policy._joint_seq += 1
+                return predicate()
+        policy._cv = Ticking()
+        policy._joint_stamp = 0.
+        policy._gravity = np.array([0., 0., -1.])
+        policy._gyro = np.zeros(3)
+        policy._q = kick.DEFAULT_POS.copy()
+        policy._dq = np.zeros(29)
+        policy.session = SimpleNamespace(run=lambda *a: [np.zeros((1, 29), dtype=np.float32)])
+        policy._JointState = SimpleNamespace
+        policy._pub = SimpleNamespace(publish=lambda msg: None)
+        holds = []
+        policy.hold_localizer = holds.append
+        policy._kick_steps(.3, 0., 0)
+        self.assertEqual(len(holds), (kick.STEPS - 1)//kick.HOLD_REFRESH_STEPS)
+        self.assertTrue(all(h >= 1.5 for h in holds))
+        self.assertAlmostEqual(holds[0], (kick.STEPS - kick.HOLD_REFRESH_STEPS)*.02 + 1.5)
+
+
+class StanceGateOffTests(unittest.TestCase):
+    def test_gate_off_keeps_the_old_stop_rule(self):
+        self.assertFalse(m6.STANCE_GATE)
+        mission = bare_mission()
+        mission.stats = {}
+        mission.log = lambda *a, **k: None
+        mission.kick = SimpleNamespace(stance=lambda: (.02, .6))
+        self.assertFalse(mission._stance_ready(.01))
+        self.assertTrue(mission._stance_ready(0.))
+        self.assertNotIn('stance_stops', mission.stats)

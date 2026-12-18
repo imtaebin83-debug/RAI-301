@@ -41,6 +41,19 @@ FIT_MIN_SPAN_S = 2.5
 FIT_MAX_RMS = .15
 FIT_MIN_AMPLITUDE = .5
 PERIODS = np.arange(1.5, 8.0001, .01)
+# Every keeper fit that matched the keeper (12/16: 28 of 28) had rms < 0.06,
+# some with fewer than FIT_MIN_SAMPLES (n=9, n=19: rejected, and the kick
+# was blocked). Such a tight fit is trusted from FIT_FEW_SAMPLES.
+FIT_FEW_SAMPLES = 8
+FIT_FEW_MAX_RMS = .06
+# Close to the keeper band (pelvis y ~3.3) some fits had rms 1.0-1.5: wrong
+# clusters among the keeper's. Then the sine with the most samples within
+# INLIER_M is found from random 3-sample fits and refitted on those alone; it
+# is trusted only if they are FIT_MIN_CONSENSUS and FIT_MIN_INLIERS of all.
+RANSAC_TRIALS = 40
+INLIER_M = .2
+FIT_MIN_INLIERS = .6
+FIT_MIN_CONSENSUS = 12      # 8-11 of 10-20 random x values fitted a sine 3% of the time
 
 # Ball flight after a kick (truth, 12/14-15, fast kicks): s = V0 t - A t^2/2.
 # Slow kicks (about 1 in 4, 3-4 m/s) arrive 0.5-1.5 s later; not modelled.
@@ -88,10 +101,11 @@ def keeper_centre(points: np.ndarray):
 class SineFit:
     """x(t) = centre + a sin(w t) + b cos(w t), t in sim seconds."""
 
-    def __init__(self, centre, a, b, omega, rms, samples, span, t_ref=0.):
+    def __init__(self, centre, a, b, omega, rms, samples, span, t_ref=0., total=None):
         self.centre, self.a, self.b, self.omega = centre, a, b, omega
         self.t_ref = t_ref
         self.rms, self.samples, self.span = rms, samples, span
+        self.total = samples if total is None else total     # samples before outlier removal
 
     @property
     def amplitude(self):
@@ -106,16 +120,59 @@ class SineFit:
         return self.centre + self.a * np.sin(self.omega * t) + self.b * np.cos(self.omega * t)
 
     def good(self):
-        return (self.samples >= FIT_MIN_SAMPLES and self.span >= FIT_MIN_SPAN_S
-                and self.rms <= FIT_MAX_RMS and self.amplitude >= FIT_MIN_AMPLITUDE)
+        tight = self.rms <= FIT_FEW_MAX_RMS
+        enough = (self.samples >= FIT_MIN_SAMPLES and self.rms <= FIT_MAX_RMS
+                  or tight and self.samples == self.total and self.samples >= FIT_FEW_SAMPLES
+                  or tight and self.samples >= max(FIT_MIN_CONSENSUS, FIT_MIN_INLIERS * self.total))
+        return enough and self.span >= FIT_MIN_SPAN_S and self.amplitude >= FIT_MIN_AMPLITUDE
 
     def describe(self):
+        kept = f'/{self.total}' if self.total != self.samples else ''
         return (f'centre {self.centre:.2f} amplitude {self.amplitude:.2f} period {self.period:.2f}s '
-                f'rms {self.rms:.3f} n={self.samples} span {self.span:.1f}s')
+                f'rms {self.rms:.3f} n={self.samples}{kept} span {self.span:.1f}s')
+
+
+def _grid_fit(tt, xx, t_ref, total):
+    """Least-squares sinusoid over the period grid (tt relative to t_ref)."""
+    best = None
+    for period in PERIODS:
+        w = 2 * math.pi / period
+        design = np.column_stack((np.ones_like(tt), np.sin(w * tt), np.cos(w * tt)))
+        coef, *_ = np.linalg.lstsq(design, xx, rcond=None)
+        rss = float(np.sum((design @ coef - xx) ** 2))
+        if best is None or rss < best[0]:
+            best = (rss, coef, w)
+    rss, coef, w = best
+    return SineFit(float(coef[0]), float(coef[1]), float(coef[2]), w, math.sqrt(rss / len(tt)),
+                   int(len(tt)), float(tt.max() - tt.min()), t_ref, total)
+
+
+def _design(t, omegas):
+    phase = omegas.reshape((-1,) + (1,) * np.ndim(t)) * t
+    return np.stack((np.ones_like(phase), np.sin(phase), np.cos(phase)), -1)
+
+
+def _consensus(t, x, seed=7):
+    """Samples within INLIER_M of the sine (over the period grid) through
+    the random 3-sample set that has the most of them."""
+    n = len(t)
+    rng = np.random.default_rng(seed)
+    sets = np.array([rng.choice(n, 3, replace=False) for _ in range(RANSAC_TRIALS)])
+    omegas = 2 * math.pi / PERIODS
+    a = _design(t[sets], omegas)                                # (P, K, 3, 3)
+    b = np.broadcast_to(x[sets], a.shape[:-1])[..., None]       # (P, K, 3, 1)
+    solvable = np.abs(np.linalg.det(a)) > 1e-6
+    a = np.where(solvable[..., None, None], a, np.eye(3))
+    coef = np.linalg.solve(a, b)[..., 0]                        # (P, K, 3)
+    predicted = np.einsum('pnj,pkj->pkn', _design(t, omegas), coef)
+    inliers = (np.abs(predicted - x) < INLIER_M) & solvable[..., None]
+    p, k = np.unravel_index(np.argmax(inliers.sum(-1)), inliers.shape[:2])
+    return inliers[p, k]
 
 
 def fit_sine(t, x):
-    """Least-squares sinusoid over a period grid; one refit without outliers."""
+    """Least-squares sinusoid over a period grid; one refit without outliers.
+    If that leaves a poor fit, a refit on the largest consensus set."""
     t = np.asarray(t, float)
     x = np.asarray(x, float)
     if len(t) < 5:
@@ -127,24 +184,20 @@ def fit_sine(t, x):
     for _ in range(2):
         tt, xx = t[keep], x[keep]
         if len(tt) < 5:
-            return fit
-        best = None
-        for period in PERIODS:
-            w = 2 * math.pi / period
-            design = np.column_stack((np.ones_like(tt), np.sin(w * tt), np.cos(w * tt)))
-            coef, *_ = np.linalg.lstsq(design, xx, rcond=None)
-            rss = float(np.sum((design @ coef - xx) ** 2))
-            if best is None or rss < best[0]:
-                best = (rss, coef, w)
-        rss, coef, w = best
-        fit = SineFit(float(coef[0]), float(coef[1]), float(coef[2]), w,
-                      math.sqrt(rss / len(tt)), int(len(tt)), float(tt.max() - tt.min()), t_ref)
+            break
+        fit = _grid_fit(tt, xx, t_ref, len(t))
         residual = np.abs(fit(t + t_ref) - x)
         new_keep = residual < max(.25, 3 * fit.rms)
         if new_keep.all() or new_keep.sum() == keep.sum():
             break
         keep = new_keep
-    return fit
+    if fit is not None and fit.rms <= FIT_MAX_RMS:
+        return fit
+    keep = _consensus(t, x)
+    if keep.sum() < 5:
+        return fit
+    robust = _grid_fit(t[keep], x[keep], t_ref, len(t))
+    return robust if fit is None or robust.rms < fit.rms else fit
 
 
 def ball_path(origin, heading, t):

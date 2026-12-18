@@ -122,12 +122,30 @@ class HoldTests(unittest.TestCase):
         loc.hold(0.)
         loc.update()
         self.assertGreater(odom.calls[0]['max_dt'], 3.)
+        self.assertTrue(odom.calls[0]['search'])
+
+    def test_late_scan_after_a_hold_restart_is_not_a_stop(self):
+        # 12/16 wall-west-low-g1: the start search delayed the next scan by
+        # 1.5 s and the 1 s gap check stopped a correctly restarted localizer.
+        loc = make_localizer(13)
+        loc._world_lidar0 = loc._last_transform.copy()
+        loc._odom = TurnedICP()
+        loc.hold(0.)
+        loc.update()
+        self.assertIsInstance(loc._odom, FreshMap)
+        loc._odom = odom = RejectingICP()
+        loc.mission.latest().header.stamp.sec = 15
+        loc.update()
+        self.assertFalse(loc._recovery_blocked)
+        self.assertGreater(odom.calls[0]['max_dt'], 3.)
+        self.assertFalse(odom.calls[0]['search'])
 
     def test_without_hold_a_long_gap_still_stops(self):
         loc = make_localizer(13)
         loc.update()
         self.assertTrue(loc._recovery_blocked)
         self.assertEqual(loc._odom.calls[0]['max_dt'], 1.)
+        self.assertFalse(loc._odom.calls[0]['search'])
 
     def test_hold_is_bounded_and_ignores_bad_values(self):
         loc = make_localizer(13)
