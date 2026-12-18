@@ -1,8 +1,4 @@
-"""LLM planner: team-hosted local-model API or local Qwen CPU inference.
-
-Rules are available only when HAIC_ALLOW_RULE_PLANNER=1 is explicitly set for
-development. HAIC_REQUIRE_LLM=1 always disables that development path.
-"""
+"""H200 competition planner and explicit local development helpers."""
 from __future__ import annotations
 
 import json
@@ -15,7 +11,8 @@ import subprocess
 import sys
 import urllib.request
 from urllib.parse import urlsplit
-from custom.planner.worker import generate_local
+from custom.planner.worker import generate_local, generate_team
+from custom.team13_models import require_h200
 
 SYSTEM = '''Extract an ordered robot mission plan from the user's instruction.
 Return only valid JSON with a steps array. Every step has integer mission and object params.
@@ -48,6 +45,13 @@ Example instruction: Make coffee.
 Example answer: {"steps":[]}
 '''
 
+
+COMPACT_SYSTEM = '''Turn the user's English instructions into a robot plan. Tasks are 1 walk to given coordinates; 2 approach the named colored cone; 3 cross the cliff course; 4 identify rooms and deliver the pencil to its room; 5 put a pencil into its holder; 6 score a soccer goal.
+Reply with a single JSON object. "order" is a flat array of task numbers in the same order as the user's sentences. Each number represents one requested task, not each sub-action. "goal" is [x,y] for task 1, or null. "color" is "green", "orange", or "blue" for task 2, or null. Copy coordinates and color exactly. Include every requested task once; omit tasks not requested.
+Example: Deliver the pencil to the appropriate room. Walk to (16, 7). Kick the soccer ball into the net. Cross the cliff course. Find the blue cone. Put the pencil into its holder.
+Response: {"order":[4,1,6,3,2,5],"goal":[16,7],"color":"blue"}
+Example: Go to the orange cone, then cross the cliff course.
+Response: {"order":[2,3],"goal":null,"color":"orange"}'''
 
 def validate(payload: dict) -> list:
     if (not isinstance(payload, dict) or set(payload) != {"steps"} or
@@ -84,7 +88,7 @@ def validate(payload: dict) -> list:
     return result
 
 
-def parse_plan(text: str) -> list:
+def _decode_plan_json(text: str) -> dict:
     """Reject duplicate JSON keys instead of silently dropping earlier missions."""
     def unique_object(pairs):
         result = {}
@@ -104,7 +108,29 @@ def parse_plan(text: str) -> list:
         if any(character not in "\"'`" for character in remainder):
             raise ValueError("extra content after planner JSON; refusing ambiguous plan")
         print("[planner] removed trailing quoting after complete LLM JSON", file=sys.stderr)
-    return validate(payload)
+    return payload
+
+
+def parse_plan(text: str) -> list:
+    return validate(_decode_plan_json(text))
+
+
+def _parse_compact_plan(text: str) -> list:
+    payload = _decode_plan_json(text)
+    if not isinstance(payload, dict) or not isinstance(payload.get('order'), list):
+        raise ValueError('compact plan needs an ordered list')
+    order = payload['order']
+    if any(type(n) is not int or not 1 <= n <= 6 for n in order) or len(order) != len(set(order)):
+        raise ValueError('compact plan must use distinct valid mission numbers')
+    steps = []
+    for mission in order:
+        params = {}
+        if mission == 1:
+            params['goal'] = payload.get('goal')
+        elif mission == 2:
+            params['color'] = payload.get('color')
+        steps.append({'mission': mission, 'params': params})
+    return validate({'steps': steps})
 
 
 def _fallback(instruction: str) -> list:
@@ -181,6 +207,23 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def plan(instruction: str) -> list:
+    """Competition entry point. A failed H200 check cannot produce a plan."""
+    if not isinstance(instruction, str) or not instruction.strip():
+        raise ValueError('instruction is empty')
+    if len(instruction) > 4000:
+        raise ValueError('instruction exceeds 4000 characters')
+    require_h200()
+    print('[planner] team13 H200 Qwen inference over SSH', file=sys.stderr)
+    request = {'system': COMPACT_SYSTEM, 'instruction': instruction}
+    try:
+        return _parse_compact_plan(generate_team(request))
+    except ValueError:
+        print('[planner] retrying invalid concise plan with the steps schema', file=sys.stderr)
+        request['system'] = SYSTEM
+        return parse_plan(generate_team(request))
+
+
+def plan_development(instruction: str) -> list:
     if not isinstance(instruction, str) or not instruction.strip():
         raise ValueError("instruction is empty")
     if len(instruction) > 4000:

@@ -1,5 +1,27 @@
 # RAI 301 기본 구현
 
+## 채점 전 준비: H200 접속 설정 (팀 13)
+
+LLM 플래너(Qwen2.5-1.5B-Instruct)와 미션 4 VLM(SmolVLM-500M-Instruct)은 팀 13에 배정된 H200 GPU 서버에서 실행된다. 채점 PC는 SSH(쿠버네티스 exec 프록시)로 접속해 추론 결과만 받는다. 모델 가중치와 작업자 코드는 H200의 `~/haic-team13-submit-20261217/`에 이미 배포되어 있다.
+
+접속 설정에는 인증 키가 들어 있어 이 ZIP에 넣지 않았다. 팀이 따로 전달하는 `haic-team13-h200-access.tar.gz`를 채점 계정에 설치한다.
+
+```bash
+mkdir -p ~/.config
+tar -xzf haic-team13-h200-access.tar.gz -C ~/.config   # ~/.config/haic-team13/ 이 생긴다
+chmod 700 ~/.config/haic-team13
+```
+
+- 위치는 반드시 `~/.config/haic-team13/`이다. SSH 설정이 이 경로의 `bin/kubectl`과 `kubeconfig.yaml`을 사용한다.
+- 필요 조건: Linux x86-64, `ssh` 클라이언트, 학교 쿠버네티스 클러스터로 나가는 인터넷 연결. 접속 토큰 유효기간은 2027-01-13까지다.
+- 설치 확인(`src/` 폴더, 대회 Conda 환경):
+
+```bash
+python3 -c "from custom import team13_models as t; t.require_h200(); print('H200 ready')"
+```
+
+- 설정이 없거나 접속에 실패하면 `python3 main.py --llm-web`의 웹 페이지에 `Team 13 H200 SSH configuration is missing` 또는 `H200 SSH or model readiness check failed` 오류가 표시되고 미션은 실행되지 않는다.
+
 **2026-11-27 Starter/Rulebook v2 반영:** 조교 `f03a500`과 팀 구현을 병합하고 `robot.yaml`, 공개 센서 API·리스폰, Panda 행동 좌표를 호환시켰다. 새 `haic_rai301_v2`에서 M1→M2→M5 연속 3/3 PASS, 회귀 검사 110개 통과. 최신 미션별 main/팀원 브랜치 구분·미통합 성과·규칙상 준비 과제는 [v2 업데이트와 진행도](docs/V2_UPDATE_AND_MISSION_STATUS_20261127.md)를 먼저 읽는다. 아래 예전 성공 기록을 v2 전 배치 검증으로 해석하지 않는다.
 
 아래는 CSH 공통 주행 최적화 전의 초기 통합 기록이다. 이 브랜치의 최신 Starter v2 측정·회귀·남은 과제는 [CSH 검증 보고서](docs/experiments/CSH_m1_20261127.md)를 따른다. 초기 검증에서 미션 1·2는 실제 시뮬레이터 PASS를 확인했다. 미션 4는 방 분류 3/3 정답이나 배달 실패이며, 미션 3·6도 아직 성공하지 못했다. 미션 5는 팀 학습 keypose 정책의 파지·몸통 검출을 안정화해 동일 배치 8개에서 기존 4/8 → 개선 8/8 PASS, 별도 새 배치에서 12/12 PASS를 확인했다. 실행·재학습은 [미션 5 안내](mission_5/README.md), 최신 증거·한계는 [파지 안정화 보고서](mission_5/STABILITY_20261122.md)에 있다. 다른 미션의 기존 결과는 `docs/VALIDATION_REPORT.md`와 `docs/validation/`을 확인한다. 팀별 작업 방법은 `docs/TEAM_OPTIMIZATION.md`에 있다.

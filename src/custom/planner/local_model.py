@@ -31,16 +31,18 @@ class LocalModel:
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         torch.set_num_threads(2)
+        device = os.getenv('HAIC_LLM_DEVICE', 'cpu')
+        dtype = torch.bfloat16 if device == 'cuda' else torch.float32
         self.tokenizer = AutoTokenizer.from_pretrained(str(model_name), local_files_only=True)
         self.model = AutoModelForCausalLM.from_pretrained(str(model_name),
-            torch_dtype=torch.float32, local_files_only=True).eval()
+            torch_dtype=dtype, local_files_only=True).to(device).eval()
 
     def generate(self, payload):
         import torch
         messages = [{"role": "system", "content": payload["system"]},
                     {"role": "user", "content": payload["instruction"]}]
         text = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-        inputs = self.tokenizer([text], return_tensors="pt")
+        inputs = self.tokenizer([text], return_tensors="pt").to(self.model.device)
         with torch.inference_mode():
             output = self.model.generate(**inputs, max_new_tokens=320, do_sample=False,
                                         pad_token_id=self.tokenizer.eos_token_id)
